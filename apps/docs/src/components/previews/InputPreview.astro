@@ -1,0 +1,20 @@
+---
+import Preview from '../Preview.astro';
+---
+<Preview label="Input">
+  <div class="ds-field ds-field--input">
+    <label class="ds-field__label" for="input-nome">Nome completo</label>
+    <p class="ds-field__help" id="input-nome-help">Como aparece no seu documento.</p>
+    <input class="ds-input" id="input-nome" name="nome" type="text" autocomplete="name" aria-describedby="input-nome-help" />
+  </div>
+  <div class="ds-field ds-field--input">
+    <label class="ds-field__label" for="input-email">E-mail</label>
+    <input class="ds-input" id="input-email" name="email" type="email" autocomplete="email" value="arthur@" aria-invalid="true" aria-describedby="input-email-error" />
+    <p class="ds-field__error" id="input-email-error">Informe um e-mail completo, como nome@exemplo.com.</p>
+  </div>
+  <div class="ds-field ds-field--input">
+    <label class="ds-field__label" for="input-codigo">Código de convite</label>
+    <input class="ds-input" id="input-codigo" name="codigo" type="text" value="CERNE-2026" disabled />
+  </div>
+  <p class="preview-hint">Rótulo sempre visível; erro descrito em texto e ligado por aria-describedby — nunca só cor.</p>
+</Preview>

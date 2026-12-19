@@ -1,0 +1,37 @@
+---
+import Preview from '../Preview.astro';
+import { symbolSvg } from '../../lib/tokens';
+---
+<Preview label="MediaCard">
+  <a class="ds-media-card" href="/componentes/" style="width:100%">
+    <span class="ds-media-card__media" aria-hidden="true">
+      <span style="width:88px;height:88px;display:block" set:html={symbolSvg}></span>
+    </span>
+    <span class="ds-media-card__body">
+      <span class="ds-media-card__eyebrow">Track&amp;Field · 2026</span>
+      <span class="ds-media-card__title">Um Design System para unificar app, e-commerce e afiliados</span>
+      <span class="ds-media-card__tags">
+        <span class="ds-tag">Liderança de design</span>
+        <span class="ds-tag">IA</span>
+      </span>
+    </span>
+  </a>
+  <a class="ds-media-card ds-media-card--featured" href="/componentes/" style="width:100%">
+    <span class="ds-media-card__body">
+      <span class="ds-media-card__eyebrow">Verbete em destaque</span>
+      <span class="ds-media-card__title">Hick's Law</span>
+      <span class="ds-media-card__text">O tempo de decisão cresce com o logaritmo das opções. Ler o verbete →</span>
+    </span>
+  </a>
+  <a class="ds-media-card ds-media-card--overlay" href="/componentes/" style="width:100%">
+    <span class="ds-media-card__media" aria-hidden="true">
+      <span style="width:88px;height:88px;display:block" set:html={symbolSvg}></span>
+    </span>
+    <span class="ds-media-card__caption">
+      <span class="ds-media-card__eyebrow">Track&amp;Field · 2026</span>
+      <span class="ds-media-card__title">Um Design System para unificar app, e-commerce e afiliados</span>
+      <span class="ds-media-card__tags-text">Liderança de design · E-commerce · IA</span>
+    </span>
+  </a>
+  <p class="preview-hint">Case, artigo e destaque no mesmo contrato: um link só, título como entregável.</p>
+</Preview>

@@ -1,0 +1,33 @@
+---
+import Preview from '../Preview.astro';
+import Icon from '../Icon.astro';
+---
+<Preview label="Breadcrumb">
+  <nav aria-label="Trilha de navegação">
+    <ol class="ds-breadcrumb__list">
+      <li class="ds-breadcrumb__item">
+        <a class="ds-breadcrumb__link" href="/">Início</a>
+        <span class="ds-breadcrumb__separator" aria-hidden="true"><Icon name="chevron-right" size="sm" /></span>
+      </li>
+      <li class="ds-breadcrumb__item">
+        <a class="ds-breadcrumb__link" href="/componentes/">Componentes</a>
+        <span class="ds-breadcrumb__separator" aria-hidden="true"><Icon name="chevron-right" size="sm" /></span>
+      </li>
+      <li class="ds-breadcrumb__item">
+        <span class="ds-breadcrumb__current" aria-current="page">Breadcrumb</span>
+      </li>
+    </ol>
+  </nav>
+  <nav aria-label="Trilha de navegação longa">
+    <ol class="ds-breadcrumb__list">
+      <li class="ds-breadcrumb__item">
+        <a class="ds-breadcrumb__link" href="/componentes/">Componentes</a>
+        <span class="ds-breadcrumb__separator" aria-hidden="true"><Icon name="chevron-right" size="sm" /></span>
+      </li>
+      <li class="ds-breadcrumb__item">
+        <span class="ds-breadcrumb__current" aria-current="page" title="Um título de página bem longo que trunca visualmente">Um título de página bem longo que trunca visualmente</span>
+      </li>
+    </ol>
+  </nav>
+  <p class="preview-hint">A página atual não é link. O truncamento é só visual: o nome acessível continua completo.</p>
+</Preview>

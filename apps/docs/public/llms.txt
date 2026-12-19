@@ -1,0 +1,92 @@
+# Cerne — Design System AI-native
+
+> Infraestrutura de decisões e contratos verificáveis para humanos e agentes.
+> Versão 0.1.0 experimental, licença MIT, ainda não publicada (publicar exige
+> ordem explícita do mantenedor). Tokens DTCG 2025.10 + Style Dictionary.
+
+## Regras que um agente deve seguir
+
+- Decisões explícitas: resolvida, delegável, julgamento e exceção são categorias visíveis.
+- Marca escolhe valores dentro da superfície configurável; não redefine semântica, comportamento ou acessibilidade.
+- Componentes consomem tokens semânticos ou de componente, nunca valores brutos.
+- Button executa ação; navegação usa link.
+- Divergência entre contrato, código e documentação é defeito, não escolha silenciosa.
+- Exceção exige registro, escopo, responsável, aprovação e expiração; agente propõe, nunca aprova.
+
+## Componentes
+
+- [Button](/componentes/button/) (proposta): Executa uma ação. Navegação usa link — mesmo quando o link recebe aparência semelhante. Classes: ds-button, ds-button--danger, ds-button--ghost, ds-button--lg, ds-button--primary, ds-button--secondary, ds-button--sm, ds-button__spinner.
+- [Input](/componentes/input/) (experimental): Campo de texto de uma linha com rótulo visível, ajuda e erro em texto — nunca só cor. Classes: ds-field, ds-field--input, ds-field--select, ds-field--textarea, ds-field__counter, ds-field__error, ds-field__help, ds-field__label, ds-input.
+- [Select](/componentes/select/) (experimental): Escolha de uma opção em lista fechada, com o select nativo da plataforma. Classes: ds-field, ds-field--input, ds-field--select, ds-field--textarea, ds-field__counter, ds-field__error, ds-field__help, ds-field__label, ds-select.
+- [Checkbox](/componentes/checkbox/) (experimental): Escolha binária independente, com rótulo inteiro clicável e ajuda opcional. Classes: ds-checkbox, ds-checkbox__box, ds-checkbox__help, ds-checkbox__label.
+- [Card](/componentes/card/) (experimental): Agrupa conteúdo relacionado numa superfície elevada; quem age são os controles dentro dele. Classes: ds-card, ds-card__actions, ds-card__text, ds-card__title.
+- [Dialog](/componentes/dialog/) (experimental): Decisão modal sobre o contexto, com o elemento dialog nativo: Esc, foco preso e retorno de foco. Classes: ds-dialog, ds-dialog__actions, ds-dialog__text, ds-dialog__title.
+- [Tabs](/componentes/tabs/) (experimental): Alterna painéis do mesmo contexto com o padrão ARIA de abas: setas, Home e End. Classes: ds-tabs__list, ds-tabs__panel, ds-tabs__tab.
+- [Toast](/componentes/toast/) (experimental): Feedback temporário de resultado — sucesso, aviso, erro ou informação — anunciado sem roubar o foco. Classes: ds-toast, ds-toast--error, ds-toast--info, ds-toast--success, ds-toast--warning, ds-toast-region, ds-toast__dismiss, ds-toast__icon, ds-toast__text.
+- [Radio](/componentes/radio/) (experimental): Escolha única entre opções visíveis, em grupo nomeado por fieldset e legend. Classes: ds-radio, ds-radio-group, ds-radio-group__error, ds-radio-group__help, ds-radio-group__legend, ds-radio__circle, ds-radio__help, ds-radio__label.
+- [Switch](/componentes/switch/) (experimental): Interruptor liga/desliga com efeito imediato, sem botão de salvar. Classes: ds-switch, ds-switch__help, ds-switch__label, ds-switch__track.
+- [Textarea](/componentes/textarea/) (experimental): Texto longo com rótulo visível, ajuda, erro em texto e contador opcional. Classes: ds-field, ds-field--input, ds-field--select, ds-field--textarea, ds-field__counter, ds-field__error, ds-field__help, ds-field__label, ds-textarea.
+- [Badge](/componentes/badge/) (experimental): Rótulo de status em palavras, nunca clicável e nunca só cor. Classes: ds-badge, ds-badge--error, ds-badge--info, ds-badge--neutral, ds-badge--success, ds-badge--warning, ds-badge__dot.
+- [Avatar](/componentes/avatar/) (experimental): Identidade de uma pessoa ou grupo: foto, iniciais ou contagem, com nome acessível. Classes: ds-avatar, ds-avatar--lg, ds-avatar--overflow, ds-avatar--sm, ds-avatar-group, ds-avatar-wrap, ds-avatar__presence, ds-avatar__presence--away, ds-avatar__presence--busy, ds-avatar__presence--offline, ds-avatar__presence--online.
+- [Accordion](/componentes/accordion/) (experimental): Seções que abrem e fecham com disclosure nativo, um ou vários por vez. Classes: ds-accordion, ds-accordion__icon, ds-accordion__item, ds-accordion__panel, ds-accordion__summary.
+- [Breadcrumb](/componentes/breadcrumb/) (experimental): Caminho de ancestrais até a página atual, que não é link. Classes: ds-breadcrumb__current, ds-breadcrumb__item, ds-breadcrumb__link, ds-breadcrumb__list, ds-breadcrumb__separator.
+- [Table](/componentes/table/) (experimental): Dados tabulares com caption, escopo, ordenação real e rolagem responsiva. Classes: ds-table, ds-table--comfortable, ds-table--compact, ds-table--zebra, ds-table-wrap, ds-table__empty, ds-table__numeric, ds-table__secondary, ds-table__sort, ds-table__sort-icon.
+- [Link](/componentes/link/) (experimental): Navegação em texto, sublinhada e reconhecível sem depender de cor. Classes: ds-link, ds-link--external, ds-link--pending.
+- [IconButton](/componentes/icon-button/) (experimental): Ação só com ícone, sempre com nome acessível e alvo de 44px. Classes: ds-icon-button, ds-icon-button--bordered, ds-icon-button--sm.
+- [Tag](/componentes/tag/) (experimental): Categoria ou filtro em cápsula; diferente de Badge, pode ser interativa. Classes: ds-tag, ds-tag__remove.
+- [Kbd](/componentes/kbd/) (experimental): Tecla ou atalho em chip mono, para ensinar o caminho rápido. Classes: ds-kbd.
+- [Divider](/componentes/divider/) (experimental): Linha que separa grupos sem virar estrutura. Classes: ds-divider, ds-divider--strong.
+- [Callout](/componentes/callout/) (experimental): Destaque ou citação que interrompe a prosa com intenção. Classes: ds-blockquote, ds-callout, ds-callout--warning, ds-callout__title.
+- [CodeBlock](/componentes/code-block/) (experimental): Código ou diagrama em bloco invertido, com copiar opcional. Classes: ds-code-block, ds-code-block__bar.
+- [Figure](/componentes/figure/) (experimental): Mídia com legenda que explica o que olhar. Classes: ds-figure, ds-figure-gallery, ds-figure__caption.
+- [Slider](/componentes/slider/) (experimental): Valor contínuo ou em passos, com leitura ao vivo em texto. Classes: ds-slider, ds-slider__input, ds-slider__label, ds-slider__readout.
+- [EmptyState](/componentes/empty-state/) (experimental): Vazio explicado, com próximo passo — nunca tela em branco. Classes: ds-empty-state, ds-empty-state__icon, ds-empty-state__text, ds-empty-state__title.
+- [Pagination](/componentes/pagination/) (experimental): Anterior e próximo como destinos nomeados, não setas soltas. Classes: ds-pagination, ds-pagination__direction, ds-pagination__link, ds-pagination__link--next, ds-pagination__title.
+- [Menu](/componentes/menu/) (experimental): Lista de ações ou opções que abre de um botão e fecha com Esc. Classes: ds-menu, ds-menu__check, ds-menu__item, ds-menu__list.
+- [SearchField](/componentes/search-field/) (experimental): Busca com ícone, limpar e dica de atalho, ou gatilho que abre a paleta. Classes: ds-search-field, ds-search-field--trigger, ds-search-field__control, ds-search-field__hint, ds-search-field__icon, ds-search-field__input, ds-search-field__label, ds-search-field__placeholder.
+- [CommandPalette](/componentes/command-palette/) (experimental): Busca global em dialog: digitar, filtrar, navegar por teclado e abrir. Classes: ds-command-palette, ds-command-palette__filters, ds-command-palette__foot, ds-command-palette__head, ds-command-palette__result, ds-command-palette__result-excerpt, ds-command-palette__result-title, ds-command-palette__results.
+- [Header](/componentes/header/) (experimental): Barra superior com marca, navegação e ações globais. Classes: ds-header, ds-header__brand, ds-header__link, ds-header__nav.
+- [Footer](/componentes/footer/) (experimental): Fecho da página com tagline, links e crédito. Classes: ds-footer, ds-footer__nav.
+- [Sidebar](/componentes/sidebar/) (experimental): Navegação lateral por seções, com item atual e vazio explicado. Classes: ds-sidebar, ds-sidebar__empty, ds-sidebar__item, ds-sidebar__section-title.
+- [ListRow](/componentes/list-row/) (experimental): Linha editorial clicável: número, título, descrição e metadado. Classes: ds-list-row, ds-list-row--empty, ds-list-row__arrow, ds-list-row__description, ds-list-row__meta, ds-list-row__number, ds-list-row__title.
+- [SkipLink](/componentes/skip-link/) (experimental): Atalho de teclado que pula a navegação e vai ao conteúdo. Classes: ds-skip-link.
+- [MediaCard](/componentes/media-card/) (experimental): Cartão com mídia para case, artigo ou destaque, inteiro clicável. Classes: ds-media-card, ds-media-card--featured, ds-media-card--horizontal, ds-media-card--overlay, ds-media-card__body, ds-media-card__caption, ds-media-card__eyebrow, ds-media-card__media, ds-media-card__tags, ds-media-card__tags-text, ds-media-card__text, ds-media-card__title.
+- [Stat](/componentes/stat/) (experimental): Número com rótulo, para resultado que merece destaque. Classes: ds-stat, ds-stat-row, ds-stat__label, ds-stat__value.
+- [Timeline](/componentes/timeline/) (experimental): Trajetória em ordem: período, etapa e descrição. Classes: ds-timeline, ds-timeline__item, ds-timeline__period, ds-timeline__text, ds-timeline__title.
+- [DescriptionList](/componentes/description-list/) (experimental): Pares termo/valor para metadados: empresa, ano, papel, status e contexto. Classes: ds-description-list, ds-description-list--surface, ds-description-list__item, ds-description-list__term, ds-description-list__value.
+
+## Padrões
+
+- [Formulário com validação](/padroes/): Input, Select, Radio, Textarea, Switch e Checkbox; erro em texto, foco no primeiro problema, sucesso via Toast.
+- [Confirmação destrutiva](/padroes/): Card + Dialog com foco inicial na ação segura, confirmação em Button danger + Toast de resultado.
+- [Lista de dados com trilha e detalhes](/padroes/): Breadcrumb, Avatar, Badge, Table ordenável e Accordion compostos com dados reais do Cerne.
+- [Hero com busca](/padroes/): Eyebrow, título display, manifesto, SearchField gatilho da CommandPalette e Tags de exploração.
+- [Cabeçalho de verbete e de case](/padroes/): Breadcrumb, eyebrow, título, resumo em essência, Avatar, Badge, Tag, Stat e DescriptionList.
+- [Página 404](/padroes/): Erro nomeado com busca, links de saída e Callout — nunca beco sem saída.
+- [Índice editorial](/padroes/): ListRow para domínios e índice A–Z, com seção vazia explicada.
+
+## Tokens
+
+- 81 primitivos, 74 semânticos obrigatórios, 278 de componente (com justificativa).
+- Marcas: Cerne ([data-brand="cerne"], modos light/dark/contrast); Demo Terracota ([data-brand="demo-terracota"], modos light/dark); Demo Floresta ([data-brand="demo-floresta"], modos light/dark). Demos não são marcas reais; alto contraste (data-mode="contrast", AAA para texto) existe só na marca-mãe.
+- Densidade: data-density="compact" aperta altura/padding de controles, campos, busca, lista e tabela; sem atributo = confortável (padrão). Camadas de superfície: ds-layer-01/02/03 sobre a página, sem pular nem repetir a camada adjacente.
+- Fontes próprias: Sora (display), Gabarito (UI, brasileira), Chivo Mono (mono) — aprovadas em 19/12/2026. Ícones Lucide. Motion via tokens, com prefers-reduced-motion.
+- Consumidores usam variáveis CSS `--ds-*` geradas por marca; nunca valores brutos de cor/raio.
+- Página de tokens: /tokens/ (gerada dos JSON reais, com contraste validado nos pares declarados).
+
+## Como verificar (sem login, sem MCP obrigatório)
+
+- Auditoria completa: `npm run ci`
+- CLI: `npm run cerne -- <comando> (audit | components | component <slug> | tokens | token <caminho> | context | verify <arquivo> | evals | exceptions | manifest)`
+- MCP local (opcional, leitura/validação): `npm run mcp (stdio, JSON-RPC; somente leitura/validação)`
+- Evals determinísticas: `npm run evals`
+- Manifesto legível por máquina: cerne.manifest.json
+- Página para agentes: /agentes/
+
+## Limites
+
+- Ainda não publicado: pacote pronto localmente (0.1.0 experimental, MIT); publicação exige ordem explícita do mantenedor.
+- Componentes experimentais em HTML/CSS + JS; React é camada futura sobre o núcleo, ainda não construída.
+- Acessibilidade verificada por regras determinísticas e contraste nos pares declarados; sem axe em navegador nem revisão manual com tecnologia assistiva neste ambiente.
+- MCP local de leitura/validação; não aprova exceção, não altera contrato, não publica.
+- Ponte Elyx é preparatória: compatibilidade com o Elyx ainda não foi testada (instalação no Mac pendente).

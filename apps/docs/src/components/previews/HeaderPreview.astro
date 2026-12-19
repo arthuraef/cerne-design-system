@@ -1,0 +1,21 @@
+---
+import Preview from '../Preview.astro';
+import Icon from '../Icon.astro';
+import { symbolSvg } from '../../lib/tokens';
+---
+<Preview label="Header">
+  <header class="ds-header" style="width:100%">
+    <a class="ds-header__brand" href="/">
+      <span aria-hidden="true" style="width:28px;height:28px;display:block" set:html={symbolSvg}></span>
+      Cerne
+    </a>
+    <nav class="ds-header__nav" aria-label="Principal">
+      <a class="ds-header__link" href="/componentes/" aria-current="page">Componentes</a>
+      <a class="ds-header__link" href="/tokens/">Tokens</a>
+      <a class="ds-header__link" href="/padroes/">Padrões</a>
+      <button class="ds-icon-button" type="button" aria-label="Buscar"><Icon name="search" size="sm" /></button>
+      <button class="ds-icon-button" type="button" aria-label="Alternar modo escuro" aria-pressed="false" data-ds-toggle><Icon name="moon" size="sm" /></button>
+    </nav>
+  </header>
+  <p class="preview-hint">Marca leva ao início; página atual anunciada, não só colorida.</p>
+</Preview>

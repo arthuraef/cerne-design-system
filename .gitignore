@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+*.log
+coverage/
+# artefatos de consumo versionados de propósito
+!packages/tokens/dist/
+!packages/tokens/dist/themes.css
+!packages/tokens/dist/themes.json
+!packages/tokens/dist/brands/
+!packages/tokens/dist/brands/*.css
+
+# baselines de regressão visual: artefato local regenerável (npm run test:visual:update)
+tests/visual-baseline/

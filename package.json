@@ -1,0 +1,73 @@
+{
+  "name": "cerne",
+  "version": "0.1.0",
+  "description": "Cerne — Design System AI-native: infraestrutura de decisões e contratos verificáveis para humanos e agentes. Núcleo CSS/HTML, tokens DTCG 2025.10, Style Dictionary.",
+  "license": "MIT",
+  "author": "Arthur Adolpho Elias Ferreira",
+  "type": "module",
+  "engines": {
+    "node": ">=22.11"
+  },
+  "scripts": {
+    "build:tokens": "node packages/tokens/scripts/build.mjs",
+    "build:docs": "npm --prefix apps/docs run build",
+    "audit": "node apps/docs/scripts/audit.mjs",
+    "test": "node packages/tokens/scripts/build.mjs && npm --prefix apps/docs run build && node packages/tokens/scripts/test.mjs && node --test tests/cerne.test.mjs tests/agent.test.mjs tests/decisions.test.mjs",
+    "ci": "node scripts/ci.mjs",
+    "demo": "python3 -m http.server 4173",
+    "cerne": "node tools/cerne.mjs",
+    "mcp": "node tools/mcp-server.mjs",
+    "manifest": "node tools/generate-manifest.mjs",
+    "manifest:check": "node tools/generate-manifest.mjs --check",
+    "export:elyx": "node tools/export-elyx.mjs",
+    "evals": "node tools/run-evals.mjs",
+    "test:external": "node scripts/test-external-consumer.mjs",
+    "prepare": "node packages/tokens/scripts/build.mjs",
+    "test:axe": "npm run build:docs && node --test tests/axe.test.mjs",
+    "test:mcp": "node --test tests/mcp-client.test.mjs",
+    "test:visual": "npm run build:docs && node --test tests/visual.test.mjs",
+    "test:visual:update": "npm run build:docs && UPDATE_VISUAL=1 node --test tests/visual.test.mjs"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "axe-core": "^4.14.1",
+    "jsdom": "^31.3.0",
+    "lucide-static": "1.94.0",
+    "pixelmatch": "^8.0.0",
+    "playwright-core": "^1.66.1",
+    "pngjs": "^7.0.0",
+    "style-dictionary": "5.8.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arthuraef/cerne.git"
+  },
+  "homepage": "https://github.com/arthuraef/cerne",
+  "exports": {
+    "./tokens.css": "./packages/tokens/dist/themes.css",
+    "./cerne.css": "./packages/components/src/cerne.css",
+    "./cerne.js": "./packages/components/src/cerne.js",
+    "./fonts.css": "./packages/components/src/fonts.css",
+    "./manifest.json": "./cerne.manifest.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "packages/components/src",
+    "packages/tokens/dist",
+    "packages/tokens/src",
+    "assets/fonts",
+    "assets/brand",
+    "assets/icons",
+    "exports/elyx",
+    "cerne.manifest.json",
+    "tools",
+    "schemas",
+    "LICENSE",
+    "README.md",
+    "README.en.md",
+    "skills"
+  ],
+  "bin": {
+    "cerne": "tools/cerne.mjs"
+  }
+}

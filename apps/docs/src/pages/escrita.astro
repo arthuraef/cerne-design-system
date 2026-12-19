@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Escrita" current="/escrita/" description="Guia de escrita do Cerne: voz, gramática, linguagem inclusiva e microcopy, a partir dos contratos dos componentes.">
+  <p class="kicker">Escrita</p>
+  <h1 class="page">Como o Cerne escreve.</h1>
+  <p class="lede">
+    Este guia não inventa regra nova: reúne num lugar só o que os contratos
+    de Button, Dialog, Toast, Input, Badge, EmptyState e Link já exigem.
+    Se guia e contrato discordarem, o contrato vence e o guia é corrigido —
+    divergência é defeito. O mesmo texto vive em
+    <code>docs/guia-de-escrita.md</code>.
+  </p>
+
+  <h2>Voz</h2>
+  <ul class="clean">
+    <li><strong>Direta e responsável.</strong> O que acontece, o que a pessoa pode fazer e o que não volta — sem rodeio, sem entusiasmo de marketing.</li>
+    <li><strong>O julgamento é humano, e o texto deixa isso visível.</strong> Quando algo exige decisão, o texto nomeia a decisão, não a esconde atrás de um “OK”.</li>
+    <li><strong>Limite declarado é parte do texto.</strong> “Experimental”, “ainda não publicado”, “sem garantia global” aparecem por escrito. O Cerne não promete o que não verificou.</li>
+    <li><strong>Português brasileiro primeiro.</strong> Termo técnico consagrado pode ficar em inglês, explicado na primeira vez que aparece.</li>
+  </ul>
+
+  <h2>Gramática e forma</h2>
+  <ul class="clean">
+    <li><strong>Rótulo de ação é o verbo da decisão:</strong> Continuar, Voltar, Excluir, Manter projeto — nunca “OK” ou “Sim”.</li>
+    <li><strong>Frases curtas, uma ideia por frase.</strong> Resultado e próximo passo cabem numa frase; se não cabem, provavelmente são duas mensagens.</li>
+    <li><strong>Título diz a decisão ou o destino.</strong> Texto de link nomeia o destino — nada de “clique aqui”.</li>
+    <li><strong>Status em palavras, como a pessoa falaria:</strong> Publicado, Vencido, Rascunho. Nunca só cor nem ponto.</li>
+    <li><strong>Nada de métrica inventada</strong> para parecer preciso.</li>
+  </ul>
+
+  <h2>Linguagem inclusiva</h2>
+  <ul class="clean">
+    <li><strong>Não culpe a pessoa.</strong> Vazio, erro e falha são do sistema ou da situação.</li>
+    <li><strong>Nomeie pessoas sem presumir gênero</strong> quando ele não é conhecido, preferindo construções neutras sem ficar artificial.</li>
+    <li><strong>Nunca só cor, só ícone ou só posição.</strong> Erro, status e tipo de aviso são nomeados em texto; ícone decorativo fica fora do nome acessível.</li>
+    <li><strong>Explique o porquê do bloqueio</strong> em texto próximo: campo desabilitado, ação indisponível, permissão negada.</li>
+    <li><strong>Sem jargão como barreira:</strong> se o termo é necessário, é definido no lugar; se não é, sai.</li>
+  </ul>
+
+  <h2>Microcopy</h2>
+
+  <h3>Erro de campo</h3>
+  <p>Erro mora junto do campo, em texto, dizendo como corrigir — não só que errou. A ajuda diz o formato esperado antes do erro acontecer; placeholder nunca substitui rótulo.</p>
+  <div class="ds-callout">
+    <p class="ds-callout__title">Faça</p>
+    <p>“Informe um e-mail válido, como nome@empresa.com.”</p>
+  </div>
+  <p class="muted">Não faça: “Erro!”, “Campo inválido.” ou só a borda vermelha.</p>
+
+  <h3>Confirmação e ação destrutiva</h3>
+  <p>Título nomeia a decisão, texto nomeia a consequência: o que some, o que fica, se volta. Botões com o verbo da decisão, foco inicial na ação segura, Esc sempre cancela. Danger é só para destrutivo de verdade — perigo banalizado deixa de sinalizar.</p>
+  <div class="ds-callout ds-callout--warning">
+    <p class="ds-callout__title">Faça</p>
+    <p>“Excluir o projeto?” — “O projeto e seus verbetes somem para toda a equipe. Não há como desfazer.” [Manter projeto] [Excluir]</p>
+  </div>
+  <p class="muted">Não faça: “Tem certeza?” com [Não] [Sim].</p>
+
+  <h3>Resultado</h3>
+  <p>Resultado e próximo passo numa frase, tipo nomeado no texto. Erro persiste até ser dispensado, e dispensar tem nome próprio: “Dispensar aviso de erro”.</p>
+  <div class="ds-callout">
+    <p class="ds-callout__title">Faça</p>
+    <p>“Projeto publicado. Ele já aparece na lista pública.”</p>
+  </div>
+  <p class="muted">Não faça: “Sucesso!” sem dizer o que aconteceu.</p>
+
+  <h3>Vazio</h3>
+  <p>Diga por que está vazio e o que fazer, diferenciando primeiro uso de busca sem resultado.</p>
+  <div class="ds-callout">
+    <p class="ds-callout__title">Faça</p>
+    <p>“Nenhum verbete encontrado. Ajuste a busca ou limpe os filtros.”</p>
+  </div>
+  <p class="muted">Não faça: tela em branco, tabela fantasma ou culpar a pessoa pelo vazio.</p>
+
+  <h3>Rótulos e ajuda</h3>
+  <p>Rótulo é o nome do dado: “E-mail”, “Nome completo”. Ajuda vem antes do campo e diz o formato; erro vem depois, perto de onde a correção acontece.</p>
+
+  <h2>Para agentes</h2>
+  <p>
+    O mesmo texto que a pessoa lê é o contexto do agente: manifesto,
+    <code>llms.txt</code> e verbetes usam esta voz. Agente que escreve
+    interface com o Cerne segue este guia e prova conformidade com a CLI
+    verificadora — a regra de escrita também é contrato, não gosto pessoal
+    de quem gerou.
+  </p>
+</Base>

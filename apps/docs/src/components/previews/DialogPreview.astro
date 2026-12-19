@@ -1,0 +1,15 @@
+---
+import Preview from '../Preview.astro';
+---
+<Preview label="Dialog">
+  <button class="ds-button ds-button--primary" type="button" data-ds-dialog-open="dialog-exemplo">Excluir projeto</button>
+  <dialog class="ds-dialog" id="dialog-exemplo" aria-labelledby="dialog-exemplo-title" aria-describedby="dialog-exemplo-text">
+    <h3 class="ds-dialog__title" id="dialog-exemplo-title">Excluir este projeto?</h3>
+    <p class="ds-dialog__text" id="dialog-exemplo-text">Os arquivos e o histórico serão removidos. Esta ação não pode ser desfeita.</p>
+    <div class="ds-dialog__actions">
+      <button class="ds-button ds-button--secondary" type="button" data-ds-dialog-close>Manter projeto</button>
+      <button class="ds-button ds-button--primary" type="button" data-ds-dialog-close>Excluir</button>
+    </div>
+  </dialog>
+  <p class="preview-hint">Dialog nativo com showModal: Esc fecha, o foco fica preso e volta ao botão que abriu.</p>
+</Preview>

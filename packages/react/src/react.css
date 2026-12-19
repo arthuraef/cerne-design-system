@@ -1,0 +1,171 @@
+/* Adaptação da camada React ao núcleo CSS/HTML do Cerne.
+   Só o que o React Aria renderiza diferente do HTML nativo:
+   overlay do Modal (em vez de ::backdrop), Popover posicionado pelo Aria
+   (em vez de absolute dentro de .ds-menu) e estados data-* do Aria.
+   Nenhum valor bruto: tudo vem dos tokens --ds-*. */
+
+.ds-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: color-mix(in srgb, var(--ds-component-dialog-overlay) 55%, transparent);
+  z-index: 60;
+}
+
+.ds-dialog-overlay .ds-dialog {
+  width: 100%;
+  outline: none;
+}
+
+.ds-menu__popover {
+  z-index: 50;
+}
+
+/* Dentro do Popover, quem posiciona é o React Aria: a lista perde o
+   absolute do núcleo e mantém superfície, borda, raio e sombra. */
+.ds-menu__list--popover {
+  position: static;
+  outline: none;
+}
+
+/* O Aria marca o item sob teclado/cursor com data-focused;
+   o núcleo só conhecia :hover/:focus-visible. */
+.ds-menu__item[data-focused] {
+  background: var(--ds-component-menu-item-hover-background);
+  outline: none;
+}
+
+.ds-menu__item[data-disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Checkbox/Radio/Switch: o Aria esconde o input e marca o estado no
+   elemento raiz (data-selected, data-indeterminate, data-focus-visible,
+   data-disabled). O núcleo estiliza :checked no input; aqui a caixa
+   visual (.ds-*__box/__circle/__track) recebe os mesmos tokens. */
+.ds-checkbox .ds-checkbox__box,
+.ds-radio .ds-radio__circle,
+.ds-switch .ds-switch__track {
+  display: grid;
+  place-content: center;
+  flex: none;
+}
+.ds-checkbox[data-selected] .ds-checkbox__box,
+.ds-checkbox[data-indeterminate] .ds-checkbox__box {
+  background: var(--ds-component-checkbox-checked-background);
+  border-color: var(--ds-component-checkbox-checked-background);
+}
+.ds-checkbox[data-selected] .ds-checkbox__box::before {
+  transform: scale(1);
+}
+.ds-checkbox[data-indeterminate] .ds-checkbox__box::before {
+  transform: scale(1);
+  height: 3px;
+}
+.ds-radio[data-selected] .ds-radio__circle {
+  border-color: var(--ds-component-radio-checked-border);
+}
+.ds-radio[data-selected] .ds-radio__circle::before {
+  transform: scale(1);
+}
+.ds-switch[data-selected] .ds-switch__track {
+  background: var(--ds-component-switch-checked-background);
+  border-color: var(--ds-component-switch-checked-background);
+}
+.ds-switch[data-selected] .ds-switch__track::before {
+  transform: translateX(20px);
+  background: var(--ds-component-switch-checked-thumb);
+}
+.ds-checkbox[data-focus-visible] .ds-checkbox__box,
+.ds-radio[data-focus-visible] .ds-radio__circle,
+.ds-switch[data-focus-visible] .ds-switch__track {
+  outline: 3px solid var(--ds-color-focus-ring);
+  outline-offset: 3px;
+}
+.ds-checkbox[data-disabled],
+.ds-radio[data-disabled],
+.ds-switch[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Slider: trilho/polegar do Aria vestidos com os tokens do núcleo. */
+.ds-slider__track {
+  position: relative;
+  height: 32px;
+  width: 100%;
+}
+.ds-slider__rail {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  height: 6px;
+  border-radius: var(--ds-component-slider-radius);
+  background: var(--ds-component-slider-track);
+}
+.ds-slider__fill {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 6px;
+  border-radius: var(--ds-component-slider-radius);
+  background: var(--ds-component-slider-fill);
+}
+.ds-slider__thumb {
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--ds-component-slider-radius);
+  background: var(--ds-component-slider-thumb-background);
+  border: 3px solid var(--ds-component-slider-thumb-border);
+}
+.ds-slider__thumb[data-focus-visible] {
+  outline: 3px solid var(--ds-color-focus-ring);
+  outline-offset: 3px;
+}
+.ds-slider[data-disabled] {
+  opacity: 0.55;
+}
+
+/* SearchField: botão limpar do Aria, visível só com termo. */
+.ds-search-field__clear {
+  display: none;
+  flex: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+.ds-search-field:not([data-empty]) .ds-search-field__clear {
+  display: inline-flex;
+}
+.ds-search-field__clear:focus-visible {
+  outline: 3px solid var(--ds-color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Tag removível: o × é botão de verdade, sem chrome de botão. */
+button.ds-tag__remove {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 0 2px;
+}
+button.ds-tag__remove:focus-visible {
+  outline: 3px solid var(--ds-color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* IconButton como link: mesma forma, sem sublinhado de link. */
+a.ds-icon-button {
+  text-decoration: none;
+  color: var(--ds-component-icon-button-text);
+}

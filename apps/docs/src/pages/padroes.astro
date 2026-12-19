@@ -1,0 +1,351 @@
+---
+import Base from '../layouts/Base.astro';
+import Preview from '../components/Preview.astro';
+import Icon from '../components/Icon.astro';
+import { componentsJs } from '../lib/tokens';
+---
+<Base title="Padrões" current="/padroes/" description="Composições reais dos componentes do Cerne.">
+  <p class="kicker">Padrões</p>
+  <h1 class="page">Composições dos componentes que existem.</h1>
+  <p class="lede">
+    Padrão aqui não é desenho inventado: é a composição demonstrável dos componentes
+    entregues, com o comportamento real funcionando no preview.
+  </p>
+
+
+  <h2>Formulário com validação</h2>
+  <p>
+    Input, Select, Radio, Textarea, Switch e Checkbox com rótulo visível e ajuda antes do erro. Ao enviar com
+    campo inválido, o erro aparece em texto junto do campo, associado por
+    <code>aria-describedby</code>, e o foco vai para o primeiro problema — nunca só cor,
+    nunca resumo longe do campo sem caminho de volta.
+  </p>
+  <Preview label="Padrão formulário com validação">
+    <form id="padrao-formulario" novalidate style="display:grid;gap:20px;justify-items:start">
+      <div class="ds-field ds-field--input">
+        <label class="ds-field__label" for="padrao-nome">Nome completo</label>
+        <input class="ds-input" id="padrao-nome" name="nome" type="text" autocomplete="name" />
+        <p class="ds-field__error" id="padrao-nome-error" hidden>Informe seu nome completo.</p>
+      </div>
+      <div class="ds-field ds-field--input">
+        <label class="ds-field__label" for="padrao-email">E-mail</label>
+        <p class="ds-field__help" id="padrao-email-help">Usamos só para avisos da conta.</p>
+        <input class="ds-input" id="padrao-email" name="email" type="email" autocomplete="email" aria-describedby="padrao-email-help" />
+        <p class="ds-field__error" id="padrao-email-error" hidden>Informe um e-mail completo, como nome@exemplo.com.</p>
+      </div>
+      <div class="ds-field ds-field--select">
+        <label class="ds-field__label" for="padrao-plano">Plano</label>
+        <select class="ds-select" id="padrao-plano" name="plano">
+          <option value="">Selecione</option>
+          <option value="essencial">Essencial</option>
+          <option value="profissional">Profissional</option>
+        </select>
+        <p class="ds-field__error" id="padrao-plano-error" hidden>Escolha um plano para continuar.</p>
+      </div>
+      <fieldset class="ds-radio-group" id="padrao-entrega" aria-describedby="padrao-entrega-error">
+        <legend class="ds-radio-group__legend">Como quer receber?</legend>
+        <label class="ds-radio">
+          <input class="ds-radio__circle" type="radio" name="entrega" value="email" />
+          <span><span class="ds-radio__label">Por e-mail</span></span>
+        </label>
+        <label class="ds-radio">
+          <input class="ds-radio__circle" type="radio" name="entrega" value="correio" />
+          <span><span class="ds-radio__label">Pelo correio</span></span>
+        </label>
+        <p class="ds-radio-group__error" id="padrao-entrega-error" hidden>Escolha como quer receber.</p>
+      </fieldset>
+      <div class="ds-field ds-field--textarea" style="width:100%">
+        <label class="ds-field__label" for="padrao-descricao">Descrição (opcional)</label>
+        <textarea class="ds-textarea" id="padrao-descricao" name="descricao" maxlength="280" aria-describedby="padrao-descricao-counter"></textarea>
+        <p class="ds-field__counter" id="padrao-descricao-counter" data-ds-counter-for="padrao-descricao">0 de 280 caracteres</p>
+      </div>
+      <label class="ds-switch">
+        <input class="ds-switch__track" type="checkbox" role="switch" name="notificacoes" checked />
+        <span><span class="ds-switch__label">Notificações da conta</span><br />
+        <span class="ds-switch__help">Vale na hora ao alternar, mesmo antes de criar a conta.</span></span>
+      </label>
+      <label class="ds-checkbox">
+        <input class="ds-checkbox__box" type="checkbox" name="novidades" />
+        <span>
+          <span class="ds-checkbox__label">Receber novidades do Cerne</span><br />
+          <span class="ds-checkbox__help">Um e-mail por lançamento. Cancele quando quiser.</span>
+        </span>
+      </label>
+      <div class="row">
+        <button class="ds-button ds-button--primary" type="submit">Criar conta</button>
+        <button class="ds-button ds-button--ghost" type="button">Cancelar</button>
+      </div>
+      <div class="ds-toast-region" aria-live="polite" id="padrao-formulario-feedback"></div>
+    </form>
+    <p class="preview-hint">Envie vazio para ver a validação; corrija e envie de novo para o toast de sucesso.</p>
+  </Preview>
+
+  <h2>Confirmação destrutiva</h2>
+  <p>
+    Dialog nomeando a consequência, ação segura como foco inicial, confirmação em
+    Button danger com o verbo da consequência. Confirmar fecha e anuncia o resultado em toast; Esc ou "Manter projeto"
+    cancela sem executar nada.
+  </p>
+  <Preview label="Padrão confirmação destrutiva">
+    <article class="ds-card">
+      <h3 class="ds-card__title">Projeto Atlas</h3>
+      <p class="ds-card__text">Criado em dezembro de 2026. Excluir remove arquivos e histórico, sem volta.</p>
+      <div class="ds-card__actions">
+        <button class="ds-button ds-button--secondary" type="button" data-ds-dialog-open="padrao-dialog-excluir">Excluir projeto</button>
+      </div>
+    </article>
+    <dialog class="ds-dialog" id="padrao-dialog-excluir" aria-labelledby="padrao-dialog-title" aria-describedby="padrao-dialog-text">
+      <h3 class="ds-dialog__title" id="padrao-dialog-title">Excluir o Projeto Atlas?</h3>
+      <p class="ds-dialog__text" id="padrao-dialog-text">Os arquivos e o histórico serão removidos permanentemente. Esta ação não pode ser desfeita.</p>
+      <div class="ds-dialog__actions">
+        <button class="ds-button ds-button--secondary" type="button" data-ds-dialog-close autofocus>Manter projeto</button>
+        <button class="ds-button ds-button--danger" type="button" id="padrao-confirmar-excluir">Excluir permanentemente</button>
+      </div>
+    </dialog>
+    <div class="ds-toast-region" aria-live="polite" id="padrao-excluir-feedback"></div>
+    <p class="preview-hint">O foco abre em "Manter projeto" — a ação segura. Esc cancela.</p>
+  </Preview>
+
+
+  <h2>Hero com busca</h2>
+  <p>
+    Abertura editorial: eyebrow, título em display, manifesto curto e busca como
+    gatilho da CommandPalette, com Tags de exploração rápida.
+  </p>
+  <Preview label="Padrão hero com busca">
+    <div style="width:100%;display:grid;gap:18px;justify-items:start">
+      <p class="ds-eyebrow">● Design System AI-native</p>
+      <h3 style="margin:0;font-family:var(--ds-font-family-display);font-size:2.6rem;line-height:1.08">Decisões que humanos e agentes conseguem verificar.</h3>
+      <p style="margin:0;max-width:56ch">Tokens, contratos e auditoria para construir com consistência sem terceirizar o julgamento.</p>
+      <button class="ds-search-field ds-search-field--trigger" type="button" data-ds-command-open="preview-command-palette" style="width:100%">
+        <span class="ds-search-field__control">
+          <span class="ds-search-field__icon"><Icon name="search" size="sm" /></span>
+          <span class="ds-search-field__placeholder">Buscar componentes, tokens, padrões…</span>
+          <span class="ds-search-field__hint"><kbd class="ds-kbd">⌘K</kbd></span>
+        </span>
+      </button>
+      <div class="row">
+        <span>Explorar:</span>
+        <button class="ds-tag" type="button" aria-pressed="false" data-ds-command-open="preview-command-palette">Table</button>
+        <button class="ds-tag" type="button" aria-pressed="false" data-ds-command-open="preview-command-palette">Radio</button>
+        <button class="ds-tag" type="button" aria-pressed="false" data-ds-command-open="preview-command-palette">CommandPalette</button>
+      </div>
+    </div>
+  </Preview>
+
+  <h2>Cabeçalho de verbete e de case</h2>
+  <p>
+    Breadcrumb situa, eyebrow dá o contexto, título em display nomeia, resumo
+    “em essência” entrega a conclusão antes do detalhe, e Stat/Badge/Avatar
+    qualificam sem poluir.
+  </p>
+  <Preview label="Padrão cabeçalho de verbete e case">
+    <div style="width:100%;display:grid;gap:16px;justify-items:start">
+      <nav aria-label="Trilha de navegação do padrão">
+        <ol class="ds-breadcrumb__list">
+          <li class="ds-breadcrumb__item"><a class="ds-breadcrumb__link" href="/componentes/">Componentes</a>
+            <span class="ds-breadcrumb__separator" aria-hidden="true"><Icon name="chevron-right" size="sm" /></span></li>
+          <li class="ds-breadcrumb__item"><span class="ds-breadcrumb__current" aria-current="page">Table</span></li>
+        </ol>
+      </nav>
+      <p class="ds-eyebrow">● Dados · Componente experimental</p>
+      <h3 style="margin:0;font-family:var(--ds-font-family-display);font-size:2.4rem;line-height:1.1">Table</h3>
+      <div>
+        <p class="ds-eyebrow">Em essência</p>
+        <p style="margin:6px 0 0;font-family:var(--ds-font-family-display);font-size:1.35rem;line-height:1.4;max-width:44ch">
+          Dados tabulares com caption, escopo e ordenação real — estrutura que leitor de tela e agente leem igual.
+        </p>
+      </div>
+      <div class="row">
+        <span class="ds-avatar" role="img" aria-label="Arthur Elias">AE</span>
+        <span class="ds-badge ds-badge--success"><span class="ds-badge__dot" aria-hidden="true"></span>Experimental</span>
+        <span class="ds-tag">Dados</span>
+      </div>
+      <dl class="ds-description-list">
+        <div class="ds-description-list__item"><dt class="ds-description-list__term">Empresa</dt><dd class="ds-description-list__value">Track&amp;Field</dd></div>
+        <div class="ds-description-list__item"><dt class="ds-description-list__term">Ano</dt><dd class="ds-description-list__value">2026</dd></div>
+        <div class="ds-description-list__item"><dt class="ds-description-list__term">Papel</dt><dd class="ds-description-list__value">UX Design Manager</dd></div>
+      </dl>
+      <div class="ds-stat-row">
+        <div class="ds-stat"><span class="ds-stat__value">11</span><span class="ds-stat__label">tokens de componente justificados</span></div>
+        <div class="ds-stat"><span class="ds-stat__value">AA</span><span class="ds-stat__label">contraste validado claro e escuro</span></div>
+      </div>
+    </div>
+  </Preview>
+
+  <h2>Página 404</h2>
+  <p>
+    Erro com saída: o que aconteceu em palavras, busca para reencontrar e links
+    para os destinos prováveis. Nada de beco sem saída.
+  </p>
+  <Preview label="Padrão página 404">
+    <div style="width:100%;display:grid;gap:16px;justify-items:start">
+      <p class="ds-eyebrow">[ Erro 404 ]</p>
+      <h3 style="margin:0;font-family:var(--ds-font-family-display);font-size:2.4rem;line-height:1.1">Esta página saiu do cânone.</h3>
+      <p style="margin:0;max-width:52ch">O endereço pode ter mudado ou o verbete ainda está em catalogação. Busque pelo termo ou volte ao índice.</p>
+      <div class="row">
+        <button class="ds-button ds-button--primary" type="button" data-ds-command-open="preview-command-palette">Buscar no Cerne</button>
+        <a class="ds-button ds-button--secondary" href="/componentes/" style="text-decoration:none">Ver componentes</a>
+        <a class="ds-link" href="/">Voltar ao início</a>
+      </div>
+      <aside class="ds-callout">
+        <p class="ds-callout__title">Em essência</p>
+        <p>Erro bom nomeia o problema e oferece o próximo passo.</p>
+      </aside>
+    </div>
+  </Preview>
+
+  <h2>Índice editorial</h2>
+  <p>
+    Lista de domínios ou índice A–Z com ListRow: número, título, descrição e
+    contagem; seção vazia explica em vez de fingir destino.
+  </p>
+  <Preview label="Padrão índice editorial">
+    <div style="width:100%">
+      <a class="ds-list-row" href="/componentes/">
+        <span class="ds-list-row__number">01</span>
+        <span><h3 class="ds-list-row__title">Psicologia Cognitiva</h3>
+        <p class="ds-list-row__description">Como a mente percebe, decide e lembra.</p></span>
+        <span class="ds-list-row__meta">7 verbetes <span class="ds-list-row__arrow"><Icon name="arrow-right" size="sm" /></span></span>
+      </a>
+      <a class="ds-list-row" href="/componentes/">
+        <span class="ds-list-row__number">04</span>
+        <span><h3 class="ds-list-row__title">Design Systems &amp; Governance</h3>
+        <p class="ds-list-row__description">Tokens, contratos e governança verificável.</p></span>
+        <span class="ds-list-row__meta">Em curadoria <span class="ds-list-row__arrow"><Icon name="arrow-right" size="sm" /></span></span>
+      </a>
+      <div class="ds-list-row ds-list-row--empty">
+        <span class="ds-list-row__number">07</span>
+        <span><h3 class="ds-list-row__title">Inteligência Artificial &amp; Design</h3>
+        <p class="ds-list-row__description">Em curadoria…</p></span>
+        <span class="ds-list-row__meta">—</span>
+      </div>
+    </div>
+  </Preview>
+
+
+  <dialog class="ds-command-palette" id="preview-command-palette" data-ds-command-palette aria-label="Busca global">
+    <div class="ds-command-palette__head">
+      <div class="ds-search-field" style="max-width:none">
+        <label class="ds-visually-hidden" for="padroes-palette-busca">Buscar componentes</label>
+        <div class="ds-search-field__control">
+          <span class="ds-search-field__icon"><Icon name="search" size="sm" /></span>
+          <input class="ds-search-field__input" id="padroes-palette-busca" type="search" placeholder="Buscar componentes…" autocomplete="off" aria-controls="padroes-palette-resultados" />
+          <kbd class="ds-kbd">Esc</kbd>
+        </div>
+      </div>
+      <div class="ds-command-palette__filters" role="group" aria-label="Filtrar por categoria">
+        <button class="ds-tag" type="button" aria-pressed="false" data-ds-command-filter="formulario">Formulário</button>
+        <button class="ds-tag" type="button" aria-pressed="false" data-ds-command-filter="dados">Dados</button>
+      </div>
+    </div>
+    <ul class="ds-command-palette__results" id="padroes-palette-resultados" role="listbox" aria-label="Resultados">
+      <li><a class="ds-command-palette__result" role="option" aria-selected="true" href="/componentes/radio/" data-category="formulario">
+        <span class="ds-command-palette__result-title">Radio</span>
+        <span class="ds-command-palette__result-excerpt">Escolha única entre opções visíveis.</span></a></li>
+      <li><a class="ds-command-palette__result" role="option" aria-selected="false" href="/componentes/table/" data-category="dados">
+        <span class="ds-command-palette__result-title">Table</span>
+        <span class="ds-command-palette__result-excerpt">Dados tabulares com ordenação real.</span></a></li>
+    </ul>
+    <p class="ds-empty-state__text" data-ds-command-empty hidden style="padding:20px;text-align:center">Nada encontrado. Ajuste o termo ou limpe os filtros.</p>
+    <div class="ds-command-palette__foot"><span><kbd class="ds-kbd">↑↓</kbd> Navegar</span><span><kbd class="ds-kbd">↵</kbd> Abrir</span><span><kbd class="ds-kbd">Esc</kbd> Fechar</span></div>
+  </dialog>
+  <script set:html={componentsJs}></script>
+
+  <h2>Lista de dados com trilha e detalhes</h2>
+  <p>
+    Breadcrumb situa, Avatar e Badge identificam, Table ordena de verdade e Accordion
+    guarda o detalhe que nem todos leem. Exemplo declarado com dados reais do próprio
+    Cerne — nenhum produto fictício disfarçado de real.
+  </p>
+  <Preview label="Padrão lista de dados">
+    <nav aria-label="Trilha de navegação da lista de dados">
+      <ol class="ds-breadcrumb__list">
+        <li class="ds-breadcrumb__item">
+          <a class="ds-breadcrumb__link" href="/">Início</a>
+          <span class="ds-breadcrumb__separator" aria-hidden="true"><Icon name="chevron-right" size="sm" /></span>
+        </li>
+        <li class="ds-breadcrumb__item">
+          <a class="ds-breadcrumb__link" href="/componentes/">Componentes</a>
+          <span class="ds-breadcrumb__separator" aria-hidden="true"><Icon name="chevron-right" size="sm" /></span>
+        </li>
+        <li class="ds-breadcrumb__item"><span class="ds-breadcrumb__current" aria-current="page">Lista de dados</span></li>
+      </ol>
+    </nav>
+    <div class="row">
+      <span class="ds-avatar-group" role="img" aria-label="Arthur Elias, M. Curador e mais 3 pessoas">
+        <span class="ds-avatar" aria-hidden="true">AE</span>
+        <span class="ds-avatar" aria-hidden="true">MC</span>
+        <span class="ds-avatar ds-avatar--overflow" aria-hidden="true">+3</span>
+      </span>
+      <span class="ds-badge ds-badge--success"><span class="ds-badge__dot" aria-hidden="true"></span>Experimental</span>
+      <span class="ds-badge ds-badge--neutral">0.1.0</span>
+    </div>
+    <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Componentes novos do Cerne, tabela rolável" style="width:100%">
+      <table class="ds-table ds-table--zebra" data-ds-table>
+        <caption>Componentes novos desta expansão</caption>
+        <thead>
+          <tr>
+            <th scope="col"><button class="ds-table__sort" type="button">Componente <span class="ds-table__sort-icon"><Icon name="chevron-down" size="sm" /></span></button></th>
+            <th scope="col">Serve para</th>
+            <th scope="col" class="ds-table__numeric"><button class="ds-table__sort" type="button">Tokens <span class="ds-table__sort-icon"><Icon name="chevron-down" size="sm" /></span></button></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Radio</th><td>Escolha única visível</td><td class="ds-table__numeric">8</td></tr>
+          <tr><th scope="row">Switch</th><td>Efeito imediato</td><td class="ds-table__numeric">8</td></tr>
+          <tr><th scope="row">Textarea</th><td>Texto longo com contador</td><td class="ds-table__numeric">11</td></tr>
+          <tr><th scope="row">Badge</th><td>Status em palavras</td><td class="ds-table__numeric">16</td></tr>
+          <tr><th scope="row">Avatar</th><td>Identidade com nome</td><td class="ds-table__numeric">11</td></tr>
+          <tr><th scope="row">Accordion</th><td>Detalhe sob demanda</td><td class="ds-table__numeric">6</td></tr>
+          <tr><th scope="row">Breadcrumb</th><td>Trilha de ancestrais</td><td class="ds-table__numeric">3</td></tr>
+          <tr><th scope="row">Table</th><td>Dados ordenáveis</td><td class="ds-table__numeric">11</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ds-accordion" style="width:100%">
+      <details class="ds-accordion__item">
+        <summary class="ds-accordion__summary">
+          <h3 style="margin:0;font:inherit">Como esta lista foi montada?</h3>
+          <span class="ds-accordion__icon"><Icon name="chevron-down" size="sm" /></span>
+        </summary>
+        <div class="ds-accordion__panel"><p>Só com componentes do Cerne: Breadcrumb, Avatar, Badge, Table e Accordion, nos tokens da marca e do modo selecionados acima.</p></div>
+      </details>
+    </div>
+    <p class="preview-hint">Ordene a tabela pelo cabeçalho; troque marca e modo para ver o padrão inteiro responder.</p>
+  </Preview>
+
+  <script is:inline>
+    // Comportamento dos padrões (demonstração): validação e confirmação.
+    const form = document.getElementById('padrao-formulario');
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const checks = [
+        ['padrao-nome', (v) => v.trim().length >= 3],
+        ['padrao-email', (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)],
+        ['padrao-plano', (v) => v !== ''],
+      ];
+      let firstBad = null;
+      for (const [id, valid] of checks) {
+        const field = document.getElementById(id);
+        const error = document.getElementById(id + '-error');
+        const ok = valid(field.value);
+        field.setAttribute('aria-invalid', ok ? 'false' : 'true');
+        if (error) error.hidden = ok;
+        if (!ok && !firstBad) firstBad = field;
+      }
+      const entrega = form.querySelector('input[name="entrega"]:checked');
+      const entregaError = document.getElementById('padrao-entrega-error');
+      if (entregaError) entregaError.hidden = Boolean(entrega);
+      if (!entrega && !firstBad) firstBad = form.querySelector('input[name="entrega"]');
+      const feedback = document.getElementById('padrao-formulario-feedback');
+      if (firstBad) { firstBad.focus(); return; }
+      if (feedback) feedback.innerHTML = '<div class="ds-toast ds-toast--success" role="status"><p class="ds-toast__text"><strong>Conta criada.</strong> Bem-vindo ao Cerne.</p></div>';
+    });
+    document.getElementById('padrao-confirmar-excluir')?.addEventListener('click', (event) => {
+      event.currentTarget.closest('dialog')?.close();
+      const feedback = document.getElementById('padrao-excluir-feedback');
+      if (feedback) feedback.innerHTML = '<div class="ds-toast ds-toast--success" role="status"><p class="ds-toast__text"><strong>Projeto excluído.</strong> Arquivos e histórico removidos.</p></div>';
+    });
+  </script>
+</Base>

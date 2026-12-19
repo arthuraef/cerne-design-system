@@ -1,0 +1,55 @@
+---
+titulo: "Stat"
+resumo: "Número com rótulo, para resultado que merece destaque."
+status: "experimental"
+anatomia:
+  - "valor em algarismos tabulares"
+  - "rótulo dizendo o que o número mede"
+variantes:
+  - "único — valor e rótulo"
+  - "fileira — métricas separadas por divisória"
+tamanhos:
+  - "único — valor em display"
+estados:
+  - "estático"
+acessibilidade:
+  - "Valor e rótulo lidos juntos, na ordem"
+  - "Não depende de cor para significar bom ou ruim"
+tokens:
+  - "component.stat.value"
+  - "component.stat.label"
+  - "component.stat.border"
+faca:
+  - "Use só número real e verificável"
+  - "Rótulo completo: o que, em quanto tempo"
+naoFaca:
+  - "Não invente métrica para preencher o espaço"
+  - "Não empilhe estatísticas sem hierarquia"
+---
+
+## Anatomia
+
+Número com rótulo, para resultado que merece destaque. Anatomia completa no frontmatter acima; o preview renderiza o
+HTML/CSS real nas três marcas, claro e escuro.
+
+## Variantes
+
+único — valor e rótulo; fileira — métricas separadas por divisória.
+
+## Estados
+
+estático.
+
+## Acessibilidade
+
+Valor e rótulo lidos juntos, na ordem Não depende de cor para significar bom ou ruim. Meta WCAG 2.2 AA nos pares declarados; sem garantia
+global além dos cenários verificados.
+
+## Tokens
+
+Tokens de componente sobre semânticos, com justificativa registrada e
+contraste validado no build nas três marcas, claro e escuro.
+
+## Faça / Não faça
+
+Use só número real e verificável Rótulo completo: o que, em quanto tempo. Não invente métrica para preencher o espaço Não empilhe estatísticas sem hierarquia Quando não usar: Status é Badge; dado em grade é Table.

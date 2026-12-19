@@ -1,0 +1,197 @@
+[
+  {
+    "slug": "button",
+    "nome": "Button",
+    "origem": "packages/components + ADR-0005 (proposta)"
+  },
+  {
+    "slug": "input",
+    "nome": "Input",
+    "origem": "packages/components (fase 1)"
+  },
+  {
+    "slug": "select",
+    "nome": "Select",
+    "origem": "packages/components (fase 1)"
+  },
+  {
+    "slug": "checkbox",
+    "nome": "Checkbox",
+    "origem": "packages/components (fase 1)"
+  },
+  {
+    "slug": "card",
+    "nome": "Card",
+    "origem": "packages/components (fase 1)"
+  },
+  {
+    "slug": "dialog",
+    "nome": "Dialog",
+    "origem": "packages/components (fase 1)"
+  },
+  {
+    "slug": "tabs",
+    "nome": "Tabs",
+    "origem": "packages/components (fase 1)"
+  },
+  {
+    "slug": "toast",
+    "nome": "Toast",
+    "origem": "packages/components (fase 1)"
+  },
+  {
+    "slug": "radio",
+    "nome": "Radio",
+    "origem": "packages/components (expansão 18/12/2026, ordem do mantenedor)"
+  },
+  {
+    "slug": "switch",
+    "nome": "Switch",
+    "origem": "packages/components (expansão 18/12/2026, ordem do mantenedor)"
+  },
+  {
+    "slug": "textarea",
+    "nome": "Textarea",
+    "origem": "packages/components (expansão 18/12/2026, ordem do mantenedor)"
+  },
+  {
+    "slug": "badge",
+    "nome": "Badge",
+    "origem": "packages/components (expansão 18/12/2026, ordem do mantenedor)"
+  },
+  {
+    "slug": "avatar",
+    "nome": "Avatar",
+    "origem": "packages/components (expansão 18/12/2026, ordem do mantenedor)"
+  },
+  {
+    "slug": "accordion",
+    "nome": "Accordion",
+    "origem": "packages/components (expansão 18/12/2026, ordem do mantenedor)"
+  },
+  {
+    "slug": "breadcrumb",
+    "nome": "Breadcrumb",
+    "origem": "packages/components (expansão 18/12/2026, ordem do mantenedor)"
+  },
+  {
+    "slug": "table",
+    "nome": "Table",
+    "origem": "packages/components (expansão 18/12/2026, ordem do mantenedor)"
+  },
+  {
+    "slug": "link",
+    "nome": "Link",
+    "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)"
+  },
+  {
+    "slug": "icon-button",
+    "nome": "IconButton",
+    "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)"
+  },
+  {
+    "slug": "tag",
+    "nome": "Tag",
+    "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)"
+  },
+  {
+    "slug": "kbd",
+    "nome": "Kbd",
+    "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)"
+  },
+  {
+    "slug": "divider",
+    "nome": "Divider",
+    "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)"
+  },
+  {
+    "slug": "callout",
+    "nome": "Callout",
+    "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)"
+  },
+  {
+    "slug": "code-block",
+    "nome": "CodeBlock",
+    "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)"
+  },
+  {
+    "slug": "figure",
+    "nome": "Figure",
+    "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)"
+  },
+  {
+    "slug": "slider",
+    "nome": "Slider",
+    "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)"
+  },
+  {
+    "slug": "empty-state",
+    "nome": "EmptyState",
+    "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)"
+  },
+  {
+    "slug": "pagination",
+    "nome": "Pagination",
+    "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)"
+  },
+  {
+    "slug": "menu",
+    "nome": "Menu",
+    "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)"
+  },
+  {
+    "slug": "search-field",
+    "nome": "SearchField",
+    "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)"
+  },
+  {
+    "slug": "command-palette",
+    "nome": "CommandPalette",
+    "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)"
+  },
+  {
+    "slug": "header",
+    "nome": "Header",
+    "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)"
+  },
+  {
+    "slug": "footer",
+    "nome": "Footer",
+    "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)"
+  },
+  {
+    "slug": "sidebar",
+    "nome": "Sidebar",
+    "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)"
+  },
+  {
+    "slug": "list-row",
+    "nome": "ListRow",
+    "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)"
+  },
+  {
+    "slug": "skip-link",
+    "nome": "SkipLink",
+    "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)"
+  },
+  {
+    "slug": "media-card",
+    "nome": "MediaCard",
+    "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)"
+  },
+  {
+    "slug": "stat",
+    "nome": "Stat",
+    "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)"
+  },
+  {
+    "slug": "timeline",
+    "nome": "Timeline",
+    "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)"
+  },
+  {
+    "slug": "description-list",
+    "nome": "DescriptionList",
+    "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)"
+  }
+]

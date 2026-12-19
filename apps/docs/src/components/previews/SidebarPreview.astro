@@ -1,0 +1,21 @@
+---
+import Preview from '../Preview.astro';
+import Icon from '../Icon.astro';
+---
+<Preview label="Sidebar">
+  <nav class="ds-sidebar" aria-label="Domínios" style="width:100%;max-width:320px">
+    <button class="ds-search-field ds-search-field--trigger" type="button" data-ds-command-open="preview-command-palette">
+      <span class="ds-search-field__control">
+        <span class="ds-search-field__icon"><Icon name="search" size="sm" /></span>
+        <span class="ds-search-field__placeholder">Buscar…</span>
+        <span class="ds-search-field__hint"><kbd class="ds-kbd">⌘K</kbd></span>
+      </span>
+    </button>
+    <h3 class="ds-sidebar__section-title">01 Psicologia Cognitiva</h3>
+    <a class="ds-sidebar__item" href="/componentes/table/">Cognitive Load</a>
+    <a class="ds-sidebar__item" href="/componentes/slider/" aria-current="page">Hick's Law</a>
+    <h3 class="ds-sidebar__section-title">07 Inteligência Artificial &amp; Design</h3>
+    <p class="ds-sidebar__empty">Em curadoria…</p>
+  </nav>
+  <p class="preview-hint">Seção vazia explica, não finge link. No mobile, exige alternativa de navegação.</p>
+</Preview>

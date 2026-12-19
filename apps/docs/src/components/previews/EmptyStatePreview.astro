@@ -1,0 +1,18 @@
+---
+import Preview from '../Preview.astro';
+import Icon from '../Icon.astro';
+---
+<Preview label="EmptyState">
+  <div class="ds-empty-state" style="width:100%">
+    <span class="ds-empty-state__icon"><Icon name="inbox" size="lg" /></span>
+    <h3 class="ds-empty-state__title">Nenhum verbete neste domínio ainda</h3>
+    <p class="ds-empty-state__text">Ele está em curadoria. Enquanto isso, explore os domínios já publicados.</p>
+    <a class="ds-button ds-button--secondary" href="/componentes/" style="text-decoration:none">Ver componentes</a>
+  </div>
+  <div class="ds-empty-state" style="width:100%">
+    <h3 class="ds-empty-state__title">Nada encontrado para “xyz”</h3>
+    <p class="ds-empty-state__text">Ajuste o termo ou limpe os filtros para ver tudo de novo.</p>
+    <button class="ds-button ds-button--ghost" type="button">Limpar filtros</button>
+  </div>
+  <p class="preview-hint">Vazio explicado, com saída — nunca tela em branco nem tabela fantasma.</p>
+</Preview>

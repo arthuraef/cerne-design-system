@@ -1,0 +1,31 @@
+# CI do Cerne — ativado localmente em 18/12/2026 a partir do arquivo
+# preparado; só roda de verdade quando o repositório for publicado
+# (publicação exige ordem explícita do mantenedor).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            apps/docs/package-lock.json
+      - name: Instalar dependências (raiz + site)
+        run: |
+          npm ci
+          npm --prefix apps/docs ci
+      - name: CI completo (tokens, site, testes, evals, CLI, auditor)
+        run: npm run ci

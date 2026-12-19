@@ -1,0 +1,72 @@
+---
+titulo: "Switch"
+resumo: "Interruptor liga/desliga com efeito imediato, sem botão de salvar."
+status: "experimental"
+anatomia:
+  - "track — input nativo type=checkbox com role=switch, estilizado como trilho"
+  - "thumb — polegar que se move entre desligado e ligado"
+  - "label — o que liga, em palavras"
+  - "help — consequência imediata de ligar ou desligar"
+variantes:
+  - "único — um efeito imediato por interruptor"
+  - "com ajuda — quando o efeito não é óbvio pelo rótulo"
+tamanhos:
+  - "único — trilho de 52×32px com alvo total do rótulo"
+estados:
+  - "off — trilho neutro, polegar à esquerda"
+  - "on — trilho no papel de ação, polegar à direita"
+  - "focus-visible — anel de foco de 3px"
+  - "disabled — indisponível com motivo em texto"
+acessibilidade:
+  - "role=switch anuncia ligado/desligado; Espaço alterna"
+  - "Rótulo nomeia o efeito, nunca só Ligado/Desligado solto"
+  - "Posição do polegar e cor juntas: estado não depende só de cor"
+  - "Motion do polegar por token, desligado em movimento reduzido"
+tokens:
+  - "component.switch.track.background"
+  - "component.switch.track.border"
+  - "component.switch.thumb.background"
+  - "component.switch.checked.background"
+  - "component.switch.checked.thumb"
+  - "component.switch.label"
+  - "component.switch.help"
+  - "component.switch.radius"
+faca:
+  - "Use só quando o efeito acontece na hora, sem confirmar"
+  - "Escreva o rótulo como o recurso: Notificações por e-mail"
+  - "Mostre a consequência na ajuda quando ela não é reversível de imediato"
+naoFaca:
+  - "Não use Switch se precisa salvar ou confirmar — isso é Checkbox"
+  - "Não use Switch para escolha entre opções — isso é Radio ou Select"
+  - "Não dependa da cor do trilho para dizer o estado"
+---
+
+## Anatomia
+
+Trilho e polegar sobre um checkbox nativo com `role=switch`, rótulo do
+recurso e ajuda com a consequência imediata.
+
+## Variantes
+
+Uma só forma: o que muda é ter ou não ajuda. Interruptores vizinhos são
+independentes; agrupar visualmente não cria grupo de escolha.
+
+## Estados
+
+Off é neutro com polegar à esquerda; on usa o papel de ação com polegar à
+direita. Disabled exige motivo em texto.
+
+## Acessibilidade
+
+Leitor de tela anuncia interruptor ligado ou desligado. Teclado e foco são
+do input nativo; o movimento respeita `prefers-reduced-motion`.
+
+## Tokens
+
+Trilho, polegar, rótulo e ajuda vêm de tokens de componente; o estado
+ligado herda a identidade de ação da marca.
+
+## Faça / Não faça
+
+Faça o efeito ser imediato e reversível pelo mesmo gesto. Se a pessoa
+precisa confirmar ou salvar, não é Switch: é Checkbox com ação de salvar.

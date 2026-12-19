@@ -1,0 +1,14 @@
+---
+import Preview from '../Preview.astro';
+import Icon from '../Icon.astro';
+---
+<Preview label="Tag">
+  <div class="row">
+    <span class="ds-tag">Design Systems</span>
+    <a class="ds-tag" href="/componentes/">Componentes</a>
+    <button class="ds-tag" type="button" aria-pressed="true" data-ds-toggle>Psicologia Cognitiva</button>
+    <button class="ds-tag" type="button" aria-pressed="false" data-ds-toggle>IA &amp; Design</button>
+    <span class="ds-tag">Recife <span class="ds-tag__remove" aria-hidden="true"><Icon name="x" size="sm" /></span></span>
+  </div>
+  <p class="preview-hint">Categoria e filtro são Tag; status é Badge. Filtro ativo anuncia pressionado.</p>
+</Preview>

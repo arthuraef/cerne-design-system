@@ -1,0 +1,13 @@
+---
+import Preview from '../Preview.astro';
+import { symbolSvg } from '../../lib/tokens';
+---
+<Preview label="Figure">
+  <figure class="ds-figure" style="width:100%">
+    <div role="img" aria-label="Símbolo do Cerne: anéis de crescimento em volta de um núcleo deslocado" style="display:grid;place-items:center;padding:24px">
+      <span aria-hidden="true" style="width:120px;height:120px;display:block" set:html={symbolSvg}></span>
+    </div>
+    <figcaption class="ds-figure__caption">Figura — anéis incompletos em volta do núcleo: o centro que sustenta, sem fechar o sistema.</figcaption>
+  </figure>
+  <p class="preview-hint">Legenda diz o que olhar; alt descreve a informação, sem repetir a legenda.</p>
+</Preview>

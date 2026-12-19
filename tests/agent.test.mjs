@@ -1,0 +1,180 @@
+// Testes da fase 3 (interface para agentes, 18/12/2026): manifesto, CLI,
+// MCP, evals, exceções e llms.txt. Determinísticos, sem rede.
+// O MCP também é testado com cliente real do SDK oficial em
+// tests/mcp-client.test.mjs; aqui é JSON-RPC direto. Evals medem o verificador.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { spawnSync, spawn } from 'node:child_process';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  repoRoot, loadSources, buildManifest, manifestText, buildLlmsTxt,
+  verifyContent, validateException, buildContext,
+} from '../tools/lib/cerne-core.mjs';
+import { runEvals } from '../tools/run-evals.mjs';
+
+const sources = loadSources();
+const read = (p) => readFileSync(path.join(repoRoot, p), 'utf8');
+
+test('manifesto gerado das fontes, em dia e conforme o schema', () => {
+  const manifest = buildManifest(sources);
+  assert.equal(manifest.nome, 'Cerne');
+  assert.equal(manifest.publicado, false);
+  assert.equal(manifest.componentes.length, 39);
+  assert.equal(manifest.padroes.length, 7);
+  assert.equal(manifest.tokens.componente.length, 278);
+  assert.equal(manifest.decisoesTomadasEm20261218.length, 15);
+  assert.deepEqual(manifest.decisoesPendentesDoMantenedor, []);
+  assert.equal(manifest.licenca, 'MIT');
+  assert.equal(read('cerne.manifest.json'), manifestText(sources), 'manifesto desatualizado — rode npm run manifest');
+  const schema = JSON.parse(read('schemas/manifest.schema.json'));
+  for (const field of schema.required) assert.ok(field in manifest, `campo do schema ausente: ${field}`);
+  for (const c of manifest.componentes) {
+    for (const field of schema.properties.componentes.items.required) {
+      assert.ok(field in c, `${c.slug} sem campo ${field}`);
+    }
+  }
+  for (const name of ['theme', 'component-contract', 'exception']) {
+    assert.ok(existsSync(path.join(repoRoot, `schemas/${name}.schema.json`)), `schema ausente: ${name}`);
+    JSON.parse(read(`schemas/${name}.schema.json`));
+  }
+});
+
+test('llms.txt gerado, em dia e sem prometer publicação', () => {
+  const llms = read('apps/docs/public/llms.txt');
+  assert.equal(llms, buildLlmsTxt(sources));
+  assert.ok(llms.includes('Button executa ação'));
+  assert.ok(llms.includes('não publicado'));
+  assert.ok(llms.includes('/agentes/'));
+});
+
+test('verificador: aceita válido e detecta cada anti-padrão', () => {
+  const valid = '<button class="ds-button ds-button--primary" type="button">Salvar</button>';
+  assert.equal(verifyContent(valid, 'ok.html', sources).ok, true);
+  const cases = [
+    ['<p style="color:#fff">x</p>', 'RAW_COLOR'],
+    ['<button class="ds-button--roxo" type="button">x</button>', 'UNKNOWN_CLASS'],
+    ['<p style="color:var(--ds-inventada)">x</p>', 'UNKNOWN_TOKEN_VAR'],
+    ['<button type="button" data-href="/x">ir</button>', 'BUTTON_NAVIGATION'],
+    ['<button>sem tipo</button>', 'BUTTON_NO_TYPE'],
+    ['<input class="ds-input" type="text">', 'FIELD_NO_LABEL'],
+    ['<button class="ds-badge ds-badge--success" type="button">Ativo</button>', 'BADGE_CLICKABLE'],
+    ['<span class="ds-avatar">AE</span>', 'AVATAR_NO_NAME'],
+    ['<table class="ds-table"><tr><th>Nome</th></tr></table>', 'TABLE_NO_CAPTION'],
+    ['<ol class="ds-breadcrumb__list"><li><a class="ds-breadcrumb__current" aria-current="page" href="/x/">X</a></li></ol>', 'BREADCRUMB_CURRENT_LINK'],
+    ['<label><input class="ds-radio__circle" type="radio">E-mail</label>', 'RADIO_NO_GROUP'],
+    ['<label><input class="ds-switch__track" type="checkbox">Notificações</label>', 'SWITCH_NO_ROLE'],
+    ['<div class="ds-accordion__item"><p>Detalhes</p></div>', 'ACCORDION_NO_STATE'],
+    ['<button class="ds-icon-button" type="button">x</button>', 'ICON_BUTTON_NO_LABEL'],
+    ['<button class="ds-tag" type="button">Filtro</button>', 'TAG_FILTER_NO_STATE'],
+    ['<a class="ds-link ds-link--pending" href="/x/">X</a>', 'LINK_PENDING_CLICKABLE'],
+    ['<figure class="ds-figure"><img alt="x"></figure>', 'FIGURE_NO_CAPTION'],
+    ['<input class="ds-slider__input" type="range">', 'SLIDER_NO_LABEL'],
+    ['<button type="button" aria-haspopup="menu">PT</button>', 'MENU_NO_STATE'],
+    ['<dialog class="ds-command-palette"></dialog>', 'COMMAND_PALETTE_NO_NAME'],
+    ['<a class="ds-media-card" href="/x/"><button type="button">Salvar</button></a>', 'MEDIA_CARD_NESTED'],
+    ['<a class="ds-list-row ds-list-row--empty" href="/x/">Vazio</a>', 'LIST_ROW_EMPTY_LINK'],
+    ['<a class="ds-skip-link" href="#nao-existe">Pular</a>', 'SKIP_LINK_NO_TARGET'],
+    ['<div class="ds-timeline"></div>', 'TIMELINE_NOT_LIST'],
+    ['<div class="ds-description-list"><p>Empresa</p></div>', 'DESCRIPTION_LIST_STRUCTURE'],
+  ];
+  for (const [html, code] of cases) {
+    const result = verifyContent(html, 'x.html', sources);
+    assert.equal(result.ok, false, html);
+    assert.ok(result.problems.some((p) => p.code === code), `${code} não detectado em ${html}`);
+  }
+});
+
+test('CLI: comandos válidos exit 0, inválidos exit != 0', () => {
+  const run = (args) => spawnSync('node', ['tools/cerne.mjs', ...args], { cwd: repoRoot, encoding: 'utf8' });
+  assert.equal(run(['components']).status, 0);
+  assert.equal(run(['component', 'button']).status, 0);
+  assert.equal(run(['component', 'inexistente']).status, 1);
+  assert.equal(run(['token', 'color.action.primary.background']).status, 0);
+  assert.equal(run(['verify', 'examples/verbete-card/index.html']).status, 0);
+  assert.equal(run(['verify', 'evals/fixtures/invalido-cor-bruta.html']).status, 1);
+  assert.equal(run(['comando-que-nao-existe']).status, 2);
+  const json = JSON.parse(run(['components', '--json']).stdout);
+  assert.equal(json.length, 39);
+});
+
+test('contexto para agente traz regras e limites', () => {
+  const context = buildContext({ component: 'button' }, sources);
+  assert.ok(context.includes('Button executa ação'));
+  assert.ok(context.includes('não publicado'));
+  assert.ok(context.includes('ds-button--primary'));
+});
+
+test('evals: executadas passam, julgamento não executado', () => {
+  const result = runEvals(sources);
+  assert.equal(result.ok, true, result.linhas.join('\n'));
+  assert.equal(result.executados, 17);
+  assert.equal(result.naoExecutados, 2);
+});
+
+test('exceções: ativa avisa, vencida e incompleta bloqueiam', () => {
+  const base = {
+    id: 'exc-teste', regra: 'RAW_COLOR', escopo: 'x.html', responsavel: 'a',
+    aprovadoPor: 'mantenedor', motivo: 'teste',
+  };
+  const active = validateException({ ...base, expiraEm: '2099-01-01' });
+  assert.deepEqual(active.errors, []);
+  assert.equal(active.warnings.length, 1);
+  const expired = validateException({ ...base, expiraEm: '2020-01-01' });
+  assert.ok(expired.errors.some((e) => e.includes('vencida')));
+  const incomplete = validateException({ id: 'x' });
+  assert.ok(incomplete.errors.length >= 5);
+});
+
+test('verificador conhece marcas/modos e rejeita ID legado', () => {
+  assert.equal(verifyContent('<section data-brand="cerne" data-mode="dark"></section>', 'x.html', sources).ok, true);
+  const legacy = verifyContent('<section data-brand="brand-a"></section>', 'x.html', sources);
+  assert.ok(legacy.problems.some((p) => p.code === 'UNKNOWN_BRAND' && p.message.includes('cerne')));
+  const mode = verifyContent('<section data-brand="cerne" data-mode="sepia"></section>', 'x.html', sources);
+  assert.ok(mode.problems.some((p) => p.code === 'UNKNOWN_MODE'));
+});
+
+test('MCP: initialize, tools/list e tools/call via stdio', async () => {
+  const child = spawn('node', ['tools/mcp-server.mjs'], { cwd: repoRoot });
+  const responses = [];
+  let buffer = '';
+  child.stdout.setEncoding('utf8');
+  child.stdout.on('data', (chunk) => {
+    buffer += chunk;
+    let idx;
+    while ((idx = buffer.indexOf('\n')) >= 0) {
+      const line = buffer.slice(0, idx);
+      buffer = buffer.slice(idx + 1);
+      if (line.trim()) responses.push(JSON.parse(line));
+    }
+  });
+  const send = (msg) => child.stdin.write(`${JSON.stringify(msg)}\n`);
+  send({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 'teste', version: '0' } } });
+  send({ jsonrpc: '2.0', method: 'notifications/initialized' });
+  send({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
+  send({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'cerne_list_components', arguments: {} } });
+  send({ jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'cerne_verify', arguments: { content: '<p style="color:#000">x</p>' } } });
+  send({ jsonrpc: '2.0', id: 5, method: 'tools/call', params: { name: 'tool-que-nao-existe', arguments: {} } });
+  send({ jsonrpc: '2.0', id: 6, method: 'metodo/inexistente' });
+
+  const deadline = Date.now() + 10000;
+  while (responses.length < 6 && Date.now() < deadline) {
+    await new Promise((resolve) => setTimeout(resolve, 25));
+  }
+  child.stdin.end();
+  child.kill();
+  assert.equal(responses.length, 6, JSON.stringify(responses));
+  const byId = Object.fromEntries(responses.map((r) => [r.id, r]));
+  assert.equal(byId[1].result.serverInfo.name, 'cerne');
+  const toolNames = byId[2].result.tools.map((t) => t.name);
+  for (const name of ['cerne_list_components', 'cerne_get_component', 'cerne_list_tokens', 'cerne_audit', 'cerne_context', 'cerne_verify']) {
+    assert.ok(toolNames.includes(name), `tool ausente: ${name}`);
+  }
+  const components = JSON.parse(byId[3].result.content[0].text);
+  assert.equal(components.length, 39);
+  const verify = JSON.parse(byId[4].result.content[0].text);
+  assert.equal(verify.ok, false);
+  assert.ok(byId[5].error, 'tool desconhecida deveria dar erro JSON-RPC');
+  assert.ok(byId[6].error, 'método desconhecido deveria dar erro JSON-RPC');
+});

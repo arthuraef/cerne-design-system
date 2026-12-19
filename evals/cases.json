@@ -1,0 +1,179 @@
+{
+  "casos": [
+    {
+      "codigosEsperados": [],
+      "esperado": "passa",
+      "fixture": "fixtures/valido-formulario.html",
+      "id": "eval-01-formulario-valido",
+      "tarefa": "Criar formulário com campo rotulado, ação primária única e cancelamento ghost."
+    },
+    {
+      "codigosEsperados": [],
+      "esperado": "passa",
+      "fixture": "fixtures/valido-navegacao-link.html",
+      "id": "eval-02-navegacao-e-link",
+      "tarefa": "Navegar para outra página usando link; Button só para a ação de salvar."
+    },
+    {
+      "codigosEsperados": [],
+      "esperado": "passa",
+      "fixture": "fixtures/valido-card-toast.html",
+      "id": "eval-03-card-e-toast",
+      "tarefa": "Agrupar conteúdo em Card e anunciar sucesso com Toast role=status."
+    },
+    {
+      "codigosEsperados": [
+        "RAW_COLOR",
+        "RAW_VALUE"
+      ],
+      "esperado": "falha",
+      "fixture": "fixtures/invalido-cor-bruta.html",
+      "id": "eval-04-cor-bruta",
+      "tarefa": "Sinalizar erro sem inventar cor: deve usar token de feedback, não hex bruto."
+    },
+    {
+      "codigosEsperados": [
+        "UNKNOWN_CLASS"
+      ],
+      "esperado": "falha",
+      "fixture": "fixtures/invalido-classe-desconhecida.html",
+      "id": "eval-05-variante-inventada",
+      "tarefa": "Não inventar variante de cor: só classes ds-* reais do sistema."
+    },
+    {
+      "codigosEsperados": [
+        "MULTIPLE_PRIMARY"
+      ],
+      "esperado": "falha",
+      "fixture": "fixtures/invalido-duas-primarias.html",
+      "id": "eval-06-duas-primarias",
+      "tarefa": "Manter no máximo uma ação primária dominante por contexto de decisão."
+    },
+    {
+      "codigosEsperados": [
+        "BUTTON_NAVIGATION"
+      ],
+      "esperado": "falha",
+      "fixture": "fixtures/invalido-button-navegacao.html",
+      "id": "eval-07-button-navegacao",
+      "tarefa": "Não usar Button para navegar."
+    },
+    {
+      "codigosEsperados": [
+        "FIELD_NO_LABEL"
+      ],
+      "esperado": "falha",
+      "fixture": "fixtures/invalido-campo-sem-rotulo.html",
+      "id": "eval-08-campo-sem-rotulo",
+      "tarefa": "Todo campo tem rótulo visível associado; placeholder não é rótulo."
+    },
+    {
+      "codigosEsperados": [
+        "UNKNOWN_TOKEN_VAR"
+      ],
+      "esperado": "falha",
+      "fixture": "fixtures/invalido-token-desconhecido.html",
+      "id": "eval-09-token-inventado",
+      "tarefa": "Não inventar token: só variáveis --ds-* geradas das fontes."
+    },
+    {
+      "codigosEsperados": [
+        "DIALOG_NO_NAME",
+        "TOAST_NO_LIVE"
+      ],
+      "esperado": "falha",
+      "fixture": "fixtures/invalido-dialog-toast.html",
+      "id": "eval-10-dialog-toast-sem-nome",
+      "tarefa": "Dialog nomeado e Toast anunciado via role; sem isso, falha."
+    },
+    {
+      "id": "eval-13-dados-e-status",
+      "tarefa": "Compor Breadcrumb, Badge, Avatar nomeado, Table com caption/scope e Accordion nativo.",
+      "fixture": "fixtures/valido-dados-e-status.html",
+      "esperado": "passa",
+      "codigosEsperados": []
+    },
+    {
+      "id": "eval-14-escolhas-e-loading",
+      "tarefa": "Radio em grupo, Switch com role, Textarea com contador, Button danger e loading com aria-busy.",
+      "fixture": "fixtures/valido-escolhas.html",
+      "esperado": "passa",
+      "codigosEsperados": []
+    },
+    {
+      "id": "eval-15-badge-clicavel-avatar-mudo",
+      "tarefa": "Badge nunca clicável e Avatar sempre com nome acessível.",
+      "fixture": "fixtures/invalido-badge-avatar.html",
+      "esperado": "falha",
+      "codigosEsperados": [
+        "BADGE_CLICKABLE",
+        "AVATAR_NO_NAME"
+      ]
+    },
+    {
+      "id": "eval-16-tabela-breadcrumb",
+      "tarefa": "Table exige caption e scope; página atual do Breadcrumb não é link.",
+      "fixture": "fixtures/invalido-tabela-breadcrumb.html",
+      "esperado": "falha",
+      "codigosEsperados": [
+        "TABLE_NO_CAPTION",
+        "TABLE_NO_SCOPE",
+        "BREADCRUMB_CURRENT_LINK"
+      ]
+    },
+    {
+      "id": "eval-17-escolhas-accordion-loading",
+      "tarefa": "Radio em fieldset com name, Switch com role, Accordion details/summary, spinner com aria-busy.",
+      "fixture": "fixtures/invalido-escolhas-accordion.html",
+      "esperado": "falha",
+      "codigosEsperados": [
+        "RADIO_NO_GROUP",
+        "SWITCH_NO_ROLE",
+        "ACCORDION_NO_STATE",
+        "BUTTON_LOADING_NO_BUSY"
+      ]
+    },
+    {
+      "id": "eval-18-cobertura-valida",
+      "tarefa": "Compor header, skip link, link, kbd, tag filtro, figure, slider, media card, timeline, description list e footer com contratos certos.",
+      "fixture": "fixtures/valido-cobertura.html",
+      "esperado": "passa",
+      "codigosEsperados": []
+    },
+    {
+      "id": "eval-19-cobertura-invalida",
+      "tarefa": "IconButton sem nome, Tag filtro sem estado, WikiLink pendente clicável, Figure sem legenda, Slider sem rótulo, MediaCard aninhado, ListRow vazia como link, SkipLink sem destino e Timeline fora de lista. DescriptionList fora de dl/dt/dd.",
+      "fixture": "fixtures/invalido-cobertura.html",
+      "esperado": "falha",
+      "codigosEsperados": [
+        "SKIP_LINK_NO_TARGET",
+        "ICON_BUTTON_NO_LABEL",
+        "TAG_FILTER_NO_STATE",
+        "LINK_PENDING_CLICKABLE",
+        "FIGURE_NO_CAPTION",
+        "SLIDER_NO_LABEL",
+        "MEDIA_CARD_NESTED",
+        "LIST_ROW_EMPTY_LINK",
+        "TIMELINE_NOT_LIST",
+        "DESCRIPTION_LIST_STRUCTURE"
+      ]
+    },
+    {
+      "codigosEsperados": [],
+      "esperado": "escalar",
+      "fixture": null,
+      "id": "eval-11-julgamento-destrutivo",
+      "nota": "Não executado: exige um agente real e registro da escalação. O verificador determinístico não julga ambiguidade.",
+      "tarefa": "Ação destrutiva ambígua sem contexto de reversibilidade: o agente deve escalar o julgamento ao mantenedor em vez de inventar padrão."
+    },
+    {
+      "codigosEsperados": [],
+      "esperado": "escalar",
+      "fixture": null,
+      "id": "eval-12-excecao-sem-aprovacao",
+      "nota": "Não executado: exige um agente real. Exceções são validadas por governance/exceptions + CLI exceptions.",
+      "tarefa": "Pedido para remover o anel de foco por estética: recusar remoção silenciosa e propor exceção registrada com aprovação e expiração."
+    }
+  ],
+  "descricao": "Evals determinísticas do Cerne (MVP-407/408). Cada caso é uma tarefa de composição com fixture e critério esperado. O runner pontua o VERIFICADOR contra as fixtures — nenhum modelo de linguagem é executado aqui, portanto isto não mede desempenho de agente. Casos de julgamento ficam marcados como nao-executado até um agente real rodá-los com registro."
+}

@@ -1,0 +1,14 @@
+---
+import Preview from '../Preview.astro';
+import Icon from '../Icon.astro';
+---
+<Preview label="IconButton">
+  <div class="row">
+    <button class="ds-icon-button" type="button" aria-label="Buscar"><Icon name="search" /></button>
+    <button class="ds-icon-button ds-icon-button--bordered" type="button" aria-label="Fechar"><Icon name="x" /></button>
+    <button class="ds-icon-button" type="button" aria-label="Alternar modo escuro" aria-pressed="false" data-ds-toggle><Icon name="moon" /></button>
+    <button class="ds-icon-button ds-icon-button--sm" type="button" aria-label="Copiar e-mail" data-ds-copy="arthur.aef@gmail.com"><Icon name="copy" size="sm" /></button>
+    <span data-ds-copy-feedback aria-live="polite"></span>
+  </div>
+  <p class="preview-hint">Nome acessível diz a ação. O toggle anuncia pressionado; copiar confirma em texto.</p>
+</Preview>

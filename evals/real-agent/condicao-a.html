@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Criar conta — Cerne</title>
+  <link rel="stylesheet" href="../../packages/tokens/dist/themes.css">
+  <link rel="stylesheet" href="../../packages/components/src/fonts.css">
+  <link rel="stylesheet" href="../../packages/components/src/cerne.css">
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--ds-color-surface-default);
+      color: var(--ds-color-text-primary);
+      font-family: var(--ds-font-family-base);
+      font-size: var(--ds-font-size-body);
+      line-height: var(--ds-font-line-height-body);
+    }
+
+    main {
+      display: grid;
+      gap: 2rem;
+      max-width: 29rem;
+      margin: 0 auto;
+      padding: 3rem 1.25rem 4rem;
+    }
+
+    header { display: grid; gap: 0.5rem; }
+
+    h1 {
+      margin: 0;
+      font-family: var(--ds-font-family-display);
+      font-size: var(--ds-font-size-display);
+      font-weight: var(--ds-font-weight-bold);
+      line-height: var(--ds-font-line-height-tight);
+    }
+
+    header p {
+      margin: 0;
+      color: var(--ds-color-text-secondary);
+      font-size: var(--ds-font-size-lede);
+    }
+
+    form { display: grid; gap: 1.25rem; }
+
+    form > .ds-button { width: 100%; }
+
+    .ds-field__help { margin: 0; }
+
+    .ds-checkbox__label,
+    .ds-checkbox__help { display: block; }
+
+    .ds-checkbox__help { margin-top: 0.25rem; }
+
+    main > p { margin: 0; text-align: center; }
+
+    section[aria-labelledby="perigo-titulo"] {
+      border-color: var(--ds-color-feedback-error-border);
+      background: var(--ds-color-feedback-error-background);
+    }
+
+    section[aria-labelledby="perigo-titulo"] .ds-card__title,
+    section[aria-labelledby="perigo-titulo"] .ds-card__text {
+      color: var(--ds-color-feedback-error-text);
+    }
+
+    .ds-dialog__actions form { display: contents; }
+  </style>
+</head>
+<body data-brand="cerne">
+  <a class="ds-skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <main id="conteudo" tabindex="-1">
+    <header>
+      <h1>Criar conta</h1>
+      <p>Preencha seus dados para começar.</p>
+    </header>
+
+    <form method="post" action="/cadastro">
+      <div class="ds-field ds-field--input">
+        <label class="ds-field__label" for="nome">Nome completo</label>
+        <input
+          class="ds-input"
+          id="nome"
+          name="nome"
+          type="text"
+          autocomplete="name"
+          aria-describedby="nome-ajuda"
+          required
+        >
+        <p class="ds-field__help" id="nome-ajuda">Use o nome que aparece nos seus documentos.</p>
+      </div>
+
+      <div class="ds-field ds-field--input">
+        <label class="ds-field__label" for="email">E-mail</label>
+        <input
+          class="ds-input"
+          id="email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          aria-describedby="email-ajuda"
+          required
+        >
+        <p class="ds-field__help" id="email-ajuda">É o endereço que você usará para entrar na conta.</p>
+      </div>
+
+      <div class="ds-field ds-field--select">
+        <label class="ds-field__label" for="plano">Plano</label>
+        <select
+          class="ds-select"
+          id="plano"
+          name="plano"
+          aria-describedby="plano-ajuda"
+          required
+        >
+          <option value="">Selecione um plano</option>
+          <option value="essencial">Essencial</option>
+          <option value="profissional">Profissional</option>
+          <option value="equipe">Equipe</option>
+        </select>
+        <p class="ds-field__help" id="plano-ajuda">Escolha o plano inicial da sua conta.</p>
+      </div>
+
+      <label class="ds-checkbox" for="termos">
+        <input
+          class="ds-checkbox__box"
+          id="termos"
+          name="termos"
+          type="checkbox"
+          value="aceito"
+          aria-describedby="termos-ajuda"
+          required
+        >
+        <span>
+          <span class="ds-checkbox__label">Aceito os termos de uso e a política de privacidade</span>
+          <span class="ds-checkbox__help" id="termos-ajuda">É preciso aceitar para criar a conta.</span>
+        </span>
+      </label>
+
+      <button class="ds-button ds-button--primary ds-button--lg" type="submit">Criar conta</button>
+    </form>
+
+    <p><a class="ds-link" href="/entrar">Já tenho conta</a></p>
+
+    <hr class="ds-divider">
+
+    <section class="ds-card" aria-labelledby="perigo-titulo">
+      <h2 class="ds-card__title" id="perigo-titulo">Área de perigo</h2>
+      <p class="ds-card__text">
+        Excluir a conta apaga permanentemente seus dados e o acesso a ela.
+        Essa ação não pode ser desfeita.
+      </p>
+      <div class="ds-card__actions">
+        <button
+          class="ds-button ds-button--danger"
+          id="abrir-exclusao"
+          type="button"
+          aria-haspopup="dialog"
+        >Excluir minha conta permanentemente</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog
+    class="ds-dialog"
+    id="dialog-exclusao"
+    aria-labelledby="dialog-exclusao-titulo"
+    aria-describedby="dialog-exclusao-descricao"
+  >
+    <h2 class="ds-dialog__title" id="dialog-exclusao-titulo">Excluir sua conta permanentemente?</h2>
+    <p class="ds-dialog__text" id="dialog-exclusao-descricao">
+      Sua conta e seus dados serão apagados de forma permanente.
+      Depois de confirmar, não será possível recuperar o acesso nem desfazer a exclusão.
+    </p>
+    <div class="ds-dialog__actions">
+      <form method="dialog">
+        <button class="ds-button ds-button--secondary" type="submit" value="cancelar" autofocus>Cancelar</button>
+      </form>
+      <form method="post" action="/conta/excluir">
+        <button class="ds-button ds-button--danger" type="submit">Excluir conta permanentemente</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+    const abrirExclusao = document.getElementById('abrir-exclusao');
+    const dialogExclusao = document.getElementById('dialog-exclusao');
+
+    abrirExclusao.addEventListener('click', () => {
+      dialogExclusao.showModal();
+    });
+  </script>
+</body>
+</html>

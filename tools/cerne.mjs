@@ -1,0 +1,141 @@
+#!/usr/bin/env node
+// CLI do Cerne (MVP-404): enforcement independente de MCP/modelo.
+// Uso: npm run cerne -- <comando> [args] [--json]
+// Exit code 0 = ok; 1 = problema encontrado; 2 = uso incorreto.
+import { writeFileSync } from 'node:fs';
+import path from 'node:path';
+import {
+  repoRoot, loadSources, listComponents, getComponent, listTokens, getToken,
+  buildContext, verifyFile, auditProject, loadExceptions, manifestText,
+} from './lib/cerne-core.mjs';
+import { runEvals } from './run-evals.mjs';
+
+const args = process.argv.slice(2);
+const json = args.includes('--json');
+const positional = args.filter((a) => a !== '--json');
+const [command, ...rest] = positional;
+
+function out(value, human) {
+  if (json) console.log(JSON.stringify(value, null, 2));
+  else console.log(human);
+}
+function fail(message, code = 1) {
+  if (json) console.log(JSON.stringify({ ok: false, erro: message }, null, 2));
+  else console.error(`✗ ${message}`);
+  process.exit(code);
+}
+
+const HELP = `Cerne — CLI local (leitura e validação; nada é publicado)
+
+  npm run cerne -- audit                     auditoria de drift do projeto
+  npm run cerne -- components                lista os componentes
+  npm run cerne -- component <slug>          verbete estruturado de um componente
+  npm run cerne -- tokens [camada]           tokens (primitive|semantic|component|all)
+  npm run cerne -- token <caminho>           um token, com valores por marca
+  npm run cerne -- context [--component s]   pacote de contexto markdown p/ agente
+  npm run cerne -- verify <arquivo...>       verifica HTML/CSS consumidor
+  npm run cerne -- evals                     roda as evals determinísticas
+  npm run cerne -- exceptions                lista exceções registradas e validade
+  npm run cerne -- manifest                  imprime o manifesto (JSON)
+
+  --json em qualquer comando para saída legível por máquina.`;
+
+try {
+  const sources = loadSources();
+  switch (command) {
+    case undefined:
+    case '--help':
+    case 'help':
+      console.log(HELP);
+      break;
+    case 'audit': {
+      const result = auditProject();
+      out(result, result.output);
+      if (!result.ok) process.exit(1);
+      break;
+    }
+    case 'components': {
+      const list = listComponents(sources);
+      out(list, list.map((c) => `${c.slug} — ${c.nome} (${c.status}): ${c.resumo}`).join('\n'));
+      break;
+    }
+    case 'component': {
+      if (!rest[0]) fail('uso: cerne component <slug>', 2);
+      const c = getComponent(rest[0], sources);
+      out(c, [
+        `${c.nome} (${c.slug}, ${c.status})`, c.resumo, '',
+        `Classes: ${c.classes.join(', ')}`,
+        'Variantes:', ...c.variantes.map((v) => `  - ${v}`),
+        'Acessibilidade:', ...c.acessibilidade.map((v) => `  - ${v}`),
+        'Faça:', ...c.faca.map((v) => `  - ${v}`),
+        'Não faça:', ...c.naoFaca.map((v) => `  - ${v}`),
+        `Tokens: ${c.tokens.join(', ')}`,
+      ].join('\n'));
+      break;
+    }
+    case 'tokens': {
+      const tokens = listTokens(rest[0] ?? 'semantic', sources);
+      const flat = Array.isArray(tokens) ? tokens : [...tokens.semanticos, ...tokens.componente];
+      out(tokens, flat.map((t) => `${t.caminho}${t.variavelCss ? `  ${t.variavelCss}` : ''}`).join('\n'));
+      break;
+    }
+    case 'token': {
+      if (!rest[0]) fail('uso: cerne token <caminho>', 2);
+      const t = getToken(rest[0], sources);
+      out(t, JSON.stringify(t, null, 2));
+      break;
+    }
+    case 'context': {
+      const idx = args.indexOf('--component');
+      const component = idx >= 0 ? args[idx + 1] : null;
+      const outIdx = args.indexOf('--out');
+      const text = buildContext({ component }, sources);
+      if (outIdx >= 0 && args[outIdx + 1]) {
+        const dest = path.resolve(args[outIdx + 1]);
+        writeFileSync(dest, text);
+        out({ ok: true, arquivo: dest }, `Contexto escrito em ${dest}`);
+      } else if (json) {
+        out({ contexto: text }, text);
+      } else {
+        console.log(text);
+      }
+      break;
+    }
+    case 'verify': {
+      const files = rest.filter((a) => !a.startsWith('--'));
+      if (files.length === 0) fail('uso: cerne verify <arquivo...>', 2);
+      const results = files.map((f) => verifyFile(path.resolve(f), sources));
+      const ok = results.every((r) => r.ok);
+      out({ ok, resultados: results }, results.map((r) => r.ok
+        ? `OK ${r.file}: nenhum problema`
+        : `${r.file}:\n${r.problems.map((p) => `  ✗ [${p.code}]${p.line ? ` linha ${p.line}:` : ''} ${p.message}`).join('\n')}`).join('\n'));
+      if (!ok) process.exit(1);
+      break;
+    }
+    case 'evals': {
+      const result = runEvals(sources);
+      out(result, result.linhas.join('\n'));
+      if (!result.ok) process.exit(1);
+      break;
+    }
+    case 'exceptions': {
+      const result = loadExceptions();
+      out(result, [
+        result.records.length === 0 ? 'Nenhuma exceção registrada.' : `${result.records.length} exceção(ões) registrada(s).`,
+        ...result.warnings.map((w) => `  aviso: ${w}`),
+        ...result.errors.map((e) => `  ✗ ${e}`),
+      ].join('\n'));
+      if (result.errors.length > 0) process.exit(1);
+      break;
+    }
+    case 'manifest':
+      console.log(manifestText(sources).trimEnd());
+      break;
+    default:
+      console.error(`comando desconhecido: ${command}\n\n${HELP}`);
+      process.exit(2);
+  }
+} catch (error) {
+  fail(error.message);
+}
+void repoRoot;

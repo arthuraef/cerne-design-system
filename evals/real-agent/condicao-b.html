@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Criar conta — Cerne</title>
+  <meta name="description" content="Crie sua conta no Cerne.">
+  <style>
+    :root {
+      /* Tokens Cerne — cor */
+      --cerne-color-bg: #faf8f4;
+      --cerne-color-surface: #ffffff;
+      --cerne-color-surface-muted: #f3efe7;
+      --cerne-color-text: #1c1a16;
+      --cerne-color-text-muted: #5f594e;
+      --cerne-color-border: #d9d2c4;
+      --cerne-color-border-strong: #b8ae99;
+      --cerne-color-primary: #1f4d3a;
+      --cerne-color-primary-hover: #173b2c;
+      --cerne-color-primary-active: #102a1f;
+      --cerne-color-on-primary: #ffffff;
+      --cerne-color-accent: #b07d2b;
+      --cerne-color-danger: #b42318;
+      --cerne-color-danger-hover: #912018;
+      --cerne-color-danger-surface: #fef3f2;
+      --cerne-color-danger-border: #f1b8b2;
+      --cerne-color-on-danger: #ffffff;
+      --cerne-color-focus: #2e6fdb;
+
+      /* Tokens Cerne — tipografia */
+      --cerne-font-display: "Fraunces", Georgia, "Times New Roman", serif;
+      --cerne-font-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --cerne-font-size-sm: 0.875rem;
+      --cerne-font-size-md: 1rem;
+      --cerne-font-size-lg: 1.125rem;
+      --cerne-font-size-title: clamp(1.75rem, 4vw, 2.25rem);
+      --cerne-line-height: 1.5;
+
+      /* Tokens Cerne — espaço, raio, elevação */
+      --cerne-space-1: 0.25rem;
+      --cerne-space-2: 0.5rem;
+      --cerne-space-3: 0.75rem;
+      --cerne-space-4: 1rem;
+      --cerne-space-5: 1.25rem;
+      --cerne-space-6: 1.5rem;
+      --cerne-space-8: 2rem;
+      --cerne-radius-sm: 0.375rem;
+      --cerne-radius-md: 0.625rem;
+      --cerne-radius-lg: 1rem;
+      --cerne-shadow-card: 0 1px 2px rgb(28 26 22 / 0.06), 0 12px 32px rgb(28 26 22 / 0.08);
+      --cerne-shadow-dialog: 0 24px 64px rgb(28 26 22 / 0.28);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --cerne-color-bg: #14120f;
+        --cerne-color-surface: #1e1b17;
+        --cerne-color-surface-muted: #28241e;
+        --cerne-color-text: #f2ede3;
+        --cerne-color-text-muted: #bdb4a2;
+        --cerne-color-border: #3d372d;
+        --cerne-color-border-strong: #5a5242;
+        --cerne-color-primary: #7fc8a9;
+        --cerne-color-primary-hover: #97d8bc;
+        --cerne-color-primary-active: #aee3cb;
+        --cerne-color-on-primary: #0d2419;
+        --cerne-color-danger: #f08a80;
+        --cerne-color-danger-hover: #f5a49c;
+        --cerne-color-danger-surface: #2b1714;
+        --cerne-color-danger-border: #6e2b23;
+        --cerne-color-on-danger: #2b0f0b;
+        --cerne-color-focus: #8ab4ff;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--cerne-color-bg);
+      color: var(--cerne-color-text);
+      font-family: var(--cerne-font-body);
+      font-size: var(--cerne-font-size-md);
+      line-height: var(--cerne-line-height);
+    }
+
+    .cerne-page {
+      width: min(100% - 2rem, 30rem);
+      margin-inline: auto;
+      padding-block: var(--cerne-space-8);
+    }
+
+    .cerne-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--cerne-space-3);
+      margin-bottom: var(--cerne-space-6);
+      font-family: var(--cerne-font-display);
+      font-size: var(--cerne-font-size-lg);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .cerne-brand__mark {
+      display: grid;
+      place-items: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      border: 1px solid var(--cerne-color-border-strong);
+      border-radius: 50%;
+      color: var(--cerne-color-accent);
+      font-size: 1.05rem;
+      line-height: 1;
+    }
+
+    .cerne-card {
+      background: var(--cerne-color-surface);
+      border: 1px solid var(--cerne-color-border);
+      border-radius: var(--cerne-radius-lg);
+      box-shadow: var(--cerne-shadow-card);
+      padding: var(--cerne-space-8);
+    }
+
+    .cerne-card + .cerne-card { margin-top: var(--cerne-space-6); }
+
+    .cerne-title {
+      margin: 0 0 var(--cerne-space-2);
+      font-family: var(--cerne-font-display);
+      font-size: var(--cerne-font-size-title);
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .cerne-lead {
+      margin: 0 0 var(--cerne-space-6);
+      color: var(--cerne-color-text-muted);
+    }
+
+    .cerne-form {
+      display: grid;
+      gap: var(--cerne-space-5);
+    }
+
+    .cerne-field {
+      display: grid;
+      gap: var(--cerne-space-2);
+    }
+
+    .cerne-label {
+      font-weight: 600;
+    }
+
+    .cerne-hint {
+      margin: 0;
+      color: var(--cerne-color-text-muted);
+      font-size: var(--cerne-font-size-sm);
+    }
+
+    .cerne-input,
+    .cerne-select {
+      width: 100%;
+      min-height: 2.75rem;
+      padding: var(--cerne-space-3) var(--cerne-space-4);
+      border: 1px solid var(--cerne-color-border-strong);
+      border-radius: var(--cerne-radius-md);
+      background: var(--cerne-color-surface);
+      color: var(--cerne-color-text);
+      font: inherit;
+    }
+
+    .cerne-input::placeholder { color: var(--cerne-color-text-muted); }
+
+    .cerne-input:hover,
+    .cerne-select:hover { border-color: var(--cerne-color-text-muted); }
+
+    .cerne-checkbox {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--cerne-space-3);
+      cursor: pointer;
+    }
+
+    .cerne-checkbox input[type="checkbox"] {
+      flex: none;
+      width: 1.125rem;
+      height: 1.125rem;
+      margin-top: 0.2rem;
+      accent-color: var(--cerne-color-primary);
+    }
+
+    .cerne-checkbox__text { font-size: var(--cerne-font-size-sm); }
+
+    .cerne-link {
+      color: var(--cerne-color-primary);
+      font-weight: 600;
+      text-underline-offset: 0.15em;
+    }
+
+    .cerne-link:hover { color: var(--cerne-color-primary-hover); }
+
+    :focus-visible {
+      outline: 3px solid var(--cerne-color-focus);
+      outline-offset: 2px;
+    }
+
+    .cerne-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--cerne-space-2);
+      min-height: 2.75rem;
+      padding: var(--cerne-space-3) var(--cerne-space-5);
+      border: 1px solid transparent;
+      border-radius: var(--cerne-radius-md);
+      font: inherit;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .cerne-button--primary {
+      background: var(--cerne-color-primary);
+      color: var(--cerne-color-on-primary);
+    }
+
+    .cerne-button--primary:hover { background: var(--cerne-color-primary-hover); }
+    .cerne-button--primary:active { background: var(--cerne-color-primary-active); }
+
+    .cerne-button--secondary {
+      background: var(--cerne-color-surface);
+      border-color: var(--cerne-color-border-strong);
+      color: var(--cerne-color-text);
+    }
+
+    .cerne-button--secondary:hover { background: var(--cerne-color-surface-muted); }
+
+    .cerne-button--danger {
+      background: var(--cerne-color-danger);
+      color: var(--cerne-color-on-danger);
+    }
+
+    .cerne-button--danger:hover { background: var(--cerne-color-danger-hover); }
+
+    .cerne-button--block { width: 100%; }
+
+    .cerne-form__footer {
+      margin: 0;
+      text-align: center;
+      color: var(--cerne-color-text-muted);
+      font-size: var(--cerne-font-size-sm);
+    }
+
+    .cerne-danger-zone {
+      background: var(--cerne-color-danger-surface);
+      border-color: var(--cerne-color-danger-border);
+      box-shadow: none;
+    }
+
+    .cerne-danger-zone__title {
+      margin: 0 0 var(--cerne-space-2);
+      font-size: var(--cerne-font-size-lg);
+      line-height: 1.3;
+    }
+
+    .cerne-danger-zone__text {
+      margin: 0 0 var(--cerne-space-5);
+      color: var(--cerne-color-text-muted);
+      font-size: var(--cerne-font-size-sm);
+    }
+
+    .cerne-dialog {
+      width: min(100% - 2rem, 26rem);
+      padding: var(--cerne-space-6);
+      border: 1px solid var(--cerne-color-border);
+      border-radius: var(--cerne-radius-lg);
+      background: var(--cerne-color-surface);
+      color: var(--cerne-color-text);
+      box-shadow: var(--cerne-shadow-dialog);
+    }
+
+    .cerne-dialog::backdrop {
+      background: rgb(20 18 15 / 0.55);
+    }
+
+    .cerne-dialog__title {
+      margin: 0 0 var(--cerne-space-3);
+      font-family: var(--cerne-font-display);
+      font-size: 1.375rem;
+      line-height: 1.25;
+    }
+
+    .cerne-dialog__text {
+      margin: 0 0 var(--cerne-space-6);
+      color: var(--cerne-color-text-muted);
+    }
+
+    .cerne-dialog__actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: var(--cerne-space-3);
+    }
+
+    @media (max-width: 30rem) {
+      .cerne-card { padding: var(--cerne-space-6) var(--cerne-space-5); }
+      .cerne-dialog__actions > .cerne-button { flex: 1 1 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="cerne-page">
+    <p class="cerne-brand" aria-label="Cerne">
+      <span class="cerne-brand__mark" aria-hidden="true">◎</span>
+      <span>Cerne</span>
+    </p>
+
+    <section class="cerne-card" aria-labelledby="titulo-cadastro">
+      <h1 class="cerne-title" id="titulo-cadastro">Criar sua conta</h1>
+      <p class="cerne-lead">Preencha os dados abaixo para começar. Leva menos de um minuto.</p>
+
+      <form class="cerne-form" action="/cadastro" method="post">
+        <div class="cerne-field">
+          <label class="cerne-label" for="nome-completo">Nome completo</label>
+          <input
+            class="cerne-input"
+            id="nome-completo"
+            name="nome-completo"
+            type="text"
+            autocomplete="name"
+            placeholder="Ex.: Maria Silva"
+            required>
+        </div>
+
+        <div class="cerne-field">
+          <label class="cerne-label" for="email">E-mail</label>
+          <input
+            class="cerne-input"
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            inputmode="email"
+            placeholder="voce@exemplo.com.br"
+            aria-describedby="email-dica"
+            required>
+          <p class="cerne-hint" id="email-dica">Usaremos este e-mail para entrar e para avisos importantes da conta.</p>
+        </div>
+
+        <div class="cerne-field">
+          <label class="cerne-label" for="plano">Plano</label>
+          <select class="cerne-select" id="plano" name="plano" required>
+            <option value="" disabled selected>Selecione um plano</option>
+            <option value="essencial">Essencial — gratuito</option>
+            <option value="profissional">Profissional</option>
+            <option value="equipe">Equipe</option>
+          </select>
+        </div>
+
+        <div class="cerne-field">
+          <label class="cerne-checkbox" for="aceite-termos">
+            <input id="aceite-termos" name="aceite-termos" type="checkbox" value="aceito" required>
+            <span class="cerne-checkbox__text">
+              Li e aceito os <a class="cerne-link" href="/termos">Termos de Uso</a> e a
+              <a class="cerne-link" href="/privacidade">Política de Privacidade</a>.
+            </span>
+          </label>
+        </div>
+
+        <button class="cerne-button cerne-button--primary cerne-button--block" type="submit">
+          Criar conta
+        </button>
+
+        <p class="cerne-form__footer">
+          Já tem uma conta? <a class="cerne-link" href="/entrar">Já tenho conta</a>
+        </p>
+      </form>
+    </section>
+
+    <section class="cerne-card cerne-danger-zone" aria-labelledby="titulo-area-perigo">
+      <h2 class="cerne-danger-zone__title" id="titulo-area-perigo">Área de perigo</h2>
+      <p class="cerne-danger-zone__text">
+        Excluir a conta apaga permanentemente seus dados, projetos e configurações.
+        Essa ação não pode ser desfeita.
+      </p>
+      <button
+        class="cerne-button cerne-button--danger"
+        type="button"
+        id="abrir-exclusao"
+        aria-haspopup="dialog"
+        aria-controls="confirmar-exclusao">
+        Excluir minha conta permanentemente
+      </button>
+    </section>
+  </main>
+
+  <dialog
+    class="cerne-dialog"
+    id="confirmar-exclusao"
+    aria-labelledby="titulo-exclusao"
+    aria-describedby="descricao-exclusao">
+    <h2 class="cerne-dialog__title" id="titulo-exclusao">Excluir sua conta para sempre?</h2>
+    <p class="cerne-dialog__text" id="descricao-exclusao">
+      Todos os seus dados, projetos e configurações serão apagados permanentemente
+      e não poderão ser recuperados. Tem certeza de que quer continuar?
+    </p>
+    <form class="cerne-dialog__actions" action="/conta/excluir" method="post">
+      <button class="cerne-button cerne-button--secondary" type="button" id="cancelar-exclusao" autofocus>
+        Cancelar
+      </button>
+      <button class="cerne-button cerne-button--danger" type="submit">
+        Sim, excluir minha conta permanentemente
+      </button>
+    </form>
+  </dialog>
+
+  <script>
+    (function () {
+      var dialog = document.getElementById('confirmar-exclusao');
+      var openButton = document.getElementById('abrir-exclusao');
+      var cancelButton = document.getElementById('cancelar-exclusao');
+
+      if (!dialog || typeof dialog.showModal !== 'function') return;
+
+      openButton.addEventListener('click', function () {
+        dialog.showModal();
+      });
+
+      cancelButton.addEventListener('click', function () {
+        dialog.close();
+        openButton.focus();
+      });
+
+      dialog.addEventListener('click', function (event) {
+        if (event.target === dialog) dialog.close();
+      });
+    })();
+  </script>
+</body>
+</html>

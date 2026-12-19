@@ -1,0 +1,21 @@
+---
+import Preview from '../Preview.astro';
+---
+<Preview label="Switch">
+  <label class="ds-switch">
+    <input class="ds-switch__track" type="checkbox" role="switch" name="notificacoes" checked />
+    <span><span class="ds-switch__label">Notificações por e-mail</span><br />
+    <span class="ds-switch__help">Vale na hora, sem salvar.</span></span>
+  </label>
+  <label class="ds-switch">
+    <input class="ds-switch__track" type="checkbox" role="switch" name="resumo-semanal" />
+    <span><span class="ds-switch__label">Resumo semanal</span><br />
+    <span class="ds-switch__help">Toda segunda, às 9h.</span></span>
+  </label>
+  <label class="ds-switch">
+    <input class="ds-switch__track" type="checkbox" role="switch" name="beta" disabled />
+    <span><span class="ds-switch__label">Recursos beta</span><br />
+    <span class="ds-switch__help">Indisponível no seu plano.</span></span>
+  </label>
+  <p class="preview-hint">Efeito imediato é a regra: se precisa salvar ou confirmar, é Checkbox.</p>
+</Preview>

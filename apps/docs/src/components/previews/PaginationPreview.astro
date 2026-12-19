@@ -1,0 +1,17 @@
+---
+import Preview from '../Preview.astro';
+import Icon from '../Icon.astro';
+---
+<Preview label="Pagination">
+  <nav class="ds-pagination" aria-label="Anterior e próximo" style="width:100%">
+    <a class="ds-pagination__link" href="/componentes/table/">
+      <span class="ds-pagination__direction"><Icon name="arrow-left" size="sm" /> Anterior</span>
+      <span class="ds-pagination__title">Table</span>
+    </a>
+    <a class="ds-pagination__link ds-pagination__link--next" href="/componentes/accordion/">
+      <span class="ds-pagination__direction">Próximo <Icon name="arrow-right" size="sm" /></span>
+      <span class="ds-pagination__title">Accordion</span>
+    </a>
+  </nav>
+  <p class="preview-hint">Destino nomeado, não seta solta. Nas pontas, vira voltar ao índice.</p>
+</Preview>

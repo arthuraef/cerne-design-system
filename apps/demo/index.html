@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cerne — tokens DTCG + Style Dictionary</title>
+    <link rel="stylesheet" href="../../packages/tokens/dist/themes.css" />
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 40px 24px 64px;
+        background: #f6f7f9;
+        color: #111827;
+        font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      main { max-width: 1120px; margin: 0 auto; }
+      h1 { margin: 0 0 8px; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.05; }
+      .intro { max-width: 760px; margin: 0 0 32px; color: #4b5563; font-size: 1.05rem; line-height: 1.6; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+      .brand {
+        padding: 28px;
+        border: 1px solid rgb(17 24 39 / 10%);
+        border-radius: 24px;
+        background: var(--ds-color-surface-default);
+        color: var(--ds-color-text-primary);
+        font-family: var(--ds-font-family-base);
+        box-shadow: 0 18px 45px rgb(17 24 39 / 8%);
+      }
+      .brand h2 { margin: 0 0 6px; font-size: 1.25rem; }
+      .brand p { margin: 0 0 24px; line-height: 1.55; }
+      .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+      .ds-button {
+        min-height: 40px;
+        padding: 0 18px;
+        border: 1px solid transparent;
+        border-radius: var(--ds-radius-control);
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .ds-button--sm { min-height: 32px; padding-inline: 14px; font-size: .875rem; }
+      .ds-button--lg { min-height: 48px; padding-inline: 22px; }
+      .ds-button--primary { background: var(--ds-color-action-primary-background); color: var(--ds-color-action-primary-text); }
+      .ds-button--primary:hover { background: var(--ds-color-action-primary-background-hover); }
+      .ds-button--secondary {
+        background: var(--ds-color-action-secondary-background);
+        border-color: var(--ds-color-action-secondary-border);
+        color: var(--ds-color-action-secondary-text);
+      }
+      .ds-button--ghost { background: transparent; color: var(--ds-color-action-ghost-text); }
+      .ds-button:focus-visible { outline: 3px solid var(--ds-color-focus-ring); outline-offset: 3px; }
+      .ds-button:disabled {
+        background: var(--ds-color-disabled-background);
+        color: var(--ds-color-disabled-text);
+        cursor: not-allowed;
+      }
+      .note { margin-top: 28px; color: #4b5563; line-height: 1.6; }
+      code { background: #e5e7eb; border-radius: 6px; padding: 2px 6px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Um Button, três marcas</h1>
+      <p class="intro">
+        Spike local da fundação: o mesmo HTML e as mesmas classes mudam de identidade apenas pelo
+        escopo <code>data-brand</code>, usando CSS gerado a partir dos tokens validados.
+      </p>
+
+      <div class="grid">
+        <section class="brand" data-brand="cerne" aria-labelledby="cerne-title">
+          <h2 id="cerne-title">Cerne (marca-mãe)</h2>
+          <p>Referência corporativa, azul profundo e raio moderado.</p>
+          <div class="actions">
+            <button class="ds-button ds-button--primary" type="button">Continuar</button>
+            <button class="ds-button ds-button--secondary" type="button">Voltar</button>
+            <button class="ds-button ds-button--ghost" type="button">Cancelar</button>
+            <button class="ds-button ds-button--primary ds-button--sm" type="button">Pequeno</button>
+            <button class="ds-button ds-button--primary ds-button--lg" type="button">Grande</button>
+            <button class="ds-button" type="button" disabled>Indisponível</button>
+          </div>
+        </section>
+
+        <section class="brand" data-brand="demo-terracota" aria-labelledby="demo-terracota-title">
+          <h2 id="demo-terracota-title">Demo Terracota</h2>
+          <p>Expressiva, cor quente forte, bordas definidas e raio pequeno.</p>
+          <div class="actions">
+            <button class="ds-button ds-button--primary" type="button">Continuar</button>
+            <button class="ds-button ds-button--secondary" type="button">Voltar</button>
+            <button class="ds-button ds-button--ghost" type="button">Cancelar</button>
+            <button class="ds-button ds-button--primary ds-button--sm" type="button">Pequeno</button>
+            <button class="ds-button ds-button--primary ds-button--lg" type="button">Grande</button>
+            <button class="ds-button" type="button" disabled>Indisponível</button>
+          </div>
+        </section>
+
+        <section class="brand" data-brand="demo-floresta" aria-labelledby="demo-floresta-title">
+          <h2 id="demo-floresta-title">Demo Floresta</h2>
+          <p>Orgânica, verde profundo, superfícies suaves e raio amplo.</p>
+          <div class="actions">
+            <button class="ds-button ds-button--primary" type="button">Continuar</button>
+            <button class="ds-button ds-button--secondary" type="button">Voltar</button>
+            <button class="ds-button ds-button--ghost" type="button">Cancelar</button>
+            <button class="ds-button ds-button--primary ds-button--sm" type="button">Pequeno</button>
+            <button class="ds-button ds-button--primary ds-button--lg" type="button">Grande</button>
+            <button class="ds-button" type="button" disabled>Indisponível</button>
+          </div>
+        </section>
+      </div>
+
+      <p class="note">
+        Use a tecla Tab para verificar o foco visível. Esta página prova o spike de tokens e temas;
+        o contrato completo e o componente React ainda serão construídos nas próximas fases do backlog.
+      </p>
+    </main>
+  </body>
+</html>

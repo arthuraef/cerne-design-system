@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cerne/exception.schema.json",
+  "title": "Exceção registrada do Cerne",
+  "description": "Desvio explícito e expirável (MVP-406). Agente propõe; aprovação é humana. Exceção vencida bloqueia a auditoria.",
+  "type": "object",
+  "required": ["id", "regra", "escopo", "responsavel", "aprovadoPor", "expiraEm", "motivo"],
+  "properties": {
+    "expiraEm": { "type": "string", "format": "date" }
+  }
+}

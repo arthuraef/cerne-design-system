@@ -1,0 +1,272 @@
+// Testes determinísticos do Cerne (fase 1, 18/12/2026).
+//
+// Limite honesto: não há jsdom/axe/Playwright neste ambiente, então a
+// acessibilidade é verificada por regras determinísticas sobre o HTML
+// gerado (labels, aria, roles, ids, foco) + contraste no build de tokens.
+// Isso NÃO substitui axe em navegador nem revisão manual com tecnologia
+// assistiva (MVP-302/303/305 continuam abertos no backlog).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  flattenTokens, validateComponentTokens, REQUIRED_TOKENS, CONTRAST_PAIRS,
+  contrastRatio, contrastMinimum, densityCss, DENSITY_COMPONENT_MAP, validateBrand,
+} from '../packages/tokens/scripts/build.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const read = (p) => readFileSync(path.join(root, p), 'utf8');
+const readJson = (p) => JSON.parse(read(p));
+
+// ---------- tokens de componente (MVP-104) ----------
+test('tokens de componente: justificativa e referência semântica obrigatórias', () => {
+  const componentTokens = flattenTokens(readJson('packages/tokens/src/component.tokens.json'));
+  assert.equal(componentTokens.size, 278, `esperava 278 tokens de componente, há ${componentTokens.size}`);
+  assert.deepEqual(validateComponentTokens(componentTokens), []);
+  // caminho de falha: sem justificativa e apontando para primitivo
+  const broken = new Map(componentTokens);
+  broken.set('component.x.y', { $value: '{color.blue.700}', $type: 'color' });
+  const errors = validateComponentTokens(broken);
+  assert.equal(errors.length, 2);
+});
+
+test('CSS gerado expõe tokens nas 3 marcas, claro e escuro', () => {
+  const css = read('packages/tokens/dist/themes.css');
+  for (const brand of ['cerne', 'demo-terracota', 'demo-floresta']) {
+    assert.ok(css.includes(`[data-brand="${brand}"]`), `marca ${brand} ausente`);
+    assert.ok(css.includes(`[data-brand="${brand}"][data-mode="dark"]`), `dark de ${brand} ausente`);
+  }
+  assert.ok(css.includes('@media (prefers-color-scheme: dark)'), 'dark por preferência do sistema ausente');
+  assert.ok(!css.includes('brand-a'), 'ID legado não deveria ser gerado');
+  for (const v of ['--ds-component-button-primary-background', '--ds-component-input-border-error',
+    '--ds-component-dialog-overlay', '--ds-component-tabs-indicator', '--ds-component-toast-error-text']) {
+    // 3 marcas × (claro + dark explícito + dark via media query) + alto contraste da mãe
+    assert.equal(css.split(v + ':').length - 1, 10, `${v} deveria existir em 9 blocos + contrast`);
+  }
+});
+
+test('pares de contraste cobrem feedback, texto secundário e borda essencial', () => {
+  const labels = CONTRAST_PAIRS.map((p) => p[3]).join(' ');
+  for (const term of ['erro', 'sucesso', 'aviso', 'informativo', 'secundário', 'borda essencial', 'danger', 'presença', 'Switch']) {
+    assert.ok(labels.includes(term), `par de contraste ausente: ${term}`);
+  }
+  assert.ok(REQUIRED_TOKENS.includes('color.feedback.error.text'));
+});
+
+// ---------- CSS/JS dos componentes ----------
+test('CSS dos componentes não usa cor bruta (MVP-208)', () => {
+  const css = read('packages/components/src/cerne.css');
+  for (const [i, line] of css.split('\n').entries()) {
+    if (line.trim().startsWith('*')) continue;
+    assert.ok(!/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i.test(line), `cor bruta na linha ${i + 1}: ${line.trim()}`);
+  }
+  for (const cls of ['ds-button', 'ds-input', 'ds-select', 'ds-checkbox', 'ds-card', 'ds-dialog', 'ds-tabs', 'ds-toast', 'ds-radio', 'ds-switch', 'ds-textarea', 'ds-badge', 'ds-avatar', 'ds-accordion', 'ds-breadcrumb', 'ds-table', 'ds-button--danger', 'ds-button__spinner', 'ds-link', 'ds-icon-button', 'ds-tag', 'ds-kbd', 'ds-divider', 'ds-callout', 'ds-code-block', 'ds-figure', 'ds-slider', 'ds-empty-state', 'ds-pagination', 'ds-menu', 'ds-search-field', 'ds-command-palette', 'ds-header', 'ds-footer', 'ds-sidebar', 'ds-list-row', 'ds-skip-link', 'ds-media-card', 'ds-stat', 'ds-timeline', 'ds-description-list', 'ds-prose', 'ds-eyebrow']) {
+    assert.ok(css.includes(`.${cls}`), `classe ${cls} ausente no CSS`);
+  }
+  assert.ok(css.includes(':focus-visible'), 'foco visível ausente');
+  assert.ok(css.includes('prefers-reduced-motion'), 'movimento reduzido não tratado');
+});
+
+test('JS de comportamento: tabs, dialog, toast, contador, accordion, tabela, avatar e loading', () => {
+  const js = read('packages/components/src/cerne.js');
+  for (const term of ['ArrowRight', 'ArrowLeft', 'Home', 'End', 'aria-selected',
+    'showModal', 'data-ds-dialog-open', 'data-ds-toast-dismiss',
+    'data-ds-counter-for', 'data-ds-accordion', 'aria-sort', 'data-ds-table',
+    'data-ds-avatar-img', 'aria-busy', 'data-ds-menu', 'data-ds-command-palette',
+    'data-ds-copy', 'data-ds-slider-readout-for', 'data-ds-search-clear']) {
+    assert.ok(js.includes(term), `comportamento ausente: ${term}`);
+  }
+});
+
+// ---------- HTML gerado: acessibilidade determinística ----------
+const distDir = path.join(root, 'apps/docs/dist');
+const registrySlugs = readJson('apps/docs/src/lib/registry.json').map((c) => c.slug);
+const pages = [
+  'index.html', 'tokens/index.html', 'componentes/index.html', 'padroes/index.html',
+  'fundamentos/index.html', 'agentes/index.html',
+  ...registrySlugs.map((s) => `componentes/${s}/index.html`),
+];
+
+test('site gerado existe (rode npm run ci ou o build antes)', () => {
+  assert.ok(existsSync(distDir), 'apps/docs/dist ausente — build do site não rodou');
+  for (const page of pages) assert.ok(existsSync(path.join(distDir, page)), `página ausente: ${page}`);
+});
+
+for (const page of pages) {
+  test(`HTML acessível (regras determinísticas): ${page}`, () => {
+    // Remove script/style: comentários e strings não são marcação.
+    const html = readFileSync(path.join(distDir, page), 'utf8')
+      .replace(/<script[\s\S]*?<\/script>/g, '')
+      .replace(/<style[\s\S]*?<\/style>/g, '');
+    assert.ok(html.includes('lang="pt-BR"'), 'lang ausente');
+    assert.equal((html.match(/<h1[\s>]/g) ?? []).length, 1, 'deve haver exatamente um h1');
+
+    // ids únicos
+    const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(new Set(ids).size, ids.length, `ids duplicados: ${ids.filter((v, i) => ids.indexOf(v) !== i)}`);
+    const idSet = new Set(ids);
+
+    // todo label[for] aponta para controle existente
+    for (const m of html.matchAll(/<label[^>]*\bfor="([^"]+)"/g)) {
+      assert.ok(idSet.has(m[1]), `label for="${m[1]}" sem controle correspondente`);
+    }
+    // todo campo de formulário tem nome acessível (label for, label ancestral ou aria-label)
+    for (const m of html.matchAll(/<(input|select|textarea)\b([^>]*)>/g)) {
+      const attrs = m[2];
+      if (/type="(hidden|submit)"/.test(attrs)) continue;
+      const id = attrs.match(/\bid="([^"]+)"/)?.[1];
+      const hasLabel = id && html.includes(`for="${id}"`);
+      const hasAria = /aria-label(ledby)?=/.test(attrs);
+      // checkbox dentro de <label> ancestral: procura o label aberto mais próximo antes
+      const before = html.slice(Math.max(0, m.index - 400), m.index);
+      const wrapped = before.lastIndexOf('<label') > before.lastIndexOf('</label>');
+      assert.ok(hasLabel || hasAria || wrapped, `campo sem nome acessível: <${m[1]}${attrs}>`);
+    }
+    // aria-describedby / aria-labelledby / aria-controls apontam para ids reais
+    for (const m of html.matchAll(/aria-(?:describedby|labelledby|controls)="([^"]+)"/g)) {
+      for (const ref of m[1].split(/\s+/)) {
+        assert.ok(idSet.has(ref), `aria referencia id inexistente: ${ref}`);
+      }
+    }
+    // botões sempre com type explícito
+    for (const m of html.matchAll(/<button\b([^>]*)>/g)) {
+      assert.ok(/\btype="(button|submit|reset)"/.test(m[1]), `button sem type: <button${m[1]}>`);
+    }
+    // imagens com alt
+    for (const m of html.matchAll(/<img\b([^>]*)>/g)) {
+      assert.ok(/\balt=/.test(m[1]), `img sem alt: <img${m[1]}>`);
+    }
+    // dialog nomeado
+    for (const m of html.matchAll(/<dialog\b([^>]*)>/g)) {
+      assert.ok(/aria-label(ledby)?=/.test(m[1]), 'dialog sem nome acessível');
+    }
+    // tabs: tablist com tabs selecionáveis e painéis associados
+    if (html.includes('role="tablist"')) {
+      assert.ok(html.includes('role="tab"') && html.includes('role="tabpanel"'));
+      assert.ok(/aria-selected="true"/.test(html), 'nenhuma aba selecionada');
+    }
+  });
+}
+
+test('previews vivos presentes nas páginas de componente e padrões', () => {
+  const expect = {
+    'componentes/input/index.html': ['ds-input', 'aria-invalid="true"', 'input-email-error'],
+    'componentes/select/index.html': ['ds-select', 'select-cidade-error'],
+    'componentes/checkbox/index.html': ['ds-checkbox__box', 'type="checkbox"'],
+    'componentes/card/index.html': ['ds-card__title'],
+    'componentes/dialog/index.html': ['<dialog', 'data-ds-dialog-open'],
+    'componentes/tabs/index.html': ['role="tablist"', 'ArrowRight'],
+    'componentes/toast/index.html': ['ds-toast--error', 'role="alert"', 'aria-live'],
+    'componentes/radio/index.html': ['ds-radio__circle', 'type="radio"', '<fieldset', 'radio-plano-error'],
+    'componentes/switch/index.html': ['ds-switch__track', 'role="switch"'],
+    'componentes/textarea/index.html': ['ds-textarea', 'data-ds-counter-for', 'aria-invalid="true"'],
+    'componentes/badge/index.html': ['ds-badge--success', 'ds-badge--error', 'nunca é clicável'],
+    'componentes/avatar/index.html': ['ds-avatar--overflow', 'ds-visually-hidden', 'online'],
+    'componentes/accordion/index.html': ['<details', 'ds-accordion__summary', 'data-ds-accordion="single"'],
+    'componentes/breadcrumb/index.html': ['ds-breadcrumb__current', 'aria-current="page"'],
+    'componentes/table/index.html': ['<caption', 'scope="col"', 'data-ds-table', 'ds-table__empty'],
+    'componentes/button/index.html': ['ds-button--danger', 'aria-busy="true"', 'ds-button__spinner'],
+    'componentes/link/index.html': ['ds-link--pending', 'ds-link--external'],
+    'componentes/icon-button/index.html': ['ds-icon-button', 'aria-label='],
+    'componentes/tag/index.html': ['ds-tag', 'aria-pressed='],
+    'componentes/kbd/index.html': ['ds-kbd'],
+    'componentes/divider/index.html': ['ds-divider'],
+    'componentes/callout/index.html': ['ds-callout', 'ds-blockquote'],
+    'componentes/code-block/index.html': ['ds-code-block', 'data-ds-copy'],
+    'componentes/figure/index.html': ['ds-figure', 'ds-figure__caption'],
+    'componentes/slider/index.html': ['ds-slider__input', 'data-ds-slider-readout-for'],
+    'componentes/empty-state/index.html': ['ds-empty-state'],
+    'componentes/pagination/index.html': ['ds-pagination'],
+    'componentes/menu/index.html': ['ds-menu', 'aria-haspopup="menu"', 'aria-expanded='],
+    'componentes/search-field/index.html': ['ds-search-field__input', 'ds-search-field--trigger'],
+    'componentes/command-palette/index.html': ['ds-command-palette', 'data-ds-command-filter', 'role="listbox"'],
+    'componentes/header/index.html': ['ds-header', 'aria-current="page"'],
+    'componentes/footer/index.html': ['ds-footer', 'data-ds-copy'],
+    'componentes/sidebar/index.html': ['ds-sidebar', 'ds-sidebar__empty'],
+    'componentes/list-row/index.html': ['ds-list-row', 'ds-list-row--empty'],
+    'componentes/skip-link/index.html': ['ds-skip-link', 'conteudo-preview'],
+    'componentes/media-card/index.html': ['ds-media-card', 'ds-media-card--featured', 'ds-media-card--overlay', 'ds-media-card__tags-text'],
+    'componentes/stat/index.html': ['ds-stat__value', '2,8'],
+    'componentes/timeline/index.html': ['ds-timeline', '2013–2017'],
+    'componentes/description-list/index.html': ['ds-description-list', '<dt', '<dd'],
+    'padroes/index.html': ['padrao-formulario', 'padrao-dialog-excluir', 'aria-live', 'ds-table', 'ds-breadcrumb__current', 'ds-button--danger', 'Hero com busca', 'Cabeçalho de verbete e de case', 'Página 404', 'Índice editorial', 'ds-command-palette'],
+    'tokens/index.html': ['component.button.primary.background', 'Justificativa'],
+  };
+  for (const [page, terms] of Object.entries(expect)) {
+    const html = readFileSync(path.join(distDir, page), 'utf8');
+    for (const term of terms) assert.ok(html.includes(term), `${page} sem "${term}"`);
+    if (page.startsWith('componentes/') || page === 'padroes/index.html') {
+      assert.ok(html.includes('data-set-brand="cerne"'), `${page} sem seletor de marca`);
+      assert.ok(html.includes('data-set-mode="dark"'), `${page} sem seletor de modo`);
+    }
+  }
+});
+
+// ---------- contrato verbete ↔ registro ----------
+test('registro e verbetes cobrem os 39 componentes', () => {
+  const registry = readJson('apps/docs/src/lib/registry.json');
+  assert.equal(registry.length, 39);
+  const files = readdirSync(path.join(root, 'apps/docs/src/content/componentes'));
+  for (const c of registry) assert.ok(files.includes(`${c.slug}.md`), `verbete ausente: ${c.slug}`);
+});
+
+
+// ---------- densidade, alto contraste e camadas (19/12/2026) ----------
+test('densidade: confortável é o padrão histórico e compacto aperta', () => {
+  const css = read('packages/tokens/dist/themes.css');
+  assert.ok(css.includes('[data-density="comfortable"]'), 'bloco confortável ausente');
+  assert.ok(css.includes('[data-density="compact"]'), 'bloco compacto ausente');
+  const compact = css.split('[data-density="compact"]')[1];
+  assert.ok(compact.includes('--ds-component-button-min-height: 32px'), 'Button compacto deveria ter 32px');
+  assert.ok(compact.includes('--ds-component-input-min-height: 36px'), 'campo compacto deveria ter 36px');
+  const comfortable = css.split('[data-density="comfortable"]')[1].split('[data-density="compact"]')[0];
+  assert.ok(comfortable.includes('--ds-component-button-min-height: 40px'), 'padrão do Button mudou');
+  assert.ok(comfortable.includes('--ds-component-input-min-height: 44px'), 'padrão do campo mudou');
+  // caminho de falha: compacto maior que confortável é rejeitado
+  const foundation = flattenTokens(readJson('packages/tokens/src/foundation.tokens.json'));
+  const broken = readJson('packages/tokens/src/density.compact.tokens.json');
+  broken.density.control.minHeight.$value.value = 48;
+  assert.throws(() => densityCss(foundation, broken), /\[DENSITY\]/);
+  assert.equal(Object.keys(DENSITY_COMPONENT_MAP).length, 9);
+  const componentsCss = read('packages/components/src/cerne.css');
+  for (const v of ['--ds-component-button-min-height', '--ds-component-input-padding-block',
+    '--ds-component-search-field-min-height', '--ds-component-list-row-padding-block',
+    '--ds-component-table-cell-padding-block']) {
+    assert.ok(componentsCss.includes(`var(${v},`), `${v} não consumido no CSS`);
+  }
+});
+
+test('alto contraste: só marca-mãe, AAA para texto validado', () => {
+  const css = read('packages/tokens/dist/themes.css');
+  assert.ok(css.includes('[data-brand="cerne"][data-mode="contrast"]'), 'seletor contrast ausente');
+  assert.ok(!css.includes('demo-terracota"][data-mode="contrast"]'), 'demo não deveria ter contrast');
+  assert.ok(!css.includes('demo-floresta"][data-mode="contrast"]'), 'demo não deveria ter contrast');
+  assert.equal(contrastMinimum(4.5, 'contrast'), 7);
+  assert.equal(contrastMinimum(3, 'contrast'), 4.5);
+  assert.equal(contrastMinimum(4.5, 'dark'), 4.5);
+  // caminho de falha: enfraquecer o texto quebra o gate AAA
+  const primitive = flattenTokens(readJson('packages/tokens/src/primitive.tokens.json'));
+  const foundation = flattenTokens(readJson('packages/tokens/src/foundation.tokens.json'));
+  const component = flattenTokens(readJson('packages/tokens/src/component.tokens.json'));
+  const broken = readJson('packages/tokens/src/brands/cerne.contrast.tokens.json');
+  broken.color.text.primary.$value = '{color.warm.500}';
+  const result = validateBrand(readJson('packages/tokens/src/brands/cerne.tokens.json'),
+    primitive, component, { foundationTokens: foundation, darkOverrides: broken, mode: 'contrast' });
+  assert.ok(result.errors.some((e) => e.includes('[THEME_CONTRAST]') && e.includes('alto contraste')),
+    'gate AAA deveria bloquear texto fraco');
+});
+
+test('camadas de superfície: tokens, classes e contraste de texto', () => {
+  const css = read('packages/tokens/dist/themes.css');
+  for (const v of ['--ds-color-layer-01', '--ds-color-layer-02', '--ds-color-layer-03']) {
+    assert.ok(css.includes(`${v}:`), `${v} ausente no CSS gerado`);
+  }
+  const componentsCss = read('packages/components/src/cerne.css');
+  for (const cls of ['.ds-layer-01', '.ds-layer-02', '.ds-layer-03']) {
+    assert.ok(componentsCss.includes(cls), `${cls} ausente`);
+  }
+  const layerPairs = CONTRAST_PAIRS.filter(([, bg]) => bg.startsWith('color.layer.'));
+  assert.equal(layerPairs.length, 6, 'texto primário/secundário × 3 camadas');
+  assert.ok(contrastRatio('#000000', '#FFFFFF') >= 7);
+});

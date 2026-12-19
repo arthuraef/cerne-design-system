@@ -1,0 +1,96 @@
+---
+import Base from '../../layouts/Base.astro';
+import { brands, primitives, semanticTokenPaths, foundationTokenPaths, componentTokenInfo, contrastResults, cssVarName } from '../../lib/tokens';
+const isColor = (v: string) => /^#[0-9a-f]{6}$/i.test(v);
+---
+<Base title="Tokens" current="/tokens/" description="Tokens gerados dos JSON reais, por marca, com contraste validado.">
+  <p class="kicker">Tokens</p>
+  <h1 class="page">Gerados da fonte, nunca escritos à mão.</h1>
+  <p class="lede">
+    Tudo nesta página vem dos <code>*.tokens.json</code> DTCG 2025.10 de <code>packages/tokens</code>, transformados por Style Dictionary no build.
+    Se um valor mudar lá, muda aqui — e o build de tokens bloqueia marca inválida antes.
+  </p>
+
+  <h2>Semânticos de marca, por marca (claro)</h2>
+  <p class="muted">Cerne é a marca-mãe; Demo Terracota e Demo Floresta são temas de demonstração. Valores escuros oficiais existem para cada marca; a marca-mãe tem ainda alto contraste (<code>data-mode="contrast"</code>, AAA para texto). Densidade via <code>data-density</code> e camadas <code>color.layer.01–03</code> estão em Fundamentos.</p>
+  <div class="table-scroll"><table class="ds-table docs-table tokens-semantic">
+    <thead>
+      <tr><th scope="col">Token</th>{brands.map((b) => <th scope="col">{b.name}</th>)}</tr>
+    </thead>
+    <tbody>
+      {semanticTokenPaths.map((p) => (
+        <tr>
+          <td><code>{p}</code><br /><span class="muted"><code>{cssVarName(p)}</code></span></td>
+          {brands.map((b) => (
+            <td>
+              {isColor(b.resolved[p]) && <span class="swatch" style={`background:${b.resolved[p]}`}></span>}
+              <code>{b.resolved[p]}</code>
+              <br /><span class="muted">{b.aliases[p]}</span>
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table></div>
+
+  <h2>Fundação: tipografia, motion, ícones e densidade</h2>
+  <p class="muted">Iguais para todas as marcas e modos — marca não redefine fundação.</p>
+  <div class="table-scroll"><table class="ds-table docs-table">
+    <thead><tr><th scope="col">Token</th><th scope="col">CSS</th><th scope="col">Valor</th></tr></thead>
+    <tbody>
+      {foundationTokenPaths.map((p) => (
+        <tr><td><code>{p}</code></td><td><code>{cssVarName(p)}</code></td><td><code>{brands[0].resolved[p]}</code></td></tr>
+      ))}
+    </tbody>
+  </table></div>
+
+  <h2>Tokens de componente</h2>
+  <p class="muted">Camada do MVP-104: cada token referencia um semântico e registra a justificativa.
+  A marca não redefine esta camada — ela escolhe os valores semânticos. O build bloqueia token
+  de componente sem justificativa ou apontando para primitivo.</p>
+  <div class="table-scroll"><table class="ds-table docs-table tokens-component">
+    <thead><tr><th scope="col">Token</th><th scope="col">Referência</th><th scope="col">Justificativa</th>{brands.map((b) => <th scope="col">{b.name}</th>)}</tr></thead>
+    <tbody>
+      {componentTokenInfo.map((t) => (
+        <tr>
+          <td><code>{t.path}</code></td>
+          <td><code>{t.alias}</code></td>
+          <td>{t.description}</td>
+          {brands.map((b) => (
+            <td>{isColor(b.resolved[t.path] ?? '') && <span class="swatch" style={`background:${b.resolved[t.path]}`}></span>}<code>{b.resolved[t.path] ?? '—'}</code></td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table></div>
+
+  <h2>Contraste validado</h2>
+  <p class="muted">Os mesmos pares que o build verifica, claro e escuro (meta WCAG 2.2 AA). Marca fora do mínimo não compila.</p>
+  <div class="table-scroll"><table class="ds-table docs-table tokens-contrast">
+    <thead><tr><th scope="col">Marca · modo</th><th scope="col">Par</th><th scope="col">Tokens</th><th scope="col">Mínimo · obtido</th><th scope="col">Resultado</th></tr></thead>
+    <tbody>
+      {contrastResults.map((r) => (
+        <tr>
+          <td>{r.brand}<br /><span class="muted">{r.mode}</span></td><td>{r.label}</td>
+          <td><code>{r.fg}</code><br /><code>{r.bg}</code></td>
+          <td>{r.min}:1 · {r.ratio.toFixed(2)}:1</td>
+          <td class="pass">{r.pass ? 'Passa' : 'Falha'}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table></div>
+
+  <h2>Primitivos</h2>
+  <p class="muted">Valores brutos. Componentes não consomem primitivos diretamente — só via semânticos.</p>
+  <div class="table-scroll"><table class="ds-table docs-table">
+    <thead><tr><th scope="col">Token</th><th scope="col">Tipo</th><th scope="col">Valor</th></tr></thead>
+    <tbody>
+      {primitives.map((t) => (
+        <tr>
+          <td><code>{t.path}</code></td><td>{t.type}</td>
+          <td>{isColor(t.value) && <span class="swatch" style={`background:${t.value}`}></span>}<code>{t.value}</code></td>
+        </tr>
+      ))}
+    </tbody>
+  </table></div>
+</Base>

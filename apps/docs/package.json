@@ -1,0 +1,19 @@
+{
+  "name": "cerne-docs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && pagefind --site dist",
+    "preview": "astro preview",
+    "audit": "node scripts/audit.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.18.2"
+  },
+  "devDependencies": {
+    "pagefind": "^1.6.0"
+  },
+  "license": "MIT"
+}

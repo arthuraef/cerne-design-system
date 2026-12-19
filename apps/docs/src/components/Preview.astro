@@ -1,0 +1,63 @@
+---
+import { brands } from '../lib/tokens';
+import Icon from './Icon.astro';
+interface Props { label: string }
+const { label } = Astro.props;
+---
+<section class="preview" aria-label={`Preview vivo — ${label}`} data-preview>
+  <div class="preview-bar">
+    <span class="preview-label">Preview vivo — mesma marcação, três marcas, claro e escuro</span>
+    <div class="brand-switch" role="group" aria-label="Selecionar marca">
+      {brands.map((b, i) => (
+        <button type="button" data-set-brand={b.id} aria-pressed={i === 0 ? 'true' : 'false'}>{b.name}</button>
+      ))}
+    </div>
+    <div class="brand-switch" role="group" aria-label="Selecionar modo">
+      <button type="button" data-set-mode="light" aria-pressed="true"><Icon name="sun" size="sm" /> Claro</button>
+      <button type="button" data-set-mode="dark" aria-pressed="false"><Icon name="moon" size="sm" /> Escuro</button>
+    </div>
+  </div>
+  <div class="preview-stage" data-brand={brands[0].id} data-mode="light" data-preview-stage>
+    <slot />
+  </div>
+</section>
+<script>
+  document.querySelectorAll('[data-preview]').forEach((preview) => {
+    const stage = preview.querySelector('[data-preview-stage]');
+    const wire = (selector, attr) => {
+      preview.querySelectorAll(selector).forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stage?.setAttribute(attr, btn.getAttribute(selector.slice(1, -1)) ?? '');
+          preview.querySelectorAll(selector).forEach((b) =>
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        });
+      });
+    };
+    wire('[data-set-brand]', 'data-brand');
+    wire('[data-set-mode]', 'data-mode');
+  });
+</script>
+<style>
+  .preview { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; margin: 32px 0; background: var(--surface); }
+  .preview-bar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+  .preview-label { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .brand-switch { margin-left: auto; display: flex; gap: 6px; }
+  .brand-switch + .brand-switch { margin-left: 0; }
+  .brand-switch button {
+    font: inherit; font-size: .88rem; padding: 6px 14px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--surface); cursor: pointer; color: var(--muted);
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .brand-switch button[aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .preview-stage {
+    padding: 36px 28px 28px;
+    background: var(--ds-color-surface-default);
+    color: var(--ds-color-text-primary);
+    font-family: var(--ds-font-family-ui);
+    transition: background-color var(--ds-motion-duration-base) var(--ds-motion-easing-standard), color var(--ds-motion-duration-base) var(--ds-motion-easing-standard);
+    display: grid; gap: 22px; justify-items: start;
+  }
+  .preview-stage :global(.row) { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .preview-stage :global(.preview-hint) { margin: 0; font-size: .88rem; opacity: .72; }
+  @media (prefers-reduced-motion: reduce) { .preview-stage { transition: none; } }
+</style>

@@ -1,0 +1,358 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+[data-brand="cerne"] {
+  --ds-color-surface-default: #FAF8F3;
+  --ds-color-surface-raised: #FFFFFF;
+  --ds-color-surface-inverse: #211D16;
+  --ds-color-layer-01: #FFFFFF;
+  --ds-color-layer-02: #F0E8DA;
+  --ds-color-layer-03: #E3D8C4;
+  --ds-color-text-primary: #211D16;
+  --ds-color-text-secondary: #5C554A;
+  --ds-color-text-inverse: #FAF8F3;
+  --ds-color-action-primary-background: #5B4632;
+  --ds-color-action-primary-background-hover: #463625;
+  --ds-color-action-primary-text: #FFFFFF;
+  --ds-color-action-secondary-background: #F0E8DA;
+  --ds-color-action-secondary-text: #463625;
+  --ds-color-action-secondary-border: #8A6D4B;
+  --ds-color-action-ghost-text: #5B4632;
+  --ds-color-action-danger-background: #991B1B;
+  --ds-color-action-danger-background-hover: #7F1D1D;
+  --ds-color-action-danger-text: #FFFFFF;
+  --ds-color-focus-ring: #8A6D4B;
+  --ds-color-disabled-background: #F0E8DA;
+  --ds-color-disabled-text: #5C554A;
+  --ds-color-border-default: #DDD3C2;
+  --ds-color-border-strong: #7A6A55;
+  --ds-color-overlay-background: #211D16;
+  --ds-color-feedback-error-background: #FEF2F2;
+  --ds-color-feedback-error-text: #991B1B;
+  --ds-color-feedback-error-border: #DC2626;
+  --ds-color-feedback-success-background: #F0FDF4;
+  --ds-color-feedback-success-text: #166534;
+  --ds-color-feedback-success-border: #15803D;
+  --ds-color-feedback-warning-background: #FFFBEB;
+  --ds-color-feedback-warning-text: #92400E;
+  --ds-color-feedback-warning-border: #B45309;
+  --ds-color-feedback-info-background: #F0E8DA;
+  --ds-color-feedback-info-text: #463625;
+  --ds-color-feedback-info-border: #8A6D4B;
+  --ds-font-family-display: Sora, system-ui, sans-serif; /** Títulos e display (Sora). */
+  --ds-font-family-ui: Gabarito, system-ui, sans-serif; /** Interface e texto corrido (Gabarito). */
+  --ds-font-family-mono: 'Chivo Mono', ui-monospace, monospace; /** Código e dados (Chivo Mono). */
+  --ds-font-family-base: Gabarito, system-ui, sans-serif; /** Compatibilidade: base é a família de UI. */
+  --ds-font-size-caption: 0.75rem;
+  --ds-font-size-small: 0.875rem;
+  --ds-font-size-body: 1rem;
+  --ds-font-size-lede: 1.125rem;
+  --ds-font-size-title: 1.375rem;
+  --ds-font-size-display: 2.75rem;
+  --ds-font-weight-regular: 400;
+  --ds-font-weight-medium: 500;
+  --ds-font-weight-semibold: 600;
+  --ds-font-weight-bold: 700;
+  --ds-font-line-height-tight: 1.15;
+  --ds-font-line-height-body: 1.6;
+  --ds-radius-pill: 999px;
+  --ds-radius-control: 10px;
+  --ds-radius-surface: 16px;
+  --ds-motion-duration-fast: 120ms; /** Micro-interações (hover, checkbox). */
+  --ds-motion-duration-base: 200ms; /** Transições de superfície e preview. */
+  --ds-motion-duration-slow: 320ms; /** Entradas de dialog/toast. */
+  --ds-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ds-motion-easing-emphasized: cubic-bezier(0.3, 0, 0, 1);
+  --ds-icon-size-small: 16px;
+  --ds-icon-size-base: 20px;
+  --ds-icon-size-large: 24px;
+  --ds-icon-stroke-width: 1.75; /** Traço padrão Lucide do Cerne (unidade: px em viewBox 24). */
+  --ds-density-control-min-height: 40px; /** Altura mínima do controle padrão (Button) na densidade confortável — valor histórico do núcleo. */
+  --ds-density-control-padding-inline: 18px; /** Respiro horizontal do controle padrão na densidade confortável. */
+  --ds-density-field-min-height: 44px; /** Altura mínima de campo (Input/Select) — alvo de toque confortável. */
+  --ds-density-field-padding-block: 10px; /** Respiro vertical de campo na densidade confortável. */
+  --ds-density-field-padding-inline: 14px; /** Respiro horizontal de campo na densidade confortável. */
+  --ds-density-search-min-height: 48px; /** Altura mínima da busca na densidade confortável. */
+  --ds-density-list-padding-block: 20px; /** Respiro vertical de linha de lista editorial na densidade confortável. */
+  --ds-density-table-padding-block: 12px; /** Respiro vertical de célula na densidade confortável. */
+  --ds-density-table-padding-inline: 16px; /** Respiro horizontal de célula na densidade confortável. */
+  --ds-component-button-primary-background: #5B4632; /** Fundo da ação principal; hierarquia máxima vem do papel action.primary. */
+  --ds-component-button-primary-background-hover: #463625; /** Hover dedicado já validado em contraste com o texto primário. */
+  --ds-component-button-primary-text: #FFFFFF; /** Texto sobre o fundo primário; par de contraste validado no build. */
+  --ds-component-button-secondary-background: #F0E8DA; /** Fundo suave da ação alternativa, sem competir com a primária. */
+  --ds-component-button-secondary-text: #463625; /** Texto da ação alternativa sobre seu fundo suave. */
+  --ds-component-button-secondary-border: #8A6D4B; /** Borda essencial que delimita a ação secundária (mínimo 3:1). */
+  --ds-component-button-ghost-text: #5B4632; /** Ação de baixa ênfase só com texto sobre a superfície. */
+  --ds-component-button-danger-background: #991B1B; /** Ação destrutiva com papel próprio; risco não é hierarquia nem cor improvisada. */
+  --ds-component-button-danger-background-hover: #7F1D1D; /** Hover destrutivo dedicado, par validado com o texto danger. */
+  --ds-component-button-danger-text: #FFFFFF; /** Texto sobre o fundo destrutivo; contraste AA validado claro e escuro. */
+  --ds-component-button-disabled-background: #F0E8DA; /** Estado indisponível compartilhado, sem prometer interação. */
+  --ds-component-button-disabled-text: #5C554A; /** Texto indisponível; disabled não é canal de informação essencial. */
+  --ds-component-button-radius: 10px; /** Raio de controle da marca, consistente com campos. */
+  --ds-component-button-min-height: 40px; /** Altura mínima do Button segue a densidade do contexto. */
+  --ds-component-button-padding-inline: 18px; /** Respiro horizontal do Button segue a densidade do contexto. */
+  --ds-component-input-background: #FFFFFF; /** Campo elevado sobre a superfície para leitura de área editável. */
+  --ds-component-input-text: #211D16; /** Valor digitado com contraste de texto principal. */
+  --ds-component-input-label: #211D16; /** Rótulo sempre visível, nunca substituído por placeholder. */
+  --ds-component-input-help: #5C554A; /** Texto de ajuda subordinado, ainda legível (4.5:1). */
+  --ds-component-input-border: #7A6A55; /** Borda essencial do campo (mínimo 3:1 sobre a superfície). */
+  --ds-component-input-border-error: #DC2626; /** Erro sinalizado na borda e no texto, nunca só por cor. */
+  --ds-component-input-error-text: #991B1B; /** Mensagem de erro legível sobre a superfície. */
+  --ds-component-input-disabled-background: #F0E8DA; /** Campo indisponível no mesmo vocabulário do Button. */
+  --ds-component-input-disabled-text: #5C554A; /** Valor indisponível sem fingir editabilidade. */
+  --ds-component-input-radius: 10px; /** Mesmo raio dos demais controles da marca. */
+  --ds-component-input-min-height: 44px; /** Altura mínima do campo segue a densidade; confortável mantém alvo de 44px. */
+  --ds-component-input-padding-block: 10px; /** Respiro vertical do campo segue a densidade do contexto. */
+  --ds-component-input-padding-inline: 14px; /** Respiro horizontal do campo segue a densidade do contexto. */
+  --ds-component-select-background: #FFFFFF; /** Área de escolha elevada como o Input. */
+  --ds-component-select-text: #211D16; /** Opção escolhida com contraste principal. */
+  --ds-component-select-label: #211D16; /** Rótulo visível obrigatório. */
+  --ds-component-select-help: #5C554A; /** Ajuda subordinada e legível. */
+  --ds-component-select-border: #7A6A55; /** Borda essencial (mínimo 3:1). */
+  --ds-component-select-border-error: #DC2626; /** Erro na borda acompanhado de texto. */
+  --ds-component-select-error-text: #991B1B; /** Mensagem de erro legível. */
+  --ds-component-select-radius: 10px; /** Raio de controle da marca. */
+  --ds-component-select-min-height: 44px; /** Altura mínima do campo segue a densidade; confortável mantém alvo de 44px. */
+  --ds-component-select-padding-block: 10px; /** Respiro vertical do campo segue a densidade do contexto. */
+  --ds-component-select-padding-inline: 14px; /** Respiro horizontal do campo segue a densidade do contexto. */
+  --ds-component-checkbox-box-background: #FFFFFF; /** Caixa desmarcada elevada sobre a superfície. */
+  --ds-component-checkbox-box-border: #7A6A55; /** Contorno essencial da caixa (mínimo 3:1). */
+  --ds-component-checkbox-checked-background: #5B4632; /** Marcado usa o papel de ação da marca. */
+  --ds-component-checkbox-checked-mark: #FFFFFF; /** Marca de verificação sobre o fundo marcado, par validado. */
+  --ds-component-checkbox-label: #211D16; /** Rótulo clicável com contraste principal. */
+  --ds-component-checkbox-help: #5C554A; /** Ajuda subordinada e legível. */
+  --ds-component-checkbox-radius: 10px; /** Raio de controle aplicado à caixa. */
+  --ds-component-card-background: #FFFFFF; /** Superfície elevada que agrupa conteúdo relacionado. */
+  --ds-component-card-border: #DDD3C2; /** Delimitação discreta; borda de card não é essencial. */
+  --ds-component-card-title: #211D16; /** Título com contraste principal. */
+  --ds-component-card-text: #5C554A; /** Texto de apoio subordinado e legível. */
+  --ds-component-card-radius: 16px; /** Raio de superfície, maior que o de controle. */
+  --ds-component-dialog-background: #FFFFFF; /** Superfície modal elevada sobre o overlay. */
+  --ds-component-dialog-title: #211D16; /** Título da decisão com contraste principal. */
+  --ds-component-dialog-text: #5C554A; /** Descrição da consequência, legível e subordinada. */
+  --ds-component-dialog-border: #DDD3C2; /** Delimitação discreta da superfície modal. */
+  --ds-component-dialog-overlay: #211D16; /** Fundo que isola a decisão do contexto atrás. */
+  --ds-component-dialog-radius: 16px; /** Raio de superfície da marca. */
+  --ds-component-tabs-tab-text: #5C554A; /** Aba não selecionada subordinada, ainda legível. */
+  --ds-component-tabs-tab-selected-text: #211D16; /** Aba ativa com contraste principal. */
+  --ds-component-tabs-indicator: #5B4632; /** Indicador da aba ativa no papel de ação da marca. */
+  --ds-component-tabs-border: #DDD3C2; /** Linha base que organiza o conjunto de abas. */
+  --ds-component-tabs-panel-background: #FAF8F3; /** Painel na superfície padrão, sem elevação falsa. */
+  --ds-component-tabs-panel-text: #211D16; /** Conteúdo do painel com contraste principal. */
+  --ds-component-toast-success-background: #F0FDF4; /** Confirmação de sucesso em superfície própria. */
+  --ds-component-toast-success-text: #166534; /** Texto de sucesso legível sobre seu fundo. */
+  --ds-component-toast-success-border: #15803D; /** Delimitação do sucesso além da cor de fundo. */
+  --ds-component-toast-error-background: #FEF2F2; /** Erro persistente até dispensar, em superfície própria. */
+  --ds-component-toast-error-text: #991B1B; /** Texto de erro legível sobre seu fundo. */
+  --ds-component-toast-error-border: #DC2626; /** Delimitação do erro além da cor de fundo. */
+  --ds-component-toast-warning-background: #FFFBEB; /** Aviso que pede atenção sem bloquear. */
+  --ds-component-toast-warning-text: #92400E; /** Texto de aviso legível sobre seu fundo. */
+  --ds-component-toast-warning-border: #B45309; /** Delimitação do aviso além da cor de fundo. */
+  --ds-component-toast-info-background: #F0E8DA; /** Informação neutra em superfície própria. */
+  --ds-component-toast-info-text: #463625; /** Texto informativo legível sobre seu fundo. */
+  --ds-component-toast-info-border: #8A6D4B; /** Delimitação da informação além da cor de fundo. */
+  --ds-component-toast-radius: 16px; /** Raio de superfície da marca. */
+  --ds-component-radio-box-background: #FFFFFF; /** Círculo não marcado elevado sobre a superfície. */
+  --ds-component-radio-box-border: #7A6A55; /** Contorno essencial do círculo (mínimo 3:1). */
+  --ds-component-radio-checked-border: #5B4632; /** Marcado assume o papel de ação da marca no contorno. */
+  --ds-component-radio-checked-dot: #5B4632; /** Ponto central marcado; forma além da cor sinaliza a escolha. */
+  --ds-component-radio-label: #211D16; /** Rótulo clicável com contraste principal. */
+  --ds-component-radio-help: #5C554A; /** Ajuda da opção ou do grupo, subordinada e legível. */
+  --ds-component-radio-error-text: #991B1B; /** Erro do grupo em texto, nunca só cor no círculo. */
+  --ds-component-radio-radius: 999px; /** Círculo é forma, não raio de controle da marca. */
+  --ds-component-switch-track-background: #7A6A55; /** Trilho desligado visível sem fingir estado ativo. */
+  --ds-component-switch-track-border: #7A6A55; /** Delimitação essencial do trilho (mínimo 3:1). */
+  --ds-component-switch-thumb-background: #FFFFFF; /** Polegar elevado sobre o trilho desligado, par validado. */
+  --ds-component-switch-checked-background: #5B4632; /** Ligado usa o papel de ação da marca. */
+  --ds-component-switch-checked-thumb: #FFFFFF; /** Polegar sobre o trilho ligado, par do Button primário. */
+  --ds-component-switch-label: #211D16; /** Rótulo do efeito imediato, contraste principal. */
+  --ds-component-switch-help: #5C554A; /** Consequência de ligar/desligar, subordinada e legível. */
+  --ds-component-switch-radius: 999px; /** Trilho e polegar são cápsula/círculo por forma. */
+  --ds-component-textarea-background: #FFFFFF; /** Área de texto longo elevada como o Input. */
+  --ds-component-textarea-text: #211D16; /** Texto digitado com contraste principal. */
+  --ds-component-textarea-label: #211D16; /** Rótulo sempre visível, nunca placeholder. */
+  --ds-component-textarea-help: #5C554A; /** Ajuda subordinada e legível. */
+  --ds-component-textarea-counter: #5C554A; /** Contador subordinado; informação, não alarme a cada tecla. */
+  --ds-component-textarea-border: #7A6A55; /** Borda essencial da área (mínimo 3:1). */
+  --ds-component-textarea-border-error: #DC2626; /** Erro na borda acompanhado de texto. */
+  --ds-component-textarea-error-text: #991B1B; /** Mensagem de erro legível sobre a superfície. */
+  --ds-component-textarea-disabled-background: #F0E8DA; /** Área indisponível no vocabulário compartilhado. */
+  --ds-component-textarea-disabled-text: #5C554A; /** Texto indisponível sem fingir editabilidade. */
+  --ds-component-textarea-radius: 10px; /** Mesmo raio dos demais campos da marca. */
+  --ds-component-badge-neutral-background: #F0E8DA; /** Status neutro sem competir com ações. */
+  --ds-component-badge-neutral-text: #463625; /** Texto neutro legível sobre seu fundo. */
+  --ds-component-badge-neutral-border: #8A6D4B; /** Delimitação essencial do Badge neutro. */
+  --ds-component-badge-info-background: #F0E8DA; /** Fundo de informação em superfície própria. */
+  --ds-component-badge-info-text: #463625; /** Texto de informação legível sobre seu fundo; status também em palavras. */
+  --ds-component-badge-info-border: #8A6D4B; /** Delimitação e ponto de informação além do fundo. */
+  --ds-component-badge-success-background: #F0FDF4; /** Fundo de sucesso em superfície própria. */
+  --ds-component-badge-success-text: #166534; /** Texto de sucesso legível sobre seu fundo; status também em palavras. */
+  --ds-component-badge-success-border: #15803D; /** Delimitação e ponto de sucesso além do fundo. */
+  --ds-component-badge-warning-background: #FFFBEB; /** Fundo de aviso em superfície própria. */
+  --ds-component-badge-warning-text: #92400E; /** Texto de aviso legível sobre seu fundo; status também em palavras. */
+  --ds-component-badge-warning-border: #B45309; /** Delimitação e ponto de aviso além do fundo. */
+  --ds-component-badge-error-background: #FEF2F2; /** Fundo de erro em superfície própria. */
+  --ds-component-badge-error-text: #991B1B; /** Texto de erro legível sobre seu fundo; status também em palavras. */
+  --ds-component-badge-error-border: #DC2626; /** Delimitação e ponto de erro além do fundo. */
+  --ds-component-badge-radius: 999px; /** Badge é cápsula por forma em qualquer marca. */
+  --ds-component-avatar-background: #F0E8DA; /** Fundo das iniciais sem competir com a ação primária. */
+  --ds-component-avatar-text: #463625; /** Iniciais legíveis sobre o fundo do Avatar. */
+  --ds-component-avatar-border: #FAF8F3; /** Anel que separa avatares sobrepostos do fundo da página. */
+  --ds-component-avatar-presence-online: #15803D; /** Presença online; o texto acessível diz o estado, não só o ponto. */
+  --ds-component-avatar-presence-away: #B45309; /** Presença ausente; acompanhada de texto para leitor de tela. */
+  --ds-component-avatar-presence-busy: #DC2626; /** Presença ocupada; acompanhada de texto para leitor de tela. */
+  --ds-component-avatar-presence-offline: #5C554A; /** Presença offline discreta, ainda perceptível (mínimo 3:1). */
+  --ds-component-avatar-presence-ring: #FAF8F3; /** Anel do ponto de presença contra o Avatar. */
+  --ds-component-avatar-overflow-background: #5B4632; /** Contagem excedente do grupo com presença de ação. */
+  --ds-component-avatar-overflow-text: #FFFFFF; /** Número excedente legível; nome acessível descreve o grupo. */
+  --ds-component-avatar-radius: 999px; /** Avatar é círculo por forma; foto e iniciais compartilham a máscara. */
+  --ds-component-accordion-background: #FFFFFF; /** Item elevado que agrupa título e painel. */
+  --ds-component-accordion-border: #DDD3C2; /** Delimitação discreta entre itens. */
+  --ds-component-accordion-title: #211D16; /** Título do disclosure com contraste principal. */
+  --ds-component-accordion-text: #5C554A; /** Painel subordinado e legível. */
+  --ds-component-accordion-icon: #5B4632; /** Chevron no papel de ação de baixa ênfase. */
+  --ds-component-accordion-radius: 16px; /** Raio de superfície da marca. */
+  --ds-component-breadcrumb-link: #5B4632; /** Ancestral navegável no papel de ação de baixa ênfase. */
+  --ds-component-breadcrumb-current: #211D16; /** Página atual com contraste principal e sem link. */
+  --ds-component-breadcrumb-separator: #5C554A; /** Separador decorativo subordinado; some para leitor de tela. */
+  --ds-component-table-background: #FFFFFF; /** Superfície dos dados elevada sobre a página. */
+  --ds-component-table-header-background: #F0E8DA; /** Cabeçalho distinguível sem virar ação primária. */
+  --ds-component-table-header-text: #211D16; /** Rótulo de coluna com contraste principal sobre o cabeçalho. */
+  --ds-component-table-text: #211D16; /** Célula com contraste principal. */
+  --ds-component-table-secondary-text: #5C554A; /** Dado de apoio subordinado e legível. */
+  --ds-component-table-border: #DDD3C2; /** Grade discreta; estrutura vem do HTML, não da linha. */
+  --ds-component-table-zebra-background: #FAF8F3; /** Linha alternada na superfície padrão para seguir a leitura. */
+  --ds-component-table-row-hover-background: #F0E8DA; /** Hover de linha no fundo secundário, sem prometer clique. */
+  --ds-component-table-sort-icon: #5B4632; /** Indicador de ordenação no papel de baixa ênfase; aria-sort diz o estado. */
+  --ds-component-table-empty-text: #5C554A; /** Estado vazio explicado em texto subordinado. */
+  --ds-component-table-radius: 16px; /** Raio de superfície do contêiner rolável. */
+  --ds-component-table-cell-padding-block: 12px; /** Respiro vertical da célula segue a densidade; variantes --compact/--comfortable vencem. */
+  --ds-component-table-cell-padding-inline: 16px; /** Respiro horizontal da célula segue a densidade; variantes --compact/--comfortable vencem. */
+  --ds-component-link-text: #5B4632; /** Link no papel de ação de baixa ênfase, sublinhado por padrão. */
+  --ds-component-link-hover-background: #F0E8DA; /** Hover suave sem esconder o sublinhado. */
+  --ds-component-link-pending-text: #5C554A; /** WikiLink pendente subordinado; não é clicável nem promete destino. */
+  --ds-component-link-pending-border: #7A6A55; /** Sublinhado pontilhado perceptível do link pendente. */
+  --ds-component-icon-button-text: #211D16; /** Ícone com contraste principal; nome acessível diz a ação. */
+  --ds-component-icon-button-hover-background: #F0E8DA; /** Hover suave do botão só-ícone. */
+  --ds-component-icon-button-pressed-background: #5B4632; /** Estado pressionado/ativo no papel de ação. */
+  --ds-component-icon-button-pressed-text: #FFFFFF; /** Ícone sobre o fundo pressionado, par validado. */
+  --ds-component-icon-button-border: #DDD3C2; /** Delimitação discreta quando a variante tem borda. */
+  --ds-component-icon-button-radius: 10px; /** Raio de controle da marca. */
+  --ds-component-tag-background: #FFFFFF; /** Categoria sobre superfície elevada. */
+  --ds-component-tag-text: #211D16; /** Rótulo da categoria com contraste principal. */
+  --ds-component-tag-border: #7A6A55; /** Delimitação essencial da Tag (mínimo 3:1). */
+  --ds-component-tag-selected-background: #5B4632; /** Filtro ativo no papel de ação. */
+  --ds-component-tag-selected-text: #FFFFFF; /** Texto do filtro ativo, par validado. */
+  --ds-component-tag-radius: 999px; /** Tag é cápsula por forma. */
+  --ds-component-kbd-background: #FFFFFF; /** Tecla elevada como objeto físico discreto. */
+  --ds-component-kbd-text: #211D16; /** Símbolo da tecla legível. */
+  --ds-component-kbd-border: #7A6A55; /** Borda essencial que desenha a tecla. */
+  --ds-component-kbd-radius: 10px; /** Raio de controle aplicado à tecla. */
+  --ds-component-divider-line: #DDD3C2; /** Linha discreta de separação; estrutura não depende dela. */
+  --ds-component-callout-background: #F0E8DA; /** Destaque informativo em superfície própria. */
+  --ds-component-callout-text: #463625; /** Texto do destaque legível sobre seu fundo. */
+  --ds-component-callout-border: #8A6D4B; /** Barra e delimitação do destaque. */
+  --ds-component-callout-warning-background: #FFFBEB; /** Aviso em superfície própria. */
+  --ds-component-callout-warning-text: #92400E; /** Texto de aviso legível. */
+  --ds-component-callout-warning-border: #B45309; /** Barra do aviso além da cor de fundo. */
+  --ds-component-callout-quote-border: #5B4632; /** Barra da citação no papel de ação da marca. */
+  --ds-component-callout-quote-text: #211D16; /** Citação com contraste principal. */
+  --ds-component-callout-radius: 16px; /** Raio de superfície da marca. */
+  --ds-component-code-block-background: #211D16; /** Código em superfície invertida, distinguível da prosa. */
+  --ds-component-code-block-text: #FAF8F3; /** Código legível sobre o fundo invertido, par validado. */
+  --ds-component-code-block-border: #DDD3C2; /** Delimitação discreta do bloco. */
+  --ds-component-code-block-radius: 16px; /** Raio de superfície da marca. */
+  --ds-component-figure-background: #FFFFFF; /** Moldura elevada da figura. */
+  --ds-component-figure-border: #DDD3C2; /** Delimitação discreta da moldura. */
+  --ds-component-figure-caption: #5C554A; /** Legenda subordinada e legível. */
+  --ds-component-figure-radius: 16px; /** Raio de superfície da marca. */
+  --ds-component-slider-track: #DDD3C2; /** Trilho restante discreto. */
+  --ds-component-slider-fill: #5B4632; /** Parte preenchida no papel de ação. */
+  --ds-component-slider-thumb-background: #FFFFFF; /** Polegar elevado sobre o trilho. */
+  --ds-component-slider-thumb-border: #5B4632; /** Contorno do polegar no papel de ação. */
+  --ds-component-slider-label: #211D16; /** Rótulo do valor com contraste principal. */
+  --ds-component-slider-readout: #5C554A; /** Valor atual subordinado e legível. */
+  --ds-component-slider-radius: 999px; /** Trilho e polegar em cápsula/círculo. */
+  --ds-component-empty-state-background: #FFFFFF; /** Área vazia elevada sem fingir conteúdo. */
+  --ds-component-empty-state-border: #DDD3C2; /** Delimitação discreta da área vazia. */
+  --ds-component-empty-state-title: #211D16; /** Explicação do vazio com contraste principal. */
+  --ds-component-empty-state-text: #5C554A; /** Próximo passo subordinado e legível. */
+  --ds-component-empty-state-icon: #5C554A; /** Ícone decorativo subordinado. */
+  --ds-component-empty-state-radius: 16px; /** Raio de superfície da marca. */
+  --ds-component-pagination-background: #FFFFFF; /** Cartão anterior/próximo elevado. */
+  --ds-component-pagination-border: #DDD3C2; /** Delimitação discreta do cartão. */
+  --ds-component-pagination-direction: #5C554A; /** Direção subordinada: Anterior/Próximo. */
+  --ds-component-pagination-title: #211D16; /** Título do destino com contraste principal. */
+  --ds-component-pagination-hover-background: #F0E8DA; /** Hover suave do destino. */
+  --ds-component-pagination-radius: 16px; /** Raio de superfície da marca. */
+  --ds-component-menu-background: #FFFFFF; /** Superfície flutuante elevada. */
+  --ds-component-menu-border: #DDD3C2; /** Delimitação discreta do menu. */
+  --ds-component-menu-item-text: #211D16; /** Item legível com contraste principal. */
+  --ds-component-menu-item-hover-background: #F0E8DA; /** Item sob cursor/teclado em fundo secundário. */
+  --ds-component-menu-item-selected-text: #5B4632; /** Marca do item selecionado no papel de ação. */
+  --ds-component-menu-radius: 16px; /** Raio de superfície da marca. */
+  --ds-component-search-field-background: #FFFFFF; /** Campo de busca elevado. */
+  --ds-component-search-field-text: #211D16; /** Termo digitado com contraste principal. */
+  --ds-component-search-field-icon: #5C554A; /** Ícone de busca decorativo subordinado. */
+  --ds-component-search-field-border: #7A6A55; /** Borda essencial do campo. */
+  --ds-component-search-field-hint: #5C554A; /** Dica de atalho subordinada. */
+  --ds-component-search-field-radius: 10px; /** Raio de controle da marca. */
+  --ds-component-search-field-min-height: 48px; /** Altura mínima da busca segue a densidade do contexto. */
+  --ds-component-command-palette-background: #FFFFFF; /** Paleta elevada sobre o overlay. */
+  --ds-component-command-palette-border: #7A6A55; /** Delimitação forte do dialog de busca. */
+  --ds-component-command-palette-overlay: #211D16; /** Fundo que isola a busca do contexto. */
+  --ds-component-command-palette-result-text: #211D16; /** Resultado legível com contraste principal. */
+  --ds-component-command-palette-result-secondary: #5C554A; /** Trecho e metadado subordinados. */
+  --ds-component-command-palette-result-selected-background: #F0E8DA; /** Resultado selecionado por teclado ou cursor. */
+  --ds-component-command-palette-highlight-background: #5B4632; /** Termo encontrado destacado no papel de ação. */
+  --ds-component-command-palette-highlight-text: #FFFFFF; /** Termo destacado legível sobre o realce. */
+  --ds-component-command-palette-radius: 16px; /** Raio de superfície da marca. */
+  --ds-component-header-background: #FAF8F3; /** Barra na superfície da página. */
+  --ds-component-header-border: #DDD3C2; /** Linha inferior discreta. */
+  --ds-component-header-text: #211D16; /** Marca e navegação com contraste principal. */
+  --ds-component-header-link-text: #5C554A; /** Link de navegação subordinado até o hover/atual. */
+  --ds-component-header-link-current: #5B4632; /** Página atual sinalizada no papel de ação. */
+  --ds-component-footer-background: #FAF8F3; /** Rodapé na superfície da página. */
+  --ds-component-footer-border: #7A6A55; /** Linha superior que fecha a página. */
+  --ds-component-footer-text: #5C554A; /** Texto legal e tagline subordinados. */
+  --ds-component-footer-link-text: #5B4632; /** Link do rodapé no papel de baixa ênfase. */
+  --ds-component-sidebar-background: #FAF8F3; /** Coluna de navegação na superfície da página. */
+  --ds-component-sidebar-border: #DDD3C2; /** Divisória discreta da coluna. */
+  --ds-component-sidebar-section-title: #5C554A; /** Título de seção subordinado. */
+  --ds-component-sidebar-item-text: #211D16; /** Item de navegação legível. */
+  --ds-component-sidebar-item-hover-background: #F0E8DA; /** Item sob cursor em fundo secundário. */
+  --ds-component-sidebar-item-current-text: #5B4632; /** Item atual no papel de ação, com aria-current. */
+  --ds-component-sidebar-empty-text: #5C554A; /** Seção vazia explicada em texto subordinado. */
+  --ds-component-list-row-border: #DDD3C2; /** Linha editorial que separa registros. */
+  --ds-component-list-row-number: #5C554A; /** Número/índice subordinado. */
+  --ds-component-list-row-title: #211D16; /** Título do registro com contraste principal. */
+  --ds-component-list-row-description: #5C554A; /** Descrição subordinada e legível. */
+  --ds-component-list-row-meta: #5C554A; /** Contagem e metadado subordinados. */
+  --ds-component-list-row-hover-background: #F0E8DA; /** Linha sob cursor em fundo secundário. */
+  --ds-component-list-row-arrow: #5B4632; /** Seta de destino no papel de baixa ênfase. */
+  --ds-component-list-row-padding-block: 20px; /** Respiro vertical da linha segue a densidade do contexto. */
+  --ds-component-skip-link-background: #5B4632; /** Atalho visível ao focar, no papel de ação. */
+  --ds-component-skip-link-text: #FFFFFF; /** Texto do atalho legível sobre o fundo. */
+  --ds-component-skip-link-radius: 10px; /** Raio de controle da marca. */
+  --ds-component-media-card-background: #FFFFFF; /** Cartão com mídia elevado. */
+  --ds-component-media-card-border: #DDD3C2; /** Delimitação discreta do cartão. */
+  --ds-component-media-card-eyebrow: #5C554A; /** Contexto empresa/ano subordinado. */
+  --ds-component-media-card-title: #211D16; /** Título do case/artigo com contraste principal. */
+  --ds-component-media-card-text: #5C554A; /** Resumo subordinado e legível. */
+  --ds-component-media-card-featured-background: #211D16; /** Destaque invertido que interrompe a lista. */
+  --ds-component-media-card-featured-text: #FAF8F3; /** Texto do destaque legível, par validado. */
+  --ds-component-media-card-radius: 16px; /** Raio de superfície da marca. */
+  --ds-component-stat-value: #211D16; /** Número com contraste principal e algarismos tabulares. */
+  --ds-component-stat-label: #5C554A; /** Rótulo da métrica subordinado. */
+  --ds-component-stat-border: #DDD3C2; /** Divisória discreta entre métricas. */
+  --ds-component-timeline-line: #DDD3C2; /** Linha do tempo discreta. */
+  --ds-component-timeline-marker: #5B4632; /** Marcador do período no papel de ação. */
+  --ds-component-timeline-period: #5C554A; /** Período subordinado e legível. */
+  --ds-component-timeline-title: #211D16; /** Cargo/etapa com contraste principal. */
+  --ds-component-timeline-text: #5C554A; /** Descrição subordinada e legível. */
+  --ds-component-description-list-term: #5C554A; /** Termo subordinado e legível, nomeia o valor sem competir com ele. */
+  --ds-component-description-list-value: #211D16; /** Valor com contraste principal, é a informação procurada. */
+  --ds-component-description-list-border: #DDD3C2; /** Divisória discreta entre pares termo/valor. */
+  --ds-component-description-list-background: #FFFFFF; /** Superfície elevada opcional para metadados de cabeçalho. */
+}

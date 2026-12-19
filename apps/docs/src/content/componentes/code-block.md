@@ -1,0 +1,62 @@
+---
+titulo: "CodeBlock"
+resumo: "Código ou diagrama em bloco invertido, com copiar opcional."
+status: "experimental"
+anatomia:
+  - "barra com linguagem ou nome do arquivo"
+  - "pre/code com rolagem horizontal própria"
+  - "botão copiar opcional com feedback"
+variantes:
+  - "com copiar — para comandos e trechos reutilizáveis"
+  - "diagrama — ASCII centralizado, com descrição acessível"
+  - "sem barra — trecho curto embutido na prosa"
+tamanhos:
+  - "único — largura de leitura, rolagem interna"
+estados:
+  - "default"
+  - "copiado — feedback em texto, não só ícone"
+acessibilidade:
+  - "Código em pre/code; diagrama ASCII ganha descrição em texto"
+  - "Copiar anuncia Copiado em região viva"
+  - "Rolagem horizontal fica no bloco, não na página"
+tokens:
+  - "component.codeBlock.background"
+  - "component.codeBlock.text"
+  - "component.codeBlock.border"
+  - "component.codeBlock.radius"
+faca:
+  - "Nomeie a linguagem ou o arquivo"
+  - "Mantenha linhas curtas quando der"
+  - "Ofereça copiar para comando que a pessoa vai colar"
+naoFaca:
+  - "Não use imagem de código"
+  - "Não dependa de cor de sintaxe para entender"
+  - "Não esconda instrução essencial só no código"
+---
+
+## Anatomia
+
+Código ou diagrama em bloco invertido, com copiar opcional. Anatomia completa no frontmatter acima; o preview renderiza o
+HTML/CSS real nas três marcas, claro e escuro.
+
+## Variantes
+
+com copiar — para comandos e trechos reutilizáveis; diagrama — ASCII centralizado, com descrição acessível; sem barra — trecho curto embutido na prosa.
+
+## Estados
+
+default; copiado — feedback em texto, não só ícone.
+
+## Acessibilidade
+
+Código em pre/code; diagrama ASCII ganha descrição em texto Copiar anuncia Copiado em região viva Rolagem horizontal fica no bloco, não na página. Meta WCAG 2.2 AA nos pares declarados; sem garantia
+global além dos cenários verificados.
+
+## Tokens
+
+Tokens de componente sobre semânticos, com justificativa registrada e
+contraste validado no build nas três marcas, claro e escuro.
+
+## Faça / Não faça
+
+Nomeie a linguagem ou o arquivo Mantenha linhas curtas quando der Ofereça copiar para comando que a pessoa vai colar. Não use imagem de código Não dependa de cor de sintaxe para entender Não esconda instrução essencial só no código Quando não usar: Código dentro da frase é code da prosa; dado tabular é Table.

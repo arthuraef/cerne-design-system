@@ -1,0 +1,212 @@
+{
+  "$description": "Tema de demonstração (não é marca real): grafite e cor quente forte, raio pequeno. Deriva da antiga Marca B.",
+  "$extensions": {
+    "com.cerne": {
+      "id": "demo-terracota",
+      "name": "Demo Terracota",
+      "kind": "demo",
+      "status": "demonstration",
+      "description": "Tema de demonstração (não é marca real): grafite e cor quente forte, raio pequeno. Deriva da antiga Marca B.",
+      "layer": "semantic-brand",
+      "dtcg": "2025.10"
+    }
+  },
+  "color": {
+    "surface": {
+      "default": {
+        "$value": "{color.orange.50}",
+        "$type": "color"
+      },
+      "raised": {
+        "$value": "{color.neutral.0}",
+        "$type": "color"
+      },
+      "inverse": {
+        "$value": "{color.neutral.950}",
+        "$type": "color"
+      }
+    },
+    "layer": {
+      "01": {
+        "$value": "{color.neutral.0}",
+        "$type": "color"
+      },
+      "02": {
+        "$value": "{color.orange.100}",
+        "$type": "color"
+      },
+      "03": {
+        "$value": "{color.terracota.200}",
+        "$type": "color"
+      }
+    },
+    "text": {
+      "primary": {
+        "$value": "{color.neutral.950}",
+        "$type": "color"
+      },
+      "secondary": {
+        "$value": "{color.neutral.600}",
+        "$type": "color"
+      },
+      "inverse": {
+        "$value": "{color.orange.50}",
+        "$type": "color"
+      }
+    },
+    "action": {
+      "primary": {
+        "background": {
+          "$value": "{color.orange.800}",
+          "$type": "color"
+        },
+        "backgroundHover": {
+          "$value": "{color.orange.900}",
+          "$type": "color"
+        },
+        "text": {
+          "$value": "{color.neutral.0}",
+          "$type": "color"
+        }
+      },
+      "secondary": {
+        "background": {
+          "$value": "{color.orange.100}",
+          "$type": "color"
+        },
+        "text": {
+          "$value": "{color.orange.900}",
+          "$type": "color"
+        },
+        "border": {
+          "$value": "{color.orange.700}",
+          "$type": "color"
+        }
+      },
+      "ghost": {
+        "text": {
+          "$value": "{color.orange.800}",
+          "$type": "color"
+        }
+      },
+      "danger": {
+        "background": {
+          "$value": "{color.red.800}",
+          "$type": "color"
+        },
+        "backgroundHover": {
+          "$value": "{color.red.900}",
+          "$type": "color"
+        },
+        "text": {
+          "$value": "{color.neutral.0}",
+          "$type": "color"
+        }
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": "{color.orange.700}",
+        "$type": "color"
+      }
+    },
+    "disabled": {
+      "background": {
+        "$value": "{color.neutral.100}",
+        "$type": "color"
+      },
+      "text": {
+        "$value": "{color.neutral.600}",
+        "$type": "color"
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "{color.neutral.300}",
+        "$type": "color"
+      },
+      "strong": {
+        "$value": "{color.orange.700}",
+        "$type": "color"
+      }
+    },
+    "overlay": {
+      "background": {
+        "$value": "{color.neutral.950}",
+        "$type": "color"
+      }
+    },
+    "feedback": {
+      "error": {
+        "background": {
+          "$value": "{color.red.50}",
+          "$type": "color"
+        },
+        "text": {
+          "$value": "{color.red.800}",
+          "$type": "color"
+        },
+        "border": {
+          "$value": "{color.red.600}",
+          "$type": "color"
+        }
+      },
+      "success": {
+        "background": {
+          "$value": "{color.green.50}",
+          "$type": "color"
+        },
+        "text": {
+          "$value": "{color.green.800}",
+          "$type": "color"
+        },
+        "border": {
+          "$value": "{color.green.700}",
+          "$type": "color"
+        }
+      },
+      "warning": {
+        "background": {
+          "$value": "{color.amber.50}",
+          "$type": "color"
+        },
+        "text": {
+          "$value": "{color.amber.800}",
+          "$type": "color"
+        },
+        "border": {
+          "$value": "{color.amber.700}",
+          "$type": "color"
+        }
+      },
+      "info": {
+        "background": {
+          "$value": "{color.orange.100}",
+          "$type": "color"
+        },
+        "text": {
+          "$value": "{color.orange.900}",
+          "$type": "color"
+        },
+        "border": {
+          "$value": "{color.orange.700}",
+          "$type": "color"
+        }
+      }
+    }
+  },
+  "radius": {
+    "control": {
+      "$value": "{radius.sm}",
+      "$type": "dimension"
+    },
+    "surface": {
+      "$value": "{radius.sm}",
+      "$type": "dimension"
+    },
+    "pill": {
+      "$value": "{radius.full}",
+      "$type": "dimension"
+    }
+  }
+}

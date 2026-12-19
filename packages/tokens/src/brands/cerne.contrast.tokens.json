@@ -1,0 +1,195 @@
+{
+  "$description": "Alto contraste da marca-mãe Cerne (data-mode=\"contrast\"): só cores, pares validados com mínimo AAA para texto (7:1) e 4,5:1 para não-texto no build. Demos não têm modo contrast.",
+  "$extensions": {
+    "com.cerne": {
+      "id": "cerne",
+      "mode": "contrast",
+      "layer": "semantic-brand",
+      "dtcg": "2025.10"
+    }
+  },
+  "color": {
+    "surface": {
+      "default": {
+        "$value": "{color.neutral.0}",
+        "$type": "color"
+      },
+      "raised": {
+        "$value": "{color.neutral.0}",
+        "$type": "color"
+      },
+      "inverse": {
+        "$value": "{color.neutral.1000}",
+        "$type": "color"
+      }
+    },
+    "layer": {
+      "01": {
+        "$value": "{color.neutral.0}",
+        "$type": "color"
+      },
+      "02": {
+        "$value": "{color.neutral.100}",
+        "$type": "color"
+      },
+      "03": {
+        "$value": "{color.neutral.300}",
+        "$type": "color"
+      }
+    },
+    "text": {
+      "primary": {
+        "$value": "{color.neutral.1000}",
+        "$type": "color"
+      },
+      "secondary": {
+        "$value": "{color.neutral.900}",
+        "$type": "color"
+      },
+      "inverse": {
+        "$value": "{color.neutral.0}",
+        "$type": "color"
+      }
+    },
+    "action": {
+      "primary": {
+        "background": {
+          "$value": "{color.neutral.1000}",
+          "$type": "color"
+        },
+        "backgroundHover": {
+          "$value": "{color.neutral.900}",
+          "$type": "color"
+        },
+        "text": {
+          "$value": "{color.neutral.0}",
+          "$type": "color"
+        }
+      },
+      "secondary": {
+        "background": {
+          "$value": "{color.neutral.0}",
+          "$type": "color"
+        },
+        "text": {
+          "$value": "{color.neutral.1000}",
+          "$type": "color"
+        },
+        "border": {
+          "$value": "{color.neutral.1000}",
+          "$type": "color"
+        }
+      },
+      "ghost": {
+        "text": {
+          "$value": "{color.neutral.1000}",
+          "$type": "color"
+        }
+      },
+      "danger": {
+        "background": {
+          "$value": "{color.red.900}",
+          "$type": "color"
+        },
+        "backgroundHover": {
+          "$value": "{color.red.800}",
+          "$type": "color"
+        },
+        "text": {
+          "$value": "{color.neutral.0}",
+          "$type": "color"
+        }
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": "{color.blue.800}",
+        "$type": "color"
+      }
+    },
+    "disabled": {
+      "background": {
+        "$value": "{color.neutral.100}",
+        "$type": "color"
+      },
+      "text": {
+        "$value": "{color.neutral.900}",
+        "$type": "color"
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "{color.neutral.600}",
+        "$type": "color"
+      },
+      "strong": {
+        "$value": "{color.neutral.1000}",
+        "$type": "color"
+      }
+    },
+    "overlay": {
+      "background": {
+        "$value": "{color.neutral.1000}",
+        "$type": "color"
+      }
+    },
+    "feedback": {
+      "error": {
+        "background": {
+          "$value": "{color.neutral.0}",
+          "$type": "color"
+        },
+        "text": {
+          "$value": "{color.red.900}",
+          "$type": "color"
+        },
+        "border": {
+          "$value": "{color.red.900}",
+          "$type": "color"
+        }
+      },
+      "success": {
+        "background": {
+          "$value": "{color.neutral.0}",
+          "$type": "color"
+        },
+        "text": {
+          "$value": "{color.green.900}",
+          "$type": "color"
+        },
+        "border": {
+          "$value": "{color.green.900}",
+          "$type": "color"
+        }
+      },
+      "warning": {
+        "background": {
+          "$value": "{color.neutral.0}",
+          "$type": "color"
+        },
+        "text": {
+          "$value": "{color.amber.800}",
+          "$type": "color"
+        },
+        "border": {
+          "$value": "{color.amber.800}",
+          "$type": "color"
+        }
+      },
+      "info": {
+        "background": {
+          "$value": "{color.neutral.0}",
+          "$type": "color"
+        },
+        "text": {
+          "$value": "{color.blue.800}",
+          "$type": "color"
+        },
+        "border": {
+          "$value": "{color.blue.800}",
+          "$type": "color"
+        }
+      }
+    }
+  }
+}

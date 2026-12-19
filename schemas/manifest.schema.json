@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cerne/manifest.schema.json",
+  "title": "Manifesto do Cerne",
+  "description": "Schema do cerne.manifest.json gerado das fontes reais. Validado estruturalmente pelos testes (sem dependência de validador externo).",
+  "type": "object",
+  "required": [
+    "nome",
+    "versao",
+    "status",
+    "publicado",
+    "licenca",
+    "hashDasFontes",
+    "principios",
+    "limites",
+    "decisoesTomadasEm20261218",
+    "decisoesPendentesDoMantenedor",
+    "marcas",
+    "identidade",
+    "componentes",
+    "tokens",
+    "comandos"
+  ],
+  "properties": {
+    "nome": {
+      "const": "Cerne"
+    },
+    "publicado": {
+      "type": "boolean"
+    },
+    "componentes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "slug",
+          "nome",
+          "status",
+          "resumo",
+          "classes",
+          "tokens",
+          "acessibilidade",
+          "faca",
+          "naoFaca"
+        ]
+      }
+    },
+    "tokens": {
+      "type": "object",
+      "required": [
+        "primitivos",
+        "semanticos",
+        "componente"
+      ]
+    },
+    "licenca": {
+      "const": "MIT"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+---
+import Preview from '../Preview.astro';
+---
+<Preview label="SkipLink">
+  <div style="position:relative;width:100%;min-height:72px">
+    <a class="ds-skip-link" href="#conteudo-preview" style="position:absolute">Pular para o conteúdo</a>
+    <p id="conteudo-preview" tabindex="-1" style="margin:0;padding-top:56px">Use Tab até aqui: o atalho aparece no primeiro foco e pula a navegação repetida.</p>
+  </div>
+  <p class="preview-hint">Primeiro elemento focável da página; destino é o conteúdo principal.</p>
+</Preview>

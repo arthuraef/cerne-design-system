@@ -1,0 +1,85 @@
+{
+  "$description": "Densidade compacta do Cerne: override dos tokens density.* para interfaces densas em ponteiro (tabelas, painéis). Ativada com data-density=\"compact\"; o padrão sem atributo é confortável.",
+  "$extensions": {
+    "com.cerne": {
+      "layer": "semantic-foundation",
+      "dtcg": "2025.10",
+      "density": "compact"
+    }
+  },
+  "density": {
+    "control": {
+      "minHeight": {
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$type": "dimension"
+      },
+      "paddingInline": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        },
+        "$type": "dimension"
+      }
+    },
+    "field": {
+      "minHeight": {
+        "$value": {
+          "value": 36,
+          "unit": "px"
+        },
+        "$type": "dimension"
+      },
+      "paddingBlock": {
+        "$value": {
+          "value": 6,
+          "unit": "px"
+        },
+        "$type": "dimension"
+      },
+      "paddingInline": {
+        "$value": {
+          "value": 10,
+          "unit": "px"
+        },
+        "$type": "dimension"
+      }
+    },
+    "search": {
+      "minHeight": {
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        },
+        "$type": "dimension"
+      }
+    },
+    "list": {
+      "paddingBlock": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        },
+        "$type": "dimension"
+      }
+    },
+    "table": {
+      "paddingBlock": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        },
+        "$type": "dimension"
+      },
+      "paddingInline": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        },
+        "$type": "dimension"
+      }
+    }
+  }
+}

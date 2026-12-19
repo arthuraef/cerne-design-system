@@ -1,0 +1,18 @@
+---
+import Preview from '../Preview.astro';
+import Icon from '../Icon.astro';
+---
+<Preview label="CodeBlock">
+  <div class="ds-code-block" style="width:100%">
+    <div class="ds-code-block__bar">
+      <span>terminal</span>
+      <span style="display:inline-flex;align-items:center;gap:8px">
+        <span data-ds-copy-feedback aria-live="polite"></span>
+        <button class="ds-icon-button ds-icon-button--sm" type="button" aria-label="Copiar comando" data-ds-copy="npm run ci"><Icon name="copy" size="sm" /></button>
+      </span>
+    </div>
+    <pre><code id="codeblock-exemplo">npm run ci
+npm run cerne -- components</code></pre>
+  </div>
+  <p class="preview-hint">Copiar confirma em texto. Diagrama ASCII ganha descrição acessível.</p>
+</Preview>

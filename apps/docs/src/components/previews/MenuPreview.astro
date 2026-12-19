@@ -1,0 +1,20 @@
+---
+import Preview from '../Preview.astro';
+import Icon from '../Icon.astro';
+---
+<Preview label="Menu">
+  <div class="ds-menu" data-ds-menu>
+    <button class="ds-button ds-button--secondary" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-idioma-lista">
+      PT-BR <Icon name="chevron-down" size="sm" />
+    </button>
+    <ul class="ds-menu__list" id="menu-idioma-lista" role="menu" aria-label="Idioma" hidden>
+      <li><button class="ds-menu__item" type="button" role="menuitemradio" aria-checked="true" data-value="pt-BR">
+        <span><strong>PT</strong> Português</span><span class="ds-menu__check"><Icon name="check" size="sm" /></span>
+      </button></li>
+      <li><button class="ds-menu__item" type="button" role="menuitemradio" aria-checked="false" data-value="en">
+        <span><strong>EN</strong> English</span><span class="ds-menu__check"><Icon name="check" size="sm" /></span>
+      </button></li>
+    </ul>
+  </div>
+  <p class="preview-hint">Setas percorrem, Esc fecha e devolve o foco, clique fora fecha.</p>
+</Preview>

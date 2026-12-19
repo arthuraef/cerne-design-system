@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Para agentes" current="/agentes/" description="Como humanos e agentes consultam e verificam o Cerne: manifesto, llms.txt, CLI, MCP local e evals.">
+  <p class="kicker">Para agentes</p>
+  <h1 class="page">Contexto sem login, verificação sem achismo.</h1>
+  <p class="lede">
+    Um agente não precisa adivinhar o Cerne: as regras estão em arquivos
+    estruturados gerados das fontes reais, e qualquer composição pode ser
+    verificada por comando, com erro acionável.
+  </p>
+
+  <h2>Comece pelo contexto</h2>
+  <ul class="clean">
+    <li><a href="/llms.txt"><code>/llms.txt</code></a> — resumo público para agentes: regras, componentes, tokens, comandos e limites. Gerado das fontes; se as fontes mudam e ele não, a auditoria falha.</li>
+    <li><code>cerne.manifest.json</code> — manifesto legível por máquina com princípios, marcas, componentes, tokens por marca/modo e as 15 decisões tomadas em 18/12/2026.</li>
+    <li><code>npm run cerne -- context</code> — pacote de contexto em markdown para colar num agente (aceita <code>--component button</code> para focar).</li>
+  </ul>
+
+  <h2>Consulte e verifique pela CLI</h2>
+  <p>
+    A CLI é a camada de enforcement independente de ferramenta ou modelo:
+    quem não tem MCP não perde nenhuma garantia.
+  </p>
+  <ul class="clean">
+    <li><code>npm run cerne -- components</code> e <code>component &lt;slug&gt;</code> — verbetes estruturados.</li>
+    <li><code>npm run cerne -- tokens semantic</code> e <code>token &lt;caminho&gt;</code> — tokens com valores por marca.</li>
+    <li><code>npm run cerne -- verify &lt;arquivo&gt;</code> — verifica HTML/CSS consumidor: cor ou raio bruto, classe ou token inventado, Button de navegação, duas ações primárias, campo sem rótulo.</li>
+    <li><code>npm run cerne -- audit</code> e <code>npm run ci</code> — auditoria de drift e pipeline completo, com código de saída correto para CI.</li>
+  </ul>
+
+  <h2>MCP local, opcional</h2>
+  <p>
+    <code>npm run mcp</code> sobe um servidor MCP local (stdio) de leitura e
+    validação com as mesmas consultas da CLI — listar e obter componentes e
+    tokens, manifesto, contexto, verificação e auditoria. É a mesma lógica,
+    sem regra paralela. O servidor não aprova exceção, não altera contrato e
+    não publica nada; julgamento e exceção continuam escalados ao mantenedor.
+  </p>
+
+  <h2>Evals honestas</h2>
+  <p>
+    <code>npm run evals</code> pontua o verificador contra composições válidas
+    e inválidas: o que está certo é aceito e cada anti-padrão é detectado com
+    o código esperado. Nenhum modelo de linguagem roda nessa suíte — ela não
+    mede desempenho de agente. Casos de julgamento ficam marcados como não
+    executados até um agente real rodá-los com registro.
+  </p>
+
+  <h2>Exceções com prazo</h2>
+  <p>
+    Desvio de regra só existe registrado em <code>governance/exceptions/</code>,
+    com escopo, responsável, aprovação humana e data de expiração. Exceção
+    vencida bloqueia a auditoria; agente propõe, nunca aprova.
+  </p>
+
+  <div class="ds-callout">
+    <p>
+      Limites: versão 0.1.0 experimental, licença MIT, ainda não publicada —
+      publicar exige ordem explícita do mantenedor. React é camada futura
+      sobre o núcleo CSS/HTML.
+    </p>
+  </div>
+</Base>

@@ -1,0 +1,77 @@
+---
+name: cerne-consumidor
+description: Consumir o Cerne Design System (tokens --ds-*, componentes ds-*) em qualquer projeto, com verificação obrigatória pela CLI/MCP antes de afirmar conformidade. Use ao construir ou revisar UI que deva seguir o Cerne.
+---
+
+# Consumir o Cerne
+
+O Cerne é um Design System AI-native: tokens DTCG em 3 camadas, 39
+componentes HTML/CSS (`ds-*`), marcas via `data-brand`, claro/escuro via
+`data-mode`. A regra central: **consultar não é provar** — conformidade só
+existe depois de verificada pela CLI ou pelo MCP, com o resultado citado.
+
+## Instalar esta skill
+
+Copie a pasta `skills/cerne-consumidor/` para o diretório de skills do
+seu agente (ex.: `.claude/skills/` no projeto consumidor). Ela não traz
+código: aponta para o repositório do Cerne, que precisa estar acessível
+localmente ou como dependência do projeto.
+
+## Consumir tokens e componentes
+
+```html
+<link rel="stylesheet" href="cerne/tokens.css">
+<link rel="stylesheet" href="cerne/fonts.css">
+<link rel="stylesheet" href="cerne/cerne.css">
+<body data-brand="cerne"><!-- data-mode="dark" força o escuro -->
+  <button class="ds-button ds-button--primary" type="button">Agir</button>
+</body>
+```
+
+- Marcas: `cerne` (mãe), `demo-terracota`, `demo-floresta` (demos
+  declaradas). Marca escolhe valores; nunca redefine semântica,
+  comportamento ou acessibilidade.
+- Use classes `ds-*` e variáveis `--ds-*` existentes. **Nunca invente**
+  classe, token ou cor: se não achou, consulte antes de escrever
+  (`cerne components`, `cerne component <slug>`, `cerne tokens`,
+  `cerne token <caminho>` ou as tools MCP equivalentes).
+- Componente consome token semântico ou de componente, nunca valor bruto
+  (hex, px solto de raio/espaçamento fora da escala).
+- Button executa ação e exige `type` explícito; navegação usa link.
+  Uma ação primária por contexto. Campo sempre com rótulo associado.
+- Tema de um site consumidor = sobrescrever tokens semânticos `--ds-*`
+  depois do import, nunca editar os arquivos do Cerne nem criar classes
+  paralelas com o mesmo papel.
+
+## Regra de desconfiança (obrigatória)
+
+1. Antes de afirmar "está conforme o Cerne", rode a verificação sobre o
+   conteúdo final:
+   - CLI: `npm run cerne -- verify <arquivo>` (no repo do Cerne), ou
+   - MCP: tool `cerne_verify` com o conteúdo.
+2. Cite o resultado (ok/problemas com códigos) na resposta. Sem
+   verificação executada, diga "não verificado" — nunca presuma.
+3. Contexto (`cerne context`, `llms.txt`, manifesto) orienta a escrita;
+   quem prova é o verificador. Iterar até `ok: true` é o fluxo esperado.
+4. Não invente métricas, compatibilidade, benchmark ou garantia de
+   acessibilidade além dos pares de contraste declarados e dos testes
+   existentes.
+
+## Exceções
+
+Desvio de regra só existe registrado em `governance/exceptions/` como
+JSON com `id`, `regra`, `escopo`, `responsavel`, `aprovadoPor`,
+`expiraEm` (AAAA-MM-DD) e `motivo`. Exceção ativa gera aviso na
+auditoria; vencida ou incompleta bloqueia.
+
+- Agente pode **propor** exceção; aprovação é sempre do mantenedor.
+- Sem exceção aprovada e vigente, o desvio não entra — escale o
+  julgamento em vez de improvisar.
+- Confira o estado com `npm run cerne -- exceptions`.
+
+## Limites honestos
+
+Versão 0.1.0 experimental, ainda não publicada como biblioteca pública.
+MCP testado com o SDK oficial via stdio (`docs/mcp.md`); clientes
+específicos não foram executados. Acessibilidade AA garantida nos pares
+declarados e regras testadas, não conformidade global.

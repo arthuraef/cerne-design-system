@@ -1,0 +1,24 @@
+---
+import Preview from '../Preview.astro';
+---
+<Preview label="Select">
+  <div class="ds-field ds-field--select">
+    <label class="ds-field__label" for="select-plano">Plano</label>
+    <p class="ds-field__help" id="select-plano-help">Você pode trocar depois, sem perder o que já fez.</p>
+    <select class="ds-select" id="select-plano" name="plano" aria-describedby="select-plano-help">
+      <option value="essencial">Essencial</option>
+      <option value="profissional" selected>Profissional</option>
+      <option value="equipe">Equipe</option>
+    </select>
+  </div>
+  <div class="ds-field ds-field--select">
+    <label class="ds-field__label" for="select-cidade">Cidade</label>
+    <select class="ds-select" id="select-cidade" name="cidade" aria-invalid="true" aria-describedby="select-cidade-error">
+      <option value="">Selecione</option>
+      <option value="recife">Recife</option>
+      <option value="olinda">Olinda</option>
+    </select>
+    <p class="ds-field__error" id="select-cidade-error">Escolha uma cidade para continuar.</p>
+  </div>
+  <p class="preview-hint">Select nativo: teclado, busca por letra e leitor de tela vêm da plataforma.</p>
+</Preview>

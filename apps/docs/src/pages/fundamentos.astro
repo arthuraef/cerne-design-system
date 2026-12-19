@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { lucideIcons } from '../lib/icons';
+---
+<Base title="Fundamentos" current="/fundamentos/">
+  <p class="kicker">Fundamentos</p>
+  <h1 class="page">Decisões antes de componentes.</h1>
+  <p class="lede">O sistema separa o que é fixo, o que a marca pode configurar e o que é composição livre.
+  Cerne é o núcleo vivo da madeira: o centro de decisões do qual produtos, marcas e agentes derivam.</p>
+
+  <h2>Três camadas</h2>
+  <ul class="clean">
+    <li><strong>Núcleo fixo</strong> — contratos, semântica, comportamento, acessibilidade e qualidade.</li>
+    <li><strong>Superfície configurável</strong> — tokens e temas de marca validados no build.</li>
+    <li><strong>Composição livre</strong> — combinação de componentes para construir experiências.</li>
+  </ul>
+
+  <h2>Marcas e modos</h2>
+  <p><strong>Cerne</strong> é a marca-mãe e o tema padrão (<code>data-brand="cerne"</code>).
+  <strong>Demo Terracota</strong> e <strong>Demo Floresta</strong> são temas de demonstração —
+  provam o white-label sem fingir marcas reais. Cada marca tem modo claro e escuro oficiais:
+  <code>data-mode="dark"</code> força o escuro, <code>data-mode="light"</code> força o claro e,
+  sem <code>data-mode</code>, vale a preferência do sistema (<code>prefers-color-scheme</code>).
+  IDs antigos (<code>brand-a/b/c</code>) não são suportados; o mapeamento está no manifesto.
+  A marca-mãe tem ainda o modo de <strong>alto contraste</strong>
+  (<code>data-mode="contrast"</code>): pares validados no build com mínimo AAA para
+  texto (7:1) e 4,5:1 para não-texto. As demos não têm esse modo.</p>
+
+  <h2>Densidade</h2>
+  <p>Sem atributo, a densidade é <strong>confortável</strong> — os valores históricos do
+  núcleo (Button 40px, campo 44px, busca 48px). <code>data-density="compact"</code>
+  aperta altura e respiro de Button, Input, Select, SearchField, ListRow e Table via
+  tokens <code>density.*</code>, para interfaces densas em ponteiro;
+  <code>data-density="comfortable"</code> reseta um trecho aninhado. Compacto não
+  substitui alvo de toque em ação primária móvel.</p>
+
+  <h2>Camadas de superfície</h2>
+  <p>Empilhamento no modelo Carbon: a página vive em <code>color.surface.default</code> e
+  cada nível aninhado sobe uma camada — <code>ds-layer-01</code> (o mesmo papel de
+  <code>surface.raised</code>), <code>ds-layer-02</code>, <code>ds-layer-03</code>.
+  Nunca pule nem repita a camada adjacente; texto primário e secundário são validados
+  em contraste sobre as três camadas, em todas as marcas e modos.</p>
+  <div class="ds-layer-01" style="padding:16px;border-radius:var(--ds-radius-surface)">
+    Camada 01
+    <div class="ds-layer-02" style="padding:16px;border-radius:var(--ds-radius-surface);margin-top:12px">
+      Camada 02
+      <div class="ds-layer-03" style="padding:16px;border-radius:var(--ds-radius-surface);margin-top:12px">Camada 03</div>
+    </div>
+  </div>
+
+  <h2>Tipografia própria</h2>
+  <p>Aprovadas pelo mantenedor em 19/12/2026, todas com licença livre (SIL OFL 1.1),
+  self-hosted em subsets latin/latin-ext:</p>
+  <ul class="clean">
+    <li><strong style="font-family: var(--ds-font-family-display)">Sora</strong> — display geométrica moderna, para títulos (<code>font.family.display</code>).</li>
+    <li><strong>Gabarito</strong> — interface e texto corrido; brasileira, da Naipe Foundry (<code>font.family.ui</code>).</li>
+    <li><strong style="font-family: var(--ds-font-family-mono)">Chivo Mono</strong> — código e dados, da Omnibus-Type (<code>font.family.mono</code>).</li>
+  </ul>
+  <p class="muted">Escala, pesos e alturas de linha são tokens (<code>font.size.*</code>,
+  <code>font.weight.*</code>, <code>font.lineHeight.*</code>). Consumidor carrega
+  <code>packages/components/src/fonts.css</code> ou fornece as famílias nomeadas nos tokens.</p>
+
+  <h2>Ícones Lucide</h2>
+  <p>Biblioteca Lucide (licença ISC), tamanho e traço por token
+  (<code>icon.size.*</code>, <code>icon.strokeWidth</code>). Ícone decorativo leva
+  <code>aria-hidden="true"</code>; botão só-ícone exige <code>aria-label</code> que nomeia a ação.
+  Ícone nunca substitui texto de estado ou de erro.</p>
+  <div class="icon-grid">
+    {Object.keys(lucideIcons).map((name) => (
+      <figure><Icon name={name} size="lg" /><figcaption>{name}</figcaption></figure>
+    ))}
+  </div>
+
+  <h2>Motion</h2>
+  <p>Movimento faz parte do sistema: durações e curvas são tokens
+  (<code>motion.duration.fast/base/slow</code>, <code>motion.easing.standard/emphasized</code>)
+  usados nas transições reais de Button, Checkbox, Radio, Switch, Accordion, Menu, preview e troca de modo.
+  Com <code>prefers-reduced-motion: reduce</code>, transições e animações são desligadas —
+  sempre, sem exceção de marca.</p>
+
+  <h2>Prosa e eyebrow</h2>
+  <p>Texto longo tem fundação própria (<code>ds-prose</code>): títulos em display,
+  links sublinhados, marcadores no papel de ação, código inline e realce
+  <code>mark</code> — sem cada página reinventar a leitura. O <code>ds-eyebrow</code>
+  é o kicker de contexto (domínio, empresa e ano, “em essência”): caixa alta,
+  tracking largo, subordinado ao título.</p>
+  <div class="ds-prose">
+    <p class="ds-eyebrow">● Em essência</p>
+    <p>Prosa com <a href="/componentes/link/">link sublinhado</a>, <code>código inline</code>
+    e <mark>termo realçado</mark> nos mesmos tokens dos componentes.</p>
+    <ul><li>Marcador no papel de ação da marca</li><li>Leitura em largura confortável</li></ul>
+  </div>
+
+  <h2>Modelo de decisões</h2>
+  <div class="table-scroll"><table class="ds-table docs-table">
+    <thead><tr><th scope="col">Categoria</th><th scope="col">Definição</th><th scope="col">Autonomia</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Resolvida</strong></td><td>Regra incorporada e verificável</td><td>Aplicar obrigatoriamente</td></tr>
+      <tr><td><strong>Delegável</strong></td><td>Escolha dentro de limites conhecidos</td><td>Humano ou agente decide e valida</td></tr>
+      <tr><td><strong>Julgamento</strong></td><td>Depende de contexto, pesquisa ou interpretação</td><td>Humano responsável decide</td></tr>
+      <tr><td><strong>Exceção</strong></td><td>Padrão existente não atende adequadamente</td><td>Propor, aprovar e registrar antes de implementar</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted">Fonte: PRD v0.2.0 do projeto. Um agente não deve transformar julgamento em decisão
+  resolvida apenas porque encontrou um componente parecido.</p>
+
+  <h2>Acessibilidade — meta WCAG 2.2 AA</h2>
+  <p><strong>Garantido por construção:</strong> os pares de contraste declarados são validados no
+  build, no claro e no escuro, nas três marcas — marca fora do mínimo AA não compila.
+  <strong>Testado:</strong> regras determinísticas sobre HTML gerado (rótulos, aria, roles, ids,
+  foco) e o verificador de consumidor. <strong>Não garantido:</strong> conformidade global —
+  neste ambiente não há axe em navegador nem revisão manual com tecnologia assistiva, e nenhuma
+  promessa além dos pares e cenários declarados deve ser inferida.</p>
+</Base>

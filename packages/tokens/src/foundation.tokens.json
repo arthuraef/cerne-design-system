@@ -1,0 +1,267 @@
+{
+  "$description": "Semânticos de fundação (tipografia, motion, ícones) — iguais para todas as marcas; marca não redefine.",
+  "$extensions": {
+    "com.cerne": {
+      "layer": "semantic-foundation",
+      "dtcg": "2025.10"
+    }
+  },
+  "font": {
+    "family": {
+      "display": {
+        "$value": "{font.primitive.display}",
+        "$type": "fontFamily",
+        "$description": "Títulos e display (Sora)."
+      },
+      "ui": {
+        "$value": "{font.primitive.ui}",
+        "$type": "fontFamily",
+        "$description": "Interface e texto corrido (Gabarito)."
+      },
+      "mono": {
+        "$value": "{font.primitive.mono}",
+        "$type": "fontFamily",
+        "$description": "Código e dados (Chivo Mono)."
+      },
+      "base": {
+        "$value": "{font.family.ui}",
+        "$type": "fontFamily",
+        "$description": "Compatibilidade: base é a família de UI."
+      }
+    },
+    "size": {
+      "caption": {
+        "$value": {
+          "value": 0.75,
+          "unit": "rem"
+        },
+        "$type": "dimension"
+      },
+      "small": {
+        "$value": {
+          "value": 0.875,
+          "unit": "rem"
+        },
+        "$type": "dimension"
+      },
+      "body": {
+        "$value": {
+          "value": 1,
+          "unit": "rem"
+        },
+        "$type": "dimension"
+      },
+      "lede": {
+        "$value": {
+          "value": 1.125,
+          "unit": "rem"
+        },
+        "$type": "dimension"
+      },
+      "title": {
+        "$value": {
+          "value": 1.375,
+          "unit": "rem"
+        },
+        "$type": "dimension"
+      },
+      "display": {
+        "$value": {
+          "value": 2.75,
+          "unit": "rem"
+        },
+        "$type": "dimension"
+      }
+    },
+    "weight": {
+      "regular": {
+        "$value": 400,
+        "$type": "fontWeight"
+      },
+      "medium": {
+        "$value": 500,
+        "$type": "fontWeight"
+      },
+      "semibold": {
+        "$value": 600,
+        "$type": "fontWeight"
+      },
+      "bold": {
+        "$value": 700,
+        "$type": "fontWeight"
+      }
+    },
+    "lineHeight": {
+      "tight": {
+        "$value": 1.15,
+        "$type": "number"
+      },
+      "body": {
+        "$value": 1.6,
+        "$type": "number"
+      }
+    }
+  },
+  "motion": {
+    "duration": {
+      "fast": {
+        "$value": {
+          "value": 120,
+          "unit": "ms"
+        },
+        "$type": "duration",
+        "$description": "Micro-interações (hover, checkbox)."
+      },
+      "base": {
+        "$value": {
+          "value": 200,
+          "unit": "ms"
+        },
+        "$type": "duration",
+        "$description": "Transições de superfície e preview."
+      },
+      "slow": {
+        "$value": {
+          "value": 320,
+          "unit": "ms"
+        },
+        "$type": "duration",
+        "$description": "Entradas de dialog/toast."
+      }
+    },
+    "easing": {
+      "standard": {
+        "$value": [
+          0.2,
+          0,
+          0,
+          1
+        ],
+        "$type": "cubicBezier"
+      },
+      "emphasized": {
+        "$value": [
+          0.3,
+          0,
+          0,
+          1
+        ],
+        "$type": "cubicBezier"
+      }
+    }
+  },
+  "icon": {
+    "size": {
+      "small": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$type": "dimension"
+      },
+      "base": {
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        },
+        "$type": "dimension"
+      },
+      "large": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$type": "dimension"
+      }
+    },
+    "strokeWidth": {
+      "$value": 1.75,
+      "$type": "number",
+      "$description": "Traço padrão Lucide do Cerne (unidade: px em viewBox 24)."
+    }
+  },
+  "density": {
+    "control": {
+      "minHeight": {
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Altura mínima do controle padrão (Button) na densidade confortável — valor histórico do núcleo."
+      },
+      "paddingInline": {
+        "$value": {
+          "value": 18,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Respiro horizontal do controle padrão na densidade confortável."
+      }
+    },
+    "field": {
+      "minHeight": {
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Altura mínima de campo (Input/Select) — alvo de toque confortável."
+      },
+      "paddingBlock": {
+        "$value": {
+          "value": 10,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Respiro vertical de campo na densidade confortável."
+      },
+      "paddingInline": {
+        "$value": {
+          "value": 14,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Respiro horizontal de campo na densidade confortável."
+      }
+    },
+    "search": {
+      "minHeight": {
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Altura mínima da busca na densidade confortável."
+      }
+    },
+    "list": {
+      "paddingBlock": {
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Respiro vertical de linha de lista editorial na densidade confortável."
+      }
+    },
+    "table": {
+      "paddingBlock": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Respiro vertical de célula na densidade confortável."
+      },
+      "paddingInline": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Respiro horizontal de célula na densidade confortável."
+      }
+    }
+  }
+}

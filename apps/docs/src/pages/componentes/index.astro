@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const componentes = await getCollection('componentes');
+---
+<Base title="Componentes" current="/componentes/">
+  <p class="kicker">Componentes</p>
+  <h1 class="page">Cada componente é um verbete.</h1>
+  <p class="lede">
+    Markdown canônico com schema rígido: sem anatomia, variantes, estados,
+    acessibilidade, tokens e do/don't, o build não passa.
+  </p>
+  <div class="grid">
+    {componentes.map((c) => (
+      <a class="ds-media-card" href={`/componentes/${c.id}/`}>
+        <span class="ds-media-card__body">
+          <h3 class="ds-media-card__title">{c.data.titulo}</h3>
+          <span class="ds-media-card__text">{c.data.resumo}</span>
+          <span class="ds-media-card__tags"><span class="ds-badge ds-badge--neutral">{c.data.status}</span></span>
+        </span>
+      </a>
+    ))}
+  </div>
+  <p class="muted">Trinta e nove componentes (18/12/2026), cobrindo os elementos de interface
+  do portfólio e do Design Grimoar — matriz em <code>docs/cobertura-portfolio-grimoar.md</code>.
+  Mesmo schema, mesmo auditor, previews vivos nas três marcas, claro e escuro.
+  Status experimental: contratos ainda aguardam aprovação do mantenedor.</p>
+</Base>

@@ -1,0 +1,102 @@
+---
+import Base from '../../layouts/Base.astro';
+import ButtonPreview from '../../components/previews/ButtonPreview.astro';
+import InputPreview from '../../components/previews/InputPreview.astro';
+import SelectPreview from '../../components/previews/SelectPreview.astro';
+import CheckboxPreview from '../../components/previews/CheckboxPreview.astro';
+import CardPreview from '../../components/previews/CardPreview.astro';
+import DialogPreview from '../../components/previews/DialogPreview.astro';
+import TabsPreview from '../../components/previews/TabsPreview.astro';
+import ToastPreview from '../../components/previews/ToastPreview.astro';
+import RadioPreview from '../../components/previews/RadioPreview.astro';
+import SwitchPreview from '../../components/previews/SwitchPreview.astro';
+import TextareaPreview from '../../components/previews/TextareaPreview.astro';
+import BadgePreview from '../../components/previews/BadgePreview.astro';
+import AvatarPreview from '../../components/previews/AvatarPreview.astro';
+import AccordionPreview from '../../components/previews/AccordionPreview.astro';
+import BreadcrumbPreview from '../../components/previews/BreadcrumbPreview.astro';
+import TablePreview from '../../components/previews/TablePreview.astro';
+import LinkPreview from '../../components/previews/LinkPreview.astro';
+import IconButtonPreview from '../../components/previews/IconButtonPreview.astro';
+import TagPreview from '../../components/previews/TagPreview.astro';
+import KbdPreview from '../../components/previews/KbdPreview.astro';
+import DividerPreview from '../../components/previews/DividerPreview.astro';
+import CalloutPreview from '../../components/previews/CalloutPreview.astro';
+import CodeBlockPreview from '../../components/previews/CodeBlockPreview.astro';
+import FigurePreview from '../../components/previews/FigurePreview.astro';
+import SliderPreview from '../../components/previews/SliderPreview.astro';
+import EmptyStatePreview from '../../components/previews/EmptyStatePreview.astro';
+import PaginationPreview from '../../components/previews/PaginationPreview.astro';
+import MenuPreview from '../../components/previews/MenuPreview.astro';
+import SearchFieldPreview from '../../components/previews/SearchFieldPreview.astro';
+import CommandPalettePreview from '../../components/previews/CommandPalettePreview.astro';
+import HeaderPreview from '../../components/previews/HeaderPreview.astro';
+import FooterPreview from '../../components/previews/FooterPreview.astro';
+import SidebarPreview from '../../components/previews/SidebarPreview.astro';
+import ListRowPreview from '../../components/previews/ListRowPreview.astro';
+import SkipLinkPreview from '../../components/previews/SkipLinkPreview.astro';
+import MediaCardPreview from '../../components/previews/MediaCardPreview.astro';
+import StatPreview from '../../components/previews/StatPreview.astro';
+import TimelinePreview from '../../components/previews/TimelinePreview.astro';
+import DescriptionListPreview from '../../components/previews/DescriptionListPreview.astro';
+import { getCollection, render } from 'astro:content';
+import { brands, cssVarName, componentsJs } from '../../lib/tokens';
+
+const previews: Record<string, any> = {
+  button: ButtonPreview, input: InputPreview, select: SelectPreview, checkbox: CheckboxPreview, card: CardPreview, dialog: DialogPreview, tabs: TabsPreview, toast: ToastPreview, radio: RadioPreview, switch: SwitchPreview, textarea: TextareaPreview, badge: BadgePreview, avatar: AvatarPreview, accordion: AccordionPreview, breadcrumb: BreadcrumbPreview, table: TablePreview, link: LinkPreview, 'icon-button': IconButtonPreview, tag: TagPreview, kbd: KbdPreview, divider: DividerPreview, callout: CalloutPreview, 'code-block': CodeBlockPreview, figure: FigurePreview, slider: SliderPreview, 'empty-state': EmptyStatePreview, pagination: PaginationPreview, menu: MenuPreview, 'search-field': SearchFieldPreview, 'command-palette': CommandPalettePreview, header: HeaderPreview, footer: FooterPreview, sidebar: SidebarPreview, 'list-row': ListRowPreview, 'skip-link': SkipLinkPreview, 'media-card': MediaCardPreview, stat: StatPreview, timeline: TimelinePreview, 'description-list': DescriptionListPreview,
+};
+
+export async function getStaticPaths() {
+  const componentes = await getCollection('componentes');
+  return componentes.map((c) => ({ params: { slug: c.id }, props: { entry: c } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const isColor = (v: string) => /^#[0-9a-f]{6}$/i.test(v);
+const PreviewComponent = previews[entry.id];
+---
+<Base title={d.titulo} current="/componentes/" description={d.resumo}>
+  <p class="kicker">Componente · {d.status}</p>
+  <h1 class="page">{d.titulo}</h1>
+  <p class="lede">{d.resumo}</p>
+
+  {PreviewComponent && <PreviewComponent />}
+  <script set:html={componentsJs}></script>
+
+  <h2>Anatomia</h2>
+  <ul class="clean">{d.anatomia.map((i) => <li>{i}</li>)}</ul>
+
+  <h2>Variantes e tamanhos</h2>
+  <ul class="clean">{d.variantes.map((i) => <li>{i}</li>)}</ul>
+  <ul class="clean">{d.tamanhos.map((i) => <li>{i}</li>)}</ul>
+
+  <h2>Estados</h2>
+  <ul class="clean">{d.estados.map((i) => <li>{i}</li>)}</ul>
+
+  <h2>Acessibilidade</h2>
+  <ul class="clean">{d.acessibilidade.map((i) => <li>{i}</li>)}</ul>
+
+  <h2>Tokens usados</h2>
+  <div class="table-scroll"><table class="ds-table docs-table">
+    <thead><tr><th scope="col">Token</th><th scope="col">CSS</th>{brands.map((b) => <th scope="col">{b.name}</th>)}</tr></thead>
+    <tbody>
+      {d.tokens.map((p) => (
+        <tr>
+          <td><code>{p}</code></td><td><code>{cssVarName(p)}</code></td>
+          {brands.map((b) => (
+            <td>{isColor(b.resolved[p] ?? '') && <span class="swatch" style={`background:${b.resolved[p]}`}></span>}<code>{b.resolved[p] ?? '—'}</code></td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table></div>
+
+  <h2>Faça / Não faça</h2>
+  <div class="grid">
+    <div class="ds-card docs-card"><h3 class="ds-card__title">Faça</h3><ul class="clean">{d.faca.map((i) => <li>{i}</li>)}</ul></div>
+    <div class="ds-card docs-card"><h3 class="ds-card__title">Não faça</h3><ul class="clean">{d.naoFaca.map((i) => <li>{i}</li>)}</ul></div>
+  </div>
+
+  <div class="prose"><Content /></div>
+</Base>

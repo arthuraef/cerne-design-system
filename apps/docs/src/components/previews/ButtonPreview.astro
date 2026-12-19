@@ -1,0 +1,26 @@
+---
+import Preview from '../Preview.astro';
+---
+<Preview label="Button">
+  <div class="row">
+    <button class="ds-button ds-button--primary" type="button">Continuar</button>
+    <button class="ds-button ds-button--secondary" type="button">Voltar</button>
+    <button class="ds-button ds-button--ghost" type="button">Cancelar</button>
+  </div>
+  <div class="row">
+    <button class="ds-button ds-button--primary ds-button--sm" type="button">Pequeno</button>
+    <button class="ds-button ds-button--primary" type="button">Médio</button>
+    <button class="ds-button ds-button--primary ds-button--lg" type="button">Grande</button>
+    <button class="ds-button" type="button" disabled>Indisponível</button>
+  </div>
+  <div class="row">
+    <button class="ds-button ds-button--danger" type="button">Excluir projeto</button>
+    <button class="ds-button ds-button--primary" type="button" aria-busy="true">
+      <span class="ds-button__spinner" aria-hidden="true"></span> Salvando…
+    </button>
+    <button class="ds-button ds-button--danger" type="button" aria-busy="true">
+      <span class="ds-button__spinner" aria-hidden="true"></span> Excluindo…
+    </button>
+  </div>
+  <p class="preview-hint">Danger nomeia a consequência. Loading mantém rótulo e largura, bloqueia clique duplicado e preserva o foco — tente clicar ou Tab até ele.</p>
+</Preview>

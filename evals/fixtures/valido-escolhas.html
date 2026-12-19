@@ -1,0 +1,20 @@
+<fieldset class="ds-radio-group">
+  <legend class="ds-radio-group__legend">Como quer receber?</legend>
+  <label class="ds-radio">
+    <input class="ds-radio__circle" type="radio" name="entrega" value="email" checked />
+    <span><span class="ds-radio__label">Por e-mail</span></span>
+  </label>
+</fieldset>
+<label class="ds-switch">
+  <input class="ds-switch__track" type="checkbox" role="switch" name="notificacoes" checked />
+  <span><span class="ds-switch__label">Notificações</span></span>
+</label>
+<div class="ds-field ds-field--textarea">
+  <label class="ds-field__label" for="eval-descricao">Descrição</label>
+  <textarea class="ds-textarea" id="eval-descricao" maxlength="280" aria-describedby="eval-descricao-counter"></textarea>
+  <p class="ds-field__counter" id="eval-descricao-counter" data-ds-counter-for="eval-descricao">0 de 280 caracteres</p>
+</div>
+<button class="ds-button ds-button--danger" type="button">Excluir permanentemente</button>
+<button class="ds-button ds-button--primary" type="button" aria-busy="true">
+  <span class="ds-button__spinner" aria-hidden="true"></span> Salvando…
+</button>

@@ -1,0 +1,21 @@
+---
+import Preview from '../Preview.astro';
+---
+<Preview label="Textarea">
+  <div class="ds-field ds-field--textarea" style="width:100%">
+    <label class="ds-field__label" for="textarea-descricao">Descrição do projeto</label>
+    <p class="ds-field__help" id="textarea-descricao-help">Conte o objetivo em poucas linhas.</p>
+    <textarea class="ds-textarea" id="textarea-descricao" name="descricao" maxlength="280" aria-describedby="textarea-descricao-help textarea-descricao-counter">Um design system que humanos e agentes conseguem verificar.</textarea>
+    <p class="ds-field__counter" id="textarea-descricao-counter" data-ds-counter-for="textarea-descricao">0 de 280 caracteres</p>
+  </div>
+  <div class="ds-field ds-field--textarea" style="width:100%">
+    <label class="ds-field__label" for="textarea-motivo">Motivo do cancelamento</label>
+    <textarea class="ds-textarea" id="textarea-motivo" name="motivo" aria-invalid="true" aria-describedby="textarea-motivo-error"></textarea>
+    <p class="ds-field__error" id="textarea-motivo-error">Conte o motivo para podermos melhorar.</p>
+  </div>
+  <div class="ds-field ds-field--textarea" style="width:100%">
+    <label class="ds-field__label" for="textarea-legado">Observações do plano anterior</label>
+    <textarea class="ds-textarea" id="textarea-legado" name="legado" disabled>Registro somente leitura.</textarea>
+  </div>
+  <p class="preview-hint">O contador é lido ao focar o campo, nunca anunciado a cada tecla. Arraste o canto para redimensionar.</p>
+</Preview>

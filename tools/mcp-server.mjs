@@ -1,0 +1,124 @@
+#!/usr/bin/env node
+// Servidor MCP local do Cerne (stdio, JSON-RPC 2.0, mensagens delimitadas
+// por linha). Somente leitura/validação, reutilizando tools/lib/cerne-core.mjs
+// — a mesma lógica da CLI, sem regra paralela (ADR-0008, proposta).
+// Não aprova exceção, não altera contrato, não publica nada.
+// Uso: npm run mcp   (um cliente MCP conecta via stdio)
+import { createInterface } from 'node:readline';
+import {
+  loadSources, listComponents, getComponent, listTokens, getToken,
+  buildContext, verifyContent, auditProject, buildManifest,
+} from './lib/cerne-core.mjs';
+
+const sources = loadSources();
+
+const TOOLS = [
+  {
+    name: 'cerne_list_components',
+    description: 'Lista os componentes do Cerne (slug, nome, status, resumo, classes ds-*).',
+    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+    run: () => listComponents(sources),
+  },
+  {
+    name: 'cerne_get_component',
+    description: 'Verbete estruturado de um componente: anatomia, variantes, estados, acessibilidade, tokens, faça/não faça.',
+    inputSchema: { type: 'object', properties: { slug: { type: 'string' } }, required: ['slug'] },
+    run: ({ slug }) => getComponent(slug, sources),
+  },
+  {
+    name: 'cerne_list_tokens',
+    description: 'Lista tokens por camada: primitive, semantic, component ou all (com valores por marca).',
+    inputSchema: { type: 'object', properties: { layer: { type: 'string', enum: ['primitive', 'semantic', 'component', 'all'] } } },
+    run: ({ layer = 'semantic' }) => listTokens(layer, sources),
+  },
+  {
+    name: 'cerne_get_token',
+    description: 'Um token pelo caminho (ex.: color.action.primary.background), com variável CSS e valores por marca.',
+    inputSchema: { type: 'object', properties: { path: { type: 'string' } }, required: ['path'] },
+    run: ({ path: p }) => getToken(p, sources),
+  },
+  {
+    name: 'cerne_manifest',
+    description: 'Manifesto completo legível por máquina: princípios, limites, marcas, componentes, tokens e comandos.',
+    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+    run: () => buildManifest(sources),
+  },
+  {
+    name: 'cerne_context',
+    description: 'Pacote de contexto em markdown para um agente (opcionalmente focado num componente).',
+    inputSchema: { type: 'object', properties: { component: { type: 'string' } } },
+    run: ({ component = null }) => ({ contexto: buildContext({ component }, sources) }),
+  },
+  {
+    name: 'cerne_verify',
+    description: 'Verifica conteúdo HTML/CSS consumidor: cor/raio bruto, classe ds-* ou variável --ds-* desconhecida, Button de navegação, múltiplas ações primárias, campo sem rótulo, dialog sem nome, toast sem role.',
+    inputSchema: {
+      type: 'object',
+      properties: { content: { type: 'string' }, filename: { type: 'string' } },
+      required: ['content'],
+    },
+    run: ({ content, filename = 'conteudo.html' }) => verifyContent(content, filename, sources),
+  },
+  {
+    name: 'cerne_audit',
+    description: 'Roda o auditor de drift do projeto (doc ↔ registro ↔ tokens ↔ manifesto ↔ llms.txt) e devolve o relatório.',
+    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+    run: () => auditProject(),
+  },
+];
+
+function send(message) {
+  process.stdout.write(`${JSON.stringify(message)}\n`);
+}
+
+function handle(request) {
+  const { id, method, params = {} } = request;
+  const reply = (result) => { if (id !== undefined) send({ jsonrpc: '2.0', id, result }); };
+  const replyError = (code, message) => { if (id !== undefined) send({ jsonrpc: '2.0', id, error: { code, message } }); };
+
+  switch (method) {
+    case 'initialize':
+      reply({
+        protocolVersion: params.protocolVersion ?? '2024-11-05',
+        capabilities: { tools: {} },
+        serverInfo: { name: 'cerne', version: sources.pkg.version },
+        instructions: 'Cerne local e experimental. Use as tools para consultar componentes/tokens e verificar código consumidor. Julgamento e exceção devem ser escalados ao mantenedor; este servidor não aprova exceções nem publica.',
+      });
+      break;
+    case 'notifications/initialized':
+    case 'notifications/cancelled':
+      break; // notificações não têm resposta
+    case 'ping':
+      reply({});
+      break;
+    case 'tools/list':
+      reply({ tools: TOOLS.map(({ name, description, inputSchema }) => ({ name, description, inputSchema })) });
+      break;
+    case 'tools/call': {
+      const tool = TOOLS.find((t) => t.name === params.name);
+      if (!tool) { replyError(-32602, `tool desconhecida: ${params.name}`); break; }
+      try {
+        const result = tool.run(params.arguments ?? {});
+        reply({ content: [{ type: 'text', text: JSON.stringify(result, null, 2) }], isError: false });
+      } catch (error) {
+        reply({ content: [{ type: 'text', text: error.message }], isError: true });
+      }
+      break;
+    }
+    default:
+      replyError(-32601, `método não suportado: ${method}`);
+  }
+}
+
+const rl = createInterface({ input: process.stdin });
+rl.on('line', (line) => {
+  if (!line.trim()) return;
+  let request;
+  try {
+    request = JSON.parse(line);
+  } catch {
+    send({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'JSON inválido' } });
+    return;
+  }
+  handle(request);
+});

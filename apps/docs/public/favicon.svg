@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Cerne">
+  <title>Cerne — núcleo vivo da madeira</title>
+  <!-- Símbolo A1, aprovado pelo mantenedor em 19/12/2026. Construção:
+       grade 48, traço 4, anel externo r20 com abertura de 56° para nordeste,
+       anel interno r12 com abertura de 72° para sudoeste, núcleo r4.
+       Respiro entre anéis: 4. Abaixo de 20px, usar só anel externo + núcleo. -->
+  <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+    <path d="M43.13 18.15 A20 20 0 1 1 29.85 4.87"/>
+    <path d="M12.15 25.88 A12 12 0 1 1 22.12 35.85"/>
+  </g>
+  <circle cx="24" cy="24" r="4" fill="currentColor"/>
+</svg>

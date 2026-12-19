@@ -1,0 +1,199 @@
+{
+  "$description": "Marca-mãe do Cerne: papel quente, madeira profunda, quiet luxury. Modo escuro oficial: sobrescreve só cores; raio e fundação vêm do claro.",
+  "$extensions": {
+    "com.cerne": {
+      "id": "cerne",
+      "name": "Cerne",
+      "kind": "mother",
+      "status": "official",
+      "description": "Marca-mãe do Cerne: papel quente, madeira profunda, quiet luxury. Modo escuro oficial: sobrescreve só cores; raio e fundação vêm do claro.",
+      "mode": "dark",
+      "layer": "semantic-brand",
+      "dtcg": "2025.10"
+    }
+  },
+  "color": {
+    "surface": {
+      "default": {
+        "$value": "{color.night.900}",
+        "$type": "color"
+      },
+      "raised": {
+        "$value": "{color.night.850}",
+        "$type": "color"
+      },
+      "inverse": {
+        "$value": "{color.paper.100}",
+        "$type": "color"
+      }
+    },
+    "layer": {
+      "01": {
+        "$value": "{color.night.850}",
+        "$type": "color"
+      },
+      "02": {
+        "$value": "{color.night.800}",
+        "$type": "color"
+      },
+      "03": {
+        "$value": "{color.night.700}",
+        "$type": "color"
+      }
+    },
+    "text": {
+      "primary": {
+        "$value": "{color.paper.100}",
+        "$type": "color"
+      },
+      "secondary": {
+        "$value": "{color.paper.300}",
+        "$type": "color"
+      },
+      "inverse": {
+        "$value": "{color.night.900}",
+        "$type": "color"
+      }
+    },
+    "action": {
+      "primary": {
+        "background": {
+          "$value": "{color.wood.300}",
+          "$type": "color"
+        },
+        "backgroundHover": {
+          "$value": "{color.wood.200}",
+          "$type": "color"
+        },
+        "text": {
+          "$value": "{color.warm.950}",
+          "$type": "color"
+        }
+      },
+      "secondary": {
+        "background": {
+          "$value": "{color.night.800}",
+          "$type": "color"
+        },
+        "text": {
+          "$value": "{color.wood.200}",
+          "$type": "color"
+        },
+        "border": {
+          "$value": "{color.wood.700}",
+          "$type": "color"
+        }
+      },
+      "ghost": {
+        "text": {
+          "$value": "{color.wood.300}",
+          "$type": "color"
+        }
+      },
+      "danger": {
+        "background": {
+          "$value": "{color.feedbackDark.errorBorder}",
+          "$type": "color"
+        },
+        "backgroundHover": {
+          "$value": "{color.feedbackDark.errorText}",
+          "$type": "color"
+        },
+        "text": {
+          "$value": "{color.neutral.1000}",
+          "$type": "color"
+        }
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": "{color.wood.300}",
+        "$type": "color"
+      }
+    },
+    "disabled": {
+      "background": {
+        "$value": "{color.night.600}",
+        "$type": "color"
+      },
+      "text": {
+        "$value": "{color.paper.500}",
+        "$type": "color"
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "{color.night.700}",
+        "$type": "color"
+      },
+      "strong": {
+        "$value": "{color.paper.500}",
+        "$type": "color"
+      }
+    },
+    "overlay": {
+      "background": {
+        "$value": "{color.neutral.1000}",
+        "$type": "color"
+      }
+    },
+    "feedback": {
+      "error": {
+        "background": {
+          "$value": "{color.feedbackDark.errorBg}",
+          "$type": "color"
+        },
+        "text": {
+          "$value": "{color.feedbackDark.errorText}",
+          "$type": "color"
+        },
+        "border": {
+          "$value": "{color.feedbackDark.errorBorder}",
+          "$type": "color"
+        }
+      },
+      "success": {
+        "background": {
+          "$value": "{color.feedbackDark.successBg}",
+          "$type": "color"
+        },
+        "text": {
+          "$value": "{color.feedbackDark.successText}",
+          "$type": "color"
+        },
+        "border": {
+          "$value": "{color.feedbackDark.successBorder}",
+          "$type": "color"
+        }
+      },
+      "warning": {
+        "background": {
+          "$value": "{color.feedbackDark.warningBg}",
+          "$type": "color"
+        },
+        "text": {
+          "$value": "{color.feedbackDark.warningText}",
+          "$type": "color"
+        },
+        "border": {
+          "$value": "{color.feedbackDark.warningBorder}",
+          "$type": "color"
+        }
+      },
+      "info": {
+        "background": {
+          "$value": "{color.feedbackDark.infoBg}",
+          "$type": "color"
+        },
+        "text": {
+          "$value": "{color.feedbackDark.infoText}",
+          "$type": "color"
+        },
+        "border": {
+          "$value": "{color.feedbackDark.infoBorder}",
+          "$type": "color"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+---
+import Preview from '../Preview.astro';
+import Icon from '../Icon.astro';
+---
+<Preview label="Footer">
+  <footer class="ds-footer" style="width:100%">
+    <span>Cerne — núcleo vivo da madeira. 0.1.0 experimental, MIT.</span>
+    <nav class="ds-footer__nav" aria-label="Rodapé">
+      <a href="/componentes/">Componentes</a>
+      <a href="/governanca/">Governança</a>
+      <a href="mailto:arthur.aef@gmail.com">arthur.aef@gmail.com</a>
+      <button class="ds-icon-button ds-icon-button--sm" type="button" aria-label="Copiar e-mail" data-ds-copy="arthur.aef@gmail.com"><Icon name="copy" size="sm" /></button>
+      <span data-ds-copy-feedback aria-live="polite"></span>
+    </nav>
+  </footer>
+  <p class="preview-hint">Fecha a página com o essencial e o contato copiável.</p>
+</Preview>

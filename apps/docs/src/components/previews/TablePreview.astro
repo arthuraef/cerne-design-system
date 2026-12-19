@@ -1,0 +1,34 @@
+---
+import Preview from '../Preview.astro';
+import Icon from '../Icon.astro';
+---
+<Preview label="Table">
+  <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Componentes do Cerne, tabela rolável" style="width:100%">
+    <table class="ds-table ds-table--zebra" data-ds-table>
+      <caption>Componentes do Cerne (exemplo com dados reais do sistema)</caption>
+      <thead>
+        <tr>
+          <th scope="col"><button class="ds-table__sort" type="button">Componente <span class="ds-table__sort-icon"><Icon name="chevron-down" size="sm" /></span></button></th>
+          <th scope="col">Status</th>
+          <th scope="col" class="ds-table__numeric"><button class="ds-table__sort" type="button">Tokens <span class="ds-table__sort-icon"><Icon name="chevron-down" size="sm" /></span></button></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Button</th><td><span class="ds-badge ds-badge--info">Proposta</span></td><td class="ds-table__numeric">13</td></tr>
+        <tr><th scope="row">Radio</th><td><span class="ds-badge ds-badge--success">Experimental</span></td><td class="ds-table__numeric">8</td></tr>
+        <tr><th scope="row">Badge</th><td><span class="ds-badge ds-badge--success">Experimental</span></td><td class="ds-table__numeric">16</td></tr>
+        <tr><th scope="row">Table</th><td><span class="ds-badge ds-badge--success">Experimental</span></td><td class="ds-table__numeric">11</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Exemplo de tabela vazia, rolável" style="width:100%">
+    <table class="ds-table ds-table--compact">
+      <caption>Resultados da busca (exemplo de estado vazio)</caption>
+      <thead><tr><th scope="col">Componente</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+        <tr><td class="ds-table__empty" colspan="2">Nenhum componente encontrado. Ajuste a busca ou limpe os filtros.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="preview-hint">Clique em Componente ou Tokens para ordenar de verdade; aria-sort anuncia a direção.</p>
+</Preview>

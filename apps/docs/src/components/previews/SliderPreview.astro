@@ -1,0 +1,16 @@
+---
+import Preview from '../Preview.astro';
+---
+<Preview label="Slider">
+  <div class="ds-slider" style="width:100%">
+    <label class="ds-slider__label" for="slider-opcoes">Opções no menu</label>
+    <input class="ds-slider__input" id="slider-opcoes" type="range" min="1" max="64" step="1" value="8" aria-describedby="slider-opcoes-readout" />
+    <p class="ds-slider__readout" id="slider-opcoes-readout"><span data-ds-slider-readout-for="slider-opcoes" data-suffix=" opções">8 opções</span> — tempo de decisão cresce com o logaritmo das opções.</p>
+  </div>
+  <div class="ds-slider" style="width:100%">
+    <label class="ds-slider__label" for="slider-volume">Volume da leitura</label>
+    <input class="ds-slider__input" id="slider-volume" type="range" min="0" max="100" step="5" value="50" disabled />
+    <p class="ds-slider__readout">Indisponível neste plano.</p>
+  </div>
+  <p class="preview-hint">Setas ajustam; o valor aparece em texto ao vivo, como na figura da Lei de Hick.</p>
+</Preview>

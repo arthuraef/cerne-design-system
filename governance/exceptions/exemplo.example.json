@@ -1,0 +1,9 @@
+{
+  "id": "exc-000-exemplo",
+  "regra": "RAW_COLOR",
+  "escopo": "examples/pagina-legada.html",
+  "responsavel": "mantenedor",
+  "aprovadoPor": "mantenedor",
+  "expiraEm": "2027-01-31",
+  "motivo": "Exemplo de formato apenas — não é uma exceção real aprovada."
+}

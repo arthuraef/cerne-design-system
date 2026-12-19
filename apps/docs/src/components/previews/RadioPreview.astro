@@ -1,0 +1,37 @@
+---
+import Preview from '../Preview.astro';
+---
+<Preview label="Radio">
+  <fieldset class="ds-radio-group" aria-describedby="radio-entrega-help">
+    <legend class="ds-radio-group__legend">Como quer receber?</legend>
+    <p class="ds-radio-group__help" id="radio-entrega-help">Você pode trocar depois, sem custo.</p>
+    <label class="ds-radio">
+      <input class="ds-radio__circle" type="radio" name="entrega" value="email" checked />
+      <span><span class="ds-radio__label">Por e-mail</span><br />
+      <span class="ds-radio__help">Chega na hora, sem papel.</span></span>
+    </label>
+    <label class="ds-radio">
+      <input class="ds-radio__circle" type="radio" name="entrega" value="correio" />
+      <span><span class="ds-radio__label">Pelo correio</span><br />
+      <span class="ds-radio__help">Em até 5 dias úteis.</span></span>
+    </label>
+    <label class="ds-radio">
+      <input class="ds-radio__circle" type="radio" name="entrega" value="retirada" disabled />
+      <span><span class="ds-radio__label">Retirada no local</span><br />
+      <span class="ds-radio__help">Indisponível nesta cidade.</span></span>
+    </label>
+  </fieldset>
+  <fieldset class="ds-radio-group" aria-describedby="radio-plano-error" aria-invalid="true">
+    <legend class="ds-radio-group__legend">Qual plano?</legend>
+    <label class="ds-radio">
+      <input class="ds-radio__circle" type="radio" name="plano-radio" value="essencial" />
+      <span><span class="ds-radio__label">Essencial</span></span>
+    </label>
+    <label class="ds-radio">
+      <input class="ds-radio__circle" type="radio" name="plano-radio" value="profissional" />
+      <span><span class="ds-radio__label">Profissional</span></span>
+    </label>
+    <p class="ds-radio-group__error" id="radio-plano-error">Escolha um plano para continuar.</p>
+  </fieldset>
+  <p class="preview-hint">Setas do teclado percorrem o grupo e selecionam. Muitas opções viram Select.</p>
+</Preview>

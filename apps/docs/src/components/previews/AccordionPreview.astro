@@ -1,0 +1,39 @@
+---
+import Preview from '../Preview.astro';
+import Icon from '../Icon.astro';
+---
+<Preview label="Accordion">
+  <div class="ds-accordion" style="width:100%">
+    <details class="ds-accordion__item" open>
+      <summary class="ds-accordion__summary">
+        <h3 style="margin:0;font:inherit">O Cerne já foi publicado?</h3>
+        <span class="ds-accordion__icon"><Icon name="chevron-down" size="sm" /></span>
+      </summary>
+      <div class="ds-accordion__panel"><p>Ainda não. A versão 0.1.0 experimental está pronta localmente e publicar exige ordem explícita do mantenedor.</p></div>
+    </details>
+    <details class="ds-accordion__item">
+      <summary class="ds-accordion__summary">
+        <h3 style="margin:0;font:inherit">Preciso de React para usar?</h3>
+        <span class="ds-accordion__icon"><Icon name="chevron-down" size="sm" /></span>
+      </summary>
+      <div class="ds-accordion__panel"><p>Não. O núcleo é HTML/CSS + JS sem dependências; React é camada futura sobre o mesmo contrato.</p></div>
+    </details>
+  </div>
+  <div class="ds-accordion" data-ds-accordion="single" style="width:100%">
+    <details class="ds-accordion__item" open>
+      <summary class="ds-accordion__summary">
+        <h3 style="margin:0;font:inherit">Um por vez: primeira seção</h3>
+        <span class="ds-accordion__icon"><Icon name="chevron-down" size="sm" /></span>
+      </summary>
+      <div class="ds-accordion__panel"><p>Abrir a próxima fecha esta.</p></div>
+    </details>
+    <details class="ds-accordion__item">
+      <summary class="ds-accordion__summary">
+        <h3 style="margin:0;font:inherit">Um por vez: segunda seção</h3>
+        <span class="ds-accordion__icon"><Icon name="chevron-down" size="sm" /></span>
+      </summary>
+      <div class="ds-accordion__panel"><p>Comportamento opt-in para perguntas frequentes longas.</p></div>
+    </details>
+  </div>
+  <p class="preview-hint">Disclosure nativo: estado expandido e teclado vêm da plataforma, sem JavaScript para o básico.</p>
+</Preview>

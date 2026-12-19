@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Busca" current="/busca/">
+  <p class="kicker">Busca</p>
+  <h1 class="page">Encontre sem servidor.</h1>
+  <p class="lede">Índice estático gerado no build com Pagefind — funciona offline, custo zero.</p>
+  <div id="search"></div>
+  <p class="muted" id="search-fallback">A busca fica disponível no build de produção
+  (<code>npm run build</code> + <code>npm run preview</code>).</p>
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+  <script src="/pagefind/pagefind-ui.js" is:inline></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.PagefindUI) {
+        document.getElementById('search-fallback')?.remove();
+        new window.PagefindUI({ element: '#search', showSubResults: true, translations: { placeholder: 'Buscar no Design System…' } });
+      }
+    });
+  </script>
+</Base>

@@ -1,0 +1,62 @@
+---
+titulo: "Pagination"
+resumo: "Anterior e próximo como destinos nomeados, não setas soltas."
+status: "experimental"
+anatomia:
+  - "link anterior com direção e título"
+  - "link próximo com direção e título"
+variantes:
+  - "anterior/próximo — leitura sequencial"
+  - "voltar ao índice — nas pontas da sequência"
+tamanhos:
+  - "único — dois cartões lado a lado, empilham no mobile"
+estados:
+  - "default"
+  - "hover"
+  - "focus-visible"
+  - "ausente — ponta da sequência vira voltar ao índice"
+acessibilidade:
+  - "Direção e título no nome do link"
+  - "Ordem no DOM é anterior depois próximo"
+  - "Não é paginação numerada de tabela"
+tokens:
+  - "component.pagination.background"
+  - "component.pagination.border"
+  - "component.pagination.direction"
+  - "component.pagination.title"
+  - "component.pagination.hoverBackground"
+  - "component.pagination.radius"
+faca:
+  - "Nomeie o destino, não só Anterior"
+  - "Mantenha a sequência previsível"
+naoFaca:
+  - "Não use seta sem título"
+  - "Não esconda o fim da sequência"
+---
+
+## Anatomia
+
+Anterior e próximo como destinos nomeados, não setas soltas. Anatomia completa no frontmatter acima; o preview renderiza o
+HTML/CSS real nas três marcas, claro e escuro.
+
+## Variantes
+
+anterior/próximo — leitura sequencial; voltar ao índice — nas pontas da sequência.
+
+## Estados
+
+default; hover; focus-visible; ausente — ponta da sequência vira voltar ao índice.
+
+## Acessibilidade
+
+Direção e título no nome do link Ordem no DOM é anterior depois próximo Não é paginação numerada de tabela. Meta WCAG 2.2 AA nos pares declarados; sem garantia
+global além dos cenários verificados.
+
+## Tokens
+
+Tokens de componente sobre semânticos, com justificativa registrada e
+contraste validado no build nas três marcas, claro e escuro.
+
+## Faça / Não faça
+
+Nomeie o destino, não só Anterior Mantenha a sequência previsível. Não use seta sem título Não esconda o fim da sequência Quando não usar: Trilha de ancestrais é Breadcrumb; páginas numeradas de dados pedem outro padrão.

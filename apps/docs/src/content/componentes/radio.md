@@ -1,0 +1,74 @@
+---
+titulo: "Radio"
+resumo: "Escolha única entre opções visíveis, em grupo nomeado por fieldset e legend."
+status: "experimental"
+anatomia:
+  - "fieldset — grupo com legend nomeando a pergunta"
+  - "circle — input nativo type=radio estilizado"
+  - "label — texto da opção, clicável junto do círculo"
+  - "help — consequência da opção ou do grupo, quando não é óbvia"
+  - "error — erro do grupo em texto, ligado por aria-describedby"
+variantes:
+  - "grupo vertical — padrão, opções empilhadas e comparáveis"
+  - "com ajuda por opção — quando a consequência difere entre opções"
+  - "com erro — grupo obrigatório sem escolha, erro no grupo e não em cada opção"
+tamanhos:
+  - "único — círculo de 24px com alvo total do rótulo"
+estados:
+  - "unchecked"
+  - "checked — contorno e ponto no papel de ação"
+  - "focus-visible — anel de foco de 3px"
+  - "disabled — opção indisponível com motivo em texto"
+acessibilidade:
+  - "Inputs nativos com o mesmo name: setas movem e selecionam, Tab entra uma vez no grupo"
+  - "fieldset/legend nomeiam a pergunta para leitor de tela e para todos"
+  - "Erro do grupo associado por aria-describedby no fieldset, em texto"
+  - "Rótulo inteiro clicável; alvo não é só o círculo"
+tokens:
+  - "component.radio.box.background"
+  - "component.radio.box.border"
+  - "component.radio.checked.border"
+  - "component.radio.checked.dot"
+  - "component.radio.label"
+  - "component.radio.help"
+  - "component.radio.errorText"
+  - "component.radio.radius"
+faca:
+  - "Use quando há poucas opções (2 a 5) e comparar importa"
+  - "Escreva a legend como pergunta ou decisão: Como quer receber?"
+  - "Pré-selecione só quando houver padrão seguro e reversível"
+naoFaca:
+  - "Não use Radio para muitas opções ou lista longa — isso é Select"
+  - "Não use Radio para escolhas independentes — isso é Checkbox"
+  - "Não esconda opção atrás de Radio sem legend nomeando o grupo"
+---
+
+## Anatomia
+
+Grupo em `fieldset` com `legend`, opções como inputs nativos com o mesmo
+`name`, rótulo clicável e ajuda opcional por opção ou do grupo.
+
+## Variantes
+
+Vertical é o padrão porque opções empilhadas se comparam sem esforço.
+Ajuda por opção entra quando a consequência muda de uma para outra.
+
+## Estados
+
+Checked usa contorno e ponto no papel de ação — forma e cor juntas.
+Disabled exige motivo em texto próximo, não só esmaecimento.
+
+## Acessibilidade
+
+O teclado é do navegador: setas percorrem o grupo e selecionam, Tab entra
+uma vez. O erro pertence ao grupo e é descrito em texto.
+
+## Tokens
+
+Círculo, ponto, rótulo, ajuda e erro consomem tokens de componente sobre
+semânticos validados nas três marcas, claro e escuro.
+
+## Faça / Não faça
+
+Faça a pergunta caber na legend. Não use Radio quando as opções não cabem
+visíveis — muitas opções viram Select; escolhas independentes viram Checkbox.

@@ -1,0 +1,22 @@
+---
+import Preview from '../Preview.astro';
+import Icon from '../Icon.astro';
+---
+<Preview label="SearchField">
+  <form class="ds-search-field" role="search" style="width:100%" onsubmit="return false">
+    <label class="ds-search-field__label" for="busca-verbetes">Buscar verbetes</label>
+    <div class="ds-search-field__control">
+      <span class="ds-search-field__icon"><Icon name="search" size="sm" /></span>
+      <input class="ds-search-field__input" id="busca-verbetes" type="search" placeholder="Ex.: carga cognitiva" autocomplete="off" />
+      <button class="ds-icon-button ds-icon-button--sm" type="button" aria-label="Limpar busca" data-ds-search-clear="busca-verbetes"><Icon name="x" size="sm" /></button>
+    </div>
+  </form>
+  <button class="ds-search-field ds-search-field--trigger" type="button" data-ds-command-open="preview-command-palette" style="width:100%">
+    <span class="ds-search-field__control">
+      <span class="ds-search-field__icon"><Icon name="search" size="sm" /></span>
+      <span class="ds-search-field__placeholder">Buscar no cânone…</span>
+      <span class="ds-search-field__hint"><kbd class="ds-kbd">⌘K</kbd></span>
+    </span>
+  </button>
+  <p class="preview-hint">Campo digita; gatilho parece campo mas é botão e abre a CommandPalette.</p>
+</Preview>

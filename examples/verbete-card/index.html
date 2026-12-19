@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exemplo consumidor — cabeçalho de verbete com o Cerne</title>
+  <!-- Exemplo de uso real fora do site de docs: só tokens e componentes do
+       Cerne, sem tocar Grimoar nem portfólio. Verificado por:
+       npm run cerne -- verify examples/verbete-card/index.html -->
+  <link rel="stylesheet" href="../../packages/tokens/dist/themes.css">
+  <link rel="stylesheet" href="../../packages/components/src/fonts.css">
+  <link rel="stylesheet" href="../../packages/components/src/cerne.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 3rem 1.5rem;
+      background: var(--ds-color-surface-default);
+      color: var(--ds-color-text-primary);
+      font-family: var(--ds-font-family-ui);
+    }
+    main { max-width: 42rem; margin: 0 auto; }
+    h1 { font-family: var(--ds-font-family-display); font-weight: var(--ds-font-weight-regular); }
+    .verbete-kicker {
+      color: var(--ds-color-text-secondary);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      font-size: .72rem;
+      font-weight: 700;
+    }
+    .verbete-resumo { color: var(--ds-color-text-secondary); }
+  </style>
+</head>
+<body data-brand="cerne">
+  <main>
+    <nav aria-label="Trilha de navegação">
+      <ol class="ds-breadcrumb__list">
+        <li class="ds-breadcrumb__item"><a class="ds-breadcrumb__link" href="#">Domínios</a></li>
+        <li class="ds-breadcrumb__item"><span class="ds-breadcrumb__current" aria-current="page">Miller's Law</span></li>
+      </ol>
+    </nav>
+    <p class="ds-eyebrow">Psicologia Cognitiva</p>
+    <h1>Miller's Law</h1>
+    <p class="verbete-resumo">
+      A memória de trabalho comporta cerca de sete itens, mais ou menos dois —
+      agrupe informação em blocos para reduzir carga cognitiva.
+    </p>
+
+    <article class="ds-card">
+      <h2 class="ds-card__title">Em essência</h2>
+      <p class="ds-card__text">
+        Listas longas sem agrupamento sobrecarregam quem lê. Chunking,
+        hierarquia e padrões reconhecíveis devolvem fôlego à decisão.
+      </p>
+      <div class="ds-card__actions">
+        <button class="ds-button ds-button--primary" type="button">Marcar como lido</button>
+        <button class="ds-button ds-button--ghost" type="button">Salvar para depois</button>
+      </div>
+    </article>
+
+    <p>
+      <span class="ds-badge ds-badge--success"><span class="ds-badge__dot" aria-hidden="true"></span>Publicado</span>
+      <span class="ds-avatar" role="img" aria-label="Arthur Elias">AE</span>
+    </p>
+    <details class="ds-accordion__item">
+      <summary class="ds-accordion__summary">Referências cruzadas</summary>
+      <div class="ds-accordion__panel"><p>Cognitive Load, Hick's Law e Jakob's Law tratam de limites vizinhos da atenção.</p></div>
+    </details>
+    <dl class="ds-description-list">
+      <div class="ds-description-list__item"><dt class="ds-description-list__term">Domínio</dt><dd class="ds-description-list__value">Psicologia Cognitiva</dd></div>
+      <div class="ds-description-list__item"><dt class="ds-description-list__term">Status</dt><dd class="ds-description-list__value">Publicado</dd></div>
+    </dl>
+    <p><span class="ds-tag">Memória de trabalho</span> <span class="ds-tag">Chunking</span></p>
+    <p><a class="ds-link" href="../../apps/docs/src/content/componentes/button.md">Próximo verbete: Button</a></p>
+
+    <div class="ds-toast-region" aria-live="polite"></div>
+  </main>
+  <script type="module">
+    import { initCerne } from '../../packages/components/src/cerne.js';
+    initCerne(document);
+  </script>
+</body>
+</html>

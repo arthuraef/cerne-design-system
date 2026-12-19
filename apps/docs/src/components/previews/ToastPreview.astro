@@ -1,0 +1,24 @@
+---
+import Preview from '../Preview.astro';
+import Icon from '../Icon.astro';
+const toasts = [
+  { variant: 'success', icon: 'check', role: 'status', title: 'Salvo.', text: 'Suas alterações já estão no projeto.', label: 'Dispensar aviso de sucesso' },
+  { variant: 'warning', icon: 'triangle-alert', role: 'status', title: 'Atenção.', text: 'Sua sessão expira em 5 minutos.', label: 'Dispensar aviso de atenção' },
+  { variant: 'error', icon: 'circle-alert', role: 'alert', title: 'Não foi possível enviar.', text: 'Verifique a conexão e tente de novo.', label: 'Dispensar aviso de erro' },
+  { variant: 'info', icon: 'info', role: 'status', title: 'Novo.', text: 'O Cerne ganhou tokens de componente.', label: 'Dispensar aviso informativo' },
+];
+---
+<Preview label="Toast">
+  <div class="ds-toast-region" aria-live="polite">
+    {toasts.map((t) => (
+      <div class={`ds-toast ds-toast--${t.variant}`} role={t.role}>
+        <span class="ds-toast__icon"><Icon name={t.icon} /></span>
+        <p class="ds-toast__text"><strong>{t.title}</strong> {t.text}</p>
+        <button class="ds-toast__dismiss" type="button" data-ds-toast-dismiss aria-label={t.label}>
+          <Icon name="x" size="sm" /> Fechar
+        </button>
+      </div>
+    ))}
+  </div>
+  <p class="preview-hint">Ícone Lucide decorativo (aria-hidden) reforça o estado sem substituir o texto. Sucesso, aviso e informação anunciam com role=status; erro usa role=alert.</p>
+</Preview>

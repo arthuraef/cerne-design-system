@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cerne/theme.schema.json",
+  "title": "Marca/tema do Cerne",
+  "description": "Arquivo de marca em packages/tokens/src/brands/: metadados + tokens semânticos obrigatórios como aliases para primitivos. A validação executável (cobertura, alias, contraste) vive em packages/tokens/scripts/build.mjs.",
+  "type": "object",
+  "required": ["$metadata"],
+  "properties": {
+    "$metadata": {
+      "type": "object",
+      "required": ["id", "name", "status", "schemaVersion"]
+    }
+  }
+}

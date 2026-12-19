@@ -1,0 +1,21 @@
+---
+import Preview from '../Preview.astro';
+---
+<Preview label="Checkbox">
+  <label class="ds-checkbox">
+    <input class="ds-checkbox__box" type="checkbox" name="novidades" checked />
+    <span>
+      <span class="ds-checkbox__label">Receber novidades do Cerne</span><br />
+      <span class="ds-checkbox__help">Um e-mail por lançamento. Sem spam, cancele quando quiser.</span>
+    </span>
+  </label>
+  <label class="ds-checkbox">
+    <input class="ds-checkbox__box" type="checkbox" name="termos" />
+    <span><span class="ds-checkbox__label">Li e aceito os termos de uso</span></span>
+  </label>
+  <label class="ds-checkbox">
+    <input class="ds-checkbox__box" type="checkbox" name="legado" disabled />
+    <span><span class="ds-checkbox__label">Opção indisponível no seu plano</span></span>
+  </label>
+  <p class="preview-hint">Checkbox nativo estilizado: Espaço alterna, o rótulo inteiro é clicável.</p>
+</Preview>

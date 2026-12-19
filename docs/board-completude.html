@@ -1,0 +1,126 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cerne — board de completude</title>
+<style>
+@font-face{font-family:Sora;font-weight:400 700;font-display:swap;src:url('/fonts/sora-400-700-latin.woff2') format('woff2')}
+@font-face{font-family:Gabarito;font-weight:400 700;font-display:swap;src:url('/fonts/gabarito-400-700-latin.woff2') format('woff2')}
+@font-face{font-family:'Chivo Mono';font-weight:400 500;font-display:swap;src:url('/fonts/chivo-mono-400-500-latin.woff2') format('woff2')}
+*{box-sizing:border-box}body{margin:0;background:#faf7f2;color:#211a13;font-family:Gabarito,system-ui,sans-serif}
+.wrap{max-width:1440px;margin:0 auto;padding:40px 24px 72px}
+h1{font-family:Sora;font-weight:600;letter-spacing:-.02em;font-size:2.1rem;margin:0 0 8px}
+.lead{color:#6b5d4f;max-width:78ch;line-height:1.6;margin:0}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
+.stat{background:#fff;border:1px solid #e7ddd0;border-radius:14px;padding:14px 18px;min-width:150px}
+.stat b{font-family:Sora;font-size:1.6rem;display:block}.stat span{color:#8a6d4b;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+.bar{height:10px;background:#eadfce;border-radius:999px;overflow:hidden;display:flex;margin:8px 0 24px}
+.bar i{display:block;height:100%}.bar .p{background:#4c7a4c}.bar .q{background:#d9a441}.bar .f{background:#c9b8a3}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filters button{font:inherit;border:1px solid #d8c9b4;background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer}
+.filters button[aria-pressed=true]{background:#211a13;color:#faf7f2;border-color:#211a13}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+@media(max-width:1000px){.board{grid-template-columns:1fr}}
+.col{background:#f3ece1;border:1px solid #e7ddd0;border-radius:16px;padding:16px}
+.col h2{font-family:Sora;font-size:1rem;margin:0 0 4px;display:flex;justify-content:space-between}
+.col .sub{color:#8a6d4b;font-size:.85rem;margin:0 0 14px}
+.card{background:#fff;border:1px solid #e7ddd0;border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.card h3{margin:0 0 5px;font-size:.98rem}
+.card p{margin:0;color:#6b5d4f;font-size:.88rem;line-height:1.5}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{font-family:'Chivo Mono',monospace;font-size:.7rem;border:1px solid #d8c9b4;border-radius:999px;padding:2px 8px;color:#8a6d4b}
+.chip.p0{background:#7a2e1d;color:#fff;border-color:#7a2e1d}.chip.p1{background:#d9a441;color:#211a13;border-color:#d9a441}
+.note{margin-top:28px;background:#1c1712;color:#f3ece2;border-radius:16px;padding:24px;line-height:1.65}
+.note h2{font-family:Sora;margin:0 0 8px}.note p{margin:0;color:#d8c9b4;max-width:90ch}
+</style></head><body><div class="wrap">
+<h1>Cerne — board de completude</h1>
+<p class="lead">O que o Cerne já tem, o que está parcial e o que falta para estar no nível de concorrência do <strong>IBM Carbon</strong>, do <strong>Adobe Spectrum 2</strong> e do <strong>Material UI</strong> (a implementação do Material Design do Google). “Completo” aqui não é ter tudo que eles têm — é não perder em nenhuma dimensão que um avaliador técnico compararia.</p>
+<div class="stats" id="stats"></div>
+<div class="bar" id="bar"></div>
+<div class="filters" id="filters"></div>
+<div class="board">
+<section class="col"><h2>Pronto <span id="n-pronto"></span></h2><p class="sub">Existe, verificado, no nível dos benchmarks</p><div id="col-pronto"></div></section>
+<section class="col"><h2>Parcial <span id="n-parcial"></span></h2><p class="sub">Existe, mas abaixo do nível deles</p><div id="col-parcial"></div></section>
+<section class="col"><h2>Falta <span id="n-falta"></span></h2><p class="sub">Não existe ainda · P0 = bloqueia concorrência</p><div id="col-falta"></div></section>
+</div>
+<div class="note"><h2>Leitura do board</h2>
+<p>O Cerne já concorre em arquitetura de tokens, contratos e prontidão para agentes — e ganha em verificação sem login. Perde em maturidade: publicação, camada React, acessibilidade provada com tecnologia assistiva e evidência de uso real. A ordem que fecha o buraco mais rápido: <strong>publicar pacote → consumir nos 3 sites → axe + revisão manual → React sobre React Aria → eval com agente real publicado</strong>. Componentes novos (Autocomplete, DataGrid, DatePicker) só entram com evidência de uso, pelo critério GOV.UK que o próprio Cerne adotou.</p></div>
+</div>
+<script>
+const items=[
+// Fundação e tokens
+["Tokens em 3 camadas DTCG 2025.10","Primitivo, semântico e componente com justificativa obrigatória; Style Dictionary gera o CSS.","Tokens","pronto"],
+["Contraste AA validado no build","Pares declarados validados claro/escuro nas 3 marcas; build quebra se reprovar.","Tokens","pronto"],
+["Temas multimarcas + dark oficial","Marca-mãe Cerne + 2 demos, claro/escuro, troca só por data-brand.","Tokens","pronto"],
+["Motion e ícones como token","Duração/easing e Lucide com tamanho/traço por token; reduced-motion respeitado.","Tokens","pronto"],
+["Identidade aprovada","Símbolo A1 + Sora/Gabarito/Chivo Mono, self-hosted OFL.","Tokens","pronto"],
+["Modelo de camadas de superfície","Carbon tem layer sobre background para superfícies aninhadas; Cerne tem surface/raised, sem a regra de empilhamento.","Tokens", "pronto"],
+["Densidade (compacto/confortável)","Spectrum e Material UI têm escalas de densidade; Cerne tem um tamanho por componente.","Tokens", "pronto"],
+["Tema de alto contraste","Fluent e Atlassian tratam como tema de primeira classe; Cerne só claro/escuro.","Tokens", "pronto"],
+["Paleta gerada com contraste por construção","Material gera papéis pareados matematicamente; Cerne valida depois, não gera.","Tokens","falta","P2"],
+// Componentes
+["39 componentes com contrato","Verbete com anatomia, variantes, estados, acessibilidade e tokens; preview por marca e modo.","Componentes","pronto"],
+["Cobertura provada em uso real","120 elementos do portfólio + Grimoar auditados e mapeados; 10 exceções declaradas.","Componentes","pronto"],
+["7 padrões compostos","Formulário, confirmação destrutiva, lista, hero com busca, cabeçalho, 404, índice editorial.","Componentes","pronto"],
+["Comportamento acessível provado","Spectrum usa React Aria testado em 100+ apps; Cerne tem JS próprio sem prova em produção.","Componentes","parcial","P0"],
+["Camada React (spike Dialog/Menu)","packages/react sobre React Aria, testes jsdom verdes; demais componentes seguem o padrão.","Componentes","parcial","P1"],
+["Autocomplete / Combobox","Material UI tem; Cerne tem Select e SearchField, sem combobox com filtro e teclado completo.","Componentes","falta","P1"],
+["Skeleton, Progress, Stepper","Feedback de carregamento e progresso em etapas; nenhum elemento auditado pediu ainda.","Componentes","falta","P2"],
+["DataGrid / tabela avançada","Material UI X e Carbon DataTable: ordenação, seleção, paginação, edição. Cerne tem Table básica.","Componentes","falta","P2"],
+["DatePicker / calendário","Componente mais difícil de acessibilidade; ausente nos três sites hoje.","Componentes","falta","P2"],
+["Rating, TreeView, Drawer","Catálogo Material UI; só entram com evidência de uso nos sites do Arthur.","Componentes","falta","P2"],
+// Acessibilidade
+["Regras determinísticas de acessibilidade","69 testes + evals pegam Badge clicável, Avatar sem nome, Table sem caption etc.","Acessibilidade","pronto"],
+["Axe + teclado automatizados","14 testes axe/teclado no CI; contraste/target-size incompletos sem navegador real.","Acessibilidade","parcial","P1"],
+["Revisão manual com tecnologia assistiva","Leitor de tela e navegação só-teclado revisados por humano.","Acessibilidade","falta","P0"],
+["Evidência com usuários com deficiência","Critério GOV.UK de publicação; Cerne declara AA só nos pares testados.","Acessibilidade","falta","P1"],
+// Documentação
+["Site de docs gerado da fonte","Verbetes, tokens e contadores gerados dos arquivos reais; Pagefind; auditor anti-drift.","Documentação","pronto"],
+["Docs consomem o próprio DS","Hoje o esqueleto (header/cards/tabelas) é CSS próprio; só tokens e previews usam o Cerne.","Documentação", "pronto"],
+["Guia de escrita","Polaris é a referência: voz, gramática, linguagem inclusiva como parte do sistema.","Documentação", "pronto"],
+["Exemplos por estado e do/don't visual","Carbon mostra uso correto/incorreto com imagem; Cerne descreve em texto.","Documentação","parcial","P2"],
+["Playground interativo de props","Material UI deixa editar props e ver código; Cerne tem preview com marca/modo apenas.","Documentação","falta","P2"],
+// Distribuição
+["Licença MIT e pacote preparado","Versão 0.1.0, changelog, README pt/en, teste de consumo externo.","Distribuição","parcial","P0"],
+["Repositório público + pacote npm","Carbon/Material UI instalam com um comando; Cerne ainda é privado e local.","Distribuição","falta","P0"],
+["Consumo nos 3 sites reais","Grimoar e portfólio consumindo localmente com build verde; falta trocar pela dependência publicada.","Distribuição","parcial","P0"],
+["Versionamento e deprecação exercitados","Sem usuários externos, nenhuma quebra/deprecação foi testada de verdade.","Distribuição","falta","P1"],
+["CDN com versão fixa","Alternativa para sites estáticos sem build; jsDelivr sobre o pacote publicado.","Distribuição","falta","P2"],
+// Governança
+["ADRs e exceções com expiração","Decisões registradas, exceção exige escopo/responsável/expiração; agente propõe, não aprova.","Governança","pronto"],
+["Critérios de entrada de componente","Modelo GOV.UK adotado em documento; nunca aplicado a uma contribuição externa.","Governança","parcial","P1"],
+["Processo de contribuição público","Carbon aceita contribuição externa com processo aberto; Cerne é de um mantenedor.","Governança","falta","P2"],
+// Agentes e IA
+["Manifesto + llms.txt + contexto sem login","Gerados da fonte; Carbon exige login no MCP, Cerne é público por desenho.","Agentes","pronto"],
+["CLI verificadora + auditor de drift","O diferencial: agente prova conformidade em vez de só ler contexto.","Agentes","pronto"],
+["MCP local","Testado via JSON-RPC; falta testar num cliente MCP real.","Agentes", "pronto"],
+["Evals determinísticos + agente real","17/17 determinísticos; agente real n=1: com contexto 10/10, sem 6/10 e 40 erros.","Agentes","parcial","P1"],
+["Ponte Elyx validada no Mac","Projeto criado e CLI instalada; falta compor uma tela e ver o formato .elyx.","Agentes","parcial","P2"],
+["Skills para agentes consumidores","Regra de desconfiança do Polaris empacotada como skill instalável.","Agentes", "pronto"],
+// Qualidade
+["CI completa local","Tokens, site, 69 testes, evals, CLI, auditor — verde.","Qualidade","pronto"],
+["CI no GitHub a cada push","Workflow preparado; só existe depois de publicar o repositório.","Qualidade","falta","P0"],
+["Testes visuais de regressão","Screenshot diff por componente/marca/modo, como Carbon e Material UI.","Qualidade", "parcial"],
+["Testes de teclado automatizados","Foco, setas, Esc e trap testados em navegador, não só por regra estática.","Qualidade", "pronto"],
+];
+const cats=["Todas",...new Set(items.map(i=>i[2]))];
+let active="Todas";
+const counts={pronto:0,parcial:0,falta:0}; items.forEach(i=>counts[i[3]]++);
+document.getElementById("stats").innerHTML=
+ `<div class="stat"><b>${items.length}</b><span>itens avaliados</span></div>
+  <div class="stat"><b>${counts.pronto}</b><span>prontos</span></div>
+  <div class="stat"><b>${counts.parcial}</b><span>parciais</span></div>
+  <div class="stat"><b>${counts.falta}</b><span>faltando</span></div>
+  <div class="stat"><b>${Math.round(counts.pronto/items.length*100)}%</b><span>no nível hoje</span></div>`;
+document.getElementById("bar").innerHTML=
+ `<i class="p" style="width:${counts.pronto/items.length*100}%"></i><i class="q" style="width:${counts.parcial/items.length*100}%"></i><i class="f" style="width:${counts.falta/items.length*100}%"></i>`;
+const f=document.getElementById("filters");
+cats.forEach(c=>{const b=document.createElement("button");b.textContent=c;b.setAttribute("aria-pressed",c===active);
+ b.onclick=()=>{active=c;[...f.children].forEach(x=>x.setAttribute("aria-pressed",x.textContent===c));render()};f.appendChild(b)});
+function render(){
+ for(const s of ["pronto","parcial","falta"]){
+  const list=items.filter(i=>i[3]===s&&(active==="Todas"||i[2]===active));
+  document.getElementById("n-"+s).textContent="· "+list.length;
+  document.getElementById("col-"+s).innerHTML=list.map(i=>
+   `<article class="card"><h3>${i[0]}</h3><p>${i[1]}</p><div class="meta"><span class="chip">${i[2]}</span>${i[4]?`<span class="chip ${i[4].toLowerCase()}">${i[4]}</span>`:""}</div></article>`).join("");
+ }
+}
+render();
+</script></body></html>

@@ -1,0 +1,34 @@
+---
+import Preview from '../Preview.astro';
+import { symbolSvg } from '../../lib/tokens';
+---
+<Preview label="Avatar">
+  <div class="row">
+    <span class="ds-avatar-wrap">
+      <span class="ds-avatar ds-avatar--lg" role="img" aria-label="Arthur Elias">AE</span>
+      <span class="ds-avatar__presence ds-avatar__presence--online" aria-hidden="true"></span>
+      <span class="ds-visually-hidden">Arthur Elias, online</span>
+    </span>
+    <span class="ds-avatar" aria-hidden="true">MC</span>
+    <span class="ds-avatar ds-avatar--sm" aria-hidden="true">MC</span>
+    <span class="ds-avatar" role="img" aria-label="Símbolo do Cerne"><span aria-hidden="true" style="display:grid;place-items:center;width:24px;height:24px" set:html={symbolSvg}></span></span>
+  </div>
+  <div class="row">
+    <span class="ds-avatar-group" role="img" aria-label="Arthur Elias, M. Curador e mais 3 pessoas">
+      <span class="ds-avatar" aria-hidden="true">AE</span>
+      <span class="ds-avatar" aria-hidden="true">MC</span>
+      <span class="ds-avatar ds-avatar--overflow" aria-hidden="true">+3</span>
+    </span>
+    <span class="ds-avatar-wrap">
+      <span class="ds-avatar" aria-hidden="true">MC</span>
+      <span class="ds-avatar__presence ds-avatar__presence--away" aria-hidden="true"></span>
+      <span class="ds-visually-hidden">M. Curador, ausente</span>
+    </span>
+    <span class="ds-avatar-wrap">
+      <span class="ds-avatar" aria-hidden="true">AE</span>
+      <span class="ds-avatar__presence ds-avatar__presence--offline" aria-hidden="true"></span>
+      <span class="ds-visually-hidden">Arthur Elias, offline</span>
+    </span>
+  </div>
+  <p class="preview-hint">Sem foto inventada: iniciais e o símbolo do Cerne. Presença sempre tem texto para leitor de tela.</p>
+</Preview>

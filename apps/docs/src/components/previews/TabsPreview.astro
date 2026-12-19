@@ -1,0 +1,22 @@
+---
+import Preview from '../Preview.astro';
+---
+<Preview label="Tabs">
+  <div data-ds-tabs>
+    <div class="ds-tabs__list" role="tablist" aria-label="Seções do componente">
+      <button class="ds-tabs__tab" type="button" role="tab" id="tab-uso" aria-controls="painel-uso" aria-selected="true">Uso</button>
+      <button class="ds-tabs__tab" type="button" role="tab" id="tab-estilo" aria-controls="painel-estilo" aria-selected="false" tabindex="-1">Estilo</button>
+      <button class="ds-tabs__tab" type="button" role="tab" id="tab-codigo" aria-controls="painel-codigo" aria-selected="false" tabindex="-1">Código</button>
+    </div>
+    <div class="ds-tabs__panel" role="tabpanel" id="painel-uso" aria-labelledby="tab-uso" tabindex="0">
+      Quando usar, quando não usar e o que acontece em cada estado.
+    </div>
+    <div class="ds-tabs__panel" role="tabpanel" id="painel-estilo" aria-labelledby="tab-estilo" tabindex="0" hidden>
+      Tokens, anatomia e decisões visuais da marca.
+    </div>
+    <div class="ds-tabs__panel" role="tabpanel" id="painel-codigo" aria-labelledby="tab-codigo" tabindex="0" hidden>
+      Marcação, comportamento de teclado e contrato verificável.
+    </div>
+  </div>
+  <p class="preview-hint">Setas ← → movem entre abas, Home/End vão aos extremos — padrão ARIA de tabs.</p>
+</Preview>

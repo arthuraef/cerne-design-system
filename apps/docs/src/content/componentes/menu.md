@@ -1,0 +1,63 @@
+---
+titulo: "Menu"
+resumo: "Lista de ações ou opções que abre de um botão e fecha com Esc."
+status: "experimental"
+anatomia:
+  - "botão com aria-haspopup e aria-expanded"
+  - "lista flutuante de itens"
+  - "marca de selecionado quando é escolha"
+variantes:
+  - "ações — executar e fechar"
+  - "escolha — menuitemradio com selecionado marcado"
+  - "idioma — código, nome e marca no ativo"
+tamanhos:
+  - "único — largura mínima de leitura"
+estados:
+  - "fechado"
+  - "aberto — foco no item selecionado ou primeiro"
+  - "item sob teclado/cursor"
+acessibilidade:
+  - "Setas percorrem, Esc fecha e devolve o foco"
+  - "Clique fora fecha"
+  - "Selecionado anunciado com aria-checked"
+tokens:
+  - "component.menu.background"
+  - "component.menu.border"
+  - "component.menu.itemText"
+  - "component.menu.itemHoverBackground"
+  - "component.menu.itemSelectedText"
+  - "component.menu.radius"
+faca:
+  - "Use para poucas ações relacionadas ao botão"
+  - "Nomeie o botão pelo contexto: Idioma, Opções"
+naoFaca:
+  - "Não esconda navegação principal em menu"
+  - "Não use Menu para formulário — isso é Select"
+---
+
+## Anatomia
+
+Lista de ações ou opções que abre de um botão e fecha com Esc. Anatomia completa no frontmatter acima; o preview renderiza o
+HTML/CSS real nas três marcas, claro e escuro.
+
+## Variantes
+
+ações — executar e fechar; escolha — menuitemradio com selecionado marcado; idioma — código, nome e marca no ativo.
+
+## Estados
+
+fechado; aberto — foco no item selecionado ou primeiro; item sob teclado/cursor.
+
+## Acessibilidade
+
+Setas percorrem, Esc fecha e devolve o foco Clique fora fecha Selecionado anunciado com aria-checked. Meta WCAG 2.2 AA nos pares declarados; sem garantia
+global além dos cenários verificados.
+
+## Tokens
+
+Tokens de componente sobre semânticos, com justificativa registrada e
+contraste validado no build nas três marcas, claro e escuro.
+
+## Faça / Não faça
+
+Use para poucas ações relacionadas ao botão Nomeie o botão pelo contexto: Idioma, Opções. Não esconda navegação principal em menu Não use Menu para formulário — isso é Select Quando não usar: Escolha em formulário é Select; alternar painel é Tabs; ação direta é Button.

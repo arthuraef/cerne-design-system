@@ -1,0 +1,1539 @@
+{
+  "$description": "Tokens de componente: cada um referencia um semântico obrigatório e justifica em $description. Marca não redefine esta camada.",
+  "$extensions": {
+    "com.cerne": {
+      "layer": "component",
+      "dtcg": "2025.10"
+    }
+  },
+  "component": {
+    "button": {
+      "primary": {
+        "background": {
+          "$value": "{color.action.primary.background}",
+          "$type": "color",
+          "$description": "Fundo da ação principal; hierarquia máxima vem do papel action.primary."
+        },
+        "backgroundHover": {
+          "$value": "{color.action.primary.backgroundHover}",
+          "$type": "color",
+          "$description": "Hover dedicado já validado em contraste com o texto primário."
+        },
+        "text": {
+          "$value": "{color.action.primary.text}",
+          "$type": "color",
+          "$description": "Texto sobre o fundo primário; par de contraste validado no build."
+        }
+      },
+      "secondary": {
+        "background": {
+          "$value": "{color.action.secondary.background}",
+          "$type": "color",
+          "$description": "Fundo suave da ação alternativa, sem competir com a primária."
+        },
+        "text": {
+          "$value": "{color.action.secondary.text}",
+          "$type": "color",
+          "$description": "Texto da ação alternativa sobre seu fundo suave."
+        },
+        "border": {
+          "$value": "{color.action.secondary.border}",
+          "$type": "color",
+          "$description": "Borda essencial que delimita a ação secundária (mínimo 3:1)."
+        }
+      },
+      "ghost": {
+        "text": {
+          "$value": "{color.action.ghost.text}",
+          "$type": "color",
+          "$description": "Ação de baixa ênfase só com texto sobre a superfície."
+        }
+      },
+      "danger": {
+        "background": {
+          "$value": "{color.action.danger.background}",
+          "$type": "color",
+          "$description": "Ação destrutiva com papel próprio; risco não é hierarquia nem cor improvisada."
+        },
+        "backgroundHover": {
+          "$value": "{color.action.danger.backgroundHover}",
+          "$type": "color",
+          "$description": "Hover destrutivo dedicado, par validado com o texto danger."
+        },
+        "text": {
+          "$value": "{color.action.danger.text}",
+          "$type": "color",
+          "$description": "Texto sobre o fundo destrutivo; contraste AA validado claro e escuro."
+        }
+      },
+      "disabled": {
+        "background": {
+          "$value": "{color.disabled.background}",
+          "$type": "color",
+          "$description": "Estado indisponível compartilhado, sem prometer interação."
+        },
+        "text": {
+          "$value": "{color.disabled.text}",
+          "$type": "color",
+          "$description": "Texto indisponível; disabled não é canal de informação essencial."
+        }
+      },
+      "radius": {
+        "$value": "{radius.control}",
+        "$type": "dimension",
+        "$description": "Raio de controle da marca, consistente com campos."
+      },
+      "minHeight": {
+        "$value": "{density.control.minHeight}",
+        "$type": "dimension",
+        "$description": "Altura mínima do Button segue a densidade do contexto."
+      },
+      "paddingInline": {
+        "$value": "{density.control.paddingInline}",
+        "$type": "dimension",
+        "$description": "Respiro horizontal do Button segue a densidade do contexto."
+      }
+    },
+    "input": {
+      "background": {
+        "$value": "{color.surface.raised}",
+        "$type": "color",
+        "$description": "Campo elevado sobre a superfície para leitura de área editável."
+      },
+      "text": {
+        "$value": "{color.text.primary}",
+        "$type": "color",
+        "$description": "Valor digitado com contraste de texto principal."
+      },
+      "label": {
+        "$value": "{color.text.primary}",
+        "$type": "color",
+        "$description": "Rótulo sempre visível, nunca substituído por placeholder."
+      },
+      "help": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Texto de ajuda subordinado, ainda legível (4.5:1)."
+      },
+      "border": {
+        "$value": "{color.border.strong}",
+        "$type": "color",
+        "$description": "Borda essencial do campo (mínimo 3:1 sobre a superfície)."
+      },
+      "borderError": {
+        "$value": "{color.feedback.error.border}",
+        "$type": "color",
+        "$description": "Erro sinalizado na borda e no texto, nunca só por cor."
+      },
+      "errorText": {
+        "$value": "{color.feedback.error.text}",
+        "$type": "color",
+        "$description": "Mensagem de erro legível sobre a superfície."
+      },
+      "disabled": {
+        "background": {
+          "$value": "{color.disabled.background}",
+          "$type": "color",
+          "$description": "Campo indisponível no mesmo vocabulário do Button."
+        },
+        "text": {
+          "$value": "{color.disabled.text}",
+          "$type": "color",
+          "$description": "Valor indisponível sem fingir editabilidade."
+        }
+      },
+      "radius": {
+        "$value": "{radius.control}",
+        "$type": "dimension",
+        "$description": "Mesmo raio dos demais controles da marca."
+      },
+      "minHeight": {
+        "$value": "{density.field.minHeight}",
+        "$type": "dimension",
+        "$description": "Altura mínima do campo segue a densidade; confortável mantém alvo de 44px."
+      },
+      "paddingBlock": {
+        "$value": "{density.field.paddingBlock}",
+        "$type": "dimension",
+        "$description": "Respiro vertical do campo segue a densidade do contexto."
+      },
+      "paddingInline": {
+        "$value": "{density.field.paddingInline}",
+        "$type": "dimension",
+        "$description": "Respiro horizontal do campo segue a densidade do contexto."
+      }
+    },
+    "select": {
+      "background": {
+        "$value": "{color.surface.raised}",
+        "$type": "color",
+        "$description": "Área de escolha elevada como o Input."
+      },
+      "text": {
+        "$value": "{color.text.primary}",
+        "$type": "color",
+        "$description": "Opção escolhida com contraste principal."
+      },
+      "label": {
+        "$value": "{color.text.primary}",
+        "$type": "color",
+        "$description": "Rótulo visível obrigatório."
+      },
+      "help": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Ajuda subordinada e legível."
+      },
+      "border": {
+        "$value": "{color.border.strong}",
+        "$type": "color",
+        "$description": "Borda essencial (mínimo 3:1)."
+      },
+      "borderError": {
+        "$value": "{color.feedback.error.border}",
+        "$type": "color",
+        "$description": "Erro na borda acompanhado de texto."
+      },
+      "errorText": {
+        "$value": "{color.feedback.error.text}",
+        "$type": "color",
+        "$description": "Mensagem de erro legível."
+      },
+      "radius": {
+        "$value": "{radius.control}",
+        "$type": "dimension",
+        "$description": "Raio de controle da marca."
+      },
+      "minHeight": {
+        "$value": "{density.field.minHeight}",
+        "$type": "dimension",
+        "$description": "Altura mínima do campo segue a densidade; confortável mantém alvo de 44px."
+      },
+      "paddingBlock": {
+        "$value": "{density.field.paddingBlock}",
+        "$type": "dimension",
+        "$description": "Respiro vertical do campo segue a densidade do contexto."
+      },
+      "paddingInline": {
+        "$value": "{density.field.paddingInline}",
+        "$type": "dimension",
+        "$description": "Respiro horizontal do campo segue a densidade do contexto."
+      }
+    },
+    "checkbox": {
+      "box": {
+        "background": {
+          "$value": "{color.surface.raised}",
+          "$type": "color",
+          "$description": "Caixa desmarcada elevada sobre a superfície."
+        },
+        "border": {
+          "$value": "{color.border.strong}",
+          "$type": "color",
+          "$description": "Contorno essencial da caixa (mínimo 3:1)."
+        }
+      },
+      "checked": {
+        "background": {
+          "$value": "{color.action.primary.background}",
+          "$type": "color",
+          "$description": "Marcado usa o papel de ação da marca."
+        },
+        "mark": {
+          "$value": "{color.action.primary.text}",
+          "$type": "color",
+          "$description": "Marca de verificação sobre o fundo marcado, par validado."
+        }
+      },
+      "label": {
+        "$value": "{color.text.primary}",
+        "$type": "color",
+        "$description": "Rótulo clicável com contraste principal."
+      },
+      "help": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Ajuda subordinada e legível."
+      },
+      "radius": {
+        "$value": "{radius.control}",
+        "$type": "dimension",
+        "$description": "Raio de controle aplicado à caixa."
+      }
+    },
+    "card": {
+      "background": {
+        "$value": "{color.surface.raised}",
+        "$type": "color",
+        "$description": "Superfície elevada que agrupa conteúdo relacionado."
+      },
+      "border": {
+        "$value": "{color.border.default}",
+        "$type": "color",
+        "$description": "Delimitação discreta; borda de card não é essencial."
+      },
+      "title": {
+        "$value": "{color.text.primary}",
+        "$type": "color",
+        "$description": "Título com contraste principal."
+      },
+      "text": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Texto de apoio subordinado e legível."
+      },
+      "radius": {
+        "$value": "{radius.surface}",
+        "$type": "dimension",
+        "$description": "Raio de superfície, maior que o de controle."
+      }
+    },
+    "dialog": {
+      "background": {
+        "$value": "{color.surface.raised}",
+        "$type": "color",
+        "$description": "Superfície modal elevada sobre o overlay."
+      },
+      "title": {
+        "$value": "{color.text.primary}",
+        "$type": "color",
+        "$description": "Título da decisão com contraste principal."
+      },
+      "text": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Descrição da consequência, legível e subordinada."
+      },
+      "border": {
+        "$value": "{color.border.default}",
+        "$type": "color",
+        "$description": "Delimitação discreta da superfície modal."
+      },
+      "overlay": {
+        "$value": "{color.overlay.background}",
+        "$type": "color",
+        "$description": "Fundo que isola a decisão do contexto atrás."
+      },
+      "radius": {
+        "$value": "{radius.surface}",
+        "$type": "dimension",
+        "$description": "Raio de superfície da marca."
+      }
+    },
+    "tabs": {
+      "tab": {
+        "text": {
+          "$value": "{color.text.secondary}",
+          "$type": "color",
+          "$description": "Aba não selecionada subordinada, ainda legível."
+        },
+        "selectedText": {
+          "$value": "{color.text.primary}",
+          "$type": "color",
+          "$description": "Aba ativa com contraste principal."
+        }
+      },
+      "indicator": {
+        "$value": "{color.action.primary.background}",
+        "$type": "color",
+        "$description": "Indicador da aba ativa no papel de ação da marca."
+      },
+      "border": {
+        "$value": "{color.border.default}",
+        "$type": "color",
+        "$description": "Linha base que organiza o conjunto de abas."
+      },
+      "panel": {
+        "background": {
+          "$value": "{color.surface.default}",
+          "$type": "color",
+          "$description": "Painel na superfície padrão, sem elevação falsa."
+        },
+        "text": {
+          "$value": "{color.text.primary}",
+          "$type": "color",
+          "$description": "Conteúdo do painel com contraste principal."
+        }
+      }
+    },
+    "toast": {
+      "success": {
+        "background": {
+          "$value": "{color.feedback.success.background}",
+          "$type": "color",
+          "$description": "Confirmação de sucesso em superfície própria."
+        },
+        "text": {
+          "$value": "{color.feedback.success.text}",
+          "$type": "color",
+          "$description": "Texto de sucesso legível sobre seu fundo."
+        },
+        "border": {
+          "$value": "{color.feedback.success.border}",
+          "$type": "color",
+          "$description": "Delimitação do sucesso além da cor de fundo."
+        }
+      },
+      "error": {
+        "background": {
+          "$value": "{color.feedback.error.background}",
+          "$type": "color",
+          "$description": "Erro persistente até dispensar, em superfície própria."
+        },
+        "text": {
+          "$value": "{color.feedback.error.text}",
+          "$type": "color",
+          "$description": "Texto de erro legível sobre seu fundo."
+        },
+        "border": {
+          "$value": "{color.feedback.error.border}",
+          "$type": "color",
+          "$description": "Delimitação do erro além da cor de fundo."
+        }
+      },
+      "warning": {
+        "background": {
+          "$value": "{color.feedback.warning.background}",
+          "$type": "color",
+          "$description": "Aviso que pede atenção sem bloquear."
+        },
+        "text": {
+          "$value": "{color.feedback.warning.text}",
+          "$type": "color",
+          "$description": "Texto de aviso legível sobre seu fundo."
+        },
+        "border": {
+          "$value": "{color.feedback.warning.border}",
+          "$type": "color",
+          "$description": "Delimitação do aviso além da cor de fundo."
+        }
+      },
+      "info": {
+        "background": {
+          "$value": "{color.feedback.info.background}",
+          "$type": "color",
+          "$description": "Informação neutra em superfície própria."
+        },
+        "text": {
+          "$value": "{color.feedback.info.text}",
+          "$type": "color",
+          "$description": "Texto informativo legível sobre seu fundo."
+        },
+        "border": {
+          "$value": "{color.feedback.info.border}",
+          "$type": "color",
+          "$description": "Delimitação da informação além da cor de fundo."
+        }
+      },
+      "radius": {
+        "$value": "{radius.surface}",
+        "$type": "dimension",
+        "$description": "Raio de superfície da marca."
+      }
+    },
+    "radio": {
+      "box": {
+        "background": {
+          "$value": "{color.surface.raised}",
+          "$type": "color",
+          "$description": "Círculo não marcado elevado sobre a superfície."
+        },
+        "border": {
+          "$value": "{color.border.strong}",
+          "$type": "color",
+          "$description": "Contorno essencial do círculo (mínimo 3:1)."
+        }
+      },
+      "checked": {
+        "border": {
+          "$value": "{color.action.primary.background}",
+          "$type": "color",
+          "$description": "Marcado assume o papel de ação da marca no contorno."
+        },
+        "dot": {
+          "$value": "{color.action.primary.background}",
+          "$type": "color",
+          "$description": "Ponto central marcado; forma além da cor sinaliza a escolha."
+        }
+      },
+      "label": {
+        "$value": "{color.text.primary}",
+        "$type": "color",
+        "$description": "Rótulo clicável com contraste principal."
+      },
+      "help": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Ajuda da opção ou do grupo, subordinada e legível."
+      },
+      "errorText": {
+        "$value": "{color.feedback.error.text}",
+        "$type": "color",
+        "$description": "Erro do grupo em texto, nunca só cor no círculo."
+      },
+      "radius": {
+        "$value": "{radius.pill}",
+        "$type": "dimension",
+        "$description": "Círculo é forma, não raio de controle da marca."
+      }
+    },
+    "switch": {
+      "track": {
+        "background": {
+          "$value": "{color.border.strong}",
+          "$type": "color",
+          "$description": "Trilho desligado visível sem fingir estado ativo."
+        },
+        "border": {
+          "$value": "{color.border.strong}",
+          "$type": "color",
+          "$description": "Delimitação essencial do trilho (mínimo 3:1)."
+        }
+      },
+      "thumb": {
+        "background": {
+          "$value": "{color.surface.raised}",
+          "$type": "color",
+          "$description": "Polegar elevado sobre o trilho desligado, par validado."
+        }
+      },
+      "checked": {
+        "background": {
+          "$value": "{color.action.primary.background}",
+          "$type": "color",
+          "$description": "Ligado usa o papel de ação da marca."
+        },
+        "thumb": {
+          "$value": "{color.action.primary.text}",
+          "$type": "color",
+          "$description": "Polegar sobre o trilho ligado, par do Button primário."
+        }
+      },
+      "label": {
+        "$value": "{color.text.primary}",
+        "$type": "color",
+        "$description": "Rótulo do efeito imediato, contraste principal."
+      },
+      "help": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Consequência de ligar/desligar, subordinada e legível."
+      },
+      "radius": {
+        "$value": "{radius.pill}",
+        "$type": "dimension",
+        "$description": "Trilho e polegar são cápsula/círculo por forma."
+      }
+    },
+    "textarea": {
+      "background": {
+        "$value": "{color.surface.raised}",
+        "$type": "color",
+        "$description": "Área de texto longo elevada como o Input."
+      },
+      "text": {
+        "$value": "{color.text.primary}",
+        "$type": "color",
+        "$description": "Texto digitado com contraste principal."
+      },
+      "label": {
+        "$value": "{color.text.primary}",
+        "$type": "color",
+        "$description": "Rótulo sempre visível, nunca placeholder."
+      },
+      "help": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Ajuda subordinada e legível."
+      },
+      "counter": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Contador subordinado; informação, não alarme a cada tecla."
+      },
+      "border": {
+        "$value": "{color.border.strong}",
+        "$type": "color",
+        "$description": "Borda essencial da área (mínimo 3:1)."
+      },
+      "borderError": {
+        "$value": "{color.feedback.error.border}",
+        "$type": "color",
+        "$description": "Erro na borda acompanhado de texto."
+      },
+      "errorText": {
+        "$value": "{color.feedback.error.text}",
+        "$type": "color",
+        "$description": "Mensagem de erro legível sobre a superfície."
+      },
+      "disabled": {
+        "background": {
+          "$value": "{color.disabled.background}",
+          "$type": "color",
+          "$description": "Área indisponível no vocabulário compartilhado."
+        },
+        "text": {
+          "$value": "{color.disabled.text}",
+          "$type": "color",
+          "$description": "Texto indisponível sem fingir editabilidade."
+        }
+      },
+      "radius": {
+        "$value": "{radius.control}",
+        "$type": "dimension",
+        "$description": "Mesmo raio dos demais campos da marca."
+      }
+    },
+    "badge": {
+      "neutral": {
+        "background": {
+          "$value": "{color.action.secondary.background}",
+          "$type": "color",
+          "$description": "Status neutro sem competir com ações."
+        },
+        "text": {
+          "$value": "{color.action.secondary.text}",
+          "$type": "color",
+          "$description": "Texto neutro legível sobre seu fundo."
+        },
+        "border": {
+          "$value": "{color.action.secondary.border}",
+          "$type": "color",
+          "$description": "Delimitação essencial do Badge neutro."
+        }
+      },
+      "info": {
+        "background": {
+          "$value": "{color.feedback.info.background}",
+          "$type": "color",
+          "$description": "Fundo de informação em superfície própria."
+        },
+        "text": {
+          "$value": "{color.feedback.info.text}",
+          "$type": "color",
+          "$description": "Texto de informação legível sobre seu fundo; status também em palavras."
+        },
+        "border": {
+          "$value": "{color.feedback.info.border}",
+          "$type": "color",
+          "$description": "Delimitação e ponto de informação além do fundo."
+        }
+      },
+      "success": {
+        "background": {
+          "$value": "{color.feedback.success.background}",
+          "$type": "color",
+          "$description": "Fundo de sucesso em superfície própria."
+        },
+        "text": {
+          "$value": "{color.feedback.success.text}",
+          "$type": "color",
+          "$description": "Texto de sucesso legível sobre seu fundo; status também em palavras."
+        },
+        "border": {
+          "$value": "{color.feedback.success.border}",
+          "$type": "color",
+          "$description": "Delimitação e ponto de sucesso além do fundo."
+        }
+      },
+      "warning": {
+        "background": {
+          "$value": "{color.feedback.warning.background}",
+          "$type": "color",
+          "$description": "Fundo de aviso em superfície própria."
+        },
+        "text": {
+          "$value": "{color.feedback.warning.text}",
+          "$type": "color",
+          "$description": "Texto de aviso legível sobre seu fundo; status também em palavras."
+        },
+        "border": {
+          "$value": "{color.feedback.warning.border}",
+          "$type": "color",
+          "$description": "Delimitação e ponto de aviso além do fundo."
+        }
+      },
+      "error": {
+        "background": {
+          "$value": "{color.feedback.error.background}",
+          "$type": "color",
+          "$description": "Fundo de erro em superfície própria."
+        },
+        "text": {
+          "$value": "{color.feedback.error.text}",
+          "$type": "color",
+          "$description": "Texto de erro legível sobre seu fundo; status também em palavras."
+        },
+        "border": {
+          "$value": "{color.feedback.error.border}",
+          "$type": "color",
+          "$description": "Delimitação e ponto de erro além do fundo."
+        }
+      },
+      "radius": {
+        "$value": "{radius.pill}",
+        "$type": "dimension",
+        "$description": "Badge é cápsula por forma em qualquer marca."
+      }
+    },
+    "avatar": {
+      "background": {
+        "$value": "{color.action.secondary.background}",
+        "$type": "color",
+        "$description": "Fundo das iniciais sem competir com a ação primária."
+      },
+      "text": {
+        "$value": "{color.action.secondary.text}",
+        "$type": "color",
+        "$description": "Iniciais legíveis sobre o fundo do Avatar."
+      },
+      "border": {
+        "$value": "{color.surface.default}",
+        "$type": "color",
+        "$description": "Anel que separa avatares sobrepostos do fundo da página."
+      },
+      "presence": {
+        "online": {
+          "$value": "{color.feedback.success.border}",
+          "$type": "color",
+          "$description": "Presença online; o texto acessível diz o estado, não só o ponto."
+        },
+        "away": {
+          "$value": "{color.feedback.warning.border}",
+          "$type": "color",
+          "$description": "Presença ausente; acompanhada de texto para leitor de tela."
+        },
+        "busy": {
+          "$value": "{color.feedback.error.border}",
+          "$type": "color",
+          "$description": "Presença ocupada; acompanhada de texto para leitor de tela."
+        },
+        "offline": {
+          "$value": "{color.disabled.text}",
+          "$type": "color",
+          "$description": "Presença offline discreta, ainda perceptível (mínimo 3:1)."
+        },
+        "ring": {
+          "$value": "{color.surface.default}",
+          "$type": "color",
+          "$description": "Anel do ponto de presença contra o Avatar."
+        }
+      },
+      "overflow": {
+        "background": {
+          "$value": "{color.action.primary.background}",
+          "$type": "color",
+          "$description": "Contagem excedente do grupo com presença de ação."
+        },
+        "text": {
+          "$value": "{color.action.primary.text}",
+          "$type": "color",
+          "$description": "Número excedente legível; nome acessível descreve o grupo."
+        }
+      },
+      "radius": {
+        "$value": "{radius.pill}",
+        "$type": "dimension",
+        "$description": "Avatar é círculo por forma; foto e iniciais compartilham a máscara."
+      }
+    },
+    "accordion": {
+      "background": {
+        "$value": "{color.surface.raised}",
+        "$type": "color",
+        "$description": "Item elevado que agrupa título e painel."
+      },
+      "border": {
+        "$value": "{color.border.default}",
+        "$type": "color",
+        "$description": "Delimitação discreta entre itens."
+      },
+      "title": {
+        "$value": "{color.text.primary}",
+        "$type": "color",
+        "$description": "Título do disclosure com contraste principal."
+      },
+      "text": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Painel subordinado e legível."
+      },
+      "icon": {
+        "$value": "{color.action.ghost.text}",
+        "$type": "color",
+        "$description": "Chevron no papel de ação de baixa ênfase."
+      },
+      "radius": {
+        "$value": "{radius.surface}",
+        "$type": "dimension",
+        "$description": "Raio de superfície da marca."
+      }
+    },
+    "breadcrumb": {
+      "link": {
+        "$value": "{color.action.ghost.text}",
+        "$type": "color",
+        "$description": "Ancestral navegável no papel de ação de baixa ênfase."
+      },
+      "current": {
+        "$value": "{color.text.primary}",
+        "$type": "color",
+        "$description": "Página atual com contraste principal e sem link."
+      },
+      "separator": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Separador decorativo subordinado; some para leitor de tela."
+      }
+    },
+    "table": {
+      "background": {
+        "$value": "{color.surface.raised}",
+        "$type": "color",
+        "$description": "Superfície dos dados elevada sobre a página."
+      },
+      "header": {
+        "background": {
+          "$value": "{color.action.secondary.background}",
+          "$type": "color",
+          "$description": "Cabeçalho distinguível sem virar ação primária."
+        },
+        "text": {
+          "$value": "{color.text.primary}",
+          "$type": "color",
+          "$description": "Rótulo de coluna com contraste principal sobre o cabeçalho."
+        }
+      },
+      "text": {
+        "$value": "{color.text.primary}",
+        "$type": "color",
+        "$description": "Célula com contraste principal."
+      },
+      "secondaryText": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Dado de apoio subordinado e legível."
+      },
+      "border": {
+        "$value": "{color.border.default}",
+        "$type": "color",
+        "$description": "Grade discreta; estrutura vem do HTML, não da linha."
+      },
+      "zebra": {
+        "background": {
+          "$value": "{color.surface.default}",
+          "$type": "color",
+          "$description": "Linha alternada na superfície padrão para seguir a leitura."
+        }
+      },
+      "rowHover": {
+        "background": {
+          "$value": "{color.action.secondary.background}",
+          "$type": "color",
+          "$description": "Hover de linha no fundo secundário, sem prometer clique."
+        }
+      },
+      "sortIcon": {
+        "$value": "{color.action.ghost.text}",
+        "$type": "color",
+        "$description": "Indicador de ordenação no papel de baixa ênfase; aria-sort diz o estado."
+      },
+      "emptyText": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Estado vazio explicado em texto subordinado."
+      },
+      "radius": {
+        "$value": "{radius.surface}",
+        "$type": "dimension",
+        "$description": "Raio de superfície do contêiner rolável."
+      },
+      "cellPaddingBlock": {
+        "$value": "{density.table.paddingBlock}",
+        "$type": "dimension",
+        "$description": "Respiro vertical da célula segue a densidade; variantes --compact/--comfortable vencem."
+      },
+      "cellPaddingInline": {
+        "$value": "{density.table.paddingInline}",
+        "$type": "dimension",
+        "$description": "Respiro horizontal da célula segue a densidade; variantes --compact/--comfortable vencem."
+      }
+    },
+    "link": {
+      "text": {
+        "$value": "{color.action.ghost.text}",
+        "$type": "color",
+        "$description": "Link no papel de ação de baixa ênfase, sublinhado por padrão."
+      },
+      "hoverBackground": {
+        "$value": "{color.action.secondary.background}",
+        "$type": "color",
+        "$description": "Hover suave sem esconder o sublinhado."
+      },
+      "pendingText": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "WikiLink pendente subordinado; não é clicável nem promete destino."
+      },
+      "pendingBorder": {
+        "$value": "{color.border.strong}",
+        "$type": "color",
+        "$description": "Sublinhado pontilhado perceptível do link pendente."
+      }
+    },
+    "iconButton": {
+      "text": {
+        "$value": "{color.text.primary}",
+        "$type": "color",
+        "$description": "Ícone com contraste principal; nome acessível diz a ação."
+      },
+      "hoverBackground": {
+        "$value": "{color.action.secondary.background}",
+        "$type": "color",
+        "$description": "Hover suave do botão só-ícone."
+      },
+      "pressedBackground": {
+        "$value": "{color.action.primary.background}",
+        "$type": "color",
+        "$description": "Estado pressionado/ativo no papel de ação."
+      },
+      "pressedText": {
+        "$value": "{color.action.primary.text}",
+        "$type": "color",
+        "$description": "Ícone sobre o fundo pressionado, par validado."
+      },
+      "border": {
+        "$value": "{color.border.default}",
+        "$type": "color",
+        "$description": "Delimitação discreta quando a variante tem borda."
+      },
+      "radius": {
+        "$value": "{radius.control}",
+        "$type": "dimension",
+        "$description": "Raio de controle da marca."
+      }
+    },
+    "tag": {
+      "background": {
+        "$value": "{color.surface.raised}",
+        "$type": "color",
+        "$description": "Categoria sobre superfície elevada."
+      },
+      "text": {
+        "$value": "{color.text.primary}",
+        "$type": "color",
+        "$description": "Rótulo da categoria com contraste principal."
+      },
+      "border": {
+        "$value": "{color.border.strong}",
+        "$type": "color",
+        "$description": "Delimitação essencial da Tag (mínimo 3:1)."
+      },
+      "selectedBackground": {
+        "$value": "{color.action.primary.background}",
+        "$type": "color",
+        "$description": "Filtro ativo no papel de ação."
+      },
+      "selectedText": {
+        "$value": "{color.action.primary.text}",
+        "$type": "color",
+        "$description": "Texto do filtro ativo, par validado."
+      },
+      "radius": {
+        "$value": "{radius.pill}",
+        "$type": "dimension",
+        "$description": "Tag é cápsula por forma."
+      }
+    },
+    "kbd": {
+      "background": {
+        "$value": "{color.surface.raised}",
+        "$type": "color",
+        "$description": "Tecla elevada como objeto físico discreto."
+      },
+      "text": {
+        "$value": "{color.text.primary}",
+        "$type": "color",
+        "$description": "Símbolo da tecla legível."
+      },
+      "border": {
+        "$value": "{color.border.strong}",
+        "$type": "color",
+        "$description": "Borda essencial que desenha a tecla."
+      },
+      "radius": {
+        "$value": "{radius.control}",
+        "$type": "dimension",
+        "$description": "Raio de controle aplicado à tecla."
+      }
+    },
+    "divider": {
+      "line": {
+        "$value": "{color.border.default}",
+        "$type": "color",
+        "$description": "Linha discreta de separação; estrutura não depende dela."
+      }
+    },
+    "callout": {
+      "background": {
+        "$value": "{color.feedback.info.background}",
+        "$type": "color",
+        "$description": "Destaque informativo em superfície própria."
+      },
+      "text": {
+        "$value": "{color.feedback.info.text}",
+        "$type": "color",
+        "$description": "Texto do destaque legível sobre seu fundo."
+      },
+      "border": {
+        "$value": "{color.feedback.info.border}",
+        "$type": "color",
+        "$description": "Barra e delimitação do destaque."
+      },
+      "warningBackground": {
+        "$value": "{color.feedback.warning.background}",
+        "$type": "color",
+        "$description": "Aviso em superfície própria."
+      },
+      "warningText": {
+        "$value": "{color.feedback.warning.text}",
+        "$type": "color",
+        "$description": "Texto de aviso legível."
+      },
+      "warningBorder": {
+        "$value": "{color.feedback.warning.border}",
+        "$type": "color",
+        "$description": "Barra do aviso além da cor de fundo."
+      },
+      "quoteBorder": {
+        "$value": "{color.action.primary.background}",
+        "$type": "color",
+        "$description": "Barra da citação no papel de ação da marca."
+      },
+      "quoteText": {
+        "$value": "{color.text.primary}",
+        "$type": "color",
+        "$description": "Citação com contraste principal."
+      },
+      "radius": {
+        "$value": "{radius.surface}",
+        "$type": "dimension",
+        "$description": "Raio de superfície da marca."
+      }
+    },
+    "codeBlock": {
+      "background": {
+        "$value": "{color.surface.inverse}",
+        "$type": "color",
+        "$description": "Código em superfície invertida, distinguível da prosa."
+      },
+      "text": {
+        "$value": "{color.text.inverse}",
+        "$type": "color",
+        "$description": "Código legível sobre o fundo invertido, par validado."
+      },
+      "border": {
+        "$value": "{color.border.default}",
+        "$type": "color",
+        "$description": "Delimitação discreta do bloco."
+      },
+      "radius": {
+        "$value": "{radius.surface}",
+        "$type": "dimension",
+        "$description": "Raio de superfície da marca."
+      }
+    },
+    "figure": {
+      "background": {
+        "$value": "{color.surface.raised}",
+        "$type": "color",
+        "$description": "Moldura elevada da figura."
+      },
+      "border": {
+        "$value": "{color.border.default}",
+        "$type": "color",
+        "$description": "Delimitação discreta da moldura."
+      },
+      "caption": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Legenda subordinada e legível."
+      },
+      "radius": {
+        "$value": "{radius.surface}",
+        "$type": "dimension",
+        "$description": "Raio de superfície da marca."
+      }
+    },
+    "slider": {
+      "track": {
+        "$value": "{color.border.default}",
+        "$type": "color",
+        "$description": "Trilho restante discreto."
+      },
+      "fill": {
+        "$value": "{color.action.primary.background}",
+        "$type": "color",
+        "$description": "Parte preenchida no papel de ação."
+      },
+      "thumbBackground": {
+        "$value": "{color.surface.raised}",
+        "$type": "color",
+        "$description": "Polegar elevado sobre o trilho."
+      },
+      "thumbBorder": {
+        "$value": "{color.action.primary.background}",
+        "$type": "color",
+        "$description": "Contorno do polegar no papel de ação."
+      },
+      "label": {
+        "$value": "{color.text.primary}",
+        "$type": "color",
+        "$description": "Rótulo do valor com contraste principal."
+      },
+      "readout": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Valor atual subordinado e legível."
+      },
+      "radius": {
+        "$value": "{radius.pill}",
+        "$type": "dimension",
+        "$description": "Trilho e polegar em cápsula/círculo."
+      }
+    },
+    "emptyState": {
+      "background": {
+        "$value": "{color.surface.raised}",
+        "$type": "color",
+        "$description": "Área vazia elevada sem fingir conteúdo."
+      },
+      "border": {
+        "$value": "{color.border.default}",
+        "$type": "color",
+        "$description": "Delimitação discreta da área vazia."
+      },
+      "title": {
+        "$value": "{color.text.primary}",
+        "$type": "color",
+        "$description": "Explicação do vazio com contraste principal."
+      },
+      "text": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Próximo passo subordinado e legível."
+      },
+      "icon": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Ícone decorativo subordinado."
+      },
+      "radius": {
+        "$value": "{radius.surface}",
+        "$type": "dimension",
+        "$description": "Raio de superfície da marca."
+      }
+    },
+    "pagination": {
+      "background": {
+        "$value": "{color.surface.raised}",
+        "$type": "color",
+        "$description": "Cartão anterior/próximo elevado."
+      },
+      "border": {
+        "$value": "{color.border.default}",
+        "$type": "color",
+        "$description": "Delimitação discreta do cartão."
+      },
+      "direction": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Direção subordinada: Anterior/Próximo."
+      },
+      "title": {
+        "$value": "{color.text.primary}",
+        "$type": "color",
+        "$description": "Título do destino com contraste principal."
+      },
+      "hoverBackground": {
+        "$value": "{color.action.secondary.background}",
+        "$type": "color",
+        "$description": "Hover suave do destino."
+      },
+      "radius": {
+        "$value": "{radius.surface}",
+        "$type": "dimension",
+        "$description": "Raio de superfície da marca."
+      }
+    },
+    "menu": {
+      "background": {
+        "$value": "{color.surface.raised}",
+        "$type": "color",
+        "$description": "Superfície flutuante elevada."
+      },
+      "border": {
+        "$value": "{color.border.default}",
+        "$type": "color",
+        "$description": "Delimitação discreta do menu."
+      },
+      "itemText": {
+        "$value": "{color.text.primary}",
+        "$type": "color",
+        "$description": "Item legível com contraste principal."
+      },
+      "itemHoverBackground": {
+        "$value": "{color.action.secondary.background}",
+        "$type": "color",
+        "$description": "Item sob cursor/teclado em fundo secundário."
+      },
+      "itemSelectedText": {
+        "$value": "{color.action.primary.background}",
+        "$type": "color",
+        "$description": "Marca do item selecionado no papel de ação."
+      },
+      "radius": {
+        "$value": "{radius.surface}",
+        "$type": "dimension",
+        "$description": "Raio de superfície da marca."
+      }
+    },
+    "searchField": {
+      "background": {
+        "$value": "{color.surface.raised}",
+        "$type": "color",
+        "$description": "Campo de busca elevado."
+      },
+      "text": {
+        "$value": "{color.text.primary}",
+        "$type": "color",
+        "$description": "Termo digitado com contraste principal."
+      },
+      "icon": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Ícone de busca decorativo subordinado."
+      },
+      "border": {
+        "$value": "{color.border.strong}",
+        "$type": "color",
+        "$description": "Borda essencial do campo."
+      },
+      "hint": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Dica de atalho subordinada."
+      },
+      "radius": {
+        "$value": "{radius.control}",
+        "$type": "dimension",
+        "$description": "Raio de controle da marca."
+      },
+      "minHeight": {
+        "$value": "{density.search.minHeight}",
+        "$type": "dimension",
+        "$description": "Altura mínima da busca segue a densidade do contexto."
+      }
+    },
+    "commandPalette": {
+      "background": {
+        "$value": "{color.surface.raised}",
+        "$type": "color",
+        "$description": "Paleta elevada sobre o overlay."
+      },
+      "border": {
+        "$value": "{color.border.strong}",
+        "$type": "color",
+        "$description": "Delimitação forte do dialog de busca."
+      },
+      "overlay": {
+        "$value": "{color.overlay.background}",
+        "$type": "color",
+        "$description": "Fundo que isola a busca do contexto."
+      },
+      "resultText": {
+        "$value": "{color.text.primary}",
+        "$type": "color",
+        "$description": "Resultado legível com contraste principal."
+      },
+      "resultSecondary": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Trecho e metadado subordinados."
+      },
+      "resultSelectedBackground": {
+        "$value": "{color.action.secondary.background}",
+        "$type": "color",
+        "$description": "Resultado selecionado por teclado ou cursor."
+      },
+      "highlightBackground": {
+        "$value": "{color.action.primary.background}",
+        "$type": "color",
+        "$description": "Termo encontrado destacado no papel de ação."
+      },
+      "highlightText": {
+        "$value": "{color.action.primary.text}",
+        "$type": "color",
+        "$description": "Termo destacado legível sobre o realce."
+      },
+      "radius": {
+        "$value": "{radius.surface}",
+        "$type": "dimension",
+        "$description": "Raio de superfície da marca."
+      }
+    },
+    "header": {
+      "background": {
+        "$value": "{color.surface.default}",
+        "$type": "color",
+        "$description": "Barra na superfície da página."
+      },
+      "border": {
+        "$value": "{color.border.default}",
+        "$type": "color",
+        "$description": "Linha inferior discreta."
+      },
+      "text": {
+        "$value": "{color.text.primary}",
+        "$type": "color",
+        "$description": "Marca e navegação com contraste principal."
+      },
+      "linkText": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Link de navegação subordinado até o hover/atual."
+      },
+      "linkCurrent": {
+        "$value": "{color.action.primary.background}",
+        "$type": "color",
+        "$description": "Página atual sinalizada no papel de ação."
+      }
+    },
+    "footer": {
+      "background": {
+        "$value": "{color.surface.default}",
+        "$type": "color",
+        "$description": "Rodapé na superfície da página."
+      },
+      "border": {
+        "$value": "{color.border.strong}",
+        "$type": "color",
+        "$description": "Linha superior que fecha a página."
+      },
+      "text": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Texto legal e tagline subordinados."
+      },
+      "linkText": {
+        "$value": "{color.action.ghost.text}",
+        "$type": "color",
+        "$description": "Link do rodapé no papel de baixa ênfase."
+      }
+    },
+    "sidebar": {
+      "background": {
+        "$value": "{color.surface.default}",
+        "$type": "color",
+        "$description": "Coluna de navegação na superfície da página."
+      },
+      "border": {
+        "$value": "{color.border.default}",
+        "$type": "color",
+        "$description": "Divisória discreta da coluna."
+      },
+      "sectionTitle": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Título de seção subordinado."
+      },
+      "itemText": {
+        "$value": "{color.text.primary}",
+        "$type": "color",
+        "$description": "Item de navegação legível."
+      },
+      "itemHoverBackground": {
+        "$value": "{color.action.secondary.background}",
+        "$type": "color",
+        "$description": "Item sob cursor em fundo secundário."
+      },
+      "itemCurrentText": {
+        "$value": "{color.action.primary.background}",
+        "$type": "color",
+        "$description": "Item atual no papel de ação, com aria-current."
+      },
+      "emptyText": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Seção vazia explicada em texto subordinado."
+      }
+    },
+    "listRow": {
+      "border": {
+        "$value": "{color.border.default}",
+        "$type": "color",
+        "$description": "Linha editorial que separa registros."
+      },
+      "number": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Número/índice subordinado."
+      },
+      "title": {
+        "$value": "{color.text.primary}",
+        "$type": "color",
+        "$description": "Título do registro com contraste principal."
+      },
+      "description": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Descrição subordinada e legível."
+      },
+      "meta": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Contagem e metadado subordinados."
+      },
+      "hoverBackground": {
+        "$value": "{color.action.secondary.background}",
+        "$type": "color",
+        "$description": "Linha sob cursor em fundo secundário."
+      },
+      "arrow": {
+        "$value": "{color.action.ghost.text}",
+        "$type": "color",
+        "$description": "Seta de destino no papel de baixa ênfase."
+      },
+      "paddingBlock": {
+        "$value": "{density.list.paddingBlock}",
+        "$type": "dimension",
+        "$description": "Respiro vertical da linha segue a densidade do contexto."
+      }
+    },
+    "skipLink": {
+      "background": {
+        "$value": "{color.action.primary.background}",
+        "$type": "color",
+        "$description": "Atalho visível ao focar, no papel de ação."
+      },
+      "text": {
+        "$value": "{color.action.primary.text}",
+        "$type": "color",
+        "$description": "Texto do atalho legível sobre o fundo."
+      },
+      "radius": {
+        "$value": "{radius.control}",
+        "$type": "dimension",
+        "$description": "Raio de controle da marca."
+      }
+    },
+    "mediaCard": {
+      "background": {
+        "$value": "{color.surface.raised}",
+        "$type": "color",
+        "$description": "Cartão com mídia elevado."
+      },
+      "border": {
+        "$value": "{color.border.default}",
+        "$type": "color",
+        "$description": "Delimitação discreta do cartão."
+      },
+      "eyebrow": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Contexto empresa/ano subordinado."
+      },
+      "title": {
+        "$value": "{color.text.primary}",
+        "$type": "color",
+        "$description": "Título do case/artigo com contraste principal."
+      },
+      "text": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Resumo subordinado e legível."
+      },
+      "featuredBackground": {
+        "$value": "{color.surface.inverse}",
+        "$type": "color",
+        "$description": "Destaque invertido que interrompe a lista."
+      },
+      "featuredText": {
+        "$value": "{color.text.inverse}",
+        "$type": "color",
+        "$description": "Texto do destaque legível, par validado."
+      },
+      "radius": {
+        "$value": "{radius.surface}",
+        "$type": "dimension",
+        "$description": "Raio de superfície da marca."
+      }
+    },
+    "stat": {
+      "value": {
+        "$value": "{color.text.primary}",
+        "$type": "color",
+        "$description": "Número com contraste principal e algarismos tabulares."
+      },
+      "label": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Rótulo da métrica subordinado."
+      },
+      "border": {
+        "$value": "{color.border.default}",
+        "$type": "color",
+        "$description": "Divisória discreta entre métricas."
+      }
+    },
+    "timeline": {
+      "line": {
+        "$value": "{color.border.default}",
+        "$type": "color",
+        "$description": "Linha do tempo discreta."
+      },
+      "marker": {
+        "$value": "{color.action.primary.background}",
+        "$type": "color",
+        "$description": "Marcador do período no papel de ação."
+      },
+      "period": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Período subordinado e legível."
+      },
+      "title": {
+        "$value": "{color.text.primary}",
+        "$type": "color",
+        "$description": "Cargo/etapa com contraste principal."
+      },
+      "text": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Descrição subordinada e legível."
+      }
+    },
+    "descriptionList": {
+      "term": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Termo subordinado e legível, nomeia o valor sem competir com ele."
+      },
+      "value": {
+        "$value": "{color.text.primary}",
+        "$type": "color",
+        "$description": "Valor com contraste principal, é a informação procurada."
+      },
+      "border": {
+        "$value": "{color.border.default}",
+        "$type": "color",
+        "$description": "Divisória discreta entre pares termo/valor."
+      },
+      "background": {
+        "$value": "{color.surface.raised}",
+        "$type": "color",
+        "$description": "Superfície elevada opcional para metadados de cabeçalho."
+      }
+    }
+  }
+}

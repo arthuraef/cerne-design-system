@@ -1,0 +1,44 @@
+---
+import Preview from '../Preview.astro';
+import Icon from '../Icon.astro';
+---
+<Preview label="CommandPalette">
+  <button class="ds-button ds-button--primary" type="button" data-ds-command-open="preview-command-palette">
+    <Icon name="search" size="sm" /> Buscar <kbd class="ds-kbd">⌘K</kbd>
+  </button>
+  <dialog class="ds-command-palette" id="preview-command-palette" data-ds-command-palette aria-label="Busca global">
+    <div class="ds-command-palette__head">
+      <div class="ds-search-field" style="max-width:none">
+        <label class="ds-visually-hidden" for="palette-busca">Buscar componentes</label>
+        <div class="ds-search-field__control">
+          <span class="ds-search-field__icon"><Icon name="search" size="sm" /></span>
+          <input class="ds-search-field__input" id="palette-busca" type="search" placeholder="Buscar componentes…" autocomplete="off" aria-controls="palette-resultados" />
+          <kbd class="ds-kbd">Esc</kbd>
+        </div>
+      </div>
+      <div class="ds-command-palette__filters" role="group" aria-label="Filtrar por categoria">
+        <button class="ds-tag" type="button" aria-pressed="false" data-ds-command-filter="formulario">Formulário</button>
+        <button class="ds-tag" type="button" aria-pressed="false" data-ds-command-filter="dados">Dados</button>
+        <button class="ds-tag" type="button" aria-pressed="false" data-ds-command-filter="navegacao">Navegação</button>
+      </div>
+    </div>
+    <ul class="ds-command-palette__results" id="palette-resultados" role="listbox" aria-label="Resultados">
+      <li><a class="ds-command-palette__result" role="option" aria-selected="true" href="/componentes/radio/" data-category="formulario">
+        <span class="ds-command-palette__result-title">Radio</span>
+        <span class="ds-command-palette__result-excerpt">Escolha única entre opções visíveis.</span></a></li>
+      <li><a class="ds-command-palette__result" role="option" aria-selected="false" href="/componentes/table/" data-category="dados">
+        <span class="ds-command-palette__result-title">Table</span>
+        <span class="ds-command-palette__result-excerpt">Dados tabulares com <mark>ordenação</mark> real.</span></a></li>
+      <li><a class="ds-command-palette__result" role="option" aria-selected="false" href="/componentes/breadcrumb/" data-category="navegacao">
+        <span class="ds-command-palette__result-title">Breadcrumb</span>
+        <span class="ds-command-palette__result-excerpt">Trilha de ancestrais até a página atual.</span></a></li>
+    </ul>
+    <p class="ds-empty-state__text" data-ds-command-empty hidden style="padding:20px;text-align:center">Nada encontrado. Ajuste o termo ou limpe os filtros.</p>
+    <div class="ds-command-palette__foot">
+      <span><kbd class="ds-kbd">↑↓</kbd> Navegar</span>
+      <span><kbd class="ds-kbd">↵</kbd> Abrir</span>
+      <span><kbd class="ds-kbd">Esc</kbd> Fechar</span>
+    </div>
+  </dialog>
+  <p class="preview-hint">⌘K ou Ctrl+K abre de qualquer lugar. Digite, filtre por Tag, navegue com setas.</p>
+</Preview>

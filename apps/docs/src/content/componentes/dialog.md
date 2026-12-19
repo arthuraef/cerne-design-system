@@ -1,0 +1,66 @@
+---
+titulo: "Dialog"
+resumo: "Decisão modal sobre o contexto, com o elemento dialog nativo: Esc, foco preso e retorno de foco."
+status: "experimental"
+anatomia:
+  - "title — a decisão em forma de pergunta ou afirmação"
+  - "text — consequência e reversibilidade"
+  - "actions — cancelar e confirmar, nessa ordem de leitura"
+variantes:
+  - "confirmação — decisão com consequência, incluindo destrutiva"
+  - "informativo — conteúdo que exige atenção antes de continuar"
+tamanhos:
+  - "único — largura máxima de leitura, margem segura em telas pequenas"
+estados:
+  - "fechado"
+  - "aberto modal — showModal, fundo isolado pelo overlay"
+  - "fechamento por Esc, cancelar ou confirmar, com foco de volta à origem"
+acessibilidade:
+  - "aria-labelledby no título e aria-describedby na consequência"
+  - "Foco inicial na ação segura em confirmação destrutiva"
+  - "Esc sempre fecha sem executar a ação destrutiva"
+tokens:
+  - "component.dialog.background"
+  - "component.dialog.title"
+  - "component.dialog.text"
+  - "component.dialog.border"
+  - "component.dialog.overlay"
+  - "component.dialog.radius"
+faca:
+  - "Nomeie a consequência no texto: o que some, o que fica, se volta"
+  - "Botões com o verbo da decisão: Excluir, Manter projeto"
+  - "Use só quando interromper é realmente necessário"
+naoFaca:
+  - "Não use Dialog para formulário longo — isso é página"
+  - "Não empilhe dialog sobre dialog"
+  - "Não rotule confirmar como OK ou Sim"
+---
+
+## Anatomia
+
+Título, consequência e ações. O elemento `dialog` nativo com `showModal`
+entrega overlay, Esc, foco preso e retorno de foco sem JavaScript de foco
+feito à mão — comportamento da plataforma, não reinventado.
+
+## Variantes
+
+Confirmação, para decisão com consequência; informativo, para atenção
+obrigatória. Formulário longo não é variante de dialog.
+
+## Estados
+
+Aberto é modal de verdade: o fundo não recebe clique nem foco. Fechar por
+Esc equivale a cancelar, nunca a confirmar.
+
+## Acessibilidade
+
+Título e descrição associados por ARIA. Em ação destrutiva, o foco inicial
+fica na opção segura.
+
+## Tokens
+
+Superfície elevada, overlay e raio de superfície da marca.
+
+## Faça / Não faça
+
+Faça a interrupção valer a pena. Não use dialog como gaveta de conteúdo comum.

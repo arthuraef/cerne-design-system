@@ -1,0 +1,68 @@
+---
+titulo: "Checkbox"
+resumo: "Escolha binária independente, com rótulo inteiro clicável e ajuda opcional."
+status: "experimental"
+anatomia:
+  - "box — input nativo type=checkbox estilizado"
+  - "label — texto da escolha, clicável junto da caixa"
+  - "help — consequência da escolha, quando não é óbvia"
+variantes:
+  - "única — uma decisão binária"
+  - "grupo — várias escolhas independentes sob um título comum"
+tamanhos:
+  - "único — caixa de 24px com alvo total do rótulo"
+estados:
+  - "unchecked"
+  - "checked — fundo no papel de ação com marca de verificação"
+  - "focus-visible — anel de foco de 3px"
+  - "disabled — indisponível com motivo em texto"
+acessibilidade:
+  - "Input nativo: Espaço alterna, estado anunciado pela plataforma"
+  - "Rótulo descreve o que acontece ao marcar, não o mecanismo"
+  - "Indeterminado só para grupo parcialmente marcado, com aria-checked=mixed"
+tokens:
+  - "component.checkbox.box.background"
+  - "component.checkbox.box.border"
+  - "component.checkbox.checked.background"
+  - "component.checkbox.checked.mark"
+  - "component.checkbox.label"
+  - "component.checkbox.help"
+  - "component.checkbox.radius"
+faca:
+  - "Escreva o rótulo como afirmação: Receber novidades por e-mail"
+  - "Use ajuda para a consequência: frequência, custo, reversibilidade"
+  - "Agrupe escolhas relacionadas sob um título visível"
+naoFaca:
+  - "Não use Checkbox para ação imediata liga/desliga — isso é switch"
+  - "Não pré-marque consentimento"
+  - "Não use negação dupla no rótulo"
+---
+
+## Anatomia
+
+Caixa nativa, rótulo e ajuda opcional. O rótulo inteiro é a área clicável —
+alvo pequeno é decisão de exclusão, não de estética.
+
+## Variantes
+
+Única para decisão isolada; grupo para escolhas independentes do mesmo tema,
+com título comum e, quando fizer sentido, estado indeterminado no pai.
+
+## Estados
+
+Checked usa o papel de ação da marca com a marca de verificação em contraste
+validado. Disabled exige motivo em texto próximo.
+
+## Acessibilidade
+
+Semântica e teclado são do input nativo; o Cerne estiliza sem remover foco
+nem esconder o estado de tecnologias assistivas.
+
+## Tokens
+
+Tokens de componente sobre semânticos; a caixa marcada herda a identidade
+de ação da marca.
+
+## Faça / Não faça
+
+Faça marcar ser reversível e óbvio. Não esconda consentimento em pré-marcação.

@@ -1,0 +1,223 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { JSDOM } from 'jsdom';
+
+const dom = new JSDOM('<!doctype html><body><div id="root"></div></body>', {
+  url: 'http://localhost',
+  pretendToBeVisual: true,
+});
+globalThis.window = dom.window;
+globalThis.document = dom.window.document;
+globalThis.HTMLElement = dom.window.HTMLElement;
+globalThis.Element = dom.window.Element;
+globalThis.Node = dom.window.Node;
+globalThis.getComputedStyle = dom.window.getComputedStyle;
+globalThis.requestAnimationFrame = (cb) => setTimeout(cb, 0);
+globalThis.cancelAnimationFrame = clearTimeout;
+for (const key of Object.getOwnPropertyNames(dom.window)) {
+  if (/^(HTML|SVG|CSS|DOM|Node|Element|Event|Keyboard|Mouse|Pointer|Custom|Mutation|Range|Text|Comment|Document)/.test(key)) {
+    try { globalThis[key] = dom.window[key]; } catch { /* somente leitura */ }
+  }
+}
+globalThis.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
+globalThis.matchMedia = (query) => ({
+  matches: false, media: query,
+  addEventListener() {}, removeEventListener() {},
+});
+dom.window.Element.prototype.scrollTo = () => {};
+dom.window.Element.prototype.scrollIntoView = () => {};
+dom.window.scrollTo = () => {};
+globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+
+const React = (await import('react')).default;
+const { act } = React;
+const { createRoot } = await import('react-dom/client');
+const C = await import('../dist/index.js');
+
+async function render(element) {
+  const container = document.getElementById('root');
+  container.innerHTML = '';
+  const root = createRoot(container);
+  await act(async () => root.render(element));
+  return { container, root };
+}
+const el = React.createElement;
+async function click(node) {
+  await act(async () => {
+    node.dispatchEvent(new dom.window.MouseEvent('mousedown', { bubbles: true }));
+    node.dispatchEvent(new dom.window.MouseEvent('mouseup', { bubbles: true }));
+    node.click();
+  });
+}
+
+test('Button: variante/tamanho ds-*, loading bloqueia sem disabled', async () => {
+  let presses = 0;
+  const { container, root } = await render(
+    el('div', null,
+      el(C.CerneButton, { variant: 'danger', size: 'sm', onPress: () => { presses += 1; } }, 'Excluir'),
+      el(C.CerneButton, { isLoading: true, onPress: () => { presses += 10; } }, 'Salvando'),
+    ),
+  );
+  const [danger, loading] = container.querySelectorAll('button');
+  assert.match(danger.className, /ds-button--danger/);
+  assert.match(danger.className, /ds-button--sm/);
+  assert.equal(loading.getAttribute('data-pending'), 'true');
+  assert.equal(loading.disabled, false);
+  assert.ok(loading.querySelector('.ds-button__spinner'));
+  await click(danger);
+  await click(loading);
+  assert.equal(presses, 1);
+  await act(async () => root.unmount());
+});
+
+test('IconButton: nome acessível, toggle aria-pressed, link com href', async () => {
+  const { container, root } = await render(
+    el('div', null,
+      el(C.CerneIconButton, { label: 'Alternar tema', isPressed: true, bordered: true }, '◐'),
+      el(C.CerneIconButton, { label: 'Ir para o início', href: '/' }, '⌂'),
+    ),
+  );
+  const toggle = container.querySelector('button');
+  assert.equal(toggle.getAttribute('aria-label'), 'Alternar tema');
+  assert.equal(toggle.getAttribute('aria-pressed'), 'true');
+  assert.match(toggle.className, /ds-icon-button--bordered/);
+  const link = container.querySelector('a');
+  assert.equal(link.getAttribute('href'), '/');
+  assert.match(link.className, /ds-icon-button/);
+  await act(async () => root.unmount());
+});
+
+test('Link: externo avisa; pendente não é link nem focável', async () => {
+  const { container, root } = await render(
+    el('div', null,
+      el(C.CerneLink, { href: 'https://example.com', isExternal: true }, 'Documentação'),
+      el(C.CerneLink, { isPending: true }, 'Conceito futuro'),
+    ),
+  );
+  const link = container.querySelector('a');
+  assert.match(link.className, /ds-link--external/);
+  assert.match(link.getAttribute('aria-label'), /nova guia/);
+  const pending = container.querySelector('.ds-link--pending');
+  assert.equal(pending.tagName, 'SPAN');
+  assert.equal(pending.getAttribute('tabindex'), null);
+  await act(async () => root.unmount());
+});
+
+test('Badge estático e Tag filtro/removível', async () => {
+  let removed = 0;
+  const { container, root } = await render(
+    el('div', null,
+      el(C.CerneBadge, { variant: 'success', withDot: true }, 'Publicado'),
+      el(C.CerneTag, { isPressed: true }, 'Design Systems'),
+      el(C.CerneTag, { onRemove: () => { removed += 1; } }, 'Pesquisa'),
+    ),
+  );
+  const badge = container.querySelector('.ds-badge--success');
+  assert.equal(badge.tagName, 'SPAN');
+  assert.ok(badge.querySelector('.ds-badge__dot'));
+  const filter = [...container.querySelectorAll('button')].find((b) => b.textContent.includes('Design'));
+  assert.equal(filter.getAttribute('aria-pressed'), 'true');
+  const remove = container.querySelector('[aria-label="Remover Pesquisa"]');
+  await click(remove);
+  assert.equal(removed, 1);
+  await act(async () => root.unmount());
+});
+
+test('Tabs: roving tabindex, seta seleciona e troca painel', async () => {
+  const { container, root } = await render(
+    el(C.CerneTabs, {
+      label: 'Visões do componente',
+      items: [
+        { id: 'uso', label: 'Uso', panel: el('p', null, 'Painel de uso') },
+        { id: 'codigo', label: 'Código', panel: el('p', null, 'Painel de código') },
+      ],
+    }),
+  );
+  const tabs = container.querySelectorAll('[role="tab"]');
+  assert.equal(tabs[0].getAttribute('aria-selected'), 'true');
+  assert.equal(tabs[1].getAttribute('tabindex'), '-1');
+  await act(async () => {
+    tabs[0].focus();
+    tabs[0].dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+  });
+  assert.equal(container.querySelectorAll('[role="tab"]')[1].getAttribute('aria-selected'), 'true');
+  assert.match(container.textContent, /Painel de código/);
+  await act(async () => root.unmount());
+});
+
+test('Checkbox, Switch e RadioGroup: estados e nomes', async () => {
+  const { container, root } = await render(
+    el('div', null,
+      el(C.CerneCheckbox, { defaultSelected: true, help: 'Uma vez por mês' }, 'Receber novidades'),
+      el(C.CerneSwitch, { defaultSelected: false }, 'Notificações por e-mail'),
+      el(C.CerneRadioGroup, {
+        legend: 'Como quer receber?',
+        defaultValue: 'email',
+        error: 'Escolha uma forma de recebimento',
+        options: [
+          { value: 'email', label: 'E-mail' },
+          { value: 'whatsapp', label: 'WhatsApp' },
+        ],
+      }),
+    ),
+  );
+  const checkbox = container.querySelector('.ds-checkbox');
+  assert.equal(checkbox.getAttribute('data-selected'), 'true');
+  assert.match(checkbox.textContent, /Receber novidades/);
+  const sw = container.querySelector('[role="switch"]');
+  assert.equal(sw.checked, false);
+  const group = container.querySelector('[role="radiogroup"]');
+  assert.ok(group);
+  assert.match(group.textContent, /Como quer receber\?/);
+  assert.match(group.textContent, /Escolha uma forma/);
+  const checked = group.querySelector('[data-selected="true"]');
+  assert.match(checked.textContent, /E-mail/);
+  await act(async () => root.unmount());
+});
+
+test('Input, Textarea com contador e Select nativo com erro associado', async () => {
+  const { container, root } = await render(
+    el('div', null,
+      el(C.CerneInput, { label: 'E-mail', type: 'email', autoComplete: 'email', error: 'Informe um e-mail válido' }),
+      el(C.CerneTextarea, { label: 'Resumo', maxLength: 280, defaultValue: 'Oi' }),
+      el(C.CerneSelect, {
+        label: 'Estado',
+        placeholder: 'Selecione',
+        error: 'Escolha um estado',
+        options: [{ value: 'pe', label: 'Pernambuco' }],
+      }),
+    ),
+  );
+  const email = container.querySelector('input[type="email"]');
+  assert.equal(email.getAttribute('aria-invalid'), 'true');
+  assert.match(container.textContent, /Informe um e-mail válido/);
+  const counter = container.querySelector('.ds-field__counter');
+  assert.match(counter.textContent, /2 de 280/);
+  const select = container.querySelector('select.ds-select');
+  assert.ok(select, 'select nativo presente');
+  assert.equal(select.getAttribute('aria-invalid'), 'true');
+  const describedBy = select.getAttribute('aria-describedby');
+  assert.ok(describedBy && document.getElementById(describedBy.split(' ').at(-1)).textContent.includes('Escolha um estado'));
+  await act(async () => root.unmount());
+});
+
+test('SearchField com limpar e Slider com readout formatado', async () => {
+  const { container, root } = await render(
+    el('div', null,
+      el(C.CerneSearchField, { label: 'Buscar verbetes', defaultValue: 'fitts' }),
+      el(C.CerneSlider, {
+        label: 'Opacidade',
+        defaultValue: 40,
+        formatValue: (v) => `${v}%`,
+      }),
+    ),
+  );
+  const search = container.querySelector('input[type="search"]');
+  assert.equal(search.value, 'fitts');
+  assert.ok(container.querySelector('[aria-label="Limpar busca"]'));
+  const slider = container.querySelector('input[type="range"]');
+  assert.ok(slider);
+  assert.equal(slider.value, '40');
+  assert.match(container.querySelector('.ds-slider__readout').textContent, /40%/);
+  await act(async () => root.unmount());
+});

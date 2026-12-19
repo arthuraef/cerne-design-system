@@ -1,0 +1,60 @@
+---
+titulo: "Header"
+resumo: "Barra superior com marca, navegação e ações globais."
+status: "experimental"
+anatomia:
+  - "marca — símbolo e nome ligando ao início"
+  - "navegação principal com página atual"
+  - "ações — busca, tema, idioma"
+variantes:
+  - "padrão — marca, nav e ações"
+  - "compacto mobile — marca e ícones numa linha"
+tamanhos:
+  - "único — largura total, altura de barra"
+estados:
+  - "link atual com aria-current"
+  - "hover e foco visíveis nos links"
+acessibilidade:
+  - "nav rotulada como principal"
+  - "Página atual com aria-current, não só cor"
+  - "Ações só-ícone com nome acessível"
+tokens:
+  - "component.header.background"
+  - "component.header.border"
+  - "component.header.text"
+  - "component.header.linkText"
+  - "component.header.linkCurrent"
+faca:
+  - "Mantenha poucos destinos principais"
+  - "Deixe a marca sempre levar ao início"
+naoFaca:
+  - "Não transforme o header em menu de tudo"
+  - "Não esconda a navegação sem alternativa no mobile"
+---
+
+## Anatomia
+
+Barra superior com marca, navegação e ações globais. Anatomia completa no frontmatter acima; o preview renderiza o
+HTML/CSS real nas três marcas, claro e escuro.
+
+## Variantes
+
+padrão — marca, nav e ações; compacto mobile — marca e ícones numa linha.
+
+## Estados
+
+link atual com aria-current; hover e foco visíveis nos links.
+
+## Acessibilidade
+
+nav rotulada como principal Página atual com aria-current, não só cor Ações só-ícone com nome acessível. Meta WCAG 2.2 AA nos pares declarados; sem garantia
+global além dos cenários verificados.
+
+## Tokens
+
+Tokens de componente sobre semânticos, com justificativa registrada e
+contraste validado no build nas três marcas, claro e escuro.
+
+## Faça / Não faça
+
+Mantenha poucos destinos principais Deixe a marca sempre levar ao início. Não transforme o header em menu de tudo Não esconda a navegação sem alternativa no mobile Quando não usar: Navegação lateral profunda é Sidebar; trilha é Breadcrumb.
