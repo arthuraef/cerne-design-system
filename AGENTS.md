@@ -41,6 +41,7 @@ npm run build:tokens
 npm test
 npm run test:axe      # axe-core em jsdom + teclado (também roda no CI)
 npm run test:visual   # regressão visual/teclado em Chromium real, fora do CI (docs/testes-visuais.md)
+npm run test:axe:browser # axe em Chromium real (contraste/alvo), fora do CI
 npm run audit
 npm run demo
 ```

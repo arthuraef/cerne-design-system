@@ -1,0 +1,19 @@
+---
+import Preview from '../Preview.astro';
+---
+<Preview label="Autocomplete">
+  <div class="ds-autocomplete" data-ds-autocomplete style="width:100%">
+    <label class="ds-autocomplete__label" for="autocomplete-cidade">Cidade</label>
+    <p class="ds-autocomplete__help" id="autocomplete-cidade-help">Digite para filtrar; acento não importa.</p>
+    <input class="ds-autocomplete__input" id="autocomplete-cidade" type="text" role="combobox" aria-expanded="false" aria-controls="autocomplete-cidade-lista" aria-autocomplete="list" aria-describedby="autocomplete-cidade-help" autocomplete="off" placeholder="Ex.: Recife" />
+    <ul class="ds-autocomplete__listbox" id="autocomplete-cidade-lista" role="listbox" aria-label="Sugestões de cidade" hidden>
+      <li class="ds-autocomplete__option" id="autocomplete-cidade-recife" role="option" aria-selected="false" data-value="Recife">Recife</li>
+      <li class="ds-autocomplete__option" id="autocomplete-cidade-sao-paulo" role="option" aria-selected="false" data-value="São Paulo">São Paulo</li>
+      <li class="ds-autocomplete__option" id="autocomplete-cidade-salvador" role="option" aria-selected="false" data-value="Salvador">Salvador</li>
+      <li class="ds-autocomplete__option" id="autocomplete-cidade-fortaleza" role="option" aria-selected="false" data-value="Fortaleza">Fortaleza</li>
+      <li class="ds-autocomplete__empty" hidden>Nenhuma cidade encontrada. Confira a escrita ou digite o nome completo.</li>
+    </ul>
+    <p class="ds-visually-hidden" role="status" data-ds-autocomplete-status></p>
+  </div>
+  <p class="preview-hint">Digite “sao” para achar São Paulo; setas percorrem, Enter escolhe, Esc fecha.</p>
+</Preview>

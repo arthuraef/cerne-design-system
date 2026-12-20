@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR" data-brand="cerne" data-mode="light">
+<body>
+  <div class="ds-autocomplete" data-ds-autocomplete>
+    <label class="ds-autocomplete__label" for="cidade">Cidade</label>
+    <input class="ds-autocomplete__input" id="cidade" type="text" role="combobox" aria-expanded="false" aria-controls="cidade-lista" aria-autocomplete="list" />
+    <ul class="ds-autocomplete__listbox" id="cidade-lista" role="listbox" aria-label="Sugestões" hidden>
+      <li class="ds-autocomplete__option" id="cidade-recife" role="option" aria-selected="false" data-value="Recife">Recife</li>
+    </ul>
+  </div>
+  <p class="ds-visually-hidden" role="status">Carregando…</p>
+  <div class="ds-skeleton-group" aria-hidden="true"><span class="ds-skeleton ds-skeleton--text"></span></div>
+  <div class="ds-progress">
+    <label class="ds-progress__label" for="upload">Enviando fotos</label>
+    <progress class="ds-progress__bar" id="upload" value="65" max="100">65%</progress>
+  </div>
+  <ol class="ds-stepper" aria-label="Etapas">
+    <li class="ds-stepper__step ds-stepper__step--completed"><span class="ds-stepper__marker">✓</span><span class="ds-stepper__label">Dados <span class="ds-visually-hidden">(concluída)</span></span></li>
+    <li class="ds-stepper__step ds-stepper__step--current" aria-current="step"><span class="ds-stepper__marker">2</span><span class="ds-stepper__label">Revisão</span></li>
+  </ol>
+  <div class="ds-data-grid" data-ds-datagrid data-page-size="2">
+    <table class="ds-table ds-data-grid__table" data-ds-table>
+      <caption>Componentes</caption>
+      <thead><tr><th scope="col"><input type="checkbox" data-ds-datagrid-select-all aria-label="Selecionar página" /></th><th scope="col">Nome</th></tr></thead>
+      <tbody><tr><td><input type="checkbox" data-ds-datagrid-select aria-label="Selecionar Autocomplete" /></td><th scope="row">Autocomplete</th></tr></tbody>
+    </table>
+  </div>
+  <div class="ds-date-picker" data-ds-datepicker>
+    <label class="ds-date-picker__label" for="data">Data</label>
+    <input class="ds-date-picker__input" id="data" type="text" placeholder="dd/mm/aaaa" />
+    <button type="button" data-ds-datepicker-toggle aria-haspopup="dialog" aria-expanded="false" aria-label="Abrir calendário">Calendário</button>
+  </div>
+  <fieldset class="ds-rating" data-ds-rating>
+    <legend class="ds-rating__legend">Como foi?</legend>
+    <input class="ds-rating__input" id="nota-5" type="radio" name="nota" value="5" aria-label="5 estrelas" />
+    <label class="ds-rating__star" for="nota-5">★</label>
+  </fieldset>
+  <ul class="ds-tree-view" role="tree" aria-label="Categorias" data-ds-treeview>
+    <li class="ds-tree-view__item" role="treeitem" aria-selected="true"><span class="ds-tree-view__row" tabindex="0">Formulários</span></li>
+  </ul>
+  <dialog class="ds-drawer" aria-labelledby="drawer-titulo">
+    <h2 class="ds-drawer__title" id="drawer-titulo">Detalhe</h2>
+    <button type="button" data-ds-dialog-close>Fechar</button>
+  </dialog>
+</body>
+</html>

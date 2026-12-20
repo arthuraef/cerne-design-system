@@ -1,0 +1,8 @@
+{
+  "politica": "docs/versionamento.md",
+  "depreciacoes": [
+    { "id": "brand-a", "tipo": "marca", "desde": "0.1.0", "remocaoEm": "0.2.0", "substituto": "cerne", "motivo": "IDs genéricos de marca substituídos pelos nomes reais na decisão de 18/12/2026; ID antigo não é suportado." },
+    { "id": "brand-b", "tipo": "marca", "desde": "0.1.0", "remocaoEm": "0.2.0", "substituto": "demo-terracota", "motivo": "IDs genéricos de marca substituídos pelos nomes reais na decisão de 18/12/2026; ID antigo não é suportado." },
+    { "id": "brand-c", "tipo": "marca", "desde": "0.1.0", "remocaoEm": "0.2.0", "substituto": "demo-floresta", "motivo": "IDs genéricos de marca substituídos pelos nomes reais na decisão de 18/12/2026; ID antigo não é suportado." }
+  ]
+}

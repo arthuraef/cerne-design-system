@@ -70,6 +70,9 @@ const CLASS_PREFIXES = {
   sidebar: ['ds-sidebar'], 'list-row': ['ds-list-row'], 'skip-link': ['ds-skip-link'],
   'media-card': ['ds-media-card'], stat: ['ds-stat'], timeline: ['ds-timeline'],
   'description-list': ['ds-description-list'],
+  autocomplete: ['ds-autocomplete'], skeleton: ['ds-skeleton'], progress: ['ds-progress'],
+  stepper: ['ds-stepper'], 'data-grid': ['ds-data-grid'], 'date-picker': ['ds-date-picker'],
+  rating: ['ds-rating'], 'tree-view': ['ds-tree-view'], drawer: ['ds-drawer'],
 };
 
 export function loadSources() {
@@ -79,6 +82,7 @@ export function loadSources() {
   const foundationTokens = flattenTokens(readJson('packages/tokens/src/foundation.tokens.json'));
   const componentTokens = flattenTokens(readJson('packages/tokens/src/component.tokens.json'));
   const classes = knownClasses();
+  const deprecations = loadDeprecations().depreciacoes;
 
   const brands = BRAND_IDS.map((id) => {
     const brand = readJson(`packages/tokens/src/brands/${id}.tokens.json`);
@@ -119,7 +123,7 @@ export function loadSources() {
     };
   });
 
-  return { pkg, registry, primitiveTokens, foundationTokens, componentTokens, brands, components, classes };
+  return { pkg, registry, primitiveTokens, foundationTokens, componentTokens, brands, components, classes, deprecations };
 }
 
 // ---------- manifesto legível por máquina (MVP-401) ----------
@@ -129,7 +133,7 @@ const SOURCE_FILES = [
   'packages/tokens/src/primitive.tokens.json', 'packages/tokens/src/foundation.tokens.json',
   'packages/tokens/src/component.tokens.json', 'packages/tokens/src/density.compact.tokens.json',
   'packages/components/src/cerne.css', 'packages/components/src/cerne.js',
-  'assets/brand/cerne-symbol.svg',
+  'assets/brand/cerne-symbol.svg', 'governance/deprecations.json',
 ];
 
 export function sourcesHash() {
@@ -203,6 +207,11 @@ export function buildManifest(sources = loadSources()) {
       ...(b.modes.contrast ? { seletorAltoContraste: `[data-brand="${b.brandId}"][data-mode="contrast"]` } : {}),
     })),
     compatibilidadeDeMarcas: LEGACY_BRAND_IDS,
+    politicaDeVersao: {
+      documento: 'docs/versionamento.md', esquema: 'semver',
+      regra: 'patch = correção sem quebra; minor = adição compatível e deprecações anunciadas; major (em 0.x, minor) = remoção do que foi depreciado na versão anterior. Depreciado gera aviso na CLI verificadora até a remoção.',
+    },
+    depreciacoes: sources.deprecations ?? loadDeprecations().depreciacoes,
     identidade: {
       leituraDoNome: 'cerne = núcleo vivo da madeira',
       simbolo: 'assets/brand/cerne-symbol.svg',
@@ -400,6 +409,7 @@ export function buildContext({ component = null } = {}, sources = loadSources())
 
 export function verifyContent(content, filename = 'arquivo.html', sources = loadSources()) {
   const problems = [];
+  const warnings = [];
   const add = (code, message, index) => {
     const line = index === undefined ? null : content.slice(0, index).split('\n').length;
     problems.push({ code, message, file: filename, line });
@@ -460,7 +470,7 @@ export function verifyContent(content, filename = 'arquivo.html', sources = load
   for (const m of cleaned.matchAll(/<(input|select|textarea)\b([^>]*)>/g)) {
     const attrs = m[2];
     if (/type\s*=\s*"(hidden|submit)"/.test(attrs)) continue;
-    if (/ds-(slider__input|search-field__input)/.test(attrs)) continue; // códigos próprios abaixo
+    if (/ds-(slider__input|search-field__input|autocomplete__input|date-picker__input|rating__input)/.test(attrs) || attrs.includes('data-ds-datagrid-select')) continue; // códigos próprios abaixo
     if (!/class\s*=\s*"[^"]*\bds-(input|select|checkbox|radio|switch|textarea)/.test(attrs) && !attrs.includes('ds-')) continue;
     const id = attrs.match(/\bid\s*=\s*"([^"]+)"/)?.[1];
     const hasLabel = id && cleaned.includes(`for="${id}"`);
@@ -618,7 +628,90 @@ export function verifyContent(content, filename = 'arquivo.html', sources = load
       add('DESCRIPTION_LIST_STRUCTURE', 'DescriptionList precisa ser <dl> com <dt> e <dd> — termo/valor é estrutura', m.index);
     }
   }
-  return { ok: problems.length === 0, file: filename, problems };
+  // Expansão 19/12/2026: contratos dos 9 componentes novos.
+  for (const m of cleaned.matchAll(/<input\b([^>]*\bds-autocomplete__input\b[^>]*)>/g)) {
+    if (!/role\s*=\s*"combobox"/.test(m[1]) || !/aria-expanded\s*=/.test(m[1]) || !/aria-controls\s*=/.test(m[1])) {
+      add('AUTOCOMPLETE_NO_COMBOBOX', 'Autocomplete sem role="combobox" + aria-expanded + aria-controls — sugestão precisa ser anunciada', m.index);
+    }
+    const id = m[1].match(/\bid\s*=\s*"([^"]+)"/)?.[1];
+    if (!(id && cleaned.includes(`for="${id}"`)) && !/aria-label(ledby)?\s*=\s*"[^"]+"/.test(m[1])) {
+      add('AUTOCOMPLETE_NO_LABEL', 'Autocomplete sem rótulo associado', m.index);
+    }
+  }
+  for (const m of cleaned.matchAll(/<([a-z]+)\b([^>]*\bds-skeleton(?![\w-])[^>]*)>/g)) {
+    const hidden = /aria-hidden\s*=\s*"true"/.test(m[2])
+      || /aria-hidden\s*=\s*"true"/.test(cleaned.slice(Math.max(0, m.index - 300), m.index));
+    if (!hidden || /\btabindex\s*=|\bonclick\s*=/.test(m[2])) {
+      add('SKELETON_NOT_HIDDEN', 'Skeleton visível à tecnologia assistiva ou focável — bloco é decorativo; anuncie com role="status" em texto', m.index);
+    }
+  }
+  for (const m of cleaned.matchAll(/<progress\b([^>]*\bds-progress__bar\b[^>]*)>/g)) {
+    const id = m[1].match(/\bid\s*=\s*"([^"]+)"/)?.[1];
+    const hasLabel = id && cleaned.includes(`for="${id}"`);
+    if (!hasLabel && !/aria-label(ledby)?\s*=\s*"[^"]+"/.test(m[1])) {
+      add('PROGRESS_NO_LABEL', 'Progress sem rótulo associado — a barra precisa dizer o que está progredindo', m.index);
+    }
+  }
+  for (const m of cleaned.matchAll(/<([a-z]+)\b([^>]*\bds-stepper(?![\w-])[^>]*)>([\s\S]*?)<\/\1>/g)) {
+    if (m[1] !== 'ol') {
+      add('STEPPER_NOT_LIST', 'Stepper fora de <ol> — a ordem das etapas é informação', m.index);
+    }
+    if (!/aria-current\s*=\s*"step"/.test(m[3])) {
+      add('STEPPER_NO_CURRENT', 'Stepper sem aria-current="step" na etapa atual', m.index);
+    }
+  }
+  for (const m of cleaned.matchAll(/<input\b([^>]*data-ds-datagrid-select[^>]*)>/g)) {
+    if (!/aria-label(ledby)?\s*=\s*"[^"]+"/.test(m[1])) {
+      add('DATAGRID_SELECT_NO_LABEL', 'Checkbox de seleção da DataGrid sem nome da linha (aria-label)', m.index);
+    }
+  }
+  for (const m of cleaned.matchAll(/<input\b([^>]*\bds-date-picker__input\b[^>]*)>/g)) {
+    const id = m[1].match(/\bid\s*=\s*"([^"]+)"/)?.[1];
+    const hasLabel = id && cleaned.includes(`for="${id}"`);
+    if (!hasLabel && !/aria-label(ledby)?\s*=\s*"[^"]+"/.test(m[1])) {
+      add('DATEPICKER_NO_LABEL', 'DatePicker sem rótulo associado com o formato esperado', m.index);
+    }
+  }
+  for (const m of cleaned.matchAll(/<button\b([^>]*data-ds-datepicker-toggle[^>]*)>/g)) {
+    if (!/aria-haspopup\s*=\s*"dialog"/.test(m[1]) || !/aria-expanded\s*=/.test(m[1])) {
+      add('DATEPICKER_NO_STATE', 'Botão do calendário sem aria-haspopup="dialog" + aria-expanded', m.index);
+    }
+  }
+  for (const m of cleaned.matchAll(/<input\b([^>]*\bds-rating__input\b[^>]*)>/g)) {
+    const before = cleaned.slice(0, m.index);
+    const inFieldset = before.lastIndexOf('<fieldset') > before.lastIndexOf('</fieldset>');
+    if (!inFieldset || !/\bname\s*=\s*"[^"]+"/.test(m[1])) {
+      add('RATING_NO_GROUP', 'Rating fora de <fieldset> com <legend> ou sem name compartilhado — avaliação é grupo de radios', m.index);
+    }
+  }
+  for (const m of cleaned.matchAll(/<([a-z]+)\b([^>]*\bds-tree-view(?![\w-])[^>]*)>/g)) {
+    if (!/role\s*=\s*"tree"/.test(m[2])) {
+      add('TREEVIEW_NO_TREE', 'TreeView sem role="tree" nomeada — hierarquia precisa ser anunciada', m.index);
+    }
+  }
+  for (const m of cleaned.matchAll(/<([a-z]+)\b([^>]*\bds-drawer(?![\w-])[^>]*)>/g)) {
+    if (m[1] !== 'dialog') {
+      add('DRAWER_NOT_DIALOG', 'Drawer fora de <dialog> — Esc, foco preso e retorno de foco vêm do dialog nativo', m.index);
+    }
+  }
+  // Deprecações: aviso (não reprova) com substituto e versão de remoção.
+  for (const dep of sources.deprecations ?? []) {
+    const patterns = {
+      marca: new RegExp(`data-brand\\s*=\\s*"${dep.id}"`),
+      classe: new RegExp(`\\b${dep.id}\\b`),
+      componente: new RegExp(`\\bds-${dep.id}\\b`),
+      token: new RegExp(`(${dep.id.replaceAll('.', '\\.')}|${cssVarName(dep.id).replaceAll('-', '\\-')})`),
+    };
+    const match = cleaned.match(patterns[dep.tipo] ?? new RegExp(dep.id));
+    if (match) {
+      warnings.push({
+        code: 'DEPRECATED', file: filename,
+        line: cleaned.slice(0, match.index).split('\n').length,
+        message: `${dep.tipo} depreciado "${dep.id}" desde ${dep.desde}, remoção em ${dep.remocaoEm} — use "${dep.substituto}". ${dep.motivo}`,
+      });
+    }
+  }
+  return { ok: problems.length === 0, file: filename, problems, warnings };
 }
 
 export function verifyFile(filePath, sources = loadSources()) {
@@ -667,6 +760,48 @@ export function loadExceptions(today = new Date()) {
     }
   }
   return { records, errors, warnings };
+}
+
+// ---------- deprecações (governance/deprecations.json) ----------
+
+export const DEPRECATION_REQUIRED = ['id', 'tipo', 'desde', 'remocaoEm', 'substituto', 'motivo'];
+const SEMVER = /^[0-9]+\.[0-9]+\.[0-9]+$/;
+
+export function validateDeprecation(entry) {
+  const errors = [];
+  for (const field of DEPRECATION_REQUIRED) {
+    if (!entry?.[field] || String(entry[field]).trim() === '') errors.push(`deprecação incompleta: campo obrigatório ausente: ${field}`);
+  }
+  if (entry?.tipo && !['marca', 'token', 'classe', 'componente'].includes(entry.tipo)) errors.push(`deprecação ${entry.id}: tipo desconhecido: ${entry.tipo}`);
+  for (const field of ['desde', 'remocaoEm']) {
+    if (entry?.[field] && !SEMVER.test(entry[field])) errors.push(`deprecação ${entry.id}: ${field} não é semver: ${entry[field]}`);
+  }
+  if (entry?.desde && entry?.remocaoEm && SEMVER.test(entry.desde) && SEMVER.test(entry.remocaoEm)) {
+    const cmp = entry.remocaoEm.split('.').map(Number);
+    const from = entry.desde.split('.').map(Number);
+    const later = cmp[0] > from[0] || (cmp[0] === from[0] && (cmp[1] > from[1] || (cmp[1] === from[1] && cmp[2] > from[2])));
+    if (!later) errors.push(`deprecação ${entry.id}: remocaoEm (${entry.remocaoEm}) precisa ser posterior a desde (${entry.desde})`);
+  }
+  return errors;
+}
+
+export function loadDeprecations() {
+  const file = path.join(repoRoot, 'governance/deprecations.json');
+  if (!existsSync(file)) return { depreciacoes: [], errors: [] };
+  try {
+    const data = JSON.parse(readFileSync(file, 'utf8'));
+    const depreciacoes = data.depreciacoes ?? [];
+    const errors = depreciacoes.flatMap((e) => validateDeprecation(e));
+    const seen = new Set();
+    for (const e of depreciacoes) {
+      const key = `${e.tipo}:${e.id}`;
+      if (seen.has(key)) errors.push(`deprecação duplicada: ${key}`);
+      seen.add(key);
+    }
+    return { depreciacoes, errors };
+  } catch (error) {
+    return { depreciacoes: [], errors: [`governance/deprecations.json inválido: ${error.message}`] };
+  }
 }
 
 // ---------- auditoria do projeto (reutiliza o auditor de drift) ----------

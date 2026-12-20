@@ -25,6 +25,13 @@ const PAGES = [
   ['verbete Menu', 'componentes/menu/index.html'],
   ['padrões', 'padroes/index.html'],
   ['escrita', 'escrita/index.html'],
+  ['playground', 'playground/index.html'],
+  ['verbete Autocomplete', 'componentes/autocomplete/index.html'],
+  ['verbete DataGrid', 'componentes/data-grid/index.html'],
+  ['verbete DatePicker', 'componentes/date-picker/index.html'],
+  ['verbete TreeView', 'componentes/tree-view/index.html'],
+  ['verbete Rating', 'componentes/rating/index.html'],
+  ['verbete Drawer', 'componentes/drawer/index.html'],
 ];
 
 function loadPage(rel, { runCerneJs = false } = {}) {
@@ -113,4 +120,82 @@ test('teclado: Menu abre com ArrowDown, navega e fecha com Escape devolvendo foc
   assert.equal(button.getAttribute('aria-expanded'), 'false');
   assert.equal(list.hidden, true);
   assert.equal(doc.activeElement, button, 'Escape não devolveu o foco ao botão');
+});
+
+test('teclado: Autocomplete filtra sem acento, setas e Enter escolhem', () => {
+  const dom = loadPage('componentes/autocomplete/index.html', { runCerneJs: true });
+  const doc = dom.window.document;
+  const input = doc.querySelector('.ds-autocomplete__input');
+  const list = doc.getElementById(input.getAttribute('aria-controls'));
+  input.focus();
+  input.value = 'sao';
+  input.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+  assert.equal(input.getAttribute('aria-expanded'), 'true');
+  assert.equal(list.hidden, false);
+  const visible = [...list.querySelectorAll('.ds-autocomplete__option')].filter((o) => !o.hidden);
+  assert.equal(visible.length, 1);
+  assert.equal(visible[0].textContent.trim(), 'São Paulo');
+  assert.equal(input.getAttribute('aria-activedescendant'), visible[0].id);
+  keydown(dom, input, 'Enter');
+  assert.equal(input.value, 'São Paulo');
+  assert.equal(input.getAttribute('aria-expanded'), 'false');
+  assert.equal(visible[0].getAttribute('aria-selected'), 'true');
+});
+
+test('teclado: TreeView expande, navega e recolhe com setas', () => {
+  const dom = loadPage('componentes/tree-view/index.html', { runCerneJs: true });
+  const doc = dom.window.document;
+  const rows = [...doc.querySelectorAll('.ds-tree-view__row')];
+  rows[0].focus();
+  keydown(dom, rows[0], 'ArrowDown');
+  assert.equal(doc.activeElement.textContent.trim(), 'Autocomplete');
+  keydown(dom, doc.activeElement, 'ArrowLeft'); // volta ao pai
+  assert.equal(doc.activeElement, rows[0]);
+  keydown(dom, rows[0], 'ArrowLeft'); // recolhe
+  assert.equal(rows[0].closest('.ds-tree-view__item').getAttribute('aria-expanded'), 'false');
+  keydown(dom, rows[0], 'ArrowRight'); // expande
+  assert.equal(rows[0].closest('.ds-tree-view__item').getAttribute('aria-expanded'), 'true');
+  keydown(dom, rows[0], 'End');
+  assert.equal(doc.activeElement.textContent.trim(), 'Drawer');
+});
+
+test('teclado: DatePicker abre calendário, setas movem o dia e Enter escolhe', () => {
+  const dom = loadPage('componentes/date-picker/index.html', { runCerneJs: true });
+  const doc = dom.window.document;
+  const input = doc.querySelector('.ds-date-picker__input');
+  const toggle = doc.querySelector('[data-ds-datepicker-toggle]');
+  toggle.click();
+  assert.equal(toggle.getAttribute('aria-expanded'), 'true');
+  const calendar = doc.getElementById(toggle.getAttribute('aria-controls'));
+  assert.equal(calendar.hidden, false);
+  const today = calendar.querySelector('[aria-current="date"]');
+  assert.ok(today, 'hoje não marcado no calendário');
+  assert.equal(doc.activeElement, today);
+  const before = today.dataset.date;
+  keydown(dom, today, 'ArrowRight');
+  assert.notEqual(doc.activeElement.dataset.date, before);
+  keydown(dom, doc.activeElement, 'Enter');
+  // Enter em botão dispara click no navegador; no jsdom simulamos o click.
+  if (calendar.hidden === false) doc.activeElement.click();
+  assert.match(input.value, /^\d{2}\/\d{2}\/\d{4}$/);
+  assert.equal(calendar.hidden, true);
+  assert.equal(doc.activeElement, input);
+});
+
+test('DataGrid: seleção, selecionar página e paginação atualizam em texto', () => {
+  const dom = loadPage('componentes/data-grid/index.html', { runCerneJs: true });
+  const doc = dom.window.document;
+  const status = doc.querySelector('[data-ds-datagrid-status]');
+  const pageInfo = doc.querySelector('[data-ds-datagrid-page-info]');
+  assert.match(pageInfo.textContent, /Página 1 de 3/);
+  const first = doc.querySelector('[data-ds-datagrid-select]');
+  first.checked = true;
+  first.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  assert.match(status.textContent, /1 item selecionado/);
+  doc.querySelector('[data-ds-datagrid-next]').click();
+  assert.match(pageInfo.textContent, /Página 2 de 3/);
+  const selectAll = doc.querySelector('[data-ds-datagrid-select-all]');
+  selectAll.checked = true;
+  selectAll.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  assert.match(status.textContent, /4 itens selecionados/);
 });

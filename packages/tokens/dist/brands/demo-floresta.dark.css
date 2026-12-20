@@ -355,4 +355,94 @@
   --ds-component-description-list-value: #F3EEE6; /** Valor com contraste principal, é a informação procurada. */
   --ds-component-description-list-border: #3D362C; /** Divisória discreta entre pares termo/valor. */
   --ds-component-description-list-background: #1B3324; /** Superfície elevada opcional para metadados de cabeçalho. */
+  --ds-component-autocomplete-background: #1B3324; /** Campo elevado sobre a superfície, como Input e Select. */
+  --ds-component-autocomplete-text: #F3EEE6; /** Texto digitado com contraste de texto principal. */
+  --ds-component-autocomplete-label: #F3EEE6; /** Rótulo sempre visível; combobox sem rótulo é defeito. */
+  --ds-component-autocomplete-help: #C9BFAE; /** Ajuda subordinada e legível, explica o filtro. */
+  --ds-component-autocomplete-border: #A79C8C; /** Borda essencial do campo (mínimo 3:1). */
+  --ds-component-autocomplete-border-error: #E07868; /** Borda de erro acompanhada de mensagem em texto. */
+  --ds-component-autocomplete-error-text: #F5B8AE; /** Mensagem de erro legível sobre a superfície. */
+  --ds-component-autocomplete-list-background: #1B3324; /** Lista de sugestões elevada sobre a página. */
+  --ds-component-autocomplete-list-border: #3D362C; /** Contorno discreto da lista flutuante. */
+  --ds-component-autocomplete-option-text: #F3EEE6; /** Opção legível com contraste principal. */
+  --ds-component-autocomplete-option-active-background: #2E2820; /** Opção ativa por teclado/cursor, sem competir com a seleção. */
+  --ds-component-autocomplete-option-selected-text: #9CCB9B; /** Valor já escolhido marcado em texto, não só cor. */
+  --ds-component-autocomplete-empty-text: #C9BFAE; /** Estado vazio da busca subordinado e legível. */
+  --ds-component-autocomplete-radius: 999px; /** Raio de controle da marca, família dos campos. */
+  --ds-component-autocomplete-min-height: 44px; /** Altura mínima segue a densidade do campo. */
+  --ds-component-autocomplete-padding-inline: 14px; /** Respiro horizontal segue a densidade do campo. */
+  --ds-component-skeleton-background: #2A251F; /** Bloco de espera sobre a página, camada intermediária. */
+  --ds-component-skeleton-highlight: #3D362C; /** Brilho do shimmer um nível acima do bloco. */
+  --ds-component-skeleton-radius: 999px; /** Raio de controle para linhas e blocos de texto. */
+  --ds-component-skeleton-radius-circle: 999px; /** Círculo para avatar e marcadores redondos. */
+  --ds-component-progress-track: #3D362C; /** Trilho discreto que delimita o total. */
+  --ds-component-progress-fill: #9CCB9B; /** Preenchimento com papel primário, contraste 3:1 sobre o trilho. */
+  --ds-component-progress-label: #F3EEE6; /** Rótulo do que está progredindo, sempre em texto. */
+  --ds-component-progress-value: #C9BFAE; /** Percentual ou fração subordinada e legível. */
+  --ds-component-progress-radius: 999px; /** Barra com pontas arredondadas. */
+  --ds-component-progress-height: 16px; /** Espessura da barra acompanha a escala de ícone pequeno. */
+  --ds-component-stepper-marker-background: #1B3324; /** Marcador de etapa futura elevado e neutro. */
+  --ds-component-stepper-marker-border: #A79C8C; /** Contorno essencial do marcador futuro. */
+  --ds-component-stepper-marker-text: #C9BFAE; /** Número da etapa futura subordinado. */
+  --ds-component-stepper-current-background: #9CCB9B; /** Etapa atual com papel primário, hierarquia máxima. */
+  --ds-component-stepper-current-text: #12241A; /** Número atual sobre o fundo primário, par validado. */
+  --ds-component-stepper-completed-background: #14301F; /** Etapa concluída com fundo de sucesso suave. */
+  --ds-component-stepper-completed-text: #A9DFBB; /** Marca de concluída legível, nunca só cor. */
+  --ds-component-stepper-connector: #3D362C; /** Linha que liga as etapas sem competir com elas. */
+  --ds-component-stepper-label: #F3EEE6; /** Nome da etapa com contraste principal. */
+  --ds-component-stepper-description: #C9BFAE; /** Descrição da etapa subordinada e legível. */
+  --ds-component-stepper-radius: 999px; /** Marcador circular de etapa. */
+  --ds-component-data-grid-background: #1B3324; /** Grade elevada sobre a superfície, como Table. */
+  --ds-component-data-grid-header-background: #2E2820; /** Cabeçalho suave que separa colunas dos dados. */
+  --ds-component-data-grid-header-text: #F3EEE6; /** Nome da coluna com contraste principal. */
+  --ds-component-data-grid-text: #F3EEE6; /** Célula com contraste principal. */
+  --ds-component-data-grid-border: #3D362C; /** Grade discreta entre linhas e colunas. */
+  --ds-component-data-grid-row-selected-background: #17293D; /** Linha selecionada marcada também pelo checkbox, não só cor. */
+  --ds-component-data-grid-row-hover-background: #2A251F; /** Hover de linha um nível acima da grade. */
+  --ds-component-data-grid-toolbar-text: #C9BFAE; /** Resumo de seleção subordinado e legível. */
+  --ds-component-data-grid-pagination-text: #9CCB9B; /** Controles de página como ação de baixa ênfase. */
+  --ds-component-data-grid-radius: 16px; /** Raio de superfície do contêiner da grade. */
+  --ds-component-data-grid-cell-padding-block: 12px; /** Respiro vertical da célula segue a densidade de tabela. */
+  --ds-component-data-grid-cell-padding-inline: 16px; /** Respiro horizontal da célula segue a densidade de tabela. */
+  --ds-component-date-picker-background: #1B3324; /** Campo de data elevado, família dos campos. */
+  --ds-component-date-picker-text: #F3EEE6; /** Data digitada com contraste principal. */
+  --ds-component-date-picker-label: #F3EEE6; /** Rótulo sempre visível com formato esperado. */
+  --ds-component-date-picker-help: #C9BFAE; /** Ajuda de formato subordinada e legível. */
+  --ds-component-date-picker-border: #A79C8C; /** Borda essencial do campo (mínimo 3:1). */
+  --ds-component-date-picker-border-error: #E07868; /** Borda de erro com mensagem em texto associada. */
+  --ds-component-date-picker-error-text: #F5B8AE; /** Erro de data inválida legível sobre a superfície. */
+  --ds-component-date-picker-calendar-background: #1B3324; /** Calendário flutuante elevado sobre a página. */
+  --ds-component-date-picker-calendar-border: #3D362C; /** Contorno discreto do calendário. */
+  --ds-component-date-picker-day-text: #F3EEE6; /** Dia do mês com contraste principal. */
+  --ds-component-date-picker-day-hover-background: #2E2820; /** Dia sob cursor/teclado sem competir com a seleção. */
+  --ds-component-date-picker-day-selected-background: #9CCB9B; /** Dia escolhido com papel primário. */
+  --ds-component-date-picker-day-selected-text: #12241A; /** Número do dia escolhido, par validado. */
+  --ds-component-date-picker-day-today-border: #9CCB9B; /** Hoje marcado por contorno, além de aria-current. */
+  --ds-component-date-picker-day-outside-text: #A79C8C; /** Dia de outro mês subordinado, fora da escolha. */
+  --ds-component-date-picker-weekday-text: #C9BFAE; /** Cabeçalho de dia da semana subordinado e legível. */
+  --ds-component-date-picker-radius: 999px; /** Raio de controle da marca, família dos campos. */
+  --ds-component-date-picker-min-height: 44px; /** Altura mínima segue a densidade do campo. */
+  --ds-component-rating-star-empty: #A79C8C; /** Estrela vazia com contorno essencial visível. */
+  --ds-component-rating-star-filled: #C99A45; /** Estrela cheia em âmbar de aviso, forma também muda. */
+  --ds-component-rating-star-hover: #F2CE8F; /** Prévia sob cursor/teclado mais escura que a cheia. */
+  --ds-component-rating-label: #F3EEE6; /** Pergunta da avaliação com contraste principal. */
+  --ds-component-rating-value: #C9BFAE; /** Valor em texto ao lado das estrelas, nunca só forma. */
+  --ds-component-rating-size: 24px; /** Estrela na escala de ícone grande, alvo confortável. */
+  --ds-component-rating-radius: 999px; /** Anel de foco acompanha a forma redonda da estrela. */
+  --ds-component-tree-view-background: #1B3324; /** Árvore sobre superfície elevada quando em painel. */
+  --ds-component-tree-view-text: #F3EEE6; /** Nó com contraste principal. */
+  --ds-component-tree-view-hover-background: #2A251F; /** Nó sob cursor um nível acima do fundo. */
+  --ds-component-tree-view-selected-background: #17293D; /** Nó selecionado marcado também por aria-selected. */
+  --ds-component-tree-view-selected-text: #AECDF0; /** Texto do nó selecionado legível sobre o fundo. */
+  --ds-component-tree-view-toggle-icon: #C9BFAE; /** Chevron de expandir subordinado ao nome do nó. */
+  --ds-component-tree-view-guide-line: #3D362C; /** Guia de indentação discreta entre níveis. */
+  --ds-component-tree-view-radius: 999px; /** Raio de controle do nó focável. */
+  --ds-component-tree-view-row-padding-block: 20px; /** Respiro vertical do nó segue a densidade de lista. */
+  --ds-component-drawer-background: #1B3324; /** Painel lateral elevado sobre a página. */
+  --ds-component-drawer-border: #3D362C; /** Divisória entre painel e conteúdo. */
+  --ds-component-drawer-title: #F3EEE6; /** Título do painel com contraste principal. */
+  --ds-component-drawer-text: #C9BFAE; /** Texto do painel subordinado e legível. */
+  --ds-component-drawer-overlay: #000000; /** Véu sobre a página no modo modal, como Dialog. */
+  --ds-component-drawer-close-icon: #C9BFAE; /** Ícone de fechar subordinado, com nome acessível. */
+  --ds-component-drawer-radius: 16px; /** Raio de superfície nas bordas internas do painel. */
 }

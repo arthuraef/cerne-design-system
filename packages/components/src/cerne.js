@@ -16,6 +16,12 @@
  *   [data-ds-copy]            botão que copia texto (valor ou alvo)
  *   [data-ds-toggle]          IconButton/Tag com aria-pressed alternável
  *   [data-ds-slider-readout-for=id] valor ao vivo do slider de id
+ *   [data-ds-autocomplete]    combobox com filtro e aria-activedescendant
+ *   [data-ds-datagrid]        grade com seleção e paginação sobre a Table
+ *   [data-ds-datepicker]      campo dd/mm/aaaa + calendário pt-BR
+ *   [data-ds-rating]          avaliação por radios com valor em texto
+ *   [data-ds-treeview]        árvore com setas, expandir e typeahead
+ *   dialog.ds-drawer          painel lateral modal (backdrop fecha)
  * Button com aria-busy="true" não ativa (loading sem perder o foco).
  */
 
@@ -336,6 +342,383 @@ function initSearchClear(scope) {
   });
 }
 
+function normalizeText(value) {
+  return String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR').trim();
+}
+
+function initAutocompletes(scope) {
+  scope.querySelectorAll('[data-ds-autocomplete]').forEach((root) => {
+    const input = root.querySelector('.ds-autocomplete__input');
+    const list = root.querySelector('.ds-autocomplete__listbox');
+    if (!input || !list) return;
+    const options = [...list.querySelectorAll('.ds-autocomplete__option')];
+    const empty = list.querySelector('.ds-autocomplete__empty');
+    const status = root.querySelector('[data-ds-autocomplete-status]');
+    let active = null;
+    const visible = () => options.filter((o) => !o.hidden);
+    const setActive = (option) => {
+      active = option ?? null;
+      options.forEach((o) => o.classList.toggle('ds-autocomplete__option--active', o === active));
+      if (active) {
+        input.setAttribute('aria-activedescendant', active.id);
+        active.scrollIntoView({ block: 'nearest' });
+      } else {
+        input.removeAttribute('aria-activedescendant');
+      }
+    };
+    const close = () => {
+      list.hidden = true;
+      input.setAttribute('aria-expanded', 'false');
+      setActive(null);
+    };
+    const apply = () => {
+      const term = normalizeText(input.value);
+      options.forEach((o) => { o.hidden = term !== '' && !normalizeText(o.dataset.value ?? o.textContent).includes(term); });
+      const shown = visible();
+      if (empty) empty.hidden = shown.length > 0;
+      list.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+      if (status) status.textContent = shown.length === 0
+        ? 'Nenhuma sugestão encontrada.'
+        : `${shown.length} ${shown.length === 1 ? 'sugestão disponível' : 'sugestões disponíveis'}.`;
+      setActive(shown.find((o) => o.getAttribute('aria-selected') === 'true') ?? shown[0] ?? null);
+    };
+    const choose = (option) => {
+      if (!option) return;
+      const value = option.dataset.value ?? option.textContent.trim();
+      input.value = value;
+      options.forEach((o) => o.setAttribute('aria-selected', o === option ? 'true' : 'false'));
+      root.dispatchEvent(new CustomEvent('ds-autocomplete-select', { bubbles: true, detail: { value } }));
+      close();
+      input.focus();
+    };
+    input.addEventListener('input', apply);
+    input.addEventListener('focus', () => { if (input.value) apply(); });
+    input.addEventListener('keydown', (event) => {
+      const shown = visible();
+      const index = shown.indexOf(active);
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (list.hidden) { apply(); return; }
+        const delta = event.key === 'ArrowDown' ? 1 : -1;
+        setActive(shown[(index + delta + shown.length) % shown.length] ?? null);
+      } else if (event.key === 'Home' && !list.hidden) {
+        event.preventDefault(); setActive(shown[0] ?? null);
+      } else if (event.key === 'End' && !list.hidden) {
+        event.preventDefault(); setActive(shown[shown.length - 1] ?? null);
+      } else if (event.key === 'Enter' && !list.hidden && active) {
+        event.preventDefault(); choose(active);
+      } else if (event.key === 'Escape' && !list.hidden) {
+        event.preventDefault(); close();
+      } else if (event.key === 'Tab') {
+        close();
+      }
+    });
+    options.forEach((option) => {
+      option.addEventListener('mousedown', (event) => { event.preventDefault(); choose(option); });
+      option.addEventListener('mouseenter', () => setActive(option));
+    });
+    document.addEventListener('click', (event) => {
+      if (!list.hidden && !root.contains(event.target)) close();
+    });
+  });
+}
+
+function initDataGrids(scope) {
+  scope.querySelectorAll('[data-ds-datagrid]').forEach((root) => {
+    const table = root.querySelector('table');
+    const body = table?.tBodies[0];
+    if (!body) return;
+    const pageSize = Math.max(1, Number(root.dataset.pageSize) || 10);
+    const status = root.querySelector('[data-ds-datagrid-status]');
+    const pageInfo = root.querySelector('[data-ds-datagrid-page-info]');
+    const prev = root.querySelector('[data-ds-datagrid-prev]');
+    const next = root.querySelector('[data-ds-datagrid-next]');
+    const selectAll = root.querySelector('[data-ds-datagrid-select-all]');
+    let page = 1;
+    const rows = () => [...body.rows].filter((r) => !r.querySelector('.ds-table__empty'));
+    const selected = () => rows().filter((r) => r.querySelector('[data-ds-datagrid-select]')?.checked);
+    const apply = () => {
+      const all = rows();
+      const pages = Math.max(1, Math.ceil(all.length / pageSize));
+      page = Math.min(Math.max(1, page), pages);
+      all.forEach((row, i) => { row.hidden = i < (page - 1) * pageSize || i >= page * pageSize; });
+      if (pageInfo) pageInfo.textContent = `Página ${page} de ${pages} · ${all.length} ${all.length === 1 ? 'item' : 'itens'}`;
+      if (prev) prev.disabled = page <= 1;
+      if (next) next.disabled = page >= pages;
+      const chosen = selected();
+      if (status) status.textContent = chosen.length === 0
+        ? 'Nenhum item selecionado.'
+        : `${chosen.length} ${chosen.length === 1 ? 'item selecionado' : 'itens selecionados'}.`;
+      if (selectAll) {
+        const visibleRows = all.filter((r) => !r.hidden);
+        const checkedVisible = visibleRows.filter((r) => r.querySelector('[data-ds-datagrid-select]')?.checked);
+        selectAll.checked = visibleRows.length > 0 && checkedVisible.length === visibleRows.length;
+        selectAll.indeterminate = checkedVisible.length > 0 && checkedVisible.length < visibleRows.length;
+      }
+    };
+    body.addEventListener('change', (event) => {
+      const box = event.target.closest?.('[data-ds-datagrid-select]');
+      if (!box) return;
+      box.closest('tr')?.classList.toggle('ds-data-grid__row--selected', box.checked);
+      apply();
+    });
+    selectAll?.addEventListener('change', () => {
+      rows().filter((r) => !r.hidden).forEach((row) => {
+        const box = row.querySelector('[data-ds-datagrid-select]');
+        if (box) { box.checked = selectAll.checked; row.classList.toggle('ds-data-grid__row--selected', box.checked); }
+      });
+      apply();
+    });
+    prev?.addEventListener('click', () => { page -= 1; apply(); });
+    next?.addEventListener('click', () => { page += 1; apply(); });
+    // Ordenação da Table reordena as linhas; a paginação reaplica depois.
+    table.querySelectorAll('.ds-table__sort').forEach((button) => {
+      button.addEventListener('click', () => setTimeout(apply, 0));
+    });
+    apply();
+  });
+}
+
+const MONTHS_PT = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const WEEKDAYS_PT = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+
+function parseDatePtBr(value) {
+  const m = String(value ?? '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (!m) return null;
+  const date = new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+  return date.getDate() === Number(m[1]) && date.getMonth() === Number(m[2]) - 1 ? date : null;
+}
+function formatDatePtBr(date) {
+  return `${String(date.getDate()).padStart(2, '0')}/${String(date.getMonth() + 1).padStart(2, '0')}/${date.getFullYear()}`;
+}
+function sameDay(a, b) {
+  return a && b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+}
+
+function initDatePickers(scope) {
+  scope.querySelectorAll('[data-ds-datepicker]').forEach((root) => {
+    const input = root.querySelector('.ds-date-picker__input');
+    const toggle = root.querySelector('[data-ds-datepicker-toggle]');
+    const calendar = root.querySelector('.ds-date-picker__calendar');
+    if (!input || !toggle || !calendar) return;
+    const min = parseDatePtBr(root.dataset.min);
+    const max = parseDatePtBr(root.dataset.max);
+    let view = parseDatePtBr(input.value) ?? new Date();
+    view = new Date(view.getFullYear(), view.getMonth(), 1);
+    let focusDate = parseDatePtBr(input.value) ?? new Date();
+    const inRange = (date) => (!min || date >= new Date(min.getFullYear(), min.getMonth(), min.getDate()))
+      && (!max || date <= new Date(max.getFullYear(), max.getMonth(), max.getDate(), 23, 59, 59));
+    const close = (focus = false) => {
+      calendar.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      if (focus) input.focus();
+    };
+    const render = () => {
+      const selected = parseDatePtBr(input.value);
+      const today = new Date();
+      const first = new Date(view.getFullYear(), view.getMonth(), 1);
+      const start = new Date(view.getFullYear(), view.getMonth(), 1 - first.getDay());
+      let rowsHtml = '';
+      for (let week = 0; week < 6; week += 1) {
+        let cells = '';
+        for (let dow = 0; dow < 7; dow += 1) {
+          const date = new Date(start.getFullYear(), start.getMonth(), start.getDate() + week * 7 + dow);
+          const outside = date.getMonth() !== view.getMonth();
+          const disabled = outside || !inRange(date);
+          const label = `${date.getDate()} de ${MONTHS_PT[date.getMonth()]} de ${date.getFullYear()}`;
+          cells += `<td role="gridcell" aria-selected="${sameDay(date, selected) ? 'true' : 'false'}">`
+            + `<button type="button" class="ds-date-picker__day${outside ? ' ds-date-picker__day--outside' : ''}"`
+            + ` data-date="${formatDatePtBr(date)}" aria-label="${label}"`
+            + `${sameDay(date, today) ? ' aria-current="date"' : ''}`
+            + ` tabindex="${sameDay(date, focusDate) ? '0' : '-1'}"${disabled ? ' disabled' : ''}>${date.getDate()}</button></td>`;
+        }
+        rowsHtml += `<tr>${cells}</tr>`;
+      }
+      calendar.innerHTML = `<div class="ds-date-picker__head">`
+        + `<button type="button" class="ds-icon-button ds-icon-button--sm" data-ds-datepicker-prev aria-label="Mês anterior">‹</button>`
+        + `<span class="ds-date-picker__month" aria-live="polite">${MONTHS_PT[view.getMonth()]} de ${view.getFullYear()}</span>`
+        + `<button type="button" class="ds-icon-button ds-icon-button--sm" data-ds-datepicker-next aria-label="Próximo mês">›</button></div>`
+        + `<table class="ds-date-picker__grid" role="grid" aria-label="Calendário de ${MONTHS_PT[view.getMonth()]} de ${view.getFullYear()}">`
+        + `<thead><tr>${WEEKDAYS_PT.map((d) => `<th class="ds-date-picker__weekday" scope="col" abbr="${d}">${d}</th>`).join('')}</tr></thead>`
+        + `<tbody>${rowsHtml}</tbody></table>`;
+      calendar.querySelector('[data-ds-datepicker-prev]').addEventListener('click', () => {
+        view = new Date(view.getFullYear(), view.getMonth() - 1, 1);
+        focusDate = new Date(view.getFullYear(), view.getMonth(), Math.min(focusDate.getDate(), 28));
+        render(); focusDay();
+      });
+      calendar.querySelector('[data-ds-datepicker-next]').addEventListener('click', () => {
+        view = new Date(view.getFullYear(), view.getMonth() + 1, 1);
+        focusDate = new Date(view.getFullYear(), view.getMonth(), Math.min(focusDate.getDate(), 28));
+        render(); focusDay();
+      });
+      calendar.querySelectorAll('.ds-date-picker__day').forEach((day) => {
+        day.addEventListener('click', () => choose(parseDatePtBr(day.dataset.date)));
+        day.addEventListener('keydown', onDayKeydown);
+      });
+    };
+    const focusDay = () => {
+      calendar.querySelector(`.ds-date-picker__day[data-date="${formatDatePtBr(focusDate)}"]`)?.focus();
+    };
+    const moveFocus = (date) => {
+      focusDate = date;
+      if (date.getMonth() !== view.getMonth() || date.getFullYear() !== view.getFullYear()) {
+        view = new Date(date.getFullYear(), date.getMonth(), 1);
+      }
+      render();
+      focusDay();
+    };
+    const onDayKeydown = (event) => {
+      const current = parseDatePtBr(event.currentTarget.dataset.date) ?? focusDate;
+      const delta = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 7, ArrowUp: -7 }[event.key];
+      if (delta) {
+        event.preventDefault();
+        moveFocus(new Date(current.getFullYear(), current.getMonth(), current.getDate() + delta));
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        moveFocus(new Date(current.getFullYear(), current.getMonth(), current.getDate() - current.getDay()));
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        moveFocus(new Date(current.getFullYear(), current.getMonth(), current.getDate() + (6 - current.getDay())));
+      } else if (event.key === 'PageUp' || event.key === 'PageDown') {
+        event.preventDefault();
+        const months = (event.key === 'PageDown' ? 1 : -1) * (event.shiftKey ? 12 : 1);
+        moveFocus(new Date(current.getFullYear(), current.getMonth() + months, Math.min(current.getDate(), 28)));
+      } else if (event.key === 'Escape') {
+        event.preventDefault(); close(true);
+      }
+    };
+    const choose = (date) => {
+      if (!date || !inRange(date)) return;
+      input.value = formatDatePtBr(date);
+      input.removeAttribute('aria-invalid');
+      root.dispatchEvent(new CustomEvent('ds-datepicker-select', { bubbles: true, detail: { value: input.value, date } }));
+      close(true);
+    };
+    const open = () => {
+      const selected = parseDatePtBr(input.value);
+      focusDate = selected ?? new Date();
+      view = new Date(focusDate.getFullYear(), focusDate.getMonth(), 1);
+      render();
+      calendar.hidden = false;
+      toggle.setAttribute('aria-expanded', 'true');
+      focusDay();
+    };
+    toggle.addEventListener('click', () => (calendar.hidden ? open() : close(true)));
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowDown' && calendar.hidden) { event.preventDefault(); open(); }
+      if (event.key === 'Escape' && !calendar.hidden) { event.preventDefault(); close(); }
+    });
+    input.addEventListener('change', () => {
+      if (input.value.trim() === '') { input.removeAttribute('aria-invalid'); return; }
+      const parsed = parseDatePtBr(input.value);
+      if (!parsed || !inRange(parsed)) input.setAttribute('aria-invalid', 'true');
+      else { input.value = formatDatePtBr(parsed); input.removeAttribute('aria-invalid'); }
+    });
+    document.addEventListener('click', (event) => {
+      if (!calendar.hidden && !root.contains(event.target)) close();
+    });
+  });
+}
+
+function initRatings(scope) {
+  scope.querySelectorAll('[data-ds-rating]').forEach((root) => {
+    const inputs = [...root.querySelectorAll('.ds-rating__input')];
+    const value = root.querySelector('[data-ds-rating-value]');
+    const update = () => {
+      const checked = inputs.find((i) => i.checked);
+      if (value) value.textContent = checked ? `${checked.value} de ${inputs.length}` : 'Sem avaliação';
+    };
+    inputs.forEach((input) => input.addEventListener('change', () => {
+      update();
+      root.dispatchEvent(new CustomEvent('ds-rating-change', { bubbles: true, detail: { value: Number(input.value) } }));
+    }));
+    update();
+  });
+}
+
+function initTreeViews(scope) {
+  scope.querySelectorAll('[data-ds-treeview]').forEach((tree) => {
+    const items = [...tree.querySelectorAll('.ds-tree-view__item')];
+    const rowOf = (item) => item.querySelector(':scope > .ds-tree-view__row');
+    const groupOf = (item) => item.querySelector(':scope > .ds-tree-view__group');
+    const visibleItems = () => items.filter((item) => {
+      let parent = item.parentElement?.closest('.ds-tree-view__item');
+      while (parent) {
+        if (parent.getAttribute('aria-expanded') !== 'true') return false;
+        parent = parent.parentElement?.closest('.ds-tree-view__item');
+      }
+      return true;
+    });
+    const setExpanded = (item, expanded) => {
+      if (!groupOf(item)) return;
+      item.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      groupOf(item).hidden = !expanded;
+    };
+    const select = (item) => {
+      items.forEach((other) => other.setAttribute('aria-selected', other === item ? 'true' : 'false'));
+      tree.dispatchEvent(new CustomEvent('ds-tree-select', {
+        bubbles: true,
+        detail: { value: item.dataset.value ?? rowOf(item)?.textContent.trim() },
+      }));
+    };
+    const focusItem = (item) => {
+      items.forEach((other) => { const row = rowOf(other); if (row) row.tabIndex = other === item ? 0 : -1; });
+      rowOf(item)?.focus();
+    };
+    items.forEach((item) => {
+      const row = rowOf(item);
+      if (!row) return;
+      row.addEventListener('click', (event) => {
+        if (event.target.closest('[data-ds-tree-toggle]') && groupOf(item)) {
+          setExpanded(item, item.getAttribute('aria-expanded') !== 'true');
+        }
+        select(item);
+        focusItem(item);
+      });
+      row.addEventListener('keydown', (event) => {
+        const shown = visibleItems();
+        const index = shown.indexOf(item);
+        if (event.key === 'ArrowDown') { event.preventDefault(); focusItem(shown[Math.min(index + 1, shown.length - 1)]); }
+        else if (event.key === 'ArrowUp') { event.preventDefault(); focusItem(shown[Math.max(index - 1, 0)]); }
+        else if (event.key === 'Home') { event.preventDefault(); focusItem(shown[0]); }
+        else if (event.key === 'End') { event.preventDefault(); focusItem(shown[shown.length - 1]); }
+        else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          if (groupOf(item) && item.getAttribute('aria-expanded') !== 'true') setExpanded(item, true);
+          else if (groupOf(item)) focusItem(shown[index + 1] ?? item);
+        } else if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          if (groupOf(item) && item.getAttribute('aria-expanded') === 'true') setExpanded(item, false);
+          else {
+            const parent = item.parentElement?.closest('.ds-tree-view__item');
+            if (parent) focusItem(parent);
+          }
+        } else if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          if (groupOf(item)) setExpanded(item, item.getAttribute('aria-expanded') !== 'true');
+          select(item);
+        } else if (/^[a-z0-9]$/i.test(event.key)) {
+          const term = normalizeText(event.key);
+          const next = [...shown.slice(index + 1), ...shown.slice(0, index + 1)]
+            .find((candidate) => normalizeText(rowOf(candidate)?.textContent).startsWith(term));
+          if (next) focusItem(next);
+        }
+      });
+    });
+    const first = visibleItems()[0];
+    if (first) items.forEach((item) => { const row = rowOf(item); if (row) row.tabIndex = item === first ? 0 : -1; });
+  });
+}
+
+function initDrawers(scope) {
+  scope.querySelectorAll('dialog.ds-drawer').forEach((drawer) => {
+    drawer.addEventListener('click', (event) => {
+      if (event.target === drawer) drawer.close();
+    });
+  });
+}
+
 export function initCerne(scope = document) {
   scope.querySelectorAll('[data-ds-tabs]').forEach(initTabs);
   initDialogs(scope);
@@ -351,6 +734,12 @@ export function initCerne(scope = document) {
   initCopy(scope);
   initSliders(scope);
   initSearchClear(scope);
+  initAutocompletes(scope);
+  initDataGrids(scope);
+  initDatePickers(scope);
+  initRatings(scope);
+  initTreeViews(scope);
+  initDrawers(scope);
 }
 
 if (typeof document !== 'undefined') {

@@ -1,0 +1,29 @@
+---
+import Preview from '../Preview.astro';
+import Icon from '../Icon.astro';
+---
+<Preview label="Drawer">
+  <div class="row">
+    <button class="ds-button ds-button--secondary" type="button" data-ds-dialog-open="drawer-detalhe">Ver detalhe do componente</button>
+    <button class="ds-button ds-button--ghost" type="button" data-ds-dialog-open="drawer-filtros">Abrir filtros</button>
+  </div>
+  <dialog class="ds-drawer" id="drawer-detalhe" aria-labelledby="drawer-detalhe-titulo">
+    <div class="ds-drawer__head">
+      <h2 class="ds-drawer__title" id="drawer-detalhe-titulo">Autocomplete</h2>
+      <button class="ds-icon-button ds-drawer__close" type="button" data-ds-dialog-close aria-label="Fechar detalhe"><Icon name="x" /></button>
+    </div>
+    <p class="ds-drawer__text">Combobox com filtro, teclado completo e aria-activedescendant. Painel modal: Esc fecha, foco preso e retorno de foco vêm do dialog nativo.</p>
+    <div class="ds-drawer__actions">
+      <button class="ds-button ds-button--primary" type="button" data-ds-dialog-close>Entendi</button>
+      <button class="ds-button ds-button--ghost" type="button" data-ds-dialog-close>Fechar</button>
+    </div>
+  </dialog>
+  <dialog class="ds-drawer ds-drawer--left" id="drawer-filtros" aria-labelledby="drawer-filtros-titulo">
+    <div class="ds-drawer__head">
+      <h2 class="ds-drawer__title" id="drawer-filtros-titulo">Filtros</h2>
+      <button class="ds-icon-button ds-drawer__close" type="button" data-ds-dialog-close aria-label="Fechar filtros"><Icon name="x" /></button>
+    </div>
+    <p class="ds-drawer__text">Variante esquerda para navegação e filtros. Clique no véu também fecha.</p>
+  </dialog>
+  <p class="preview-hint">Direita para detalhe, esquerda para filtros; Esc e véu fecham.</p>
+</Preview>

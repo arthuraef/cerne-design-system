@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cerne/deprecation.schema.json",
+  "title": "Registro de deprecações do Cerne",
+  "type": "object",
+  "required": ["depreciacoes"],
+  "properties": {
+    "depreciacoes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "tipo", "desde", "remocaoEm", "substituto", "motivo"],
+        "properties": {
+          "id": { "type": "string" },
+          "tipo": { "enum": ["marca", "token", "classe", "componente"] },
+          "desde": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+          "remocaoEm": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+          "substituto": { "type": "string" },
+          "motivo": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -21,9 +21,9 @@ test('manifesto gerado das fontes, em dia e conforme o schema', () => {
   const manifest = buildManifest(sources);
   assert.equal(manifest.nome, 'Cerne');
   assert.equal(manifest.publicado, false);
-  assert.equal(manifest.componentes.length, 39);
+  assert.equal(manifest.componentes.length, 48);
   assert.equal(manifest.padroes.length, 7);
-  assert.equal(manifest.tokens.componente.length, 278);
+  assert.equal(manifest.tokens.componente.length, 368);
   assert.equal(manifest.decisoesTomadasEm20261218.length, 15);
   assert.deepEqual(manifest.decisoesPendentesDoMantenedor, []);
   assert.equal(manifest.licenca, 'MIT');
@@ -96,7 +96,7 @@ test('CLI: comandos válidos exit 0, inválidos exit != 0', () => {
   assert.equal(run(['verify', 'evals/fixtures/invalido-cor-bruta.html']).status, 1);
   assert.equal(run(['comando-que-nao-existe']).status, 2);
   const json = JSON.parse(run(['components', '--json']).stdout);
-  assert.equal(json.length, 39);
+  assert.equal(json.length, 48);
 });
 
 test('contexto para agente traz regras e limites', () => {
@@ -109,7 +109,7 @@ test('contexto para agente traz regras e limites', () => {
 test('evals: executadas passam, julgamento não executado', () => {
   const result = runEvals(sources);
   assert.equal(result.ok, true, result.linhas.join('\n'));
-  assert.equal(result.executados, 17);
+  assert.equal(result.executados, 19);
   assert.equal(result.naoExecutados, 2);
 });
 
@@ -172,7 +172,7 @@ test('MCP: initialize, tools/list e tools/call via stdio', async () => {
     assert.ok(toolNames.includes(name), `tool ausente: ${name}`);
   }
   const components = JSON.parse(byId[3].result.content[0].text);
-  assert.equal(components.length, 39);
+  assert.equal(components.length, 48);
   const verify = JSON.parse(byId[4].result.content[0].text);
   assert.equal(verify.ok, false);
   assert.ok(byId[5].error, 'tool desconhecida deveria dar erro JSON-RPC');

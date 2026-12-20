@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-brand="cerne" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configurações</title>
+<link rel="stylesheet" href="../../packages/components/src/fonts.css">
+<link rel="stylesheet" href="../../packages/tokens/dist/themes.css">
+<link rel="stylesheet" href="../../packages/components/src/cerne.css">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 16rem minmax(0, 1fr);
+    min-height: 100vh;
+    background: var(--ds-color-surface-default);
+    color: var(--ds-color-text-primary);
+    font-family: var(--ds-font-family-base);
+    font-size: var(--ds-font-size-body);
+    line-height: var(--ds-font-line-height-body);
+  }
+  main { padding: 2rem; max-width: 52rem; width: 100%; }
+  h1 {
+    font-family: var(--ds-font-family-display);
+    font-size: var(--ds-font-size-display);
+    line-height: var(--ds-font-line-height-tight);
+    margin: 1rem 0 0.5rem;
+  }
+  h2 {
+    font-family: var(--ds-font-family-display);
+    font-size: var(--ds-font-size-title);
+    line-height: var(--ds-font-line-height-tight);
+    margin: 0 0 0.5rem;
+  }
+  p { margin: 0 0 1rem; }
+  section {
+    border: 1px solid var(--ds-color-border-default);
+    border-radius: var(--ds-radius-surface);
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+    display: grid;
+    gap: 1.25rem;
+  }
+  section p { color: var(--ds-color-text-secondary); margin-bottom: 0; }
+  form { display: grid; gap: 1.25rem; }
+  footer { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  @media (max-width: 44rem) {
+    body { grid-template-columns: 1fr; }
+    main { padding: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+  <nav class="ds-sidebar" aria-label="Navegação da conta">
+    <p class="ds-sidebar__section-title">Conta</p>
+    <a class="ds-sidebar__item" href="#">Perfil</a>
+    <a class="ds-sidebar__item" href="#" aria-current="page">Configurações</a>
+    <a class="ds-sidebar__item" href="#">Segurança</a>
+    <p class="ds-sidebar__section-title">Preferências</p>
+    <a class="ds-sidebar__item" href="#notificacoes">Notificações</a>
+    <a class="ds-sidebar__item" href="#aparencia">Idioma e tema</a>
+    <a class="ds-sidebar__item" href="#perigo">Área de perigo</a>
+  </nav>
+
+  <main>
+    <nav aria-label="Trilha de navegação">
+      <ol class="ds-breadcrumb__list">
+        <li class="ds-breadcrumb__item">
+          <a class="ds-breadcrumb__link" href="#">Início</a>
+          <span class="ds-breadcrumb__separator" aria-hidden="true">/</span>
+        </li>
+        <li class="ds-breadcrumb__item">
+          <a class="ds-breadcrumb__link" href="#">Conta</a>
+          <span class="ds-breadcrumb__separator" aria-hidden="true">/</span>
+        </li>
+        <li class="ds-breadcrumb__item">
+          <span class="ds-breadcrumb__current" aria-current="page">Configurações</span>
+        </li>
+      </ol>
+    </nav>
+
+    <h1>Configurações</h1>
+    <p>Gerencie seu perfil, suas notificações e a aparência da sua conta.</p>
+
+    <section class="ds-layer-01" aria-labelledby="perfil-titulo">
+      <div>
+        <h2 id="perfil-titulo">Perfil e preferências</h2>
+        <p>Estas alterações só valem depois de salvar.</p>
+      </div>
+      <form>
+        <div class="ds-field ds-field--input">
+          <label class="ds-field__label" for="nome-exibicao">Nome de exibição</label>
+          <input class="ds-input" id="nome-exibicao" name="nome-exibicao" type="text"
+                 autocomplete="name" value="Arthur" aria-describedby="nome-exibicao-ajuda">
+          <p class="ds-field__help" id="nome-exibicao-ajuda">É o nome que as outras pessoas veem no seu perfil.</p>
+        </div>
+
+        <div class="ds-field ds-field--select" id="aparencia">
+          <label class="ds-field__label" for="idioma">Idioma</label>
+          <select class="ds-select" id="idioma" name="idioma" aria-describedby="idioma-ajuda">
+            <option value="pt-BR" selected>Português (Brasil)</option>
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+          </select>
+          <p class="ds-field__help" id="idioma-ajuda">Idioma usado nos textos da interface.</p>
+        </div>
+
+        <div class="ds-field ds-field--select">
+          <label class="ds-field__label" for="tema">Tema</label>
+          <select class="ds-select" id="tema" name="tema" aria-describedby="tema-ajuda">
+            <option value="sistema" selected>Seguir o sistema</option>
+            <option value="claro">Claro</option>
+            <option value="escuro">Escuro</option>
+            <option value="contraste">Alto contraste</option>
+          </select>
+          <p class="ds-field__help" id="tema-ajuda">Aparência da interface neste dispositivo e nos demais.</p>
+        </div>
+
+        <footer>
+          <button class="ds-button ds-button--primary" type="submit">Salvar alterações</button>
+        </footer>
+      </form>
+    </section>
+
+    <section class="ds-layer-01" id="notificacoes" aria-labelledby="notificacoes-titulo">
+      <div>
+        <h2 id="notificacoes-titulo">Notificações</h2>
+        <p>Cada interruptor vale na hora, sem precisar salvar.</p>
+      </div>
+
+      <label class="ds-switch">
+        <input class="ds-switch__track" type="checkbox" role="switch" checked
+               aria-describedby="notif-email-ajuda">
+        <span>
+          <span class="ds-switch__label">Notificações por e-mail</span><br>
+          <span class="ds-switch__help" id="notif-email-ajuda">Receba novidades e avisos da conta no seu e-mail.</span>
+        </span>
+      </label>
+
+      <label class="ds-switch">
+        <input class="ds-switch__track" type="checkbox" role="switch"
+               aria-describedby="notif-push-ajuda">
+        <span>
+          <span class="ds-switch__label">Notificações push</span><br>
+          <span class="ds-switch__help" id="notif-push-ajuda">Receba avisos imediatos neste dispositivo.</span>
+        </span>
+      </label>
+    </section>
+
+    <section class="ds-layer-01" id="perigo" aria-labelledby="perigo-titulo">
+      <div>
+        <h2 id="perigo-titulo">Área de perigo</h2>
+        <p>Excluir a conta apaga permanentemente seu perfil, seus dados e suas
+           configurações. Essa ação não pode ser desfeita.</p>
+      </div>
+      <footer>
+        <button class="ds-button ds-button--danger" type="button">Excluir conta permanentemente</button>
+        <button class="ds-button ds-button--secondary" type="button">Cancelar</button>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>

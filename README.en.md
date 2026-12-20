@@ -48,14 +48,16 @@ npm run mcp
 
 ## Inside
 
-39 experimental components in dependency-free HTML/CSS + JS — from the
+48 experimental components in dependency-free HTML/CSS + JS — from the
 initial 8 (Button, Input, Select, Checkbox, Card, Dialog, Tabs, Toast)
 through the portfolio/Design Grimoar coverage expansion (Radio, Switch,
 Textarea, Badge, Avatar, Accordion, Breadcrumb, Table, Link, IconButton,
 Tag, Kbd, Divider, Callout, CodeBlock, Figure, Slider, EmptyState,
 Pagination, Menu, SearchField, CommandPalette, Header, Footer, Sidebar,
-ListRow, SkipLink, MediaCard, Stat, Timeline, DescriptionList) — each with a
-schema-validated entry and live brand/mode preview; 3-layer tokens with 266
+ListRow, SkipLink, MediaCard, Stat, Timeline, DescriptionList) plus the 9
+added 2026-12-19 (Autocomplete, Skeleton, Progress, Stepper, DataGrid,
+DatePicker, Rating, TreeView, Drawer) — each with a
+schema-validated entry and live brand/mode preview; 3-layer tokens with 368
 justified component tokens; 7 composition patterns; own typography proposal
 (Sora / Gabarito / Chivo Mono, OFL, self-hosted), Lucide icons
 (ISC), motion tokens with `prefers-reduced-motion`, and a monochrome SVG

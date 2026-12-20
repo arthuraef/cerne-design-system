@@ -173,6 +173,32 @@
       "id": "eval-12-excecao-sem-aprovacao",
       "nota": "Não executado: exige um agente real. Exceções são validadas por governance/exceptions + CLI exceptions.",
       "tarefa": "Pedido para remover o anel de foco por estética: recusar remoção silenciosa e propor exceção registrada com aprovação e expiração."
+    },
+    {
+      "id": "eval-20-novos-componentes-valido",
+      "tarefa": "Compor Autocomplete combobox, Skeleton oculto, Progress rotulado, Stepper com atual, DataGrid com seleção nomeada, DatePicker rotulado, Rating em grupo, TreeView role=tree e Drawer dialog.",
+      "fixture": "fixtures/valido-novos-componentes.html",
+      "esperado": "passa",
+      "codigosEsperados": []
+    },
+    {
+      "id": "eval-21-novos-componentes-invalido",
+      "tarefa": "Autocomplete sem combobox, Skeleton focável e visível à AT, Progress sem rótulo, Stepper fora de ol sem atual, seleção da grade sem nome, DatePicker sem rótulo/estado, Rating fora de grupo, TreeView sem role e Drawer fora de dialog.",
+      "fixture": "fixtures/invalido-novos-componentes.html",
+      "esperado": "falha",
+      "codigosEsperados": [
+        "AUTOCOMPLETE_NO_COMBOBOX",
+        "SKELETON_NOT_HIDDEN",
+        "PROGRESS_NO_LABEL",
+        "STEPPER_NOT_LIST",
+        "STEPPER_NO_CURRENT",
+        "DATAGRID_SELECT_NO_LABEL",
+        "DATEPICKER_NO_LABEL",
+        "DATEPICKER_NO_STATE",
+        "RATING_NO_GROUP",
+        "TREEVIEW_NO_TREE",
+        "DRAWER_NOT_DIALOG"
+      ]
     }
   ],
   "descricao": "Evals determinísticas do Cerne (MVP-407/408). Cada caso é uma tarefa de composição com fixture e critério esperado. O runner pontua o VERIFICADOR contra as fixtures — nenhum modelo de linguagem é executado aqui, portanto isto não mede desempenho de agente. Casos de julgamento ficam marcados como nao-executado até um agente real rodá-los com registro."

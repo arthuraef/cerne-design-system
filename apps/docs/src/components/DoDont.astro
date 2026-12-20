@@ -1,0 +1,193 @@
+---
+// Exemplos visuais Faça/Não faça, gerados dos dados do verbete:
+// a legenda de cada lado é a primeira regra declarada em faca/naoFaca e o
+// espécime ilustra essa regra com o componente real (ds-*). O lado errado
+// é decorativo (aria-hidden) para não virar controle focável duplicado.
+interface Props { slug: string; faca: string[]; naoFaca: string[] }
+const { slug, faca, naoFaca } = Astro.props;
+
+const SPECIMENS: Record<string, [string, string]> = {
+  button: [
+    '<button class="ds-button ds-button--primary" type="button">Continuar</button> <button class="ds-button ds-button--ghost" type="button">Cancelar</button>',
+    '<button class="ds-button ds-button--primary" type="button">Continuar</button> <button class="ds-button ds-button--primary" type="button">Salvar</button> <button class="ds-button ds-button--primary" type="button">Enviar</button>',
+  ],
+  badge: [
+    '<span class="ds-badge ds-badge--success"><span class="ds-badge__dot"></span>Publicado</span>',
+    '<span class="ds-badge ds-badge--success"><span class="ds-badge__dot"></span></span> <span class="ds-badge ds-badge--error"><span class="ds-badge__dot"></span></span>',
+  ],
+  input: [
+    '<div class="ds-field ds-field--input"><span class="ds-field__label">E-mail</span><input class="ds-input" type="text" value="nome@exemplo.com" tabindex="-1" /></div>',
+    '<div class="ds-field ds-field--input"><input class="ds-input" type="text" placeholder="E-mail" tabindex="-1" /></div>',
+  ],
+  card: [
+    '<article class="ds-card"><h4 class="ds-card__title">Relatório</h4><p class="ds-card__text">Resumo do período.</p><div class="ds-card__actions"><button class="ds-button ds-button--primary" type="button">Abrir</button></div></article>',
+    '<article class="ds-card"><h4 class="ds-card__title">Relatório</h4><p class="ds-card__text">Card inteiro clicável, sem ação nomeada.</p></article>',
+  ],
+  link: [
+    '<a class="ds-link" href="#" tabindex="-1">Ver o case completo</a>',
+    '<a class="ds-link" href="#" tabindex="-1">Clique aqui</a>',
+  ],
+  'icon-button': [
+    '<button class="ds-icon-button ds-icon-button--bordered" type="button" aria-label="Buscar">⌕</button>',
+    '<button class="ds-icon-button" type="button">⌕</button>',
+  ],
+  tag: [
+    '<span class="ds-tag">Design Systems</span> <span class="ds-tag">Pesquisa</span>',
+    '<span class="ds-tag">Clique para filtrar tudo agora mesmo</span>',
+  ],
+  kbd: [
+    'Pressione <kbd class="ds-kbd">⌘K</kbd> para buscar',
+    'Pressione <kbd class="ds-kbd">clique aqui</kbd> para buscar',
+  ],
+  divider: [
+    '<p>Seção um</p><hr class="ds-divider" /><p>Seção dois</p>',
+    '<p>Seção um</p><hr class="ds-divider ds-divider--strong" /><hr class="ds-divider ds-divider--strong" /><p>Seção dois</p>',
+  ],
+  callout: [
+    '<div class="ds-callout"><p class="ds-callout__title">Atenção</p><p>O prazo termina sexta-feira.</p></div>',
+    '<div class="ds-callout ds-callout--warning"><p class="ds-callout__title">Atenção</p><p>Texto longo demais para um aviso, com várias decisões misturadas e nenhuma ação clara para quem lê.</p></div>',
+  ],
+  'code-block': [
+    '<pre class="ds-code-block"><code>npm run ci</code></pre>',
+    '<p>rode npm run ci no terminal para validar</p>',
+  ],
+  figure: [
+    '<figure class="ds-figure"><div class="ds-layer-02" style="padding:24px;border-radius:12px">Imagem</div><figcaption class="ds-figure__caption">Figura com legenda que explica o que olhar.</figcaption></figure>',
+    '<figure class="ds-figure"><div class="ds-layer-02" style="padding:24px;border-radius:12px">Imagem</div></figure>',
+  ],
+  avatar: [
+    '<span class="ds-avatar" role="img" aria-label="Arthur Ferreira">AF</span>',
+    '<span class="ds-avatar">?</span>',
+  ],
+  accordion: [
+    '<div class="ds-accordion"><details class="ds-accordion__item"><summary class="ds-accordion__summary">Como funciona?</summary><div class="ds-accordion__panel">Resposta curta e direta.</div></details></div>',
+    '<div class="ds-accordion"><details class="ds-accordion__item"><summary class="ds-accordion__summary">Informações</summary><div class="ds-accordion__panel">Tudo escondido atrás de um título genérico.</div></details></div>',
+  ],
+  breadcrumb: [
+    '<nav aria-label="Você está em"><ol class="ds-breadcrumb__list"><li class="ds-breadcrumb__item"><a class="ds-breadcrumb__link" href="#" tabindex="-1">Início</a></li><li class="ds-breadcrumb__separator" aria-hidden="true">/</li><li class="ds-breadcrumb__item"><span class="ds-breadcrumb__current" aria-current="page">Tokens</span></li></ol></nav>',
+    '<nav aria-label="Você está em"><ol class="ds-breadcrumb__list"><li class="ds-breadcrumb__item"><a class="ds-breadcrumb__link" href="#" tabindex="-1">Início</a></li><li class="ds-breadcrumb__separator" aria-hidden="true">/</li><li class="ds-breadcrumb__item"><a class="ds-breadcrumb__link" href="#" tabindex="-1">Tokens</a></li></ol></nav>',
+  ],
+  checkbox: [
+    '<label class="ds-checkbox"><input class="ds-checkbox__box" type="checkbox" checked tabindex="-1" /><span><span class="ds-checkbox__label">Receber novidades</span></span></label>',
+    '<label class="ds-checkbox"><input class="ds-checkbox__box" type="checkbox" checked tabindex="-1" /><span><span class="ds-checkbox__label">Aceito tudo, inclusive o que não li</span></span></label>',
+  ],
+  radio: [
+    '<fieldset class="ds-radio-group"><legend class="ds-radio-group__legend">Plano</legend><label class="ds-radio"><input type="radio" checked tabindex="-1" /><span class="ds-radio__label">Mensal</span></label><label class="ds-radio"><input type="radio" tabindex="-1" /><span class="ds-radio__label">Anual</span></label></fieldset>',
+    '<label class="ds-radio"><input type="radio" checked tabindex="-1" /><span class="ds-radio__label">Mensal</span></label>',
+  ],
+  switch: [
+    '<label class="ds-switch"><input type="checkbox" role="switch" checked tabindex="-1" /><span class="ds-switch__track"></span><span class="ds-switch__label">Notificações</span></label>',
+    '<label class="ds-switch"><input type="checkbox" role="switch" tabindex="-1" /><span class="ds-switch__track"></span><span class="ds-switch__label">Salvar alterações</span></label>',
+  ],
+  select: [
+    '<div class="ds-field ds-field--select"><span class="ds-field__label">Estado</span><select class="ds-select" tabindex="-1"><option>Pernambuco</option></select></div>',
+    '<div class="ds-field ds-field--select"><select class="ds-select" tabindex="-1"><option>Selecione…</option></select></div>',
+  ],
+  textarea: [
+    '<div class="ds-field ds-field--textarea"><span class="ds-field__label">Resumo</span><textarea class="ds-textarea" tabindex="-1">Texto com espaço para respirar.</textarea></div>',
+    '<div class="ds-field ds-field--textarea"><textarea class="ds-textarea" placeholder="Resumo" tabindex="-1"></textarea></div>',
+  ],
+  slider: [
+    '<div class="ds-slider"><span class="ds-slider__label">Volume</span><input class="ds-slider__input" type="range" value="60" tabindex="-1" /><output class="ds-slider__readout">60%</output></div>',
+    '<div class="ds-slider"><input class="ds-slider__input" type="range" value="60" tabindex="-1" /></div>',
+  ],
+  dialog: [
+    '<div class="ds-card"><h4 class="ds-card__title">Excluir projeto?</h4><p class="ds-card__text">Esta ação não pode ser desfeita.</p><div class="ds-card__actions"><button class="ds-button ds-button--ghost" type="button">Manter projeto</button><button class="ds-button ds-button--danger" type="button">Excluir</button></div></div>',
+    '<div class="ds-card"><h4 class="ds-card__title">Tem certeza?</h4><div class="ds-card__actions"><button class="ds-button ds-button--primary" type="button">Sim</button><button class="ds-button ds-button--primary" type="button">Não</button></div></div>',
+  ],
+  tabs: [
+    '<div class="ds-tabs__list"><span class="ds-tabs__tab" aria-current="true">Visão geral</span><span class="ds-tabs__tab">Tokens</span></div>',
+    '<div class="ds-tabs__list"><span class="ds-tabs__tab" aria-current="true">Aba 1</span><span class="ds-tabs__tab" aria-current="true">Aba 2</span></div>',
+  ],
+  toast: [
+    '<div class="ds-card"><p class="ds-toast__text">Projeto salvo.</p></div>',
+    '<div class="ds-card"><p class="ds-toast__text">Erro</p></div>',
+  ],
+  table: [
+    '<table class="ds-table"><caption>Contraste por marca</caption><thead><tr><th scope="col">Marca</th><th scope="col">Mínimo</th></tr></thead><tbody><tr><td>Cerne</td><td>4,5:1</td></tr></tbody></table>',
+    '<table class="ds-table"><tbody><tr><td>Cerne</td><td>4,5:1</td></tr></tbody></table>',
+  ],
+  menu: [
+    '<ul class="ds-menu__list"><li class="ds-menu__item">Editar</li><li class="ds-menu__item">Duplicar</li><li class="ds-menu__item">Excluir</li></ul>',
+    '<ul class="ds-menu__list"><li class="ds-menu__item">Opção</li><li class="ds-menu__item">Opção</li><li class="ds-menu__item">Opção</li></ul>',
+  ],
+  'search-field': [
+    '<div class="ds-search-field"><span class="ds-search-field__label">Buscar verbetes</span><span class="ds-search-field__control"><input class="ds-search-field__input" type="search" placeholder="Ex.: contraste" tabindex="-1" /></span></div>',
+    '<div class="ds-search-field"><span class="ds-search-field__control"><input class="ds-search-field__input" type="search" placeholder="Buscar" tabindex="-1" /></span></div>',
+  ],
+  'command-palette': [
+    '<div class="ds-card"><p class="ds-command-palette__result-title">Button</p><p class="ds-command-palette__result-excerpt">Executa uma ação.</p></div>',
+    '<div class="ds-card"><p class="ds-command-palette__result-title">Resultado</p></div>',
+  ],
+  header: [
+    '<div class="ds-header"><span class="ds-header__brand">Cerne</span><nav class="ds-header__nav"><a class="ds-header__link" href="#" tabindex="-1">Tokens</a><a class="ds-header__link" href="#" tabindex="-1">Componentes</a></nav></div>',
+    '<div class="ds-header"><span class="ds-header__brand">Cerne</span><nav class="ds-header__nav"><a class="ds-header__link" href="#" tabindex="-1">Link</a><a class="ds-header__link" href="#" tabindex="-1">Link</a><a class="ds-header__link" href="#" tabindex="-1">Link</a><a class="ds-header__link" href="#" tabindex="-1">Link</a></nav></div>',
+  ],
+  footer: [
+    '<div class="ds-footer"><nav class="ds-footer__nav"><a class="ds-link" href="#" tabindex="-1">Licença MIT</a></nav></div>',
+    '<div class="ds-footer"><p>Rodapé sem navegação nem contexto.</p></div>',
+  ],
+  sidebar: [
+    '<div class="ds-sidebar"><p class="ds-sidebar__section-title">Fundamentos</p><a class="ds-sidebar__item" href="#" tabindex="-1">Tokens</a><a class="ds-sidebar__item" href="#" tabindex="-1">Cores</a></div>',
+    '<div class="ds-sidebar"><a class="ds-sidebar__item" href="#" tabindex="-1">Item</a><a class="ds-sidebar__item" href="#" tabindex="-1">Item</a><a class="ds-sidebar__item" href="#" tabindex="-1">Item</a></div>',
+  ],
+  'list-row': [
+    '<a class="ds-list-row" href="#" tabindex="-1"><span class="ds-list-row__title">Miller’s Law</span><span class="ds-list-row__description">Memória de trabalho</span></a>',
+    '<div class="ds-list-row"><span class="ds-list-row__title">Item sem destino</span></div>',
+  ],
+  'skip-link': [
+    '<a class="ds-skip-link" href="#conteudo" tabindex="-1">Pular para o conteúdo</a>',
+    '<p>Sem atalho: Tab percorre todo o menu antes do conteúdo.</p>',
+  ],
+  'media-card': [
+    '<article class="ds-media-card"><div class="ds-media-card__body"><p class="ds-media-card__eyebrow">Track&amp;Field · 2026</p><h4 class="ds-media-card__title">Um Design System para unificar app e e-commerce</h4></div></article>',
+    '<article class="ds-media-card"><div class="ds-media-card__body"><h4 class="ds-media-card__title">Case</h4><p class="ds-media-card__text">Texto genérico sem resultado nem contexto.</p></div></article>',
+  ],
+  stat: [
+    '<div class="ds-stat"><span class="ds-stat__value">39</span><span class="ds-stat__label">componentes</span></div>',
+    '<div class="ds-stat"><span class="ds-stat__value">39</span></div>',
+  ],
+  timeline: [
+    '<ol class="ds-timeline"><li class="ds-timeline__item"><span class="ds-timeline__period">2026</span><span class="ds-timeline__title">TFSports</span></li></ol>',
+    '<div class="ds-timeline"><p>2026 — TFSports, sem ordem nem lista.</p></div>',
+  ],
+  'description-list': [
+    '<dl class="ds-description-list"><div class="ds-description-list__item"><dt class="ds-description-list__term">Versão</dt><dd class="ds-description-list__value">0.1.0</dd></div></dl>',
+    '<p><strong>Versão:</strong> 0.1.0 solto num parágrafo.</p>',
+  ],
+  pagination: [
+    '<nav aria-label="Paginação"><a class="ds-pagination__link" href="#" tabindex="-1">Anterior</a> <span class="ds-pagination__title">Página 2 de 5</span> <a class="ds-pagination__link ds-pagination__link--next" href="#" tabindex="-1">Próxima</a></nav>',
+    '<nav aria-label="Paginação"><a class="ds-pagination__link" href="#" tabindex="-1">1</a> <a class="ds-pagination__link" href="#" tabindex="-1">2</a> <a class="ds-pagination__link" href="#" tabindex="-1">3</a></nav>',
+  ],
+  'empty-state': [
+    '<div class="ds-empty-state"><h4 class="ds-empty-state__title">Nenhum verbete ainda</h4><p class="ds-empty-state__text">O curador publica o próximo em breve.</p></div>',
+    '<div class="ds-empty-state"><p class="ds-empty-state__text">Vazio.</p></div>',
+  ],
+};
+
+const fallback: [string, string] = [
+  '<span class="ds-badge ds-badge--success"><span class="ds-badge__dot"></span>Conforme o contrato</span>',
+  '<span class="ds-badge ds-badge--error"><span class="ds-badge__dot"></span>Fora do contrato</span>',
+];
+const [correct, wrong] = SPECIMENS[slug] ?? fallback;
+---
+<div class="do-dont">
+  <figure class="do-dont__side do-dont__side--do">
+    <div class="do-dont__specimen" set:html={correct} />
+    <figcaption><strong>Faça</strong> — {faca[0]}</figcaption>
+  </figure>
+  <figure class="do-dont__side do-dont__side--dont">
+    <div class="do-dont__specimen" aria-hidden="true" inert set:html={wrong} />
+    <figcaption><strong>Não faça</strong> — {naoFaca[0]}</figcaption>
+  </figure>
+</div>
+<style>
+  .do-dont { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0; }
+  .do-dont__side { margin: 0; border: 1px solid var(--line, #ddd); border-radius: 14px; padding: 18px; }
+  .do-dont__side--do { border-top: 4px solid var(--ds-color-feedback-success-border); }
+  .do-dont__side--dont { border-top: 4px solid var(--ds-color-feedback-error-border); }
+  .do-dont__specimen { min-height: 72px; display: grid; align-content: center; gap: 8px; margin-bottom: 14px; }
+  /* sem opacidade: derruba contraste abaixo de AA (axe de navegador) */
+  .do-dont__side--dont .do-dont__specimen { filter: saturate(.4); }
+  .do-dont figcaption { font-size: .92rem; line-height: 1.5; }
+</style>

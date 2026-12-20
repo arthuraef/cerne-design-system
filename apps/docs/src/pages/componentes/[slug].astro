@@ -39,11 +39,22 @@ import MediaCardPreview from '../../components/previews/MediaCardPreview.astro';
 import StatPreview from '../../components/previews/StatPreview.astro';
 import TimelinePreview from '../../components/previews/TimelinePreview.astro';
 import DescriptionListPreview from '../../components/previews/DescriptionListPreview.astro';
+import AutocompletePreview from '../../components/previews/AutocompletePreview.astro';
+import SkeletonPreview from '../../components/previews/SkeletonPreview.astro';
+import ProgressPreview from '../../components/previews/ProgressPreview.astro';
+import StepperPreview from '../../components/previews/StepperPreview.astro';
+import DataGridPreview from '../../components/previews/DataGridPreview.astro';
+import DatePickerPreview from '../../components/previews/DatePickerPreview.astro';
+import RatingPreview from '../../components/previews/RatingPreview.astro';
+import TreeViewPreview from '../../components/previews/TreeViewPreview.astro';
+import DrawerPreview from '../../components/previews/DrawerPreview.astro';
 import { getCollection, render } from 'astro:content';
+import DoDont from '../../components/DoDont.astro';
 import { brands, cssVarName, componentsJs } from '../../lib/tokens';
 
 const previews: Record<string, any> = {
   button: ButtonPreview, input: InputPreview, select: SelectPreview, checkbox: CheckboxPreview, card: CardPreview, dialog: DialogPreview, tabs: TabsPreview, toast: ToastPreview, radio: RadioPreview, switch: SwitchPreview, textarea: TextareaPreview, badge: BadgePreview, avatar: AvatarPreview, accordion: AccordionPreview, breadcrumb: BreadcrumbPreview, table: TablePreview, link: LinkPreview, 'icon-button': IconButtonPreview, tag: TagPreview, kbd: KbdPreview, divider: DividerPreview, callout: CalloutPreview, 'code-block': CodeBlockPreview, figure: FigurePreview, slider: SliderPreview, 'empty-state': EmptyStatePreview, pagination: PaginationPreview, menu: MenuPreview, 'search-field': SearchFieldPreview, 'command-palette': CommandPalettePreview, header: HeaderPreview, footer: FooterPreview, sidebar: SidebarPreview, 'list-row': ListRowPreview, 'skip-link': SkipLinkPreview, 'media-card': MediaCardPreview, stat: StatPreview, timeline: TimelinePreview, 'description-list': DescriptionListPreview,
+  autocomplete: AutocompletePreview, skeleton: SkeletonPreview, progress: ProgressPreview, stepper: StepperPreview, 'data-grid': DataGridPreview, 'date-picker': DatePickerPreview, rating: RatingPreview, 'tree-view': TreeViewPreview, drawer: DrawerPreview,
 };
 
 export async function getStaticPaths() {
@@ -93,6 +104,7 @@ const PreviewComponent = previews[entry.id];
   </table></div>
 
   <h2>Faça / Não faça</h2>
+  <DoDont slug={entry.id} faca={d.faca} naoFaca={d.naoFaca} />
   <div class="grid">
     <div class="ds-card docs-card"><h3 class="ds-card__title">Faça</h3><ul class="clean">{d.faca.map((i) => <li>{i}</li>)}</ul></div>
     <div class="ds-card docs-card"><h3 class="ds-card__title">Não faça</h3><ul class="clean">{d.naoFaca.map((i) => <li>{i}</li>)}</ul></div>

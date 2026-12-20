@@ -1,0 +1,37 @@
+---
+import Preview from '../Preview.astro';
+import Icon from '../Icon.astro';
+---
+<Preview label="TreeView">
+  <ul class="ds-tree-view" role="tree" aria-label="Componentes por categoria" data-ds-treeview style="width:100%">
+    <li class="ds-tree-view__item" role="treeitem" aria-expanded="true" aria-selected="false" data-value="formularios">
+      <span class="ds-tree-view__row" tabindex="0"><span class="ds-tree-view__toggle" data-ds-tree-toggle aria-hidden="true"><Icon name="chevron-right" size="sm" /></span>Formulários</span>
+      <ul class="ds-tree-view__group" role="group">
+        <li class="ds-tree-view__item" role="treeitem" aria-selected="true" data-value="autocomplete">
+          <span class="ds-tree-view__row" tabindex="-1"><span class="ds-tree-view__toggle ds-tree-view__toggle--leaf" aria-hidden="true"><Icon name="chevron-right" size="sm" /></span>Autocomplete</span>
+        </li>
+        <li class="ds-tree-view__item" role="treeitem" aria-selected="false" data-value="date-picker">
+          <span class="ds-tree-view__row" tabindex="-1"><span class="ds-tree-view__toggle ds-tree-view__toggle--leaf" aria-hidden="true"><Icon name="chevron-right" size="sm" /></span>DatePicker</span>
+        </li>
+        <li class="ds-tree-view__item" role="treeitem" aria-selected="false" data-value="rating">
+          <span class="ds-tree-view__row" tabindex="-1"><span class="ds-tree-view__toggle ds-tree-view__toggle--leaf" aria-hidden="true"><Icon name="chevron-right" size="sm" /></span>Rating</span>
+        </li>
+      </ul>
+    </li>
+    <li class="ds-tree-view__item" role="treeitem" aria-expanded="false" aria-selected="false" data-value="dados">
+      <span class="ds-tree-view__row" tabindex="-1"><span class="ds-tree-view__toggle" data-ds-tree-toggle aria-hidden="true"><Icon name="chevron-right" size="sm" /></span>Dados</span>
+      <ul class="ds-tree-view__group" role="group" hidden>
+        <li class="ds-tree-view__item" role="treeitem" aria-selected="false" data-value="data-grid">
+          <span class="ds-tree-view__row" tabindex="-1"><span class="ds-tree-view__toggle ds-tree-view__toggle--leaf" aria-hidden="true"><Icon name="chevron-right" size="sm" /></span>DataGrid</span>
+        </li>
+        <li class="ds-tree-view__item" role="treeitem" aria-selected="false" data-value="tree-view">
+          <span class="ds-tree-view__row" tabindex="-1"><span class="ds-tree-view__toggle ds-tree-view__toggle--leaf" aria-hidden="true"><Icon name="chevron-right" size="sm" /></span>TreeView</span>
+        </li>
+      </ul>
+    </li>
+    <li class="ds-tree-view__item" role="treeitem" aria-selected="false" data-value="drawer">
+      <span class="ds-tree-view__row" tabindex="-1"><span class="ds-tree-view__toggle ds-tree-view__toggle--leaf" aria-hidden="true"><Icon name="chevron-right" size="sm" /></span>Drawer</span>
+    </li>
+  </ul>
+  <p class="preview-hint">Um Tab entra; setas navegam, direita expande, esquerda recolhe, letra salta.</p>
+</Preview>

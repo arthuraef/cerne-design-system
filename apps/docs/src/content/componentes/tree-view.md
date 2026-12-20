@@ -1,0 +1,66 @@
+---
+titulo: "TreeView"
+resumo: "Hierarquia navegável por teclado, com expandir e selecionar nós."
+status: "experimental"
+anatomia:
+  - "tree — ul role=tree nomeada"
+  - "item — li role=treeitem com aria-expanded/selected"
+  - "row — linha focável do nó"
+  - "toggle — chevron de expandir"
+  - "group — filhos role=group indentados"
+variantes:
+  - "navegação — selecionar nó mostra conteúdo ao lado"
+  - "seleção única — um nó selecionado por vez"
+tamanhos:
+  - "único — respiro de linha pela densidade de lista"
+estados:
+  - "expandido — filhos visíveis e chevron girado"
+  - "recolhido — filhos ocultos"
+  - "selecionado — aria-selected e destaque"
+acessibilidade:
+  - "Setas sobem/descem entre visíveis; direita expande ou entra; esquerda recolhe ou volta ao pai; Home/End às pontas; letra salta por typeahead"
+  - "Um único ponto de Tab na árvore (roving tabindex)"
+  - "Expandido e selecionado anunciados por aria, não só pelo chevron"
+tokens:
+  - "component.treeView.background"
+  - "component.treeView.text"
+  - "component.treeView.hoverBackground"
+  - "component.treeView.selectedBackground"
+  - "component.treeView.selectedText"
+  - "component.treeView.toggleIcon"
+  - "component.treeView.guideLine"
+  - "component.treeView.radius"
+  - "component.treeView.rowPaddingBlock"
+faca:
+  - "Use para hierarquia real com mais de dois níveis"
+  - "Nomeie a árvore pelo conteúdo: “Componentes por categoria”"
+  - "Mantenha o caminho do selecionado expandido"
+naoFaca:
+  - "Não use TreeView para lista plana — ListRow ou Sidebar"
+  - "Não esconda ação destrutiva num nó sem confirmação"
+  - "Não abra tudo de uma vez em árvore grande"
+---
+
+## Anatomia
+
+Árvore ARIA com roving tabindex: um Tab entra, setas navegam entre nós visíveis, direita/esquerda expandem e recolhem, letra faz typeahead.
+
+## Variantes
+
+Navegação e seleção única compartilham o mesmo contrato; múltipla seleção pede outro contrato.
+
+## Estados
+
+Expandido, recolhido e selecionado, sempre com estado aria correspondente.
+
+## Acessibilidade
+
+Padrão treeview do ARIA Authoring Practices: foco na linha, estados anunciados e guia de indentação discreta. Meta WCAG 2.2 AA nos pares declarados; sem garantia global além dos cenários verificados.
+
+## Tokens
+
+Fundo, hover, selecionado, chevron e guia com papéis próprios; respiro segue densidade de lista. Tokens de componente sobre semânticos, com justificativa registrada e contraste validado no build nas três marcas, claro e escuro (e alto contraste da mãe).
+
+## Faça / Não faça
+
+Faça a hierarquia caber na cabeça de quem navega. Não vire menu disfarçado.

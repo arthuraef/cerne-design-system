@@ -193,5 +193,50 @@
     "slug": "description-list",
     "nome": "DescriptionList",
     "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)"
+  },
+  {
+    "slug": "autocomplete",
+    "nome": "Autocomplete",
+    "origem": "packages/components (expansão 19/12/2026, ordem do mantenedor)"
+  },
+  {
+    "slug": "skeleton",
+    "nome": "Skeleton",
+    "origem": "packages/components (expansão 19/12/2026, ordem do mantenedor)"
+  },
+  {
+    "slug": "progress",
+    "nome": "Progress",
+    "origem": "packages/components (expansão 19/12/2026, ordem do mantenedor)"
+  },
+  {
+    "slug": "stepper",
+    "nome": "Stepper",
+    "origem": "packages/components (expansão 19/12/2026, ordem do mantenedor)"
+  },
+  {
+    "slug": "data-grid",
+    "nome": "DataGrid",
+    "origem": "packages/components (expansão 19/12/2026, ordem do mantenedor)"
+  },
+  {
+    "slug": "date-picker",
+    "nome": "DatePicker",
+    "origem": "packages/components (expansão 19/12/2026, ordem do mantenedor)"
+  },
+  {
+    "slug": "rating",
+    "nome": "Rating",
+    "origem": "packages/components (expansão 19/12/2026, ordem do mantenedor)"
+  },
+  {
+    "slug": "tree-view",
+    "nome": "TreeView",
+    "origem": "packages/components (expansão 19/12/2026, ordem do mantenedor)"
+  },
+  {
+    "slug": "drawer",
+    "nome": "Drawer",
+    "origem": "packages/components (expansão 19/12/2026, ordem do mantenedor)"
   }
 ]

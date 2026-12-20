@@ -22,7 +22,7 @@ const readJson = (p) => JSON.parse(read(p));
 // ---------- tokens de componente (MVP-104) ----------
 test('tokens de componente: justificativa e referência semântica obrigatórias', () => {
   const componentTokens = flattenTokens(readJson('packages/tokens/src/component.tokens.json'));
-  assert.equal(componentTokens.size, 278, `esperava 278 tokens de componente, há ${componentTokens.size}`);
+  assert.equal(componentTokens.size, 368, `esperava 368 tokens de componente, há ${componentTokens.size}`);
   assert.deepEqual(validateComponentTokens(componentTokens), []);
   // caminho de falha: sem justificativa e apontando para primitivo
   const broken = new Map(componentTokens);
@@ -61,7 +61,7 @@ test('CSS dos componentes não usa cor bruta (MVP-208)', () => {
     if (line.trim().startsWith('*')) continue;
     assert.ok(!/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i.test(line), `cor bruta na linha ${i + 1}: ${line.trim()}`);
   }
-  for (const cls of ['ds-button', 'ds-input', 'ds-select', 'ds-checkbox', 'ds-card', 'ds-dialog', 'ds-tabs', 'ds-toast', 'ds-radio', 'ds-switch', 'ds-textarea', 'ds-badge', 'ds-avatar', 'ds-accordion', 'ds-breadcrumb', 'ds-table', 'ds-button--danger', 'ds-button__spinner', 'ds-link', 'ds-icon-button', 'ds-tag', 'ds-kbd', 'ds-divider', 'ds-callout', 'ds-code-block', 'ds-figure', 'ds-slider', 'ds-empty-state', 'ds-pagination', 'ds-menu', 'ds-search-field', 'ds-command-palette', 'ds-header', 'ds-footer', 'ds-sidebar', 'ds-list-row', 'ds-skip-link', 'ds-media-card', 'ds-stat', 'ds-timeline', 'ds-description-list', 'ds-prose', 'ds-eyebrow']) {
+  for (const cls of ['ds-button', 'ds-input', 'ds-select', 'ds-checkbox', 'ds-card', 'ds-dialog', 'ds-tabs', 'ds-toast', 'ds-radio', 'ds-switch', 'ds-textarea', 'ds-badge', 'ds-avatar', 'ds-accordion', 'ds-breadcrumb', 'ds-table', 'ds-button--danger', 'ds-button__spinner', 'ds-link', 'ds-icon-button', 'ds-tag', 'ds-kbd', 'ds-divider', 'ds-callout', 'ds-code-block', 'ds-figure', 'ds-slider', 'ds-empty-state', 'ds-pagination', 'ds-menu', 'ds-search-field', 'ds-command-palette', 'ds-header', 'ds-footer', 'ds-sidebar', 'ds-list-row', 'ds-skip-link', 'ds-media-card', 'ds-stat', 'ds-timeline', 'ds-description-list', 'ds-prose', 'ds-eyebrow', 'ds-autocomplete', 'ds-skeleton', 'ds-progress', 'ds-stepper', 'ds-data-grid', 'ds-date-picker', 'ds-rating', 'ds-tree-view', 'ds-drawer']) {
     assert.ok(css.includes(`.${cls}`), `classe ${cls} ausente no CSS`);
   }
   assert.ok(css.includes(':focus-visible'), 'foco visível ausente');
@@ -74,7 +74,7 @@ test('JS de comportamento: tabs, dialog, toast, contador, accordion, tabela, ava
     'showModal', 'data-ds-dialog-open', 'data-ds-toast-dismiss',
     'data-ds-counter-for', 'data-ds-accordion', 'aria-sort', 'data-ds-table',
     'data-ds-avatar-img', 'aria-busy', 'data-ds-menu', 'data-ds-command-palette',
-    'data-ds-copy', 'data-ds-slider-readout-for', 'data-ds-search-clear']) {
+    'data-ds-copy', 'data-ds-slider-readout-for', 'data-ds-search-clear', 'data-ds-autocomplete', 'aria-activedescendant', 'data-ds-datagrid', 'data-ds-datepicker', 'aria-current', 'data-ds-rating', 'data-ds-treeview', 'ds-drawer']) {
     assert.ok(js.includes(term), `comportamento ausente: ${term}`);
   }
 });
@@ -115,6 +115,8 @@ for (const page of pages) {
     for (const m of html.matchAll(/<(input|select|textarea)\b([^>]*)>/g)) {
       const attrs = m[2];
       if (/type="(hidden|submit)"/.test(attrs)) continue;
+      // Espécimes Faça/Não faça são decorativos (aria-hidden + inert, tabindex=-1).
+      if (/tabindex="-1"/.test(attrs)) continue;
       const id = attrs.match(/\bid="([^"]+)"/)?.[1];
       const hasLabel = id && html.includes(`for="${id}"`);
       const hasAria = /aria-label(ledby)?=/.test(attrs);
@@ -190,6 +192,15 @@ test('previews vivos presentes nas páginas de componente e padrões', () => {
     'componentes/stat/index.html': ['ds-stat__value', '2,8'],
     'componentes/timeline/index.html': ['ds-timeline', '2013–2017'],
     'componentes/description-list/index.html': ['ds-description-list', '<dt', '<dd'],
+    'componentes/autocomplete/index.html': ['ds-autocomplete', 'role="combobox"', 'aria-activedescendant'],
+    'componentes/skeleton/index.html': ['ds-skeleton--circle', 'aria-hidden="true"', 'role="status"'],
+    'componentes/progress/index.html': ['ds-progress__bar', 'value="65"', 'Indeterminado'],
+    'componentes/stepper/index.html': ['ds-stepper', 'aria-current="step"', 'concluída'],
+    'componentes/data-grid/index.html': ['ds-data-grid', 'data-ds-datagrid', 'Selecionar Autocomplete', 'Página 1 de 3'],
+    'componentes/date-picker/index.html': ['ds-date-picker', 'data-ds-datepicker-toggle', 'aria-haspopup="dialog"', '31 de fevereiro não existe'],
+    'componentes/rating/index.html': ['ds-rating', 'name="rating-atendimento"', 'Avaliação: 4 de 5'],
+    'componentes/tree-view/index.html': ['ds-tree-view', 'role="tree"', 'aria-expanded="true"'],
+    'componentes/drawer/index.html': ['ds-drawer', 'ds-drawer--left', 'data-ds-dialog-open="drawer-detalhe"'],
     'padroes/index.html': ['padrao-formulario', 'padrao-dialog-excluir', 'aria-live', 'ds-table', 'ds-breadcrumb__current', 'ds-button--danger', 'Hero com busca', 'Cabeçalho de verbete e de case', 'Página 404', 'Índice editorial', 'ds-command-palette'],
     'tokens/index.html': ['component.button.primary.background', 'Justificativa'],
   };
@@ -204,9 +215,9 @@ test('previews vivos presentes nas páginas de componente e padrões', () => {
 });
 
 // ---------- contrato verbete ↔ registro ----------
-test('registro e verbetes cobrem os 39 componentes', () => {
+test('registro e verbetes cobrem os 48 componentes', () => {
   const registry = readJson('apps/docs/src/lib/registry.json');
-  assert.equal(registry.length, 39);
+  assert.equal(registry.length, 48);
   const files = readdirSync(path.join(root, 'apps/docs/src/content/componentes'));
   for (const c of registry) assert.ok(files.includes(`${c.slug}.md`), `verbete ausente: ${c.slug}`);
 });

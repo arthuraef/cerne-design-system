@@ -46,3 +46,8 @@ acesso à saída um do outro. Saídas em `condicao-a.html` e `condicao-b.html`.
   iterar até passar, isso é parte do tratamento (contexto + ferramenta),
   e deve ser registrado no relatório.
 - Sem publicação: arquivos locais em `evals/real-agent/`.
+
+## Ampliação (19/12/2026, noite)
+Tarefas t2 dashboard com tabela, t3 checkout/formulário longo e t4
+configurações, mesmas condições A/B e pontuação (rubrica ampliada em
+`pontuar-ampliado.mjs`). Resultados e variância no relatório.

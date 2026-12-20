@@ -9,7 +9,7 @@
   "publicado": false,
   "idioma": "pt-BR",
   "geradoDe": "fontes reais do repositório (tokens JSON, verbetes, registro, CSS) via tools/generate-manifest.mjs — não editar à mão",
-  "hashDasFontes": "b57940482d9b7395f727917b388e25752668bf5486ed2d3bbdbb49ad69ab13ed",
+  "hashDasFontes": "e7e50f72dd49ed9668f1f8e035b57e7593f9dc2fdad108f6608d802510213791",
   "principios": [
     "Decisões explícitas: resolvida, delegável, julgamento e exceção são categorias visíveis.",
     "Marca escolhe valores dentro da superfície configurável; não redefine semântica, comportamento ou acessibilidade.",
@@ -91,6 +91,37 @@
     "brand-b": "demo-terracota",
     "brand-c": "demo-floresta"
   },
+  "politicaDeVersao": {
+    "documento": "docs/versionamento.md",
+    "esquema": "semver",
+    "regra": "patch = correção sem quebra; minor = adição compatível e deprecações anunciadas; major (em 0.x, minor) = remoção do que foi depreciado na versão anterior. Depreciado gera aviso na CLI verificadora até a remoção."
+  },
+  "depreciacoes": [
+    {
+      "id": "brand-a",
+      "tipo": "marca",
+      "desde": "0.1.0",
+      "remocaoEm": "0.2.0",
+      "substituto": "cerne",
+      "motivo": "IDs genéricos de marca substituídos pelos nomes reais na decisão de 18/12/2026; ID antigo não é suportado."
+    },
+    {
+      "id": "brand-b",
+      "tipo": "marca",
+      "desde": "0.1.0",
+      "remocaoEm": "0.2.0",
+      "substituto": "demo-terracota",
+      "motivo": "IDs genéricos de marca substituídos pelos nomes reais na decisão de 18/12/2026; ID antigo não é suportado."
+    },
+    {
+      "id": "brand-c",
+      "tipo": "marca",
+      "desde": "0.1.0",
+      "remocaoEm": "0.2.0",
+      "substituto": "demo-floresta",
+      "motivo": "IDs genéricos de marca substituídos pelos nomes reais na decisão de 18/12/2026; ID antigo não é suportado."
+    }
+  ],
   "identidade": {
     "leituraDoNome": "cerne = núcleo vivo da madeira",
     "simbolo": "assets/brand/cerne-symbol.svg",
@@ -2414,6 +2445,588 @@
       ],
       "verbete": "apps/docs/src/content/componentes/description-list.md",
       "pagina": "/componentes/description-list/"
+    },
+    {
+      "slug": "autocomplete",
+      "nome": "Autocomplete",
+      "origem": "packages/components (expansão 19/12/2026, ordem do mantenedor)",
+      "status": "experimental",
+      "resumo": "Campo de texto com sugestões filtráveis, para listas longas demais para Select.",
+      "anatomia": [
+        "label — rótulo visível obrigatório",
+        "input — role=combobox com aria-expanded e aria-controls",
+        "listbox — sugestões role=listbox/option",
+        "empty — nenhuma sugestão, em texto",
+        "status — contagem anunciada em região viva",
+        "error — mensagem em texto associada"
+      ],
+      "variantes": [
+        "filtro local — opções já na página, filtradas ao digitar",
+        "valor livre — aceita texto fora da lista quando o domínio permite"
+      ],
+      "tamanhos": [
+        "único — altura de campo pela densidade"
+      ],
+      "estados": [
+        "fechado",
+        "aberto — sugestões visíveis e opção ativa destacada",
+        "sem resultados — estado vazio explicado",
+        "invalid — aria-invalid com mensagem",
+        "disabled — indisponível com motivo próximo"
+      ],
+      "acessibilidade": [
+        "Setas percorrem sem sair do campo (aria-activedescendant); Enter escolhe; Esc fecha; Tab fecha e segue",
+        "Filtro ignora acentos e caixa; contagem anunciada sem roubar foco",
+        "Opção escolhida marcada com aria-selected, nunca só cor"
+      ],
+      "tokens": [
+        "component.autocomplete.background",
+        "component.autocomplete.text",
+        "component.autocomplete.label",
+        "component.autocomplete.help",
+        "component.autocomplete.border",
+        "component.autocomplete.borderError",
+        "component.autocomplete.errorText",
+        "component.autocomplete.listBackground",
+        "component.autocomplete.listBorder",
+        "component.autocomplete.optionText",
+        "component.autocomplete.optionActiveBackground",
+        "component.autocomplete.optionSelectedText",
+        "component.autocomplete.emptyText",
+        "component.autocomplete.radius",
+        "component.autocomplete.minHeight",
+        "component.autocomplete.paddingInline"
+      ],
+      "faca": [
+        "Use quando a lista é longa e a pessoa sabe o começo do nome",
+        "Mostre o estado vazio com orientação, não lista em branco",
+        "Pré-preencha o valor atual quando ele existe"
+      ],
+      "naoFaca": [
+        "Não use para poucas opções fechadas — isso é Select ou Radio",
+        "Não esconda ação destrutiva numa sugestão",
+        "Não exija escolher da lista se o domínio aceita valor livre"
+      ],
+      "classes": [
+        "ds-autocomplete",
+        "ds-autocomplete__empty",
+        "ds-autocomplete__error",
+        "ds-autocomplete__help",
+        "ds-autocomplete__input",
+        "ds-autocomplete__label",
+        "ds-autocomplete__listbox",
+        "ds-autocomplete__option",
+        "ds-autocomplete__option--active"
+      ],
+      "verbete": "apps/docs/src/content/componentes/autocomplete.md",
+      "pagina": "/componentes/autocomplete/"
+    },
+    {
+      "slug": "skeleton",
+      "nome": "Skeleton",
+      "origem": "packages/components (expansão 19/12/2026, ordem do mantenedor)",
+      "status": "experimental",
+      "resumo": "Reserva o espaço do conteúdo que está carregando, sem fingir que ele chegou.",
+      "anatomia": [
+        "bloco — forma do conteúdo esperado (texto, título, círculo, bloco)",
+        "grupo — conjunto que imita o layout final",
+        "status — anúncio único de carregamento fora do bloco"
+      ],
+      "variantes": [
+        "text — linha de texto",
+        "title — título mais alto e curto",
+        "circle — avatar e marcadores",
+        "block — mídia ou cartão"
+      ],
+      "tamanhos": [
+        "larguras pelo layout consumidor; alturas fixas por variante"
+      ],
+      "estados": [
+        "carregando — shimmer animado",
+        "reduzido — sem animação com prefers-reduced-motion"
+      ],
+      "acessibilidade": [
+        "Bloco é aria-hidden: leitor de tela ouve um único “Carregando…” em role=status",
+        "Nunca é focável nem clicável",
+        "Animação some com movimento reduzido"
+      ],
+      "tokens": [
+        "component.skeleton.background",
+        "component.skeleton.highlight",
+        "component.skeleton.radius",
+        "component.skeleton.radiusCircle"
+      ],
+      "faca": [
+        "Reserve o espaço real para a página não pular quando o conteúdo chegar",
+        "Combine com texto de status nomeando o que carrega",
+        "Troque pelo conteúdo assim que ele existir"
+      ],
+      "naoFaca": [
+        "Não use Skeleton para espera curta e previsível — mostre direto",
+        "Não deixe skeleton eterno sem erro nem saída",
+        "Não imite texto legível falso dentro do bloco"
+      ],
+      "classes": [
+        "ds-skeleton",
+        "ds-skeleton--block",
+        "ds-skeleton--circle",
+        "ds-skeleton--text",
+        "ds-skeleton--title",
+        "ds-skeleton-group"
+      ],
+      "verbete": "apps/docs/src/content/componentes/skeleton.md",
+      "pagina": "/componentes/skeleton/"
+    },
+    {
+      "slug": "progress",
+      "nome": "Progress",
+      "origem": "packages/components (expansão 19/12/2026, ordem do mantenedor)",
+      "status": "experimental",
+      "resumo": "Mostra quanto de uma tarefa já foi, ou que ela está em andamento sem previsão.",
+      "anatomia": [
+        "label — o que está progredindo, em texto",
+        "bar — elemento progress nativo",
+        "value — percentual ou fração em texto"
+      ],
+      "variantes": [
+        "determinado — value/max conhecidos",
+        "indeterminado — sem value, animação de espera"
+      ],
+      "tamanhos": [
+        "único — espessura pela escala de ícone pequeno"
+      ],
+      "estados": [
+        "em andamento",
+        "concluído — valor cheio com texto de conclusão",
+        "indeterminado — sem previsão honesta"
+      ],
+      "acessibilidade": [
+        "Elemento progress nativo anuncia valor, mínimo e máximo",
+        "Rótulo e valor em texto acompanham a barra, nunca só a forma",
+        "Animação indeterminada some com movimento reduzido"
+      ],
+      "tokens": [
+        "component.progress.track",
+        "component.progress.fill",
+        "component.progress.label",
+        "component.progress.value",
+        "component.progress.radius",
+        "component.progress.height"
+      ],
+      "faca": [
+        "Nomeie a tarefa: “Enviando fotos”, não só a barra",
+        "Mostre percentual ou fração quando houver número real",
+        "Ao concluir, troque por confirmação em texto"
+      ],
+      "naoFaca": [
+        "Não invente percentual para tarefa sem medida — use indeterminado",
+        "Não use Progress como medidor de nota ou capacidade — isso é Stat",
+        "Não deixe barra cheia sem dizer que terminou"
+      ],
+      "classes": [
+        "ds-progress",
+        "ds-progress__bar",
+        "ds-progress__head",
+        "ds-progress__label",
+        "ds-progress__value"
+      ],
+      "verbete": "apps/docs/src/content/componentes/progress.md",
+      "pagina": "/componentes/progress/"
+    },
+    {
+      "slug": "stepper",
+      "nome": "Stepper",
+      "origem": "packages/components (expansão 19/12/2026, ordem do mantenedor)",
+      "status": "experimental",
+      "resumo": "Mostra onde a pessoa está num fluxo de etapas nomeadas.",
+      "anatomia": [
+        "lista ordenada — ol com as etapas na ordem",
+        "marker — número ou marca de concluída",
+        "label — nome da etapa",
+        "description — detalhe opcional da etapa",
+        "connector — linha entre etapas"
+      ],
+      "variantes": [
+        "horizontal — fluxo curto em largura ampla",
+        "vertical — fluxo longo ou coluna estreita"
+      ],
+      "tamanhos": [
+        "único — marcador circular fixo"
+      ],
+      "estados": [
+        "concluída — marca de sucesso e texto oculto “concluída”",
+        "atual — aria-current=step e marcador primário",
+        "futura — marcador neutro"
+      ],
+      "acessibilidade": [
+        "aria-current=step marca a etapa atual; ordem vem do ol",
+        "Concluída é anunciada em texto, não só pela marca",
+        "Stepper informa; navegar entre etapas é Button ou link separado"
+      ],
+      "tokens": [
+        "component.stepper.markerBackground",
+        "component.stepper.markerBorder",
+        "component.stepper.markerText",
+        "component.stepper.currentBackground",
+        "component.stepper.currentText",
+        "component.stepper.completedBackground",
+        "component.stepper.completedText",
+        "component.stepper.connector",
+        "component.stepper.label",
+        "component.stepper.description",
+        "component.stepper.radius"
+      ],
+      "faca": [
+        "Nomeie etapas pelo resultado: “Pagamento”, não “Passo 2”",
+        "Mantenha poucas etapas visíveis; agrupe o resto",
+        "Descreva a atual quando ela pede decisão"
+      ],
+      "naoFaca": [
+        "Não use Stepper para abas de conteúdo — isso é Tabs",
+        "Não torne a etapa clicável sem destino real",
+        "Não esconda etapa obrigatória fora da lista"
+      ],
+      "classes": [
+        "ds-stepper",
+        "ds-stepper--vertical",
+        "ds-stepper__body",
+        "ds-stepper__description",
+        "ds-stepper__label",
+        "ds-stepper__marker",
+        "ds-stepper__step",
+        "ds-stepper__step--completed",
+        "ds-stepper__step--current"
+      ],
+      "verbete": "apps/docs/src/content/componentes/stepper.md",
+      "pagina": "/componentes/stepper/"
+    },
+    {
+      "slug": "data-grid",
+      "nome": "DataGrid",
+      "origem": "packages/components (expansão 19/12/2026, ordem do mantenedor)",
+      "status": "experimental",
+      "resumo": "Grade de dados sobre a Table: ordenar, selecionar linhas e paginar.",
+      "anatomia": [
+        "toolbar — resumo de seleção e ações da grade",
+        "table — Table do Cerne com caption e scope",
+        "seleção — checkbox por linha e selecionar página",
+        "paginação — anterior/próxima e posição em texto"
+      ],
+      "variantes": [
+        "padrão — seleção e paginação ligadas",
+        "somente leitura — sem seleção, só ordenar e paginar"
+      ],
+      "tamanhos": [
+        "página configurável por data-page-size; densidades da Table"
+      ],
+      "estados": [
+        "ordenado — aria-sort no cabeçalho",
+        "selecionado — checkbox marcado e linha destacada",
+        "página — posição anunciada em texto",
+        "vazio — estado vazio da Table"
+      ],
+      "acessibilidade": [
+        "Caption, scope e aria-sort herdados da Table",
+        "Checkbox de seleção com nome da linha; selecionar página com estado indeterminado",
+        "Resumo de seleção e página em texto, região viva educada"
+      ],
+      "tokens": [
+        "component.dataGrid.background",
+        "component.dataGrid.headerBackground",
+        "component.dataGrid.headerText",
+        "component.dataGrid.text",
+        "component.dataGrid.border",
+        "component.dataGrid.rowSelectedBackground",
+        "component.dataGrid.rowHoverBackground",
+        "component.dataGrid.toolbarText",
+        "component.dataGrid.paginationText",
+        "component.dataGrid.radius",
+        "component.dataGrid.cellPaddingBlock",
+        "component.dataGrid.cellPaddingInline"
+      ],
+      "faca": [
+        "Nomeie cada checkbox pela linha: “Selecionar Button”",
+        "Mostre quantos selecionados e em que página a pessoa está",
+        "Ordene pelo dado real, com data-sort-value quando preciso"
+      ],
+      "naoFaca": [
+        "Não use DataGrid para poucos dados estáticos — Table basta",
+        "Não esconda seleção fora da página atual sem avisar",
+        "Não pagine sem dizer o total"
+      ],
+      "classes": [
+        "ds-data-grid",
+        "ds-data-grid__page-button",
+        "ds-data-grid__page-info",
+        "ds-data-grid__pagination",
+        "ds-data-grid__row--selected",
+        "ds-data-grid__status",
+        "ds-data-grid__table",
+        "ds-data-grid__toolbar"
+      ],
+      "verbete": "apps/docs/src/content/componentes/data-grid.md",
+      "pagina": "/componentes/data-grid/"
+    },
+    {
+      "slug": "date-picker",
+      "nome": "DatePicker",
+      "origem": "packages/components (expansão 19/12/2026, ordem do mantenedor)",
+      "status": "experimental",
+      "resumo": "Escolher uma data digitando dd/mm/aaaa ou pelo calendário em pt-BR.",
+      "anatomia": [
+        "label — rótulo com formato esperado",
+        "input — texto dd/mm/aaaa editável",
+        "toggle — botão que abre o calendário",
+        "calendar — grade de dias do mês",
+        "error — data inválida em texto associado"
+      ],
+      "variantes": [
+        "única — uma data por campo; período pede dois campos"
+      ],
+      "tamanhos": [
+        "único — altura de campo pela densidade; dia com alvo de 44px aproximado"
+      ],
+      "estados": [
+        "fechado",
+        "aberto — calendário com foco no dia atual ou escolhido",
+        "hoje — aria-current=date e contorno",
+        "selecionado — aria-selected na célula",
+        "invalid — formato ou fora do intervalo, em texto"
+      ],
+      "acessibilidade": [
+        "Setas movem por dia/semana; Home/End vão às pontas da semana; PageUp/PageDown trocam o mês (Shift: ano); Esc fecha e devolve o foco",
+        "Digitar continua possível: calendário é ajuda, não prisão",
+        "Mês e ano anunciados; cada dia nomeado por extenso"
+      ],
+      "tokens": [
+        "component.datePicker.background",
+        "component.datePicker.text",
+        "component.datePicker.label",
+        "component.datePicker.help",
+        "component.datePicker.border",
+        "component.datePicker.borderError",
+        "component.datePicker.errorText",
+        "component.datePicker.calendarBackground",
+        "component.datePicker.calendarBorder",
+        "component.datePicker.dayText",
+        "component.datePicker.dayHoverBackground",
+        "component.datePicker.daySelectedBackground",
+        "component.datePicker.daySelectedText",
+        "component.datePicker.dayTodayBorder",
+        "component.datePicker.dayOutsideText",
+        "component.datePicker.weekdayText",
+        "component.datePicker.radius",
+        "component.datePicker.minHeight"
+      ],
+      "faca": [
+        "Aceite digitação e calendário no mesmo campo",
+        "Declare min/max quando o domínio tem limite",
+        "Mostre o formato na ajuda: dd/mm/aaaa"
+      ],
+      "naoFaca": [
+        "Não force calendário para data conhecida de cor, como nascimento antigo sem digitação",
+        "Não use DatePicker para horário — outro contrato",
+        "Não aceite data impossível em silêncio: erro em texto"
+      ],
+      "classes": [
+        "ds-date-picker",
+        "ds-date-picker__calendar",
+        "ds-date-picker__control",
+        "ds-date-picker__day",
+        "ds-date-picker__day--outside",
+        "ds-date-picker__error",
+        "ds-date-picker__grid",
+        "ds-date-picker__head",
+        "ds-date-picker__help",
+        "ds-date-picker__input",
+        "ds-date-picker__label",
+        "ds-date-picker__month",
+        "ds-date-picker__weekday"
+      ],
+      "verbete": "apps/docs/src/content/componentes/date-picker.md",
+      "pagina": "/componentes/date-picker/"
+    },
+    {
+      "slug": "rating",
+      "nome": "Rating",
+      "origem": "packages/components (expansão 19/12/2026, ordem do mantenedor)",
+      "status": "experimental",
+      "resumo": "Avaliar de 1 a 5 com radios reais e valor em texto.",
+      "anatomia": [
+        "legend — pergunta da avaliação",
+        "stars — radios 1 a 5 com estrela",
+        "value — valor em texto ao lado"
+      ],
+      "variantes": [
+        "editável — radios com hover e teclado nativos",
+        "somente leitura — role=img com valor nomeado"
+      ],
+      "tamanhos": [
+        "único — estrela na escala de ícone grande"
+      ],
+      "estados": [
+        "vazio — sem avaliação",
+        "preenchido — até a estrela escolhida",
+        "hover — prévia sob cursor",
+        "disabled — indisponível com motivo"
+      ],
+      "acessibilidade": [
+        "Radio de verdade: setas mudam, leitor anuncia “3 de 5” pelo rótulo de cada opção",
+        "Valor em texto acompanha as estrelas",
+        "Somente leitura é imagem nomeada, sem foco"
+      ],
+      "tokens": [
+        "component.rating.starEmpty",
+        "component.rating.starFilled",
+        "component.rating.starHover",
+        "component.rating.label",
+        "component.rating.value",
+        "component.rating.size",
+        "component.rating.radius"
+      ],
+      "faca": [
+        "Pergunte com legenda clara: “Como foi o atendimento?”",
+        "Mostre o valor em texto depois de escolher",
+        "Use somente leitura para média já calculada"
+      ],
+      "naoFaca": [
+        "Não use Rating para importância ou prioridade sem escala nomeada",
+        "Não exija meia estrela sem contrato próprio",
+        "Não esconda que a avaliação foi registrada"
+      ],
+      "classes": [
+        "ds-rating",
+        "ds-rating--readonly",
+        "ds-rating__input",
+        "ds-rating__legend",
+        "ds-rating__star",
+        "ds-rating__star--filled",
+        "ds-rating__stars",
+        "ds-rating__value"
+      ],
+      "verbete": "apps/docs/src/content/componentes/rating.md",
+      "pagina": "/componentes/rating/"
+    },
+    {
+      "slug": "tree-view",
+      "nome": "TreeView",
+      "origem": "packages/components (expansão 19/12/2026, ordem do mantenedor)",
+      "status": "experimental",
+      "resumo": "Hierarquia navegável por teclado, com expandir e selecionar nós.",
+      "anatomia": [
+        "tree — ul role=tree nomeada",
+        "item — li role=treeitem com aria-expanded/selected",
+        "row — linha focável do nó",
+        "toggle — chevron de expandir",
+        "group — filhos role=group indentados"
+      ],
+      "variantes": [
+        "navegação — selecionar nó mostra conteúdo ao lado",
+        "seleção única — um nó selecionado por vez"
+      ],
+      "tamanhos": [
+        "único — respiro de linha pela densidade de lista"
+      ],
+      "estados": [
+        "expandido — filhos visíveis e chevron girado",
+        "recolhido — filhos ocultos",
+        "selecionado — aria-selected e destaque"
+      ],
+      "acessibilidade": [
+        "Setas sobem/descem entre visíveis; direita expande ou entra; esquerda recolhe ou volta ao pai; Home/End às pontas; letra salta por typeahead",
+        "Um único ponto de Tab na árvore (roving tabindex)",
+        "Expandido e selecionado anunciados por aria, não só pelo chevron"
+      ],
+      "tokens": [
+        "component.treeView.background",
+        "component.treeView.text",
+        "component.treeView.hoverBackground",
+        "component.treeView.selectedBackground",
+        "component.treeView.selectedText",
+        "component.treeView.toggleIcon",
+        "component.treeView.guideLine",
+        "component.treeView.radius",
+        "component.treeView.rowPaddingBlock"
+      ],
+      "faca": [
+        "Use para hierarquia real com mais de dois níveis",
+        "Nomeie a árvore pelo conteúdo: “Componentes por categoria”",
+        "Mantenha o caminho do selecionado expandido"
+      ],
+      "naoFaca": [
+        "Não use TreeView para lista plana — ListRow ou Sidebar",
+        "Não esconda ação destrutiva num nó sem confirmação",
+        "Não abra tudo de uma vez em árvore grande"
+      ],
+      "classes": [
+        "ds-tree-view",
+        "ds-tree-view__group",
+        "ds-tree-view__item",
+        "ds-tree-view__row",
+        "ds-tree-view__toggle",
+        "ds-tree-view__toggle--leaf"
+      ],
+      "verbete": "apps/docs/src/content/componentes/tree-view.md",
+      "pagina": "/componentes/tree-view/"
+    },
+    {
+      "slug": "drawer",
+      "nome": "Drawer",
+      "origem": "packages/components (expansão 19/12/2026, ordem do mantenedor)",
+      "status": "experimental",
+      "resumo": "Painel lateral modal para detalhe ou tarefa curta sem sair da página.",
+      "anatomia": [
+        "dialog — elemento dialog nativo lateral",
+        "head — título e botão fechar nomeado",
+        "body — conteúdo do painel",
+        "actions — ações no fim do painel"
+      ],
+      "variantes": [
+        "direita — padrão, detalhe e edição",
+        "esquerda — navegação e filtros"
+      ],
+      "tamanhos": [
+        "largura fixa de painel; altura total da janela"
+      ],
+      "estados": [
+        "aberto — modal com véu e foco preso",
+        "fechado — fora da ordem de foco"
+      ],
+      "acessibilidade": [
+        "Dialog nativo: Esc fecha, foco preso e retorno de foco da plataforma",
+        "Título nomeia o painel via aria-labelledby",
+        "Clique no véu fecha; fechar é botão nomeado"
+      ],
+      "tokens": [
+        "component.drawer.background",
+        "component.drawer.border",
+        "component.drawer.title",
+        "component.drawer.text",
+        "component.drawer.overlay",
+        "component.drawer.closeIcon",
+        "component.drawer.radius"
+      ],
+      "faca": [
+        "Use para detalhe da linha ou item selecionado",
+        "Nomeie o painel pelo conteúdo, não “Painel”",
+        "Devolva o foco a quem abriu ao fechar"
+      ],
+      "naoFaca": [
+        "Não use Drawer para fluxo longo de várias etapas — página ou Stepper",
+        "Não empilhe drawer sobre drawer",
+        "Não esconda a única saída sem botão fechar visível"
+      ],
+      "classes": [
+        "ds-drawer",
+        "ds-drawer--left",
+        "ds-drawer__actions",
+        "ds-drawer__close",
+        "ds-drawer__head",
+        "ds-drawer__text",
+        "ds-drawer__title"
+      ],
+      "verbete": "apps/docs/src/content/componentes/drawer.md",
+      "pagina": "/componentes/drawer/"
     }
   ],
   "padroes": [
@@ -4803,6 +5416,438 @@
         }
       },
       {
+        "caminho": "component.autocomplete.background",
+        "variavelCss": "--ds-component-autocomplete-background",
+        "alias": "{color.surface.raised}",
+        "tipo": "color",
+        "justificativa": "Campo elevado sobre a superfície, como Input e Select.",
+        "valoresPorMarca": {
+          "cerne": "#FFFFFF",
+          "demo-terracota": "#FFFFFF",
+          "demo-floresta": "#FFFFFF"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#FFFFFF",
+            "dark": "#211D18",
+            "contrast": "#FFFFFF"
+          },
+          "demo-terracota": {
+            "light": "#FFFFFF",
+            "dark": "#3A2417"
+          },
+          "demo-floresta": {
+            "light": "#FFFFFF",
+            "dark": "#1B3324"
+          }
+        }
+      },
+      {
+        "caminho": "component.autocomplete.border",
+        "variavelCss": "--ds-component-autocomplete-border",
+        "alias": "{color.border.strong}",
+        "tipo": "color",
+        "justificativa": "Borda essencial do campo (mínimo 3:1).",
+        "valoresPorMarca": {
+          "cerne": "#7A6A55",
+          "demo-terracota": "#C2410C",
+          "demo-floresta": "#15803D"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#7A6A55",
+            "dark": "#A79C8C",
+            "contrast": "#000000"
+          },
+          "demo-terracota": {
+            "light": "#C2410C",
+            "dark": "#A79C8C"
+          },
+          "demo-floresta": {
+            "light": "#15803D",
+            "dark": "#A79C8C"
+          }
+        }
+      },
+      {
+        "caminho": "component.autocomplete.borderError",
+        "variavelCss": "--ds-component-autocomplete-border-error",
+        "alias": "{color.feedback.error.border}",
+        "tipo": "color",
+        "justificativa": "Borda de erro acompanhada de mensagem em texto.",
+        "valoresPorMarca": {
+          "cerne": "#DC2626",
+          "demo-terracota": "#DC2626",
+          "demo-floresta": "#DC2626"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#DC2626",
+            "dark": "#E07868",
+            "contrast": "#7F1D1D"
+          },
+          "demo-terracota": {
+            "light": "#DC2626",
+            "dark": "#E07868"
+          },
+          "demo-floresta": {
+            "light": "#DC2626",
+            "dark": "#E07868"
+          }
+        }
+      },
+      {
+        "caminho": "component.autocomplete.emptyText",
+        "variavelCss": "--ds-component-autocomplete-empty-text",
+        "alias": "{color.text.secondary}",
+        "tipo": "color",
+        "justificativa": "Estado vazio da busca subordinado e legível.",
+        "valoresPorMarca": {
+          "cerne": "#5C554A",
+          "demo-terracota": "#4B5563",
+          "demo-floresta": "#166534"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#5C554A",
+            "dark": "#C9BFAE",
+            "contrast": "#111827"
+          },
+          "demo-terracota": {
+            "light": "#4B5563",
+            "dark": "#C9BFAE"
+          },
+          "demo-floresta": {
+            "light": "#166534",
+            "dark": "#C9BFAE"
+          }
+        }
+      },
+      {
+        "caminho": "component.autocomplete.errorText",
+        "variavelCss": "--ds-component-autocomplete-error-text",
+        "alias": "{color.feedback.error.text}",
+        "tipo": "color",
+        "justificativa": "Mensagem de erro legível sobre a superfície.",
+        "valoresPorMarca": {
+          "cerne": "#991B1B",
+          "demo-terracota": "#991B1B",
+          "demo-floresta": "#991B1B"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#991B1B",
+            "dark": "#F5B8AE",
+            "contrast": "#7F1D1D"
+          },
+          "demo-terracota": {
+            "light": "#991B1B",
+            "dark": "#F5B8AE"
+          },
+          "demo-floresta": {
+            "light": "#991B1B",
+            "dark": "#F5B8AE"
+          }
+        }
+      },
+      {
+        "caminho": "component.autocomplete.help",
+        "variavelCss": "--ds-component-autocomplete-help",
+        "alias": "{color.text.secondary}",
+        "tipo": "color",
+        "justificativa": "Ajuda subordinada e legível, explica o filtro.",
+        "valoresPorMarca": {
+          "cerne": "#5C554A",
+          "demo-terracota": "#4B5563",
+          "demo-floresta": "#166534"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#5C554A",
+            "dark": "#C9BFAE",
+            "contrast": "#111827"
+          },
+          "demo-terracota": {
+            "light": "#4B5563",
+            "dark": "#C9BFAE"
+          },
+          "demo-floresta": {
+            "light": "#166534",
+            "dark": "#C9BFAE"
+          }
+        }
+      },
+      {
+        "caminho": "component.autocomplete.label",
+        "variavelCss": "--ds-component-autocomplete-label",
+        "alias": "{color.text.primary}",
+        "tipo": "color",
+        "justificativa": "Rótulo sempre visível; combobox sem rótulo é defeito.",
+        "valoresPorMarca": {
+          "cerne": "#211D16",
+          "demo-terracota": "#1C1917",
+          "demo-floresta": "#14532D"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#211D16",
+            "dark": "#F3EEE6",
+            "contrast": "#000000"
+          },
+          "demo-terracota": {
+            "light": "#1C1917",
+            "dark": "#F3EEE6"
+          },
+          "demo-floresta": {
+            "light": "#14532D",
+            "dark": "#F3EEE6"
+          }
+        }
+      },
+      {
+        "caminho": "component.autocomplete.listBackground",
+        "variavelCss": "--ds-component-autocomplete-list-background",
+        "alias": "{color.surface.raised}",
+        "tipo": "color",
+        "justificativa": "Lista de sugestões elevada sobre a página.",
+        "valoresPorMarca": {
+          "cerne": "#FFFFFF",
+          "demo-terracota": "#FFFFFF",
+          "demo-floresta": "#FFFFFF"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#FFFFFF",
+            "dark": "#211D18",
+            "contrast": "#FFFFFF"
+          },
+          "demo-terracota": {
+            "light": "#FFFFFF",
+            "dark": "#3A2417"
+          },
+          "demo-floresta": {
+            "light": "#FFFFFF",
+            "dark": "#1B3324"
+          }
+        }
+      },
+      {
+        "caminho": "component.autocomplete.listBorder",
+        "variavelCss": "--ds-component-autocomplete-list-border",
+        "alias": "{color.border.default}",
+        "tipo": "color",
+        "justificativa": "Contorno discreto da lista flutuante.",
+        "valoresPorMarca": {
+          "cerne": "#DDD3C2",
+          "demo-terracota": "#D1D5DB",
+          "demo-floresta": "#86EFAC"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#DDD3C2",
+            "dark": "#3D362C",
+            "contrast": "#4B5563"
+          },
+          "demo-terracota": {
+            "light": "#D1D5DB",
+            "dark": "#3D362C"
+          },
+          "demo-floresta": {
+            "light": "#86EFAC",
+            "dark": "#3D362C"
+          }
+        }
+      },
+      {
+        "caminho": "component.autocomplete.minHeight",
+        "variavelCss": "--ds-component-autocomplete-min-height",
+        "alias": "{density.field.minHeight}",
+        "tipo": "dimension",
+        "justificativa": "Altura mínima segue a densidade do campo.",
+        "valoresPorMarca": {
+          "cerne": "44px",
+          "demo-terracota": "44px",
+          "demo-floresta": "44px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "44px",
+            "dark": "44px",
+            "contrast": "44px"
+          },
+          "demo-terracota": {
+            "light": "44px",
+            "dark": "44px"
+          },
+          "demo-floresta": {
+            "light": "44px",
+            "dark": "44px"
+          }
+        }
+      },
+      {
+        "caminho": "component.autocomplete.optionActiveBackground",
+        "variavelCss": "--ds-component-autocomplete-option-active-background",
+        "alias": "{color.action.secondary.background}",
+        "tipo": "color",
+        "justificativa": "Opção ativa por teclado/cursor, sem competir com a seleção.",
+        "valoresPorMarca": {
+          "cerne": "#F0E8DA",
+          "demo-terracota": "#FFEDD5",
+          "demo-floresta": "#DCFCE7"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#F0E8DA",
+            "dark": "#2E2820",
+            "contrast": "#FFFFFF"
+          },
+          "demo-terracota": {
+            "light": "#FFEDD5",
+            "dark": "#2E2820"
+          },
+          "demo-floresta": {
+            "light": "#DCFCE7",
+            "dark": "#2E2820"
+          }
+        }
+      },
+      {
+        "caminho": "component.autocomplete.optionSelectedText",
+        "variavelCss": "--ds-component-autocomplete-option-selected-text",
+        "alias": "{color.action.ghost.text}",
+        "tipo": "color",
+        "justificativa": "Valor já escolhido marcado em texto, não só cor.",
+        "valoresPorMarca": {
+          "cerne": "#5B4632",
+          "demo-terracota": "#9A3412",
+          "demo-floresta": "#166534"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#5B4632",
+            "dark": "#D8BE96",
+            "contrast": "#000000"
+          },
+          "demo-terracota": {
+            "light": "#9A3412",
+            "dark": "#E8A37C"
+          },
+          "demo-floresta": {
+            "light": "#166534",
+            "dark": "#9CCB9B"
+          }
+        }
+      },
+      {
+        "caminho": "component.autocomplete.optionText",
+        "variavelCss": "--ds-component-autocomplete-option-text",
+        "alias": "{color.text.primary}",
+        "tipo": "color",
+        "justificativa": "Opção legível com contraste principal.",
+        "valoresPorMarca": {
+          "cerne": "#211D16",
+          "demo-terracota": "#1C1917",
+          "demo-floresta": "#14532D"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#211D16",
+            "dark": "#F3EEE6",
+            "contrast": "#000000"
+          },
+          "demo-terracota": {
+            "light": "#1C1917",
+            "dark": "#F3EEE6"
+          },
+          "demo-floresta": {
+            "light": "#14532D",
+            "dark": "#F3EEE6"
+          }
+        }
+      },
+      {
+        "caminho": "component.autocomplete.paddingInline",
+        "variavelCss": "--ds-component-autocomplete-padding-inline",
+        "alias": "{density.field.paddingInline}",
+        "tipo": "dimension",
+        "justificativa": "Respiro horizontal segue a densidade do campo.",
+        "valoresPorMarca": {
+          "cerne": "14px",
+          "demo-terracota": "14px",
+          "demo-floresta": "14px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "14px",
+            "dark": "14px",
+            "contrast": "14px"
+          },
+          "demo-terracota": {
+            "light": "14px",
+            "dark": "14px"
+          },
+          "demo-floresta": {
+            "light": "14px",
+            "dark": "14px"
+          }
+        }
+      },
+      {
+        "caminho": "component.autocomplete.radius",
+        "variavelCss": "--ds-component-autocomplete-radius",
+        "alias": "{radius.control}",
+        "tipo": "dimension",
+        "justificativa": "Raio de controle da marca, família dos campos.",
+        "valoresPorMarca": {
+          "cerne": "10px",
+          "demo-terracota": "4px",
+          "demo-floresta": "999px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "10px",
+            "dark": "10px",
+            "contrast": "10px"
+          },
+          "demo-terracota": {
+            "light": "4px",
+            "dark": "4px"
+          },
+          "demo-floresta": {
+            "light": "999px",
+            "dark": "999px"
+          }
+        }
+      },
+      {
+        "caminho": "component.autocomplete.text",
+        "variavelCss": "--ds-component-autocomplete-text",
+        "alias": "{color.text.primary}",
+        "tipo": "color",
+        "justificativa": "Texto digitado com contraste de texto principal.",
+        "valoresPorMarca": {
+          "cerne": "#211D16",
+          "demo-terracota": "#1C1917",
+          "demo-floresta": "#14532D"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#211D16",
+            "dark": "#F3EEE6",
+            "contrast": "#000000"
+          },
+          "demo-terracota": {
+            "light": "#1C1917",
+            "dark": "#F3EEE6"
+          },
+          "demo-floresta": {
+            "light": "#14532D",
+            "dark": "#F3EEE6"
+          }
+        }
+      },
+      {
         "caminho": "component.avatar.background",
         "variavelCss": "--ds-component-avatar-background",
         "alias": "{color.action.secondary.background}",
@@ -6936,6 +7981,816 @@
         }
       },
       {
+        "caminho": "component.dataGrid.background",
+        "variavelCss": "--ds-component-data-grid-background",
+        "alias": "{color.surface.raised}",
+        "tipo": "color",
+        "justificativa": "Grade elevada sobre a superfície, como Table.",
+        "valoresPorMarca": {
+          "cerne": "#FFFFFF",
+          "demo-terracota": "#FFFFFF",
+          "demo-floresta": "#FFFFFF"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#FFFFFF",
+            "dark": "#211D18",
+            "contrast": "#FFFFFF"
+          },
+          "demo-terracota": {
+            "light": "#FFFFFF",
+            "dark": "#3A2417"
+          },
+          "demo-floresta": {
+            "light": "#FFFFFF",
+            "dark": "#1B3324"
+          }
+        }
+      },
+      {
+        "caminho": "component.dataGrid.border",
+        "variavelCss": "--ds-component-data-grid-border",
+        "alias": "{color.border.default}",
+        "tipo": "color",
+        "justificativa": "Grade discreta entre linhas e colunas.",
+        "valoresPorMarca": {
+          "cerne": "#DDD3C2",
+          "demo-terracota": "#D1D5DB",
+          "demo-floresta": "#86EFAC"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#DDD3C2",
+            "dark": "#3D362C",
+            "contrast": "#4B5563"
+          },
+          "demo-terracota": {
+            "light": "#D1D5DB",
+            "dark": "#3D362C"
+          },
+          "demo-floresta": {
+            "light": "#86EFAC",
+            "dark": "#3D362C"
+          }
+        }
+      },
+      {
+        "caminho": "component.dataGrid.cellPaddingBlock",
+        "variavelCss": "--ds-component-data-grid-cell-padding-block",
+        "alias": "{density.table.paddingBlock}",
+        "tipo": "dimension",
+        "justificativa": "Respiro vertical da célula segue a densidade de tabela.",
+        "valoresPorMarca": {
+          "cerne": "12px",
+          "demo-terracota": "12px",
+          "demo-floresta": "12px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "12px",
+            "dark": "12px",
+            "contrast": "12px"
+          },
+          "demo-terracota": {
+            "light": "12px",
+            "dark": "12px"
+          },
+          "demo-floresta": {
+            "light": "12px",
+            "dark": "12px"
+          }
+        }
+      },
+      {
+        "caminho": "component.dataGrid.cellPaddingInline",
+        "variavelCss": "--ds-component-data-grid-cell-padding-inline",
+        "alias": "{density.table.paddingInline}",
+        "tipo": "dimension",
+        "justificativa": "Respiro horizontal da célula segue a densidade de tabela.",
+        "valoresPorMarca": {
+          "cerne": "16px",
+          "demo-terracota": "16px",
+          "demo-floresta": "16px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "16px",
+            "dark": "16px",
+            "contrast": "16px"
+          },
+          "demo-terracota": {
+            "light": "16px",
+            "dark": "16px"
+          },
+          "demo-floresta": {
+            "light": "16px",
+            "dark": "16px"
+          }
+        }
+      },
+      {
+        "caminho": "component.dataGrid.headerBackground",
+        "variavelCss": "--ds-component-data-grid-header-background",
+        "alias": "{color.action.secondary.background}",
+        "tipo": "color",
+        "justificativa": "Cabeçalho suave que separa colunas dos dados.",
+        "valoresPorMarca": {
+          "cerne": "#F0E8DA",
+          "demo-terracota": "#FFEDD5",
+          "demo-floresta": "#DCFCE7"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#F0E8DA",
+            "dark": "#2E2820",
+            "contrast": "#FFFFFF"
+          },
+          "demo-terracota": {
+            "light": "#FFEDD5",
+            "dark": "#2E2820"
+          },
+          "demo-floresta": {
+            "light": "#DCFCE7",
+            "dark": "#2E2820"
+          }
+        }
+      },
+      {
+        "caminho": "component.dataGrid.headerText",
+        "variavelCss": "--ds-component-data-grid-header-text",
+        "alias": "{color.text.primary}",
+        "tipo": "color",
+        "justificativa": "Nome da coluna com contraste principal.",
+        "valoresPorMarca": {
+          "cerne": "#211D16",
+          "demo-terracota": "#1C1917",
+          "demo-floresta": "#14532D"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#211D16",
+            "dark": "#F3EEE6",
+            "contrast": "#000000"
+          },
+          "demo-terracota": {
+            "light": "#1C1917",
+            "dark": "#F3EEE6"
+          },
+          "demo-floresta": {
+            "light": "#14532D",
+            "dark": "#F3EEE6"
+          }
+        }
+      },
+      {
+        "caminho": "component.dataGrid.paginationText",
+        "variavelCss": "--ds-component-data-grid-pagination-text",
+        "alias": "{color.action.ghost.text}",
+        "tipo": "color",
+        "justificativa": "Controles de página como ação de baixa ênfase.",
+        "valoresPorMarca": {
+          "cerne": "#5B4632",
+          "demo-terracota": "#9A3412",
+          "demo-floresta": "#166534"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#5B4632",
+            "dark": "#D8BE96",
+            "contrast": "#000000"
+          },
+          "demo-terracota": {
+            "light": "#9A3412",
+            "dark": "#E8A37C"
+          },
+          "demo-floresta": {
+            "light": "#166534",
+            "dark": "#9CCB9B"
+          }
+        }
+      },
+      {
+        "caminho": "component.dataGrid.radius",
+        "variavelCss": "--ds-component-data-grid-radius",
+        "alias": "{radius.surface}",
+        "tipo": "dimension",
+        "justificativa": "Raio de superfície do contêiner da grade.",
+        "valoresPorMarca": {
+          "cerne": "16px",
+          "demo-terracota": "4px",
+          "demo-floresta": "16px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "16px",
+            "dark": "16px",
+            "contrast": "16px"
+          },
+          "demo-terracota": {
+            "light": "4px",
+            "dark": "4px"
+          },
+          "demo-floresta": {
+            "light": "16px",
+            "dark": "16px"
+          }
+        }
+      },
+      {
+        "caminho": "component.dataGrid.rowHoverBackground",
+        "variavelCss": "--ds-component-data-grid-row-hover-background",
+        "alias": "{color.layer.02}",
+        "tipo": "color",
+        "justificativa": "Hover de linha um nível acima da grade.",
+        "valoresPorMarca": {
+          "cerne": "#F0E8DA",
+          "demo-terracota": "#FFEDD5",
+          "demo-floresta": "#DCFCE7"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#F0E8DA",
+            "dark": "#2E2820",
+            "contrast": "#F3F4F6"
+          },
+          "demo-terracota": {
+            "light": "#FFEDD5",
+            "dark": "#2A251F"
+          },
+          "demo-floresta": {
+            "light": "#DCFCE7",
+            "dark": "#2A251F"
+          }
+        }
+      },
+      {
+        "caminho": "component.dataGrid.rowSelectedBackground",
+        "variavelCss": "--ds-component-data-grid-row-selected-background",
+        "alias": "{color.feedback.info.background}",
+        "tipo": "color",
+        "justificativa": "Linha selecionada marcada também pelo checkbox, não só cor.",
+        "valoresPorMarca": {
+          "cerne": "#F0E8DA",
+          "demo-terracota": "#FFEDD5",
+          "demo-floresta": "#EFF6FF"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#F0E8DA",
+            "dark": "#17293D",
+            "contrast": "#FFFFFF"
+          },
+          "demo-terracota": {
+            "light": "#FFEDD5",
+            "dark": "#17293D"
+          },
+          "demo-floresta": {
+            "light": "#EFF6FF",
+            "dark": "#17293D"
+          }
+        }
+      },
+      {
+        "caminho": "component.dataGrid.text",
+        "variavelCss": "--ds-component-data-grid-text",
+        "alias": "{color.text.primary}",
+        "tipo": "color",
+        "justificativa": "Célula com contraste principal.",
+        "valoresPorMarca": {
+          "cerne": "#211D16",
+          "demo-terracota": "#1C1917",
+          "demo-floresta": "#14532D"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#211D16",
+            "dark": "#F3EEE6",
+            "contrast": "#000000"
+          },
+          "demo-terracota": {
+            "light": "#1C1917",
+            "dark": "#F3EEE6"
+          },
+          "demo-floresta": {
+            "light": "#14532D",
+            "dark": "#F3EEE6"
+          }
+        }
+      },
+      {
+        "caminho": "component.dataGrid.toolbarText",
+        "variavelCss": "--ds-component-data-grid-toolbar-text",
+        "alias": "{color.text.secondary}",
+        "tipo": "color",
+        "justificativa": "Resumo de seleção subordinado e legível.",
+        "valoresPorMarca": {
+          "cerne": "#5C554A",
+          "demo-terracota": "#4B5563",
+          "demo-floresta": "#166534"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#5C554A",
+            "dark": "#C9BFAE",
+            "contrast": "#111827"
+          },
+          "demo-terracota": {
+            "light": "#4B5563",
+            "dark": "#C9BFAE"
+          },
+          "demo-floresta": {
+            "light": "#166534",
+            "dark": "#C9BFAE"
+          }
+        }
+      },
+      {
+        "caminho": "component.datePicker.background",
+        "variavelCss": "--ds-component-date-picker-background",
+        "alias": "{color.surface.raised}",
+        "tipo": "color",
+        "justificativa": "Campo de data elevado, família dos campos.",
+        "valoresPorMarca": {
+          "cerne": "#FFFFFF",
+          "demo-terracota": "#FFFFFF",
+          "demo-floresta": "#FFFFFF"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#FFFFFF",
+            "dark": "#211D18",
+            "contrast": "#FFFFFF"
+          },
+          "demo-terracota": {
+            "light": "#FFFFFF",
+            "dark": "#3A2417"
+          },
+          "demo-floresta": {
+            "light": "#FFFFFF",
+            "dark": "#1B3324"
+          }
+        }
+      },
+      {
+        "caminho": "component.datePicker.border",
+        "variavelCss": "--ds-component-date-picker-border",
+        "alias": "{color.border.strong}",
+        "tipo": "color",
+        "justificativa": "Borda essencial do campo (mínimo 3:1).",
+        "valoresPorMarca": {
+          "cerne": "#7A6A55",
+          "demo-terracota": "#C2410C",
+          "demo-floresta": "#15803D"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#7A6A55",
+            "dark": "#A79C8C",
+            "contrast": "#000000"
+          },
+          "demo-terracota": {
+            "light": "#C2410C",
+            "dark": "#A79C8C"
+          },
+          "demo-floresta": {
+            "light": "#15803D",
+            "dark": "#A79C8C"
+          }
+        }
+      },
+      {
+        "caminho": "component.datePicker.borderError",
+        "variavelCss": "--ds-component-date-picker-border-error",
+        "alias": "{color.feedback.error.border}",
+        "tipo": "color",
+        "justificativa": "Borda de erro com mensagem em texto associada.",
+        "valoresPorMarca": {
+          "cerne": "#DC2626",
+          "demo-terracota": "#DC2626",
+          "demo-floresta": "#DC2626"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#DC2626",
+            "dark": "#E07868",
+            "contrast": "#7F1D1D"
+          },
+          "demo-terracota": {
+            "light": "#DC2626",
+            "dark": "#E07868"
+          },
+          "demo-floresta": {
+            "light": "#DC2626",
+            "dark": "#E07868"
+          }
+        }
+      },
+      {
+        "caminho": "component.datePicker.calendarBackground",
+        "variavelCss": "--ds-component-date-picker-calendar-background",
+        "alias": "{color.surface.raised}",
+        "tipo": "color",
+        "justificativa": "Calendário flutuante elevado sobre a página.",
+        "valoresPorMarca": {
+          "cerne": "#FFFFFF",
+          "demo-terracota": "#FFFFFF",
+          "demo-floresta": "#FFFFFF"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#FFFFFF",
+            "dark": "#211D18",
+            "contrast": "#FFFFFF"
+          },
+          "demo-terracota": {
+            "light": "#FFFFFF",
+            "dark": "#3A2417"
+          },
+          "demo-floresta": {
+            "light": "#FFFFFF",
+            "dark": "#1B3324"
+          }
+        }
+      },
+      {
+        "caminho": "component.datePicker.calendarBorder",
+        "variavelCss": "--ds-component-date-picker-calendar-border",
+        "alias": "{color.border.default}",
+        "tipo": "color",
+        "justificativa": "Contorno discreto do calendário.",
+        "valoresPorMarca": {
+          "cerne": "#DDD3C2",
+          "demo-terracota": "#D1D5DB",
+          "demo-floresta": "#86EFAC"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#DDD3C2",
+            "dark": "#3D362C",
+            "contrast": "#4B5563"
+          },
+          "demo-terracota": {
+            "light": "#D1D5DB",
+            "dark": "#3D362C"
+          },
+          "demo-floresta": {
+            "light": "#86EFAC",
+            "dark": "#3D362C"
+          }
+        }
+      },
+      {
+        "caminho": "component.datePicker.dayHoverBackground",
+        "variavelCss": "--ds-component-date-picker-day-hover-background",
+        "alias": "{color.action.secondary.background}",
+        "tipo": "color",
+        "justificativa": "Dia sob cursor/teclado sem competir com a seleção.",
+        "valoresPorMarca": {
+          "cerne": "#F0E8DA",
+          "demo-terracota": "#FFEDD5",
+          "demo-floresta": "#DCFCE7"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#F0E8DA",
+            "dark": "#2E2820",
+            "contrast": "#FFFFFF"
+          },
+          "demo-terracota": {
+            "light": "#FFEDD5",
+            "dark": "#2E2820"
+          },
+          "demo-floresta": {
+            "light": "#DCFCE7",
+            "dark": "#2E2820"
+          }
+        }
+      },
+      {
+        "caminho": "component.datePicker.dayOutsideText",
+        "variavelCss": "--ds-component-date-picker-day-outside-text",
+        "alias": "{color.disabled.text}",
+        "tipo": "color",
+        "justificativa": "Dia de outro mês subordinado, fora da escolha.",
+        "valoresPorMarca": {
+          "cerne": "#5C554A",
+          "demo-terracota": "#4B5563",
+          "demo-floresta": "#4B5563"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#5C554A",
+            "dark": "#A79C8C",
+            "contrast": "#111827"
+          },
+          "demo-terracota": {
+            "light": "#4B5563",
+            "dark": "#A79C8C"
+          },
+          "demo-floresta": {
+            "light": "#4B5563",
+            "dark": "#A79C8C"
+          }
+        }
+      },
+      {
+        "caminho": "component.datePicker.daySelectedBackground",
+        "variavelCss": "--ds-component-date-picker-day-selected-background",
+        "alias": "{color.action.primary.background}",
+        "tipo": "color",
+        "justificativa": "Dia escolhido com papel primário.",
+        "valoresPorMarca": {
+          "cerne": "#5B4632",
+          "demo-terracota": "#9A3412",
+          "demo-floresta": "#166534"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#5B4632",
+            "dark": "#D8BE96",
+            "contrast": "#000000"
+          },
+          "demo-terracota": {
+            "light": "#9A3412",
+            "dark": "#E8A37C"
+          },
+          "demo-floresta": {
+            "light": "#166534",
+            "dark": "#9CCB9B"
+          }
+        }
+      },
+      {
+        "caminho": "component.datePicker.daySelectedText",
+        "variavelCss": "--ds-component-date-picker-day-selected-text",
+        "alias": "{color.action.primary.text}",
+        "tipo": "color",
+        "justificativa": "Número do dia escolhido, par validado.",
+        "valoresPorMarca": {
+          "cerne": "#FFFFFF",
+          "demo-terracota": "#FFFFFF",
+          "demo-floresta": "#FFFFFF"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#FFFFFF",
+            "dark": "#211D16",
+            "contrast": "#FFFFFF"
+          },
+          "demo-terracota": {
+            "light": "#FFFFFF",
+            "dark": "#2A1B12"
+          },
+          "demo-floresta": {
+            "light": "#FFFFFF",
+            "dark": "#12241A"
+          }
+        }
+      },
+      {
+        "caminho": "component.datePicker.dayText",
+        "variavelCss": "--ds-component-date-picker-day-text",
+        "alias": "{color.text.primary}",
+        "tipo": "color",
+        "justificativa": "Dia do mês com contraste principal.",
+        "valoresPorMarca": {
+          "cerne": "#211D16",
+          "demo-terracota": "#1C1917",
+          "demo-floresta": "#14532D"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#211D16",
+            "dark": "#F3EEE6",
+            "contrast": "#000000"
+          },
+          "demo-terracota": {
+            "light": "#1C1917",
+            "dark": "#F3EEE6"
+          },
+          "demo-floresta": {
+            "light": "#14532D",
+            "dark": "#F3EEE6"
+          }
+        }
+      },
+      {
+        "caminho": "component.datePicker.dayTodayBorder",
+        "variavelCss": "--ds-component-date-picker-day-today-border",
+        "alias": "{color.action.ghost.text}",
+        "tipo": "color",
+        "justificativa": "Hoje marcado por contorno, além de aria-current.",
+        "valoresPorMarca": {
+          "cerne": "#5B4632",
+          "demo-terracota": "#9A3412",
+          "demo-floresta": "#166534"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#5B4632",
+            "dark": "#D8BE96",
+            "contrast": "#000000"
+          },
+          "demo-terracota": {
+            "light": "#9A3412",
+            "dark": "#E8A37C"
+          },
+          "demo-floresta": {
+            "light": "#166534",
+            "dark": "#9CCB9B"
+          }
+        }
+      },
+      {
+        "caminho": "component.datePicker.errorText",
+        "variavelCss": "--ds-component-date-picker-error-text",
+        "alias": "{color.feedback.error.text}",
+        "tipo": "color",
+        "justificativa": "Erro de data inválida legível sobre a superfície.",
+        "valoresPorMarca": {
+          "cerne": "#991B1B",
+          "demo-terracota": "#991B1B",
+          "demo-floresta": "#991B1B"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#991B1B",
+            "dark": "#F5B8AE",
+            "contrast": "#7F1D1D"
+          },
+          "demo-terracota": {
+            "light": "#991B1B",
+            "dark": "#F5B8AE"
+          },
+          "demo-floresta": {
+            "light": "#991B1B",
+            "dark": "#F5B8AE"
+          }
+        }
+      },
+      {
+        "caminho": "component.datePicker.help",
+        "variavelCss": "--ds-component-date-picker-help",
+        "alias": "{color.text.secondary}",
+        "tipo": "color",
+        "justificativa": "Ajuda de formato subordinada e legível.",
+        "valoresPorMarca": {
+          "cerne": "#5C554A",
+          "demo-terracota": "#4B5563",
+          "demo-floresta": "#166534"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#5C554A",
+            "dark": "#C9BFAE",
+            "contrast": "#111827"
+          },
+          "demo-terracota": {
+            "light": "#4B5563",
+            "dark": "#C9BFAE"
+          },
+          "demo-floresta": {
+            "light": "#166534",
+            "dark": "#C9BFAE"
+          }
+        }
+      },
+      {
+        "caminho": "component.datePicker.label",
+        "variavelCss": "--ds-component-date-picker-label",
+        "alias": "{color.text.primary}",
+        "tipo": "color",
+        "justificativa": "Rótulo sempre visível com formato esperado.",
+        "valoresPorMarca": {
+          "cerne": "#211D16",
+          "demo-terracota": "#1C1917",
+          "demo-floresta": "#14532D"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#211D16",
+            "dark": "#F3EEE6",
+            "contrast": "#000000"
+          },
+          "demo-terracota": {
+            "light": "#1C1917",
+            "dark": "#F3EEE6"
+          },
+          "demo-floresta": {
+            "light": "#14532D",
+            "dark": "#F3EEE6"
+          }
+        }
+      },
+      {
+        "caminho": "component.datePicker.minHeight",
+        "variavelCss": "--ds-component-date-picker-min-height",
+        "alias": "{density.field.minHeight}",
+        "tipo": "dimension",
+        "justificativa": "Altura mínima segue a densidade do campo.",
+        "valoresPorMarca": {
+          "cerne": "44px",
+          "demo-terracota": "44px",
+          "demo-floresta": "44px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "44px",
+            "dark": "44px",
+            "contrast": "44px"
+          },
+          "demo-terracota": {
+            "light": "44px",
+            "dark": "44px"
+          },
+          "demo-floresta": {
+            "light": "44px",
+            "dark": "44px"
+          }
+        }
+      },
+      {
+        "caminho": "component.datePicker.radius",
+        "variavelCss": "--ds-component-date-picker-radius",
+        "alias": "{radius.control}",
+        "tipo": "dimension",
+        "justificativa": "Raio de controle da marca, família dos campos.",
+        "valoresPorMarca": {
+          "cerne": "10px",
+          "demo-terracota": "4px",
+          "demo-floresta": "999px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "10px",
+            "dark": "10px",
+            "contrast": "10px"
+          },
+          "demo-terracota": {
+            "light": "4px",
+            "dark": "4px"
+          },
+          "demo-floresta": {
+            "light": "999px",
+            "dark": "999px"
+          }
+        }
+      },
+      {
+        "caminho": "component.datePicker.text",
+        "variavelCss": "--ds-component-date-picker-text",
+        "alias": "{color.text.primary}",
+        "tipo": "color",
+        "justificativa": "Data digitada com contraste principal.",
+        "valoresPorMarca": {
+          "cerne": "#211D16",
+          "demo-terracota": "#1C1917",
+          "demo-floresta": "#14532D"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#211D16",
+            "dark": "#F3EEE6",
+            "contrast": "#000000"
+          },
+          "demo-terracota": {
+            "light": "#1C1917",
+            "dark": "#F3EEE6"
+          },
+          "demo-floresta": {
+            "light": "#14532D",
+            "dark": "#F3EEE6"
+          }
+        }
+      },
+      {
+        "caminho": "component.datePicker.weekdayText",
+        "variavelCss": "--ds-component-date-picker-weekday-text",
+        "alias": "{color.text.secondary}",
+        "tipo": "color",
+        "justificativa": "Cabeçalho de dia da semana subordinado e legível.",
+        "valoresPorMarca": {
+          "cerne": "#5C554A",
+          "demo-terracota": "#4B5563",
+          "demo-floresta": "#166534"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#5C554A",
+            "dark": "#C9BFAE",
+            "contrast": "#111827"
+          },
+          "demo-terracota": {
+            "light": "#4B5563",
+            "dark": "#C9BFAE"
+          },
+          "demo-floresta": {
+            "light": "#166534",
+            "dark": "#C9BFAE"
+          }
+        }
+      },
+      {
         "caminho": "component.descriptionList.background",
         "variavelCss": "--ds-component-description-list-background",
         "alias": "{color.surface.raised}",
@@ -7229,6 +9084,195 @@
           "demo-floresta": {
             "light": "#86EFAC",
             "dark": "#3D362C"
+          }
+        }
+      },
+      {
+        "caminho": "component.drawer.background",
+        "variavelCss": "--ds-component-drawer-background",
+        "alias": "{color.surface.raised}",
+        "tipo": "color",
+        "justificativa": "Painel lateral elevado sobre a página.",
+        "valoresPorMarca": {
+          "cerne": "#FFFFFF",
+          "demo-terracota": "#FFFFFF",
+          "demo-floresta": "#FFFFFF"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#FFFFFF",
+            "dark": "#211D18",
+            "contrast": "#FFFFFF"
+          },
+          "demo-terracota": {
+            "light": "#FFFFFF",
+            "dark": "#3A2417"
+          },
+          "demo-floresta": {
+            "light": "#FFFFFF",
+            "dark": "#1B3324"
+          }
+        }
+      },
+      {
+        "caminho": "component.drawer.border",
+        "variavelCss": "--ds-component-drawer-border",
+        "alias": "{color.border.default}",
+        "tipo": "color",
+        "justificativa": "Divisória entre painel e conteúdo.",
+        "valoresPorMarca": {
+          "cerne": "#DDD3C2",
+          "demo-terracota": "#D1D5DB",
+          "demo-floresta": "#86EFAC"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#DDD3C2",
+            "dark": "#3D362C",
+            "contrast": "#4B5563"
+          },
+          "demo-terracota": {
+            "light": "#D1D5DB",
+            "dark": "#3D362C"
+          },
+          "demo-floresta": {
+            "light": "#86EFAC",
+            "dark": "#3D362C"
+          }
+        }
+      },
+      {
+        "caminho": "component.drawer.closeIcon",
+        "variavelCss": "--ds-component-drawer-close-icon",
+        "alias": "{color.text.secondary}",
+        "tipo": "color",
+        "justificativa": "Ícone de fechar subordinado, com nome acessível.",
+        "valoresPorMarca": {
+          "cerne": "#5C554A",
+          "demo-terracota": "#4B5563",
+          "demo-floresta": "#166534"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#5C554A",
+            "dark": "#C9BFAE",
+            "contrast": "#111827"
+          },
+          "demo-terracota": {
+            "light": "#4B5563",
+            "dark": "#C9BFAE"
+          },
+          "demo-floresta": {
+            "light": "#166534",
+            "dark": "#C9BFAE"
+          }
+        }
+      },
+      {
+        "caminho": "component.drawer.overlay",
+        "variavelCss": "--ds-component-drawer-overlay",
+        "alias": "{color.overlay.background}",
+        "tipo": "color",
+        "justificativa": "Véu sobre a página no modo modal, como Dialog.",
+        "valoresPorMarca": {
+          "cerne": "#211D16",
+          "demo-terracota": "#1C1917",
+          "demo-floresta": "#14532D"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#211D16",
+            "dark": "#000000",
+            "contrast": "#000000"
+          },
+          "demo-terracota": {
+            "light": "#1C1917",
+            "dark": "#000000"
+          },
+          "demo-floresta": {
+            "light": "#14532D",
+            "dark": "#000000"
+          }
+        }
+      },
+      {
+        "caminho": "component.drawer.radius",
+        "variavelCss": "--ds-component-drawer-radius",
+        "alias": "{radius.surface}",
+        "tipo": "dimension",
+        "justificativa": "Raio de superfície nas bordas internas do painel.",
+        "valoresPorMarca": {
+          "cerne": "16px",
+          "demo-terracota": "4px",
+          "demo-floresta": "16px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "16px",
+            "dark": "16px",
+            "contrast": "16px"
+          },
+          "demo-terracota": {
+            "light": "4px",
+            "dark": "4px"
+          },
+          "demo-floresta": {
+            "light": "16px",
+            "dark": "16px"
+          }
+        }
+      },
+      {
+        "caminho": "component.drawer.text",
+        "variavelCss": "--ds-component-drawer-text",
+        "alias": "{color.text.secondary}",
+        "tipo": "color",
+        "justificativa": "Texto do painel subordinado e legível.",
+        "valoresPorMarca": {
+          "cerne": "#5C554A",
+          "demo-terracota": "#4B5563",
+          "demo-floresta": "#166534"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#5C554A",
+            "dark": "#C9BFAE",
+            "contrast": "#111827"
+          },
+          "demo-terracota": {
+            "light": "#4B5563",
+            "dark": "#C9BFAE"
+          },
+          "demo-floresta": {
+            "light": "#166534",
+            "dark": "#C9BFAE"
+          }
+        }
+      },
+      {
+        "caminho": "component.drawer.title",
+        "variavelCss": "--ds-component-drawer-title",
+        "alias": "{color.text.primary}",
+        "tipo": "color",
+        "justificativa": "Título do painel com contraste principal.",
+        "valoresPorMarca": {
+          "cerne": "#211D16",
+          "demo-terracota": "#1C1917",
+          "demo-floresta": "#14532D"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#211D16",
+            "dark": "#F3EEE6",
+            "contrast": "#000000"
+          },
+          "demo-terracota": {
+            "light": "#1C1917",
+            "dark": "#F3EEE6"
+          },
+          "demo-floresta": {
+            "light": "#14532D",
+            "dark": "#F3EEE6"
           }
         }
       },
@@ -9231,6 +11275,168 @@
         }
       },
       {
+        "caminho": "component.progress.fill",
+        "variavelCss": "--ds-component-progress-fill",
+        "alias": "{color.action.primary.background}",
+        "tipo": "color",
+        "justificativa": "Preenchimento com papel primário, contraste 3:1 sobre o trilho.",
+        "valoresPorMarca": {
+          "cerne": "#5B4632",
+          "demo-terracota": "#9A3412",
+          "demo-floresta": "#166534"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#5B4632",
+            "dark": "#D8BE96",
+            "contrast": "#000000"
+          },
+          "demo-terracota": {
+            "light": "#9A3412",
+            "dark": "#E8A37C"
+          },
+          "demo-floresta": {
+            "light": "#166534",
+            "dark": "#9CCB9B"
+          }
+        }
+      },
+      {
+        "caminho": "component.progress.height",
+        "variavelCss": "--ds-component-progress-height",
+        "alias": "{icon.size.small}",
+        "tipo": "dimension",
+        "justificativa": "Espessura da barra acompanha a escala de ícone pequeno.",
+        "valoresPorMarca": {
+          "cerne": "16px",
+          "demo-terracota": "16px",
+          "demo-floresta": "16px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "16px",
+            "dark": "16px",
+            "contrast": "16px"
+          },
+          "demo-terracota": {
+            "light": "16px",
+            "dark": "16px"
+          },
+          "demo-floresta": {
+            "light": "16px",
+            "dark": "16px"
+          }
+        }
+      },
+      {
+        "caminho": "component.progress.label",
+        "variavelCss": "--ds-component-progress-label",
+        "alias": "{color.text.primary}",
+        "tipo": "color",
+        "justificativa": "Rótulo do que está progredindo, sempre em texto.",
+        "valoresPorMarca": {
+          "cerne": "#211D16",
+          "demo-terracota": "#1C1917",
+          "demo-floresta": "#14532D"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#211D16",
+            "dark": "#F3EEE6",
+            "contrast": "#000000"
+          },
+          "demo-terracota": {
+            "light": "#1C1917",
+            "dark": "#F3EEE6"
+          },
+          "demo-floresta": {
+            "light": "#14532D",
+            "dark": "#F3EEE6"
+          }
+        }
+      },
+      {
+        "caminho": "component.progress.radius",
+        "variavelCss": "--ds-component-progress-radius",
+        "alias": "{radius.pill}",
+        "tipo": "dimension",
+        "justificativa": "Barra com pontas arredondadas.",
+        "valoresPorMarca": {
+          "cerne": "999px",
+          "demo-terracota": "999px",
+          "demo-floresta": "999px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "999px",
+            "dark": "999px",
+            "contrast": "999px"
+          },
+          "demo-terracota": {
+            "light": "999px",
+            "dark": "999px"
+          },
+          "demo-floresta": {
+            "light": "999px",
+            "dark": "999px"
+          }
+        }
+      },
+      {
+        "caminho": "component.progress.track",
+        "variavelCss": "--ds-component-progress-track",
+        "alias": "{color.border.default}",
+        "tipo": "color",
+        "justificativa": "Trilho discreto que delimita o total.",
+        "valoresPorMarca": {
+          "cerne": "#DDD3C2",
+          "demo-terracota": "#D1D5DB",
+          "demo-floresta": "#86EFAC"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#DDD3C2",
+            "dark": "#3D362C",
+            "contrast": "#4B5563"
+          },
+          "demo-terracota": {
+            "light": "#D1D5DB",
+            "dark": "#3D362C"
+          },
+          "demo-floresta": {
+            "light": "#86EFAC",
+            "dark": "#3D362C"
+          }
+        }
+      },
+      {
+        "caminho": "component.progress.value",
+        "variavelCss": "--ds-component-progress-value",
+        "alias": "{color.text.secondary}",
+        "tipo": "color",
+        "justificativa": "Percentual ou fração subordinada e legível.",
+        "valoresPorMarca": {
+          "cerne": "#5C554A",
+          "demo-terracota": "#4B5563",
+          "demo-floresta": "#166534"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#5C554A",
+            "dark": "#C9BFAE",
+            "contrast": "#111827"
+          },
+          "demo-terracota": {
+            "light": "#4B5563",
+            "dark": "#C9BFAE"
+          },
+          "demo-floresta": {
+            "light": "#166534",
+            "dark": "#C9BFAE"
+          }
+        }
+      },
+      {
         "caminho": "component.radio.box.background",
         "variavelCss": "--ds-component-radio-box-background",
         "alias": "{color.surface.raised}",
@@ -9443,6 +11649,195 @@
           "demo-floresta": {
             "light": "999px",
             "dark": "999px"
+          }
+        }
+      },
+      {
+        "caminho": "component.rating.label",
+        "variavelCss": "--ds-component-rating-label",
+        "alias": "{color.text.primary}",
+        "tipo": "color",
+        "justificativa": "Pergunta da avaliação com contraste principal.",
+        "valoresPorMarca": {
+          "cerne": "#211D16",
+          "demo-terracota": "#1C1917",
+          "demo-floresta": "#14532D"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#211D16",
+            "dark": "#F3EEE6",
+            "contrast": "#000000"
+          },
+          "demo-terracota": {
+            "light": "#1C1917",
+            "dark": "#F3EEE6"
+          },
+          "demo-floresta": {
+            "light": "#14532D",
+            "dark": "#F3EEE6"
+          }
+        }
+      },
+      {
+        "caminho": "component.rating.radius",
+        "variavelCss": "--ds-component-rating-radius",
+        "alias": "{radius.pill}",
+        "tipo": "dimension",
+        "justificativa": "Anel de foco acompanha a forma redonda da estrela.",
+        "valoresPorMarca": {
+          "cerne": "999px",
+          "demo-terracota": "999px",
+          "demo-floresta": "999px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "999px",
+            "dark": "999px",
+            "contrast": "999px"
+          },
+          "demo-terracota": {
+            "light": "999px",
+            "dark": "999px"
+          },
+          "demo-floresta": {
+            "light": "999px",
+            "dark": "999px"
+          }
+        }
+      },
+      {
+        "caminho": "component.rating.size",
+        "variavelCss": "--ds-component-rating-size",
+        "alias": "{icon.size.large}",
+        "tipo": "dimension",
+        "justificativa": "Estrela na escala de ícone grande, alvo confortável.",
+        "valoresPorMarca": {
+          "cerne": "24px",
+          "demo-terracota": "24px",
+          "demo-floresta": "24px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "24px",
+            "dark": "24px",
+            "contrast": "24px"
+          },
+          "demo-terracota": {
+            "light": "24px",
+            "dark": "24px"
+          },
+          "demo-floresta": {
+            "light": "24px",
+            "dark": "24px"
+          }
+        }
+      },
+      {
+        "caminho": "component.rating.starEmpty",
+        "variavelCss": "--ds-component-rating-star-empty",
+        "alias": "{color.border.strong}",
+        "tipo": "color",
+        "justificativa": "Estrela vazia com contorno essencial visível.",
+        "valoresPorMarca": {
+          "cerne": "#7A6A55",
+          "demo-terracota": "#C2410C",
+          "demo-floresta": "#15803D"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#7A6A55",
+            "dark": "#A79C8C",
+            "contrast": "#000000"
+          },
+          "demo-terracota": {
+            "light": "#C2410C",
+            "dark": "#A79C8C"
+          },
+          "demo-floresta": {
+            "light": "#15803D",
+            "dark": "#A79C8C"
+          }
+        }
+      },
+      {
+        "caminho": "component.rating.starFilled",
+        "variavelCss": "--ds-component-rating-star-filled",
+        "alias": "{color.feedback.warning.border}",
+        "tipo": "color",
+        "justificativa": "Estrela cheia em âmbar de aviso, forma também muda.",
+        "valoresPorMarca": {
+          "cerne": "#B45309",
+          "demo-terracota": "#B45309",
+          "demo-floresta": "#B45309"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#B45309",
+            "dark": "#C99A45",
+            "contrast": "#92400E"
+          },
+          "demo-terracota": {
+            "light": "#B45309",
+            "dark": "#C99A45"
+          },
+          "demo-floresta": {
+            "light": "#B45309",
+            "dark": "#C99A45"
+          }
+        }
+      },
+      {
+        "caminho": "component.rating.starHover",
+        "variavelCss": "--ds-component-rating-star-hover",
+        "alias": "{color.feedback.warning.text}",
+        "tipo": "color",
+        "justificativa": "Prévia sob cursor/teclado mais escura que a cheia.",
+        "valoresPorMarca": {
+          "cerne": "#92400E",
+          "demo-terracota": "#92400E",
+          "demo-floresta": "#92400E"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#92400E",
+            "dark": "#F2CE8F",
+            "contrast": "#92400E"
+          },
+          "demo-terracota": {
+            "light": "#92400E",
+            "dark": "#F2CE8F"
+          },
+          "demo-floresta": {
+            "light": "#92400E",
+            "dark": "#F2CE8F"
+          }
+        }
+      },
+      {
+        "caminho": "component.rating.value",
+        "variavelCss": "--ds-component-rating-value",
+        "alias": "{color.text.secondary}",
+        "tipo": "color",
+        "justificativa": "Valor em texto ao lado das estrelas, nunca só forma.",
+        "valoresPorMarca": {
+          "cerne": "#5C554A",
+          "demo-terracota": "#4B5563",
+          "demo-floresta": "#166534"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#5C554A",
+            "dark": "#C9BFAE",
+            "contrast": "#111827"
+          },
+          "demo-terracota": {
+            "light": "#4B5563",
+            "dark": "#C9BFAE"
+          },
+          "demo-floresta": {
+            "light": "#166534",
+            "dark": "#C9BFAE"
           }
         }
       },
@@ -10122,6 +12517,114 @@
         }
       },
       {
+        "caminho": "component.skeleton.background",
+        "variavelCss": "--ds-component-skeleton-background",
+        "alias": "{color.layer.02}",
+        "tipo": "color",
+        "justificativa": "Bloco de espera sobre a página, camada intermediária.",
+        "valoresPorMarca": {
+          "cerne": "#F0E8DA",
+          "demo-terracota": "#FFEDD5",
+          "demo-floresta": "#DCFCE7"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#F0E8DA",
+            "dark": "#2E2820",
+            "contrast": "#F3F4F6"
+          },
+          "demo-terracota": {
+            "light": "#FFEDD5",
+            "dark": "#2A251F"
+          },
+          "demo-floresta": {
+            "light": "#DCFCE7",
+            "dark": "#2A251F"
+          }
+        }
+      },
+      {
+        "caminho": "component.skeleton.highlight",
+        "variavelCss": "--ds-component-skeleton-highlight",
+        "alias": "{color.layer.03}",
+        "tipo": "color",
+        "justificativa": "Brilho do shimmer um nível acima do bloco.",
+        "valoresPorMarca": {
+          "cerne": "#E3D8C4",
+          "demo-terracota": "#F2BE9E",
+          "demo-floresta": "#BFE0BE"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#E3D8C4",
+            "dark": "#3D362C",
+            "contrast": "#D1D5DB"
+          },
+          "demo-terracota": {
+            "light": "#F2BE9E",
+            "dark": "#3D362C"
+          },
+          "demo-floresta": {
+            "light": "#BFE0BE",
+            "dark": "#3D362C"
+          }
+        }
+      },
+      {
+        "caminho": "component.skeleton.radius",
+        "variavelCss": "--ds-component-skeleton-radius",
+        "alias": "{radius.control}",
+        "tipo": "dimension",
+        "justificativa": "Raio de controle para linhas e blocos de texto.",
+        "valoresPorMarca": {
+          "cerne": "10px",
+          "demo-terracota": "4px",
+          "demo-floresta": "999px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "10px",
+            "dark": "10px",
+            "contrast": "10px"
+          },
+          "demo-terracota": {
+            "light": "4px",
+            "dark": "4px"
+          },
+          "demo-floresta": {
+            "light": "999px",
+            "dark": "999px"
+          }
+        }
+      },
+      {
+        "caminho": "component.skeleton.radiusCircle",
+        "variavelCss": "--ds-component-skeleton-radius-circle",
+        "alias": "{radius.pill}",
+        "tipo": "dimension",
+        "justificativa": "Círculo para avatar e marcadores redondos.",
+        "valoresPorMarca": {
+          "cerne": "999px",
+          "demo-terracota": "999px",
+          "demo-floresta": "999px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "999px",
+            "dark": "999px",
+            "contrast": "999px"
+          },
+          "demo-terracota": {
+            "light": "999px",
+            "dark": "999px"
+          },
+          "demo-floresta": {
+            "light": "999px",
+            "dark": "999px"
+          }
+        }
+      },
+      {
         "caminho": "component.skipLink.background",
         "variavelCss": "--ds-component-skip-link-background",
         "alias": "{color.action.primary.background}",
@@ -10469,6 +12972,303 @@
           "demo-floresta": {
             "light": "#14532D",
             "dark": "#F3EEE6"
+          }
+        }
+      },
+      {
+        "caminho": "component.stepper.completedBackground",
+        "variavelCss": "--ds-component-stepper-completed-background",
+        "alias": "{color.feedback.success.background}",
+        "tipo": "color",
+        "justificativa": "Etapa concluída com fundo de sucesso suave.",
+        "valoresPorMarca": {
+          "cerne": "#F0FDF4",
+          "demo-terracota": "#F0FDF4",
+          "demo-floresta": "#DCFCE7"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#F0FDF4",
+            "dark": "#14301F",
+            "contrast": "#FFFFFF"
+          },
+          "demo-terracota": {
+            "light": "#F0FDF4",
+            "dark": "#14301F"
+          },
+          "demo-floresta": {
+            "light": "#DCFCE7",
+            "dark": "#14301F"
+          }
+        }
+      },
+      {
+        "caminho": "component.stepper.completedText",
+        "variavelCss": "--ds-component-stepper-completed-text",
+        "alias": "{color.feedback.success.text}",
+        "tipo": "color",
+        "justificativa": "Marca de concluída legível, nunca só cor.",
+        "valoresPorMarca": {
+          "cerne": "#166534",
+          "demo-terracota": "#166534",
+          "demo-floresta": "#14532D"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#166534",
+            "dark": "#A9DFBB",
+            "contrast": "#14532D"
+          },
+          "demo-terracota": {
+            "light": "#166534",
+            "dark": "#A9DFBB"
+          },
+          "demo-floresta": {
+            "light": "#14532D",
+            "dark": "#A9DFBB"
+          }
+        }
+      },
+      {
+        "caminho": "component.stepper.connector",
+        "variavelCss": "--ds-component-stepper-connector",
+        "alias": "{color.border.default}",
+        "tipo": "color",
+        "justificativa": "Linha que liga as etapas sem competir com elas.",
+        "valoresPorMarca": {
+          "cerne": "#DDD3C2",
+          "demo-terracota": "#D1D5DB",
+          "demo-floresta": "#86EFAC"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#DDD3C2",
+            "dark": "#3D362C",
+            "contrast": "#4B5563"
+          },
+          "demo-terracota": {
+            "light": "#D1D5DB",
+            "dark": "#3D362C"
+          },
+          "demo-floresta": {
+            "light": "#86EFAC",
+            "dark": "#3D362C"
+          }
+        }
+      },
+      {
+        "caminho": "component.stepper.currentBackground",
+        "variavelCss": "--ds-component-stepper-current-background",
+        "alias": "{color.action.primary.background}",
+        "tipo": "color",
+        "justificativa": "Etapa atual com papel primário, hierarquia máxima.",
+        "valoresPorMarca": {
+          "cerne": "#5B4632",
+          "demo-terracota": "#9A3412",
+          "demo-floresta": "#166534"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#5B4632",
+            "dark": "#D8BE96",
+            "contrast": "#000000"
+          },
+          "demo-terracota": {
+            "light": "#9A3412",
+            "dark": "#E8A37C"
+          },
+          "demo-floresta": {
+            "light": "#166534",
+            "dark": "#9CCB9B"
+          }
+        }
+      },
+      {
+        "caminho": "component.stepper.currentText",
+        "variavelCss": "--ds-component-stepper-current-text",
+        "alias": "{color.action.primary.text}",
+        "tipo": "color",
+        "justificativa": "Número atual sobre o fundo primário, par validado.",
+        "valoresPorMarca": {
+          "cerne": "#FFFFFF",
+          "demo-terracota": "#FFFFFF",
+          "demo-floresta": "#FFFFFF"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#FFFFFF",
+            "dark": "#211D16",
+            "contrast": "#FFFFFF"
+          },
+          "demo-terracota": {
+            "light": "#FFFFFF",
+            "dark": "#2A1B12"
+          },
+          "demo-floresta": {
+            "light": "#FFFFFF",
+            "dark": "#12241A"
+          }
+        }
+      },
+      {
+        "caminho": "component.stepper.description",
+        "variavelCss": "--ds-component-stepper-description",
+        "alias": "{color.text.secondary}",
+        "tipo": "color",
+        "justificativa": "Descrição da etapa subordinada e legível.",
+        "valoresPorMarca": {
+          "cerne": "#5C554A",
+          "demo-terracota": "#4B5563",
+          "demo-floresta": "#166534"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#5C554A",
+            "dark": "#C9BFAE",
+            "contrast": "#111827"
+          },
+          "demo-terracota": {
+            "light": "#4B5563",
+            "dark": "#C9BFAE"
+          },
+          "demo-floresta": {
+            "light": "#166534",
+            "dark": "#C9BFAE"
+          }
+        }
+      },
+      {
+        "caminho": "component.stepper.label",
+        "variavelCss": "--ds-component-stepper-label",
+        "alias": "{color.text.primary}",
+        "tipo": "color",
+        "justificativa": "Nome da etapa com contraste principal.",
+        "valoresPorMarca": {
+          "cerne": "#211D16",
+          "demo-terracota": "#1C1917",
+          "demo-floresta": "#14532D"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#211D16",
+            "dark": "#F3EEE6",
+            "contrast": "#000000"
+          },
+          "demo-terracota": {
+            "light": "#1C1917",
+            "dark": "#F3EEE6"
+          },
+          "demo-floresta": {
+            "light": "#14532D",
+            "dark": "#F3EEE6"
+          }
+        }
+      },
+      {
+        "caminho": "component.stepper.markerBackground",
+        "variavelCss": "--ds-component-stepper-marker-background",
+        "alias": "{color.surface.raised}",
+        "tipo": "color",
+        "justificativa": "Marcador de etapa futura elevado e neutro.",
+        "valoresPorMarca": {
+          "cerne": "#FFFFFF",
+          "demo-terracota": "#FFFFFF",
+          "demo-floresta": "#FFFFFF"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#FFFFFF",
+            "dark": "#211D18",
+            "contrast": "#FFFFFF"
+          },
+          "demo-terracota": {
+            "light": "#FFFFFF",
+            "dark": "#3A2417"
+          },
+          "demo-floresta": {
+            "light": "#FFFFFF",
+            "dark": "#1B3324"
+          }
+        }
+      },
+      {
+        "caminho": "component.stepper.markerBorder",
+        "variavelCss": "--ds-component-stepper-marker-border",
+        "alias": "{color.border.strong}",
+        "tipo": "color",
+        "justificativa": "Contorno essencial do marcador futuro.",
+        "valoresPorMarca": {
+          "cerne": "#7A6A55",
+          "demo-terracota": "#C2410C",
+          "demo-floresta": "#15803D"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#7A6A55",
+            "dark": "#A79C8C",
+            "contrast": "#000000"
+          },
+          "demo-terracota": {
+            "light": "#C2410C",
+            "dark": "#A79C8C"
+          },
+          "demo-floresta": {
+            "light": "#15803D",
+            "dark": "#A79C8C"
+          }
+        }
+      },
+      {
+        "caminho": "component.stepper.markerText",
+        "variavelCss": "--ds-component-stepper-marker-text",
+        "alias": "{color.text.secondary}",
+        "tipo": "color",
+        "justificativa": "Número da etapa futura subordinado.",
+        "valoresPorMarca": {
+          "cerne": "#5C554A",
+          "demo-terracota": "#4B5563",
+          "demo-floresta": "#166534"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#5C554A",
+            "dark": "#C9BFAE",
+            "contrast": "#111827"
+          },
+          "demo-terracota": {
+            "light": "#4B5563",
+            "dark": "#C9BFAE"
+          },
+          "demo-floresta": {
+            "light": "#166534",
+            "dark": "#C9BFAE"
+          }
+        }
+      },
+      {
+        "caminho": "component.stepper.radius",
+        "variavelCss": "--ds-component-stepper-radius",
+        "alias": "{radius.pill}",
+        "tipo": "dimension",
+        "justificativa": "Marcador circular de etapa.",
+        "valoresPorMarca": {
+          "cerne": "999px",
+          "demo-terracota": "999px",
+          "demo-floresta": "999px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "999px",
+            "dark": "999px",
+            "contrast": "999px"
+          },
+          "demo-terracota": {
+            "light": "999px",
+            "dark": "999px"
+          },
+          "demo-floresta": {
+            "light": "999px",
+            "dark": "999px"
           }
         }
       },
@@ -12143,6 +14943,249 @@
           "demo-floresta": {
             "light": "#92400E",
             "dark": "#F2CE8F"
+          }
+        }
+      },
+      {
+        "caminho": "component.treeView.background",
+        "variavelCss": "--ds-component-tree-view-background",
+        "alias": "{color.surface.raised}",
+        "tipo": "color",
+        "justificativa": "Árvore sobre superfície elevada quando em painel.",
+        "valoresPorMarca": {
+          "cerne": "#FFFFFF",
+          "demo-terracota": "#FFFFFF",
+          "demo-floresta": "#FFFFFF"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#FFFFFF",
+            "dark": "#211D18",
+            "contrast": "#FFFFFF"
+          },
+          "demo-terracota": {
+            "light": "#FFFFFF",
+            "dark": "#3A2417"
+          },
+          "demo-floresta": {
+            "light": "#FFFFFF",
+            "dark": "#1B3324"
+          }
+        }
+      },
+      {
+        "caminho": "component.treeView.guideLine",
+        "variavelCss": "--ds-component-tree-view-guide-line",
+        "alias": "{color.border.default}",
+        "tipo": "color",
+        "justificativa": "Guia de indentação discreta entre níveis.",
+        "valoresPorMarca": {
+          "cerne": "#DDD3C2",
+          "demo-terracota": "#D1D5DB",
+          "demo-floresta": "#86EFAC"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#DDD3C2",
+            "dark": "#3D362C",
+            "contrast": "#4B5563"
+          },
+          "demo-terracota": {
+            "light": "#D1D5DB",
+            "dark": "#3D362C"
+          },
+          "demo-floresta": {
+            "light": "#86EFAC",
+            "dark": "#3D362C"
+          }
+        }
+      },
+      {
+        "caminho": "component.treeView.hoverBackground",
+        "variavelCss": "--ds-component-tree-view-hover-background",
+        "alias": "{color.layer.02}",
+        "tipo": "color",
+        "justificativa": "Nó sob cursor um nível acima do fundo.",
+        "valoresPorMarca": {
+          "cerne": "#F0E8DA",
+          "demo-terracota": "#FFEDD5",
+          "demo-floresta": "#DCFCE7"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#F0E8DA",
+            "dark": "#2E2820",
+            "contrast": "#F3F4F6"
+          },
+          "demo-terracota": {
+            "light": "#FFEDD5",
+            "dark": "#2A251F"
+          },
+          "demo-floresta": {
+            "light": "#DCFCE7",
+            "dark": "#2A251F"
+          }
+        }
+      },
+      {
+        "caminho": "component.treeView.radius",
+        "variavelCss": "--ds-component-tree-view-radius",
+        "alias": "{radius.control}",
+        "tipo": "dimension",
+        "justificativa": "Raio de controle do nó focável.",
+        "valoresPorMarca": {
+          "cerne": "10px",
+          "demo-terracota": "4px",
+          "demo-floresta": "999px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "10px",
+            "dark": "10px",
+            "contrast": "10px"
+          },
+          "demo-terracota": {
+            "light": "4px",
+            "dark": "4px"
+          },
+          "demo-floresta": {
+            "light": "999px",
+            "dark": "999px"
+          }
+        }
+      },
+      {
+        "caminho": "component.treeView.rowPaddingBlock",
+        "variavelCss": "--ds-component-tree-view-row-padding-block",
+        "alias": "{density.list.paddingBlock}",
+        "tipo": "dimension",
+        "justificativa": "Respiro vertical do nó segue a densidade de lista.",
+        "valoresPorMarca": {
+          "cerne": "20px",
+          "demo-terracota": "20px",
+          "demo-floresta": "20px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "20px",
+            "dark": "20px",
+            "contrast": "20px"
+          },
+          "demo-terracota": {
+            "light": "20px",
+            "dark": "20px"
+          },
+          "demo-floresta": {
+            "light": "20px",
+            "dark": "20px"
+          }
+        }
+      },
+      {
+        "caminho": "component.treeView.selectedBackground",
+        "variavelCss": "--ds-component-tree-view-selected-background",
+        "alias": "{color.feedback.info.background}",
+        "tipo": "color",
+        "justificativa": "Nó selecionado marcado também por aria-selected.",
+        "valoresPorMarca": {
+          "cerne": "#F0E8DA",
+          "demo-terracota": "#FFEDD5",
+          "demo-floresta": "#EFF6FF"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#F0E8DA",
+            "dark": "#17293D",
+            "contrast": "#FFFFFF"
+          },
+          "demo-terracota": {
+            "light": "#FFEDD5",
+            "dark": "#17293D"
+          },
+          "demo-floresta": {
+            "light": "#EFF6FF",
+            "dark": "#17293D"
+          }
+        }
+      },
+      {
+        "caminho": "component.treeView.selectedText",
+        "variavelCss": "--ds-component-tree-view-selected-text",
+        "alias": "{color.feedback.info.text}",
+        "tipo": "color",
+        "justificativa": "Texto do nó selecionado legível sobre o fundo.",
+        "valoresPorMarca": {
+          "cerne": "#463625",
+          "demo-terracota": "#7C2D12",
+          "demo-floresta": "#1E40AF"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#463625",
+            "dark": "#AECDF0",
+            "contrast": "#1E40AF"
+          },
+          "demo-terracota": {
+            "light": "#7C2D12",
+            "dark": "#AECDF0"
+          },
+          "demo-floresta": {
+            "light": "#1E40AF",
+            "dark": "#AECDF0"
+          }
+        }
+      },
+      {
+        "caminho": "component.treeView.text",
+        "variavelCss": "--ds-component-tree-view-text",
+        "alias": "{color.text.primary}",
+        "tipo": "color",
+        "justificativa": "Nó com contraste principal.",
+        "valoresPorMarca": {
+          "cerne": "#211D16",
+          "demo-terracota": "#1C1917",
+          "demo-floresta": "#14532D"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#211D16",
+            "dark": "#F3EEE6",
+            "contrast": "#000000"
+          },
+          "demo-terracota": {
+            "light": "#1C1917",
+            "dark": "#F3EEE6"
+          },
+          "demo-floresta": {
+            "light": "#14532D",
+            "dark": "#F3EEE6"
+          }
+        }
+      },
+      {
+        "caminho": "component.treeView.toggleIcon",
+        "variavelCss": "--ds-component-tree-view-toggle-icon",
+        "alias": "{color.text.secondary}",
+        "tipo": "color",
+        "justificativa": "Chevron de expandir subordinado ao nome do nó.",
+        "valoresPorMarca": {
+          "cerne": "#5C554A",
+          "demo-terracota": "#4B5563",
+          "demo-floresta": "#166534"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#5C554A",
+            "dark": "#C9BFAE",
+            "contrast": "#111827"
+          },
+          "demo-terracota": {
+            "light": "#4B5563",
+            "dark": "#C9BFAE"
+          },
+          "demo-floresta": {
+            "light": "#166534",
+            "dark": "#C9BFAE"
           }
         }
       }

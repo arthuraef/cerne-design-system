@@ -54,19 +54,21 @@ Site de documentação local: `npm --prefix apps/docs run dev` (ou `build` +
 
 ## O que tem dentro
 
-- **39 componentes** experimentais em HTML/CSS + JS sem dependências — dos
+- **48 componentes** experimentais em HTML/CSS + JS sem dependências — dos
   8 iniciais (Button, Input, Select, Checkbox, Card, Dialog, Tabs, Toast) à
   expansão de cobertura do portfólio e do Design Grimoar (Radio, Switch,
   Textarea, Badge, Avatar, Accordion, Breadcrumb, Table, Link, IconButton,
   Tag, Kbd, Divider, Callout, CodeBlock, Figure, Slider, EmptyState,
   Pagination, Menu, SearchField, CommandPalette, Header, Footer, Sidebar,
-  ListRow, SkipLink, MediaCard, Stat, Timeline, DescriptionList), cada um com
+  ListRow, SkipLink, MediaCard, Stat, Timeline, DescriptionList) e os 9 de
+  19/12/2026 (Autocomplete, Skeleton, Progress, Stepper, DataGrid,
+  DatePicker, Rating, TreeView, Drawer), cada um com
   verbete (anatomia, variantes, estados, acessibilidade, tokens, faça/não
   faça) e preview vivo por marca/modo. Matriz de cobertura em
   [docs/cobertura-portfolio-grimoar.md](docs/cobertura-portfolio-grimoar.md).
   React é camada futura sobre este núcleo, ainda não construída.
 - **Tokens em 3 camadas** — primitivos, semânticos (marca + fundação:
-  tipografia, motion, ícones) e 266 tokens de componente justificados.
+  tipografia, motion, ícones) e 368 tokens de componente justificados.
 - **Identidade própria** — fontes Sora / Gabarito (brasileira) / Chivo Mono
   (OFL, self-hosted; proposta visual), ícones Lucide (ISC), motion por
   tokens com `prefers-reduced-motion`, símbolo em SVG monocromático.

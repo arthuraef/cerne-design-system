@@ -1,0 +1,28 @@
+---
+import Preview from '../Preview.astro';
+import Icon from '../Icon.astro';
+const stars = [5, 4, 3, 2, 1];
+---
+<Preview label="Rating">
+  <fieldset class="ds-rating" data-ds-rating>
+    <legend class="ds-rating__legend">Como foi o atendimento?</legend>
+    <span class="ds-rating__stars">
+      {stars.map((n) => (
+        <>
+          <input class="ds-rating__input" id={`rating-${n}`} type="radio" name="rating-atendimento" value={n} aria-label={`${n} ${n === 1 ? 'estrela' : 'estrelas'}`} />
+          <label class="ds-rating__star" for={`rating-${n}`}><Icon name="star" /></label>
+        </>
+      ))}
+    </span>
+    <span class="ds-rating__value" data-ds-rating-value>Sem avaliação</span>
+  </fieldset>
+  <div class="ds-rating ds-rating--readonly">
+    <span class="ds-rating__legend">Média dos verbetes</span>
+    <span class="ds-rating__stars" role="img" aria-label="Avaliação: 4 de 5">
+      {[1, 2, 3, 4].map(() => <span class="ds-rating__star ds-rating__star--filled" aria-hidden="true"><Icon name="star" /></span>)}
+      <span class="ds-rating__star" aria-hidden="true"><Icon name="star" /></span>
+    </span>
+    <span class="ds-rating__value">4 de 5</span>
+  </div>
+  <p class="preview-hint">Radios de verdade: setas mudam a nota; somente leitura é imagem nomeada.</p>
+</Preview>

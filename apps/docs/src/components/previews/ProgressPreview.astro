@@ -1,0 +1,20 @@
+---
+import Preview from '../Preview.astro';
+---
+<Preview label="Progress">
+  <div class="ds-progress" style="width:100%">
+    <div class="ds-progress__head">
+      <label class="ds-progress__label" for="progress-upload">Enviando fotos</label>
+      <span class="ds-progress__value">65%</span>
+    </div>
+    <progress class="ds-progress__bar" id="progress-upload" value="65" max="100">65%</progress>
+  </div>
+  <div class="ds-progress" style="width:100%">
+    <div class="ds-progress__head">
+      <label class="ds-progress__label" for="progress-curador">Curador gerando verbete</label>
+      <span class="ds-progress__value">sem previsão</span>
+    </div>
+    <progress class="ds-progress__bar" id="progress-curador" aria-describedby="progress-curador-nota"></progress>
+    <p class="preview-hint" id="progress-curador-nota">Indeterminado: não inventamos percentual para tarefa sem medida.</p>
+  </div>
+</Preview>

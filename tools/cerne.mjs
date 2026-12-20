@@ -6,7 +6,7 @@ import { writeFileSync } from 'node:fs';
 import path from 'node:path';
 import {
   repoRoot, loadSources, listComponents, getComponent, listTokens, getToken,
-  buildContext, verifyFile, auditProject, loadExceptions, manifestText,
+  buildContext, verifyFile, auditProject, loadExceptions, loadDeprecations, manifestText,
 } from './lib/cerne-core.mjs';
 import { runEvals } from './run-evals.mjs';
 
@@ -36,6 +36,7 @@ const HELP = `Cerne — CLI local (leitura e validação; nada é publicado)
   npm run cerne -- verify <arquivo...>       verifica HTML/CSS consumidor
   npm run cerne -- evals                     roda as evals determinísticas
   npm run cerne -- exceptions                lista exceções registradas e validade
+  npm run cerne -- deprecations              lista deprecações e versão de remoção
   npm run cerne -- manifest                  imprime o manifesto (JSON)
 
   --json em qualquer comando para saída legível por máquina.`;
@@ -106,9 +107,11 @@ try {
       if (files.length === 0) fail('uso: cerne verify <arquivo...>', 2);
       const results = files.map((f) => verifyFile(path.resolve(f), sources));
       const ok = results.every((r) => r.ok);
-      out({ ok, resultados: results }, results.map((r) => r.ok
-        ? `OK ${r.file}: nenhum problema`
-        : `${r.file}:\n${r.problems.map((p) => `  ✗ [${p.code}]${p.line ? ` linha ${p.line}:` : ''} ${p.message}`).join('\n')}`).join('\n'));
+      out({ ok, resultados: results }, results.map((r) => [
+        r.ok ? `OK ${r.file}: nenhum problema` : `${r.file}:`,
+        ...r.problems.map((p) => `  ✗ [${p.code}]${p.line ? ` linha ${p.line}:` : ''} ${p.message}`),
+        ...(r.warnings ?? []).map((w) => `  aviso: [${w.code}]${w.line ? ` linha ${w.line}:` : ''} ${w.message}`),
+      ].join('\n')).join('\n'));
       if (!ok) process.exit(1);
       break;
     }
@@ -123,6 +126,16 @@ try {
       out(result, [
         result.records.length === 0 ? 'Nenhuma exceção registrada.' : `${result.records.length} exceção(ões) registrada(s).`,
         ...result.warnings.map((w) => `  aviso: ${w}`),
+        ...result.errors.map((e) => `  ✗ ${e}`),
+      ].join('\n'));
+      if (result.errors.length > 0) process.exit(1);
+      break;
+    }
+    case 'deprecations': {
+      const result = loadDeprecations();
+      out(result, [
+        result.depreciacoes.length === 0 ? 'Nenhuma deprecação registrada.' : `${result.depreciacoes.length} deprecação(ões) registrada(s) (política: docs/versionamento.md).`,
+        ...result.depreciacoes.map((d) => `  ${d.tipo} "${d.id}" desde ${d.desde}, remoção em ${d.remocaoEm} — use "${d.substituto}"`),
         ...result.errors.map((e) => `  ✗ ${e}`),
       ].join('\n'));
       if (result.errors.length > 0) process.exit(1);

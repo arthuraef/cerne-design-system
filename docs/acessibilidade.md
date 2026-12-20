@@ -37,9 +37,12 @@ o que é garantido, o que é testado e o que não é — sem promessa global.
 ## Não garantido / não testado neste ambiente
 
 - Conformidade WCAG global de qualquer produto que consuma o Cerne.
-- Auditoria em navegador real: o axe roda em jsdom, sem layout/pintura, então
-  regras dependentes de renderização (color-contrast, target-size) voltam
-  como "incomplete" — contraste segue garantido só nos pares declarados.
+- Auditoria em navegador real existe como script separado
+  (`npm run test:axe:browser`, Chromium via Playwright, fora do CI pelo
+  download do navegador): 13 rotas × claro/escuro/alto contraste com
+  color-contrast e target-size medidos de verdade. Não roda a cada push;
+  contraste de combinações fora das rotas amostradas segue só nos pares
+  declarados do build.
 - Revisão manual com tecnologia assistiva (leitor de tela, zoom, teclado
   físico) — pendente no Mac do mantenedor.
 - Contraste de combinações fora dos pares declarados (ex.: texto sobre

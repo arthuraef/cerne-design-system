@@ -12,7 +12,7 @@
     "build:tokens": "node packages/tokens/scripts/build.mjs",
     "build:docs": "npm --prefix apps/docs run build",
     "audit": "node apps/docs/scripts/audit.mjs",
-    "test": "node packages/tokens/scripts/build.mjs && npm --prefix apps/docs run build && node packages/tokens/scripts/test.mjs && node --test tests/cerne.test.mjs tests/agent.test.mjs tests/decisions.test.mjs",
+    "test": "node packages/tokens/scripts/build.mjs && npm --prefix apps/docs run build && node packages/tokens/scripts/test.mjs && node --test tests/cerne.test.mjs tests/agent.test.mjs tests/decisions.test.mjs tests/palette.test.mjs tests/governance.test.mjs",
     "ci": "node scripts/ci.mjs",
     "demo": "python3 -m http.server 4173",
     "cerne": "node tools/cerne.mjs",
@@ -26,7 +26,10 @@
     "test:axe": "npm run build:docs && node --test tests/axe.test.mjs",
     "test:mcp": "node --test tests/mcp-client.test.mjs",
     "test:visual": "npm run build:docs && node --test tests/visual.test.mjs",
-    "test:visual:update": "npm run build:docs && UPDATE_VISUAL=1 node --test tests/visual.test.mjs"
+    "test:visual:update": "npm run build:docs && UPDATE_VISUAL=1 node --test tests/visual.test.mjs",
+    "test:axe:browser": "npm run build:docs && node --test tests/axe-browser.test.mjs",
+    "sri": "node scripts/sri.mjs",
+    "palette:generate": "node packages/tokens/scripts/generate-palette.mjs"
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
@@ -40,9 +43,9 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/arthuraef/cerne.git"
+    "url": "git+https://github.com/arthuraef/cerne-design-system.git"
   },
-  "homepage": "https://github.com/arthuraef/cerne",
+  "homepage": "https://github.com/arthuraef/cerne-design-system",
   "exports": {
     "./tokens.css": "./packages/tokens/dist/themes.css",
     "./cerne.css": "./packages/components/src/cerne.css",
@@ -52,20 +55,22 @@
     "./package.json": "./package.json"
   },
   "files": [
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "README.en.md",
+    "README.md",
+    "assets/brand",
+    "assets/fonts",
+    "assets/icons",
+    "cerne.manifest.json",
+    "exports/elyx",
+    "governance/deprecations.json",
     "packages/components/src",
     "packages/tokens/dist",
     "packages/tokens/src",
-    "assets/fonts",
-    "assets/brand",
-    "assets/icons",
-    "exports/elyx",
-    "cerne.manifest.json",
-    "tools",
     "schemas",
-    "LICENSE",
-    "README.md",
-    "README.en.md",
-    "skills"
+    "skills",
+    "tools"
   ],
   "bin": {
     "cerne": "tools/cerne.mjs"

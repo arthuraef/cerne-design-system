@@ -14,7 +14,7 @@ const steps = [
   ['Tokens (build + contraste + camada de componente)', 'node', ['packages/tokens/scripts/build.mjs']],
   ['Site de documentação (Astro + Pagefind)', 'npm', ['--prefix', 'apps/docs', 'run', 'build']],
   ['Testes de tokens', 'node', ['packages/tokens/scripts/test.mjs']],
-  ['Testes determinísticos (contrato, CSS/JS, HTML acessível, CLI/MCP/evals)', 'node', ['--test', 'tests/cerne.test.mjs', 'tests/agent.test.mjs', 'tests/decisions.test.mjs']],
+  ['Testes determinísticos (contrato, CSS/JS, HTML acessível, CLI/MCP/evals)', 'node', ['--test', 'tests/cerne.test.mjs', 'tests/agent.test.mjs', 'tests/decisions.test.mjs', 'tests/governance.test.mjs', 'tests/palette.test.mjs']],
   ['Axe + teclado (jsdom sobre o HTML gerado)', 'node', ['--test', 'tests/axe.test.mjs']],
   ['MCP com cliente real (SDK oficial, stdio)', 'node', ['--test', 'tests/mcp-client.test.mjs']],
   ['Evals determinísticas (verificador × fixtures)', 'node', ['tools/run-evals.mjs']],

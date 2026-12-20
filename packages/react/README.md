@@ -7,9 +7,9 @@ o Aria resolve o comportamento acessível, o Cerne continua dono do visual
 ## Estado
 
 Spike de 19/12/2026 (Dialog e Menu) expandido no mesmo dia, por ordem do
-mantenedor, para 16 componentes seguindo os contratos em
-`apps/docs/src/content/componentes/`. Pacote `private: true`; publicar é
-decisão separada.
+mantenedor, até a **cobertura total do núcleo: 48/48 componentes** seguindo
+os contratos em `apps/docs/src/content/componentes/`. Pacote
+`private: true`; publicar é decisão separada.
 
 | Componente | Base | Contrato |
 |---|---|---|
@@ -29,10 +29,45 @@ decisão separada.
 | `CerneSearchField` | Aria SearchField | limpar devolve o foco |
 | `CerneInput` | Aria TextField | rótulo, ajuda, erro em texto |
 | `CerneTextarea` | Aria TextField | contador só com limite real |
+| `CerneAutocomplete` | Aria ComboBox | filtro sem acento/caixa, valor livre opcional, vazio explicado |
+| `CerneSkeleton` | presentacional | bloco aria-hidden, status único |
+| `CerneProgress` | Aria ProgressBar | determinado/indeterminado, valor em texto |
+| `CerneStepper` | lista ordenada (sem Aria) | aria-current=step, concluída em texto |
+| `CerneDataGrid` | Aria Table + paginação do núcleo | seleção, ordenação, página em texto |
+| `CerneDatePicker` | Aria DatePicker/Calendar pt-BR | segmentos dd/mm/aaaa digitáveis |
+| `CerneRating` | Aria RadioGroup | radios "N estrelas"; leitura é imagem nomeada |
+| `CerneTreeView` | Aria Tree | expandir/selecionar, typeahead |
+| `CerneDrawer` | Aria Modal lateral | véu fecha, título nomeia, foco preso |
 
-Fora por enquanto: CommandPalette e Table (difíceis no Aria — ListBox/Grid
-ou componente próprio) e os presentacionais restantes (Card, Avatar,
-Accordion etc.), que são só vestir `ds-*` quando houver uso.
+| `CerneCard` | presentacional | agrupa, nunca clicável no todo |
+| `CerneAvatar` / `CerneAvatarGroup` | presentacional | foto/iniciais, presença em texto, excedente nomeado |
+| `CerneAccordion` | **details nativo** | contrato pede disclosure nativo; single fecha irmãos |
+| `CerneBreadcrumb` | nav/ol nativos | atual sem link, aria-current=page |
+| `CerneTable` | **table nativa** | caption, scope, aria-sort, rolagem focável |
+| `CerneCallout` | aside/blockquote | citação com fonte em footer |
+| `CerneCodeBlock` | pre/code | copiar anuncia em região viva |
+| `CerneFigure` / `CerneFigureGallery` | figure/figcaption | legenda diz o que olhar |
+| `CerneEmptyState` | presentacional | vazio explicado, ação de saída |
+| `CernePagination` | nav de links | anterior/próximo nomeados |
+| `CerneKbd` | kbd nativo | estático, nunca focável |
+| `CerneDivider` | hr nativo | ou decorativo aria-hidden |
+| `CerneHeader` | header/nav | marca ao início, atual anunciado |
+| `CerneFooter` | footer/nav | tagline e links nomeados |
+| `CerneSidebar` | nav por seções | atual anunciado, vazio explicado |
+| `CerneListRow` | link ou div vazia | vazia não é link |
+| `CerneSkipLink` | link | primeiro focável, destino main |
+| `CerneMediaCard` | link único | case/artigo/destaque/overlay |
+| `CerneStat` / `CerneStatRow` | presentacional | valor e rótulo juntos |
+| `CerneTimeline` | lista ordenada | período em texto |
+| `CerneDescriptionList` | dl/dt/dd | termo/valor semânticos |
+| `CerneToast` / `CerneToastRegion` | **role nativo** | alert só no erro; Toast do Aria é UNSTABLE |
+| `CerneCommandPalette` | Aria Modal+SearchField+ListBox | filtro sem acento, vazio explicado |
+
+**Cobertura: 48/48.** Nenhum componente do núcleo ficou fora. As exceções
+são de base, não de cobertura: onde o contrato exige semântica nativa
+(Accordion details, Table, Select) ou a primitiva do Aria é instável
+(Toast UNSTABLE), o React usa o HTML nativo vestindo `ds-*` — mesma
+decisão já registrada para Select/Stepper.
 
 ## Uso
 
@@ -60,6 +95,17 @@ o comportamento é provado pelos testes em jsdom).
 - Slider do Aria não é `input range` visível: trilho/polegar próprios
   vestidos em `react.css`; o input range existe oculto para a plataforma.
 - Modal em portal não renderiza em SSR.
+- Progress do Aria é `div[role=progressbar]`, não o `<progress>` nativo
+  do núcleo; rótulo/valor em texto preservados.
+- Tree do Aria renderiza `role=treegrid` e exige botão chevron próprio
+  para expandir; o núcleo usa `role=tree`.
+- DataGrid: edição de célula não existe no Aria nem no contrato —
+  seleção/ordenação/paginação apenas. Stepper não tem primitiva Aria:
+  lista ordenada do núcleo.
+- DatePicker expõe `DateValue` do @internationalized/date ao consumidor.
+- Accordion/Table/Toast/Select usam semântica nativa por contrato (ou
+  API instável no Aria); o comportamento é o da plataforma, testado em
+  jsdom nos limites dela.
 
 ## Verificação
 

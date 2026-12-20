@@ -1,0 +1,25 @@
+---
+import Preview from '../Preview.astro';
+import Icon from '../Icon.astro';
+---
+<Preview label="DatePicker">
+  <div class="ds-date-picker" data-ds-datepicker style="width:100%">
+    <label class="ds-date-picker__label" for="datepicker-data">Data da entrevista</label>
+    <p class="ds-date-picker__help" id="datepicker-data-help">Formato dd/mm/aaaa. Digite ou abra o calendário.</p>
+    <div class="ds-date-picker__control">
+      <input class="ds-date-picker__input" id="datepicker-data" type="text" inputmode="numeric" placeholder="dd/mm/aaaa" aria-describedby="datepicker-data-help" autocomplete="off" />
+      <button class="ds-button ds-button--secondary" type="button" data-ds-datepicker-toggle aria-haspopup="dialog" aria-expanded="false" aria-controls="datepicker-calendario" aria-label="Abrir calendário"><Icon name="calendar" size="sm" /></button>
+    </div>
+    <div class="ds-date-picker__calendar" id="datepicker-calendario" role="dialog" aria-label="Escolher data" hidden></div>
+  </div>
+  <div class="ds-date-picker" data-ds-datepicker style="width:100%">
+    <label class="ds-date-picker__label" for="datepicker-erro">Data de início</label>
+    <div class="ds-date-picker__control">
+      <input class="ds-date-picker__input" id="datepicker-erro" type="text" inputmode="numeric" value="31/02/2026" aria-invalid="true" aria-describedby="datepicker-erro-msg" autocomplete="off" />
+      <button class="ds-button ds-button--secondary" type="button" data-ds-datepicker-toggle aria-haspopup="dialog" aria-expanded="false" aria-controls="datepicker-erro-calendario" aria-label="Abrir calendário"><Icon name="calendar" size="sm" /></button>
+    </div>
+    <p class="ds-date-picker__error" id="datepicker-erro-msg">31 de fevereiro não existe. Confira o dia e o mês.</p>
+    <div class="ds-date-picker__calendar" id="datepicker-erro-calendario" role="dialog" aria-label="Escolher data de início" hidden></div>
+  </div>
+  <p class="preview-hint">Setas movem por dia, PageUp/PageDown trocam o mês, Esc fecha e devolve o foco.</p>
+</Preview>

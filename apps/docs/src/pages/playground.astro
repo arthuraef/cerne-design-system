@@ -1,0 +1,150 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Playground" current="/playground/" description="Edite variantes e estados de componentes do Cerne e copie o HTML gerado — só classes ds-* e tokens.">
+  <p class="kicker">Playground</p>
+  <h1 class="page">Playground de props</h1>
+  <p class="lede">Escolha o componente, edite variantes e estados e veja o preview com o HTML correspondente. O código gerado usa só classes <code>ds-*</code> — cole num consumidor com <code>cerne/tokens.css</code> + <code>cerne/cerne.css</code> e ele renderiza igual.</p>
+
+  <div class="playground">
+    <form class="ds-card playground-controls" id="pg-controls" aria-label="Propriedades do componente">
+      <div class="ds-field ds-field--select">
+        <label class="ds-field__label" for="pg-component">Componente</label>
+        <select class="ds-select" id="pg-component">
+          <option value="button">Button</option>
+          <option value="badge">Badge</option>
+          <option value="input">Input</option>
+          <option value="card">Card</option>
+        </select>
+      </div>
+      <div id="pg-fields"></div>
+    </form>
+
+    <div>
+      <h2>Preview</h2>
+      <div class="ds-card playground-preview" id="pg-preview" aria-live="polite"></div>
+      <h2>Código HTML</h2>
+      <pre class="ds-code-block playground-code" tabindex="0"><code id="pg-code"></code></pre>
+      <button class="ds-button ds-button--secondary" type="button" id="pg-copy">Copiar HTML</button>
+      <p class="preview-hint" id="pg-copy-status" role="status"></p>
+    </div>
+  </div>
+
+  <style>
+    .playground { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 24px; align-items: start; margin: 32px 0; }
+    @media (max-width: 760px) { .playground { grid-template-columns: 1fr; } }
+    .playground-controls { display: grid; gap: 16px; }
+    .playground-preview { min-height: 120px; display: grid; align-content: center; justify-items: start; }
+    .playground-code { overflow-x: auto; white-space: pre; }
+  </style>
+
+  <script is:inline>
+    const FIELDS = {
+      button: [
+        { id: 'label', label: 'Rótulo', type: 'text', value: 'Continuar' },
+        { id: 'variant', label: 'Variante', type: 'select', options: ['primary', 'secondary', 'ghost', 'danger'], value: 'primary' },
+        { id: 'size', label: 'Tamanho', type: 'select', options: ['sm', 'md', 'lg'], value: 'md' },
+        { id: 'disabled', label: 'Desabilitado', type: 'checkbox' },
+        { id: 'loading', label: 'Loading (aria-busy)', type: 'checkbox' },
+      ],
+      badge: [
+        { id: 'label', label: 'Texto do status', type: 'text', value: 'Publicado' },
+        { id: 'variant', label: 'Variante', type: 'select', options: ['neutral', 'info', 'success', 'warning', 'error'], value: 'success' },
+        { id: 'dot', label: 'Ponto de reforço', type: 'checkbox', value: true },
+      ],
+      input: [
+        { id: 'label', label: 'Rótulo', type: 'text', value: 'E-mail' },
+        { id: 'help', label: 'Texto de ajuda', type: 'text', value: 'Usamos só para avisos da conta.' },
+        { id: 'value', label: 'Valor', type: 'text', value: '' },
+        { id: 'error', label: 'Mensagem de erro (vazio = sem erro)', type: 'text', value: '' },
+        { id: 'disabled', label: 'Desabilitado', type: 'checkbox' },
+      ],
+      card: [
+        { id: 'title', label: 'Título', type: 'text', value: 'Relatório de acessibilidade' },
+        { id: 'text', label: 'Texto', type: 'text', value: 'Contraste, foco e teclado verificados nos pares declarados.' },
+        { id: 'action', label: 'Ação principal', type: 'text', value: 'Abrir relatório' },
+        { id: 'secondary', label: 'Ação secundária (vazio = nenhuma)', type: 'text', value: 'Agora não' },
+      ],
+    };
+    const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'campo';
+
+    const RENDER = {
+      button: (v) => {
+        const size = v.size === 'md' ? '' : ` ds-button--${v.size}`;
+        const busy = v.loading ? ' aria-busy="true"' : '';
+        const spinner = v.loading ? '<span class="ds-button__spinner" aria-hidden="true"></span> ' : '';
+        return `<button class="ds-button ds-button--${v.variant}${size}" type="button"${busy}${v.disabled ? ' disabled' : ''}>${spinner}${esc(v.label)}</button>`;
+      },
+      badge: (v) => `<span class="ds-badge ds-badge--${v.variant}">${v.dot ? '<span class="ds-badge__dot" aria-hidden="true"></span>' : ''}${esc(v.label)}</span>`,
+      input: (v) => {
+        const id = `pg-${slug(v.label)}`;
+        const described = [v.help ? `${id}-help` : '', v.error ? `${id}-error` : ''].filter(Boolean).join(' ');
+        return [
+          '<div class="ds-field ds-field--input">',
+          `  <label class="ds-field__label" for="${id}">${esc(v.label)}</label>`,
+          v.help ? `  <p class="ds-field__help" id="${id}-help">${esc(v.help)}</p>` : '',
+          `  <input class="ds-input" id="${id}" name="${slug(v.label)}" type="text"${v.value ? ` value="${esc(v.value)}"` : ''}${v.error ? ' aria-invalid="true"' : ''}${described ? ` aria-describedby="${described}"` : ''}${v.disabled ? ' disabled' : ''} />`,
+          v.error ? `  <p class="ds-field__error" id="${id}-error">${esc(v.error)}</p>` : '',
+          '</div>',
+        ].filter(Boolean).join('\n');
+      },
+      card: (v) => [
+        '<article class="ds-card">',
+        `  <h3 class="ds-card__title">${esc(v.title)}</h3>`,
+        `  <p class="ds-card__text">${esc(v.text)}</p>`,
+        '  <div class="ds-card__actions">',
+        `    <button class="ds-button ds-button--primary" type="button">${esc(v.action)}</button>`,
+        v.secondary ? `    <button class="ds-button ds-button--ghost" type="button">${esc(v.secondary)}</button>` : '',
+        '  </div>',
+        '</article>',
+      ].filter(Boolean).join('\n'),
+    };
+
+    const componentSelect = document.getElementById('pg-component');
+    const fieldsBox = document.getElementById('pg-fields');
+    const preview = document.getElementById('pg-preview');
+    const code = document.getElementById('pg-code');
+
+    function values() {
+      const v = {};
+      for (const f of FIELDS[componentSelect.value]) {
+        const el = document.getElementById(`pg-f-${f.id}`);
+        v[f.id] = f.type === 'checkbox' ? el.checked : el.value;
+      }
+      return v;
+    }
+    function render() {
+      const html = RENDER[componentSelect.value](values());
+      preview.innerHTML = html;
+      code.textContent = html;
+    }
+    function buildFields() {
+      fieldsBox.innerHTML = FIELDS[componentSelect.value].map((f) => {
+        if (f.type === 'select') {
+          return `<div class="ds-field ds-field--select"><label class="ds-field__label" for="pg-f-${f.id}">${f.label}</label>`
+            + `<select class="ds-select" id="pg-f-${f.id}">${f.options.map((o) => `<option value="${o}"${o === f.value ? ' selected' : ''}>${o}</option>`).join('')}</select></div>`;
+        }
+        if (f.type === 'checkbox') {
+          return `<div class="ds-field"><label class="ds-checkbox"><input class="ds-checkbox__box" type="checkbox" id="pg-f-${f.id}"${f.value ? ' checked' : ''} /><span><span class="ds-checkbox__label">${f.label}</span></span></label></div>`;
+        }
+        return `<div class="ds-field ds-field--input"><label class="ds-field__label" for="pg-f-${f.id}">${f.label}</label>`
+          + `<input class="ds-input" id="pg-f-${f.id}" type="text" value="${esc(f.value ?? '')}" /></div>`;
+      }).join('');
+      fieldsBox.querySelectorAll('input, select').forEach((el) => el.addEventListener('input', render));
+      render();
+    }
+    componentSelect.addEventListener('change', buildFields);
+    document.getElementById('pg-controls').addEventListener('submit', (e) => e.preventDefault());
+    document.getElementById('pg-copy').addEventListener('click', async () => {
+      const status = document.getElementById('pg-copy-status');
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        status.textContent = 'HTML copiado.';
+      } catch {
+        status.textContent = 'Não foi possível copiar automaticamente — selecione o código acima.';
+      }
+    });
+    buildFields();
+  </script>
+</Base>

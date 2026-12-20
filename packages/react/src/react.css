@@ -169,3 +169,69 @@ a.ds-icon-button {
   text-decoration: none;
   color: var(--ds-component-icon-button-text);
 }
+
+/* --- Componentes novos (Autocomplete, Progress, Rating, TreeView,
+   DataGrid, DatePicker, Drawer): só adaptação do que o Aria renderiza
+   diferente do núcleo; valores sempre de tokens --ds-*. --- */
+.ds-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ds-autocomplete__control, .ds-date-picker__control { display: flex; gap: 8px; align-items: stretch; }
+.ds-autocomplete__input, .ds-date-picker__input { flex: 1; }
+.ds-autocomplete__toggle, .ds-date-picker__toggle, .ds-date-picker__nav {
+  border: 1px solid var(--ds-component-autocomplete-border);
+  background: var(--ds-component-autocomplete-background);
+  color: var(--ds-component-autocomplete-text);
+  border-radius: var(--ds-component-autocomplete-radius);
+  min-width: 2.75rem; cursor: pointer;
+}
+.ds-autocomplete__popover, .ds-date-picker__popover { z-index: 50; }
+.ds-autocomplete__listbox { position: static; outline: none; }
+.ds-autocomplete__option[data-focused] { background: var(--ds-component-autocomplete-option-active-background); outline: none; }
+.ds-autocomplete__option[data-selected] { color: var(--ds-component-autocomplete-option-selected-text); font-weight: var(--ds-font-weight-bold); }
+.ds-autocomplete__option[data-disabled] { opacity: .55; cursor: not-allowed; }
+.ds-progress__track { height: var(--ds-component-progress-height); background: var(--ds-component-progress-track); border-radius: var(--ds-component-progress-radius); overflow: hidden; }
+.ds-progress__fill { height: 100%; background: var(--ds-component-progress-fill); border-radius: var(--ds-component-progress-radius); transition: width var(--ds-motion-duration-base) var(--ds-motion-easing-standard); }
+.ds-progress[data-indeterminate] .ds-progress__fill { width: 40%; animation: ds-progress-indeterminate 1.4s var(--ds-motion-easing-standard) infinite; }
+.ds-rating__radio { cursor: pointer; border-radius: var(--ds-component-rating-radius); }
+.ds-rating__radio .ds-rating__star { font-size: var(--ds-component-rating-size); line-height: 1; }
+.ds-rating__radio[data-selected] .ds-rating__star,
+.ds-rating__stars:has(.ds-rating__radio[data-selected]) .ds-rating__radio:has(~ .ds-rating__radio[data-selected]) .ds-rating__star { color: var(--ds-component-rating-star-filled); }
+.ds-rating__radio[data-hovered] .ds-rating__star { color: var(--ds-component-rating-star-hover); }
+.ds-rating__radio[data-focus-visible] { outline: 3px solid var(--ds-color-focus-ring); outline-offset: 3px; }
+.ds-rating__radio[data-disabled] { cursor: not-allowed; opacity: .55; }
+.ds-tree-view [role='treeitem'] { outline: none; }
+.ds-tree-view__item[data-selected] > .ds-tree-view__row { background: var(--ds-component-tree-view-selected-background); color: var(--ds-component-tree-view-selected-text); font-weight: var(--ds-font-weight-bold); }
+.ds-tree-view__item[data-focused] > .ds-tree-view__row { outline: 3px solid var(--ds-color-focus-ring); outline-offset: -3px; }
+.ds-tree-view__item[data-disabled] > .ds-tree-view__row { opacity: .55; cursor: not-allowed; }
+.ds-data-grid__table [data-selected] { background: var(--ds-component-data-grid-row-selected-background); }
+.ds-data-grid__table [data-focus-visible] { outline: 3px solid var(--ds-color-focus-ring); outline-offset: -3px; }
+.ds-date-picker__segment { padding: 0 2px; border-radius: 4px; }
+.ds-date-picker__segment[data-focused] { background: var(--ds-component-date-picker-day-selected-background); color: var(--ds-component-date-picker-day-selected-text); outline: none; }
+.ds-date-picker__calendar { outline: none; }
+.ds-date-picker__day[data-selected] { background: var(--ds-component-date-picker-day-selected-background); color: var(--ds-component-date-picker-day-selected-text); font-weight: var(--ds-font-weight-bold); }
+.ds-date-picker__day[data-focused] { outline: 3px solid var(--ds-color-focus-ring); outline-offset: 1px; }
+.ds-date-picker__day[data-outside-month] { color: var(--ds-component-date-picker-day-outside-text); }
+.ds-date-picker__day[data-disabled] { cursor: not-allowed; opacity: .55; }
+.ds-drawer-overlay { position: fixed; inset: 0; background: color-mix(in srgb, var(--ds-component-drawer-overlay) 55%, transparent); z-index: 60; }
+.ds-drawer-overlay .ds-drawer { outline: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ds-progress[data-indeterminate] .ds-progress__fill { animation: none; }
+}
+
+/* CommandPalette: overlay do Modal do Aria (o núcleo usa ::backdrop do
+   dialog nativo) e item sob teclado marcado com data-focused. */
+.ds-command-palette-overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  padding: 10vh 16px 16px;
+  background: color-mix(in srgb, var(--ds-component-dialog-overlay) 55%, transparent);
+  z-index: 60;
+}
+.ds-command-palette-overlay .ds-command-palette { outline: none; }
+.ds-command-palette__result[data-focused] {
+  background: var(--ds-component-menu-item-hover-background);
+  outline: none;
+}
+.ds-command-palette__empty { padding: 16px; margin: 0; }

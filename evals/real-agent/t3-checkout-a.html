@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="pt-BR" data-brand="cerne" data-mode="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finalizar compra — Cerne</title>
+  <link rel="stylesheet" href="../../packages/components/src/fonts.css">
+  <link rel="stylesheet" href="../../packages/tokens/dist/themes.css">
+  <link rel="stylesheet" href="../../packages/components/src/cerne.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--ds-color-surface-default);
+      color: var(--ds-color-text-primary);
+      font-family: var(--ds-font-family-base);
+      font-size: var(--ds-font-size-body);
+      line-height: var(--ds-font-line-height-body);
+    }
+    main {
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+    header { max-width: 42rem; margin-bottom: 2rem; }
+    h1 {
+      font-family: var(--ds-font-family-display);
+      font-size: var(--ds-font-size-display);
+      line-height: var(--ds-font-line-height-tight);
+      margin: 0.5rem 0;
+    }
+    header p { color: var(--ds-color-text-secondary); margin: 0; }
+    form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem);
+      gap: 2.5rem;
+      align-items: start;
+    }
+    form > div { display: grid; gap: 2rem; min-width: 0; }
+    section { display: grid; gap: 1.25rem; }
+    section > h2 {
+      font-family: var(--ds-font-family-display);
+      font-size: var(--ds-font-size-title);
+      line-height: var(--ds-font-line-height-tight);
+      margin: 0;
+    }
+    section > p { color: var(--ds-color-text-secondary); margin: 0; max-width: 42rem; }
+    #cidade-cep, #validade-cvv {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      max-width: 36rem;
+    }
+    .ds-radio__label, .ds-radio__help,
+    .ds-checkbox__label, .ds-checkbox__help { display: block; }
+    aside { position: sticky; top: 1.5rem; }
+    aside .ds-card { max-width: none; }
+    aside ul { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: 0.75rem; }
+    aside li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      font-variant-numeric: tabular-nums;
+    }
+    aside li span:first-child { color: var(--ds-color-text-secondary); }
+    aside dl { margin-top: 1rem; }
+    aside .ds-card > p:last-child {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 1rem 0 0;
+      font-size: var(--ds-font-size-lede);
+      font-weight: var(--ds-font-weight-bold);
+      font-variant-numeric: tabular-nums;
+    }
+    #acoes { display: grid; gap: 1rem; justify-items: start; }
+    #acoes .ds-button { width: 100%; max-width: 26rem; }
+    @media (max-width: 56rem) {
+      form { grid-template-columns: 1fr; }
+      aside { position: static; }
+    }
+    @media (max-width: 34rem) {
+      main { padding-inline: 1rem; }
+      #cidade-cep, #validade-cvv { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a class="ds-skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <main id="conteudo" tabindex="-1">
+    <header>
+      <p class="ds-eyebrow">Checkout</p>
+      <h1>Finalizar compra</h1>
+      <p>Confira seus dados, escolha como pagar e confirme o pedido. Todos os campos são obrigatórios, exceto quando indicado.</p>
+    </header>
+
+    <form method="post" action="#">
+      <div>
+        <section aria-labelledby="titulo-dados">
+          <h2 id="titulo-dados">Seus dados</h2>
+
+          <div class="ds-field ds-field--input">
+            <label class="ds-field__label" for="nome">Nome completo</label>
+            <input class="ds-input" id="nome" name="nome" type="text" autocomplete="name" required>
+          </div>
+
+          <div class="ds-field ds-field--input">
+            <label class="ds-field__label" for="email">E-mail</label>
+            <input class="ds-input" id="email" name="email" type="email" autocomplete="email" aria-describedby="email-ajuda" required>
+            <span class="ds-field__help" id="email-ajuda">Usaremos este e-mail para enviar a confirmação do pedido.</span>
+          </div>
+        </section>
+
+        <section aria-labelledby="titulo-entrega">
+          <h2 id="titulo-entrega">Endereço de entrega</h2>
+
+          <div class="ds-field ds-field--input">
+            <label class="ds-field__label" for="endereco">Endereço</label>
+            <input class="ds-input" id="endereco" name="endereco" type="text" autocomplete="street-address" aria-describedby="endereco-ajuda" required>
+            <span class="ds-field__help" id="endereco-ajuda">Rua, número e complemento, se houver.</span>
+          </div>
+
+          <div id="cidade-cep">
+            <div class="ds-field ds-field--input">
+              <label class="ds-field__label" for="cidade">Cidade</label>
+              <input class="ds-input" id="cidade" name="cidade" type="text" autocomplete="address-level2" required>
+            </div>
+
+            <div class="ds-field ds-field--input">
+              <label class="ds-field__label" for="cep">CEP</label>
+              <input class="ds-input" id="cep" name="cep" type="text" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}-?[0-9]{3}" aria-describedby="cep-ajuda" required>
+              <span class="ds-field__help" id="cep-ajuda">Formato: 00000-000.</span>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="titulo-pagamento">
+          <h2 id="titulo-pagamento">Pagamento</h2>
+
+          <fieldset class="ds-radio-group" aria-describedby="pagamento-ajuda">
+            <legend class="ds-radio-group__legend">Método de pagamento</legend>
+            <p class="ds-radio-group__help" id="pagamento-ajuda">Escolha como você quer pagar este pedido.</p>
+
+            <label class="ds-radio">
+              <input class="ds-radio__circle" type="radio" name="metodo-pagamento" value="cartao-credito" checked required>
+              <span>
+                <span class="ds-radio__label">Cartão de crédito</span>
+                <span class="ds-radio__help">Preencha os dados do cartão abaixo.</span>
+              </span>
+            </label>
+
+            <label class="ds-radio">
+              <input class="ds-radio__circle" type="radio" name="metodo-pagamento" value="pix">
+              <span>
+                <span class="ds-radio__label">Pix</span>
+                <span class="ds-radio__help">Você receberá o código para pagamento após confirmar.</span>
+              </span>
+            </label>
+
+            <label class="ds-radio">
+              <input class="ds-radio__circle" type="radio" name="metodo-pagamento" value="boleto">
+              <span>
+                <span class="ds-radio__label">Boleto</span>
+                <span class="ds-radio__help">O boleto será enviado para o seu e-mail.</span>
+              </span>
+            </label>
+          </fieldset>
+
+          <div class="ds-field ds-field--input">
+            <label class="ds-field__label" for="numero-cartao">Número do cartão</label>
+            <input class="ds-input" id="numero-cartao" name="numero-cartao" type="text" autocomplete="cc-number" inputmode="numeric" aria-describedby="numero-cartao-ajuda" required>
+            <span class="ds-field__help" id="numero-cartao-ajuda">Somente os números impressos no cartão.</span>
+          </div>
+
+          <div id="validade-cvv">
+            <div class="ds-field ds-field--input">
+              <label class="ds-field__label" for="validade">Validade</label>
+              <input class="ds-input" id="validade" name="validade" type="text" autocomplete="cc-exp" inputmode="numeric" pattern="(0[1-9]|1[0-2])/[0-9]{2}" aria-describedby="validade-ajuda" required>
+              <span class="ds-field__help" id="validade-ajuda">Formato: MM/AA.</span>
+            </div>
+
+            <div class="ds-field ds-field--input">
+              <label class="ds-field__label" for="cvv">CVV</label>
+              <input class="ds-input" id="cvv" name="cvv" type="text" autocomplete="cc-csc" inputmode="numeric" pattern="[0-9]{3,4}" aria-describedby="cvv-ajuda" required>
+              <span class="ds-field__help" id="cvv-ajuda">Código de segurança de 3 ou 4 dígitos.</span>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="titulo-confirmacao">
+          <h2 id="titulo-confirmacao">Confirmação</h2>
+
+          <label class="ds-checkbox">
+            <input class="ds-checkbox__box" type="checkbox" name="aceite" value="aceito" required>
+            <span>
+              <span class="ds-checkbox__label">Li e aceito os termos de compra</span>
+              <span class="ds-checkbox__help">Ao marcar, você confirma que revisou os itens, o endereço de entrega e o total do pedido.</span>
+            </span>
+          </label>
+
+          <div id="acoes">
+            <button class="ds-button ds-button--primary ds-button--lg" type="submit">Pagar agora</button>
+            <a class="ds-link" href="/carrinho">Voltar para o carrinho</a>
+          </div>
+        </section>
+      </div>
+
+      <aside aria-labelledby="titulo-resumo">
+        <div class="ds-card">
+          <h2 class="ds-card__title" id="titulo-resumo">Resumo do pedido</h2>
+          <p class="ds-card__text">2 itens</p>
+
+          <ul>
+            <li><span>Mochila urbana</span><span>R$ 349,90</span></li>
+            <li><span>Garrafa térmica</span><span>R$ 89,90</span></li>
+          </ul>
+
+          <hr class="ds-divider">
+
+          <dl class="ds-description-list">
+            <div class="ds-description-list__item">
+              <dt class="ds-description-list__term">Subtotal</dt>
+              <dd class="ds-description-list__value">R$ 439,80</dd>
+            </div>
+            <div class="ds-description-list__item">
+              <dt class="ds-description-list__term">Frete</dt>
+              <dd class="ds-description-list__value">R$ 24,90</dd>
+            </div>
+            <div class="ds-description-list__item">
+              <dt class="ds-description-list__term">Desconto</dt>
+              <dd class="ds-description-list__value">− R$ 20,00</dd>
+            </div>
+          </dl>
+
+          <p><span>Total</span><span>R$ 444,70</span></p>
+        </div>
+      </aside>
+    </form>
+  </main>
+
+  <script>
+    const metodos = document.querySelectorAll('input[name="metodo-pagamento"]');
+    const camposCartao = ['numero-cartao', 'validade', 'cvv'].map((id) => document.getElementById(id));
+
+    function atualizarCamposCartao() {
+      const cartaoSelecionado = document.querySelector('input[name="metodo-pagamento"]:checked')?.value === 'cartao-credito';
+      camposCartao.forEach((campo) => {
+        campo.disabled = !cartaoSelecionado;
+        campo.required = cartaoSelecionado;
+      });
+    }
+
+    metodos.forEach((metodo) => metodo.addEventListener('change', atualizarCamposCartao));
+    atualizarCamposCartao();
+  </script>
+</body>
+</html>

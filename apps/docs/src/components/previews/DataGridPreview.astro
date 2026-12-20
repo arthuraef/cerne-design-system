@@ -1,0 +1,38 @@
+---
+import Preview from '../Preview.astro';
+import Icon from '../Icon.astro';
+---
+<Preview label="DataGrid">
+  <div class="ds-data-grid" data-ds-datagrid data-page-size="3" style="width:100%">
+    <div class="ds-data-grid__toolbar">
+      <p class="ds-data-grid__status" role="status" data-ds-datagrid-status>Nenhum item selecionado.</p>
+    </div>
+    <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Componentes novos, grade rolável">
+      <table class="ds-table ds-data-grid__table" data-ds-table>
+        <caption>Componentes novos do Cerne</caption>
+        <thead>
+          <tr>
+            <th scope="col"><input class="ds-checkbox__box" type="checkbox" data-ds-datagrid-select-all aria-label="Selecionar componentes desta página" /></th>
+            <th scope="col"><button class="ds-table__sort" type="button">Componente <span class="ds-table__sort-icon"><Icon name="chevron-down" size="sm" /></span></button></th>
+            <th scope="col" class="ds-table__numeric"><button class="ds-table__sort" type="button">Tokens <span class="ds-table__sort-icon"><Icon name="chevron-down" size="sm" /></span></button></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><input class="ds-checkbox__box" type="checkbox" data-ds-datagrid-select aria-label="Selecionar Autocomplete" /></td><th scope="row">Autocomplete</th><td class="ds-table__numeric">16</td></tr>
+          <tr><td><input class="ds-checkbox__box" type="checkbox" data-ds-datagrid-select aria-label="Selecionar Skeleton" /></td><th scope="row">Skeleton</th><td class="ds-table__numeric">4</td></tr>
+          <tr><td><input class="ds-checkbox__box" type="checkbox" data-ds-datagrid-select aria-label="Selecionar Progress" /></td><th scope="row">Progress</th><td class="ds-table__numeric">6</td></tr>
+          <tr><td><input class="ds-checkbox__box" type="checkbox" data-ds-datagrid-select aria-label="Selecionar Stepper" /></td><th scope="row">Stepper</th><td class="ds-table__numeric">11</td></tr>
+          <tr><td><input class="ds-checkbox__box" type="checkbox" data-ds-datagrid-select aria-label="Selecionar DataGrid" /></td><th scope="row">DataGrid</th><td class="ds-table__numeric">12</td></tr>
+          <tr><td><input class="ds-checkbox__box" type="checkbox" data-ds-datagrid-select aria-label="Selecionar DatePicker" /></td><th scope="row">DatePicker</th><td class="ds-table__numeric">18</td></tr>
+          <tr><td><input class="ds-checkbox__box" type="checkbox" data-ds-datagrid-select aria-label="Selecionar Rating" /></td><th scope="row">Rating</th><td class="ds-table__numeric">7</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ds-data-grid__pagination">
+      <button class="ds-button ds-button--ghost ds-data-grid__page-button" type="button" data-ds-datagrid-prev>Anterior</button>
+      <span class="ds-data-grid__page-info" data-ds-datagrid-page-info>Página 1 de 3 · 7 itens</span>
+      <button class="ds-button ds-button--ghost ds-data-grid__page-button" type="button" data-ds-datagrid-next>Próxima</button>
+    </div>
+  </div>
+  <p class="preview-hint">Ordene pelo cabeçalho, selecione linhas e pagine — resumo e posição em texto.</p>
+</Preview>

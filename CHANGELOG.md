@@ -3,6 +3,19 @@
 Formato inspirado em Keep a Changelog; versionamento SemVer. Em `0.x`,
 mudanças incompatíveis podem ocorrer entre minors — sempre registradas aqui.
 
+## [Não lançado]
+
+### Adicionado
+- 9 componentes novos no núcleo CSS/HTML (expansão de 19/12/2026, ordem do
+  mantenedor): Autocomplete/Combobox (filtro sem acento, teclado completo,
+  aria-activedescendant), Skeleton, Progress (determinado/indeterminado),
+  Stepper, DataGrid (ordenação, seleção e paginação sobre a Table),
+  DatePicker (calendário pt-BR acessível, digitação dd/mm/aaaa), Rating,
+  TreeView e Drawer. Total: **48 componentes, 368 tokens de componente**.
+  Cada um com verbete, preview vivo, tokens justificados, regras novas no
+  verificador e evals de uso incorreto (eval-20/21).
+- Ícones Lucide novos: star, calendar, chevron-left.
+
 ## [0.1.0] — 2026-12-18 (experimental, ainda não publicado)
 
 Primeira versão pronta para publicar, com as 15 decisões do mantenedor

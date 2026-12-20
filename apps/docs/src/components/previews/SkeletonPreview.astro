@@ -1,0 +1,16 @@
+---
+import Preview from '../Preview.astro';
+---
+<Preview label="Skeleton">
+  <div style="width:100%">
+    <p class="ds-visually-hidden" role="status">Carregando componentes…</p>
+    <div class="ds-skeleton-group" aria-hidden="true">
+      <span class="ds-skeleton ds-skeleton--circle"></span>
+      <span class="ds-skeleton ds-skeleton--title"></span>
+      <span class="ds-skeleton ds-skeleton--text"></span>
+      <span class="ds-skeleton ds-skeleton--text" style="max-width:80%"></span>
+      <span class="ds-skeleton ds-skeleton--block"></span>
+    </div>
+  </div>
+  <p class="preview-hint">Bloco decorativo aria-hidden; quem anuncia é o status “Carregando componentes…”.</p>
+</Preview>
