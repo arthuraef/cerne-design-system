@@ -113,3 +113,40 @@ ul.clean li { margin: 6px 0; max-width: 44rem; }
 .icon-grid { display: flex; flex-wrap: wrap; gap: 18px; margin: 20px 0; }
 .icon-grid figure { margin: 0; display: grid; justify-items: center; gap: 8px; color: var(--ink); }
 .icon-grid figcaption { font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+
+/* Ritmo de formulário dos docs (correção 20/12/2026): um padrão só.
+   label→campo 8px (ds-field), grupo→grupo 20px, escolhas 12px.
+   Margens de p dentro de campo zeradas para não somar ao gap. */
+:root { --docs-gap-label: 8px; --docs-gap-group: 20px; --docs-gap-choice: 12px; }
+.ds-field { gap: var(--docs-gap-label); }
+.ds-field > p { margin: 0; }
+.docs-form, .playground-controls, #pg-fields { display: grid; gap: var(--docs-gap-group); align-content: start; }
+.docs-form .ds-field, .playground-controls .ds-field { max-width: none; }
+.docs-choices { display: grid; gap: var(--docs-gap-choice); }
+.playground-controls .ds-checkbox { min-height: 44px; align-items: center; }
+
+/* Header mobile: marca numa linha, nav em rolagem horizontal limpa */
+@media (max-width: 760px) {
+  .wrap { padding: 0 20px; }
+  main { padding: 40px 0 72px; }
+  .site-header__inner { flex-direction: column; align-items: stretch; gap: 4px; padding-block: 12px 8px; }
+  .brand-mark { font-size: 1.05rem; }
+  .site-header .ds-header__nav {
+    margin-left: 0; flex-wrap: nowrap; gap: 4px; overflow-x: auto;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px; mask-image: linear-gradient(to right, black 92%, transparent);
+  }
+  .site-header .ds-header__nav::-webkit-scrollbar { display: none; }
+  .site-header .ds-header__link {
+    white-space: nowrap; min-height: 44px; padding-inline: 10px;
+    font-size: .95rem; color: var(--ink);
+  }
+  .site-header .mode-toggle { flex: none; margin-left: 4px; }
+  .lede { font-size: 1.05rem; margin-bottom: 32px; }
+}
+.playground-controls, .playground-controls .ds-field, #pg-fields { min-width: 0; width: 100%; }
+.playground-controls .ds-select, .playground-controls .ds-input { width: 100%; min-width: 0; }
+
+.playground-controls { max-width: none; }
+.playground > * { min-width: 0; }
+.playground-code { max-width: 100%; }

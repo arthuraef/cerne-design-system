@@ -10,6 +10,12 @@
  * Comportamento acessível vem do HTML nativo + cerne.js, separado do visual.
  */
 
+/* Controles nativos (chevron do select, scrollbar) seguem o modo:
+   sem color-scheme o navegador desenha o chevron escuro sobre fundo escuro. */
+[data-mode='dark'] { color-scheme: dark; }
+[data-mode='contrast'] { color-scheme: dark; }
+[data-mode='light'] { color-scheme: light; }
+
 /* Ícones Lucide (ISC): decorativos levam aria-hidden; ação só-ícone exige
    aria-label no botão. Tamanho/traço vêm dos tokens de ícone. */
 .ds-icon {
