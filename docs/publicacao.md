@@ -49,7 +49,13 @@ push pelo conector não sobe arquivos binários (fontes woff2).
 
 ## Decisões que podem vir depois
 
-- [ ] GitHub Pages para o site de docs (opcional)
+- [x] GitHub Pages para o site de docs: build estático na branch
+      `gh-pages` (endereço https://arthuraef.github.io/cerne-design-system/).
+      Republicar: em `apps/docs`, `CERNE_BASE=/cerne-design-system npm run build`,
+      depois `node scripts/preparar-gh-pages.mjs` e empurrar a saída para a
+      branch `gh-pages`. Limitação desse caminho: o índice binário do
+      Pagefind não sobe, então a busca do site fica inativa até existir
+      deploy via workflow do GitHub Actions.
 - [ ] Publicar também no npm (nome `cerne` livre em 19/12/2026; exige conta
       e token do mantenedor) — o consumo por git/CDN não depende disso
 - [ ] Onboarding com uma pessoa sem orientação informal (MVP-506)
