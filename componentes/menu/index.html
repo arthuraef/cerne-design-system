@@ -1,0 +1,824 @@
+<!DOCTYPE html><html lang="pt-BR" data-brand="cerne"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Menu — Cerne</title><meta name="description" content="Lista de ações ou opções que abre de um botão e fecha com Esc."><link rel="icon" href="/cerne-design-system/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/cerne-design-system/cerne-inline-1.css"><link rel="stylesheet" href="/cerne-design-system/cerne-inline-2.css"><script>
+      // Modo: escolha salva > preferência do sistema (sem flash).
+      try {
+        const saved = localStorage.getItem('cerne-mode');
+        const mode = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-mode', mode);
+      } catch { document.documentElement.setAttribute('data-mode', 'light'); }
+    </script><link rel="stylesheet" href="/cerne-design-system/_astro/agentes.BPI_xxXI.css">
+<style>.preview[data-astro-cid-eecgn6du]{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:32px 0;background:var(--surface)}.preview-bar[data-astro-cid-eecgn6du]{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--line)}.preview-label[data-astro-cid-eecgn6du]{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}.brand-switch[data-astro-cid-eecgn6du]{margin-left:auto;display:flex;gap:6px}.brand-switch[data-astro-cid-eecgn6du]+.brand-switch[data-astro-cid-eecgn6du]{margin-left:0}.brand-switch[data-astro-cid-eecgn6du] button[data-astro-cid-eecgn6du]{font:inherit;font-size:.88rem;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;color:var(--muted);display:inline-flex;align-items:center;gap:6px}.brand-switch[data-astro-cid-eecgn6du] button[data-astro-cid-eecgn6du][aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.preview-stage[data-astro-cid-eecgn6du]{padding:36px 28px 28px;background:var(--ds-color-surface-default);color:var(--ds-color-text-primary);font-family:var(--ds-font-family-ui);transition:background-color var(--ds-motion-duration-base) var(--ds-motion-easing-standard),color var(--ds-motion-duration-base) var(--ds-motion-easing-standard);display:grid;gap:22px;justify-items:start}.preview-stage[data-astro-cid-eecgn6du] .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.preview-stage[data-astro-cid-eecgn6du] .preview-hint{margin:0;font-size:.88rem;opacity:.72}@media(prefers-reduced-motion:reduce){.preview-stage[data-astro-cid-eecgn6du]{transition:none}}
+.do-dont[data-astro-cid-eyoetcf2]{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:20px 0}.do-dont__side[data-astro-cid-eyoetcf2]{margin:0;border:1px solid var(--line, #ddd);border-radius:14px;padding:18px}.do-dont__side--do[data-astro-cid-eyoetcf2]{border-top:4px solid var(--ds-color-feedback-success-border)}.do-dont__side--dont[data-astro-cid-eyoetcf2]{border-top:4px solid var(--ds-color-feedback-error-border)}.do-dont__specimen[data-astro-cid-eyoetcf2]{min-height:72px;display:grid;align-content:center;gap:8px;margin-bottom:14px}.do-dont__side--dont[data-astro-cid-eyoetcf2] .do-dont__specimen[data-astro-cid-eyoetcf2]{filter:saturate(.4)}.do-dont[data-astro-cid-eyoetcf2] figcaption[data-astro-cid-eyoetcf2]{font-size:.92rem;line-height:1.5}
+</style></head> <body> <a class="ds-skip-link" href="#conteudo">Pular para o conteúdo</a> <header class="ds-header site-header"> <div class="wrap site-header__inner"> <a class="ds-header__brand brand-mark" href="/cerne-design-system/" aria-label="Cerne Design System AI-native — início"> <svg class="brand-symbol" viewBox="0 0 64 64" aria-hidden="true">
+  <title>Cerne — núcleo vivo da madeira</title>
+  <!-- Símbolo A1, aprovado pelo mantenedor em 19/12/2026. Construção:
+       grade 48, traço 4, anel externo r20 com abertura de 56° para nordeste,
+       anel interno r12 com abertura de 72° para sudoeste, núcleo r4.
+       Respiro entre anéis: 4. Abaixo de 20px, usar só anel externo + núcleo. -->
+  <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+    <path d="M43.13 18.15 A20 20 0 1 1 29.85 4.87"/>
+    <path d="M12.15 25.88 A12 12 0 1 1 22.12 35.85"/>
+  </g>
+  <circle cx="24" cy="24" r="4" fill="currentColor"/>
+
+</svg> <span>Cerne <em>Design System AI-native</em></span> </a> <nav class="ds-header__nav" aria-label="Principal"> <a class="ds-header__link" href="/cerne-design-system/fundamentos/">Fundamentos</a><a class="ds-header__link" href="/cerne-design-system/tokens/">Tokens</a><a class="ds-header__link" href="/cerne-design-system/componentes/" aria-current="page">Componentes</a><a class="ds-header__link" href="/cerne-design-system/playground/">Playground</a><a class="ds-header__link" href="/cerne-design-system/padroes/">Padrões</a><a class="ds-header__link" href="/cerne-design-system/governanca/">Governança</a><a class="ds-header__link" href="/cerne-design-system/escrita/">Escrita</a><a class="ds-header__link" href="/cerne-design-system/agentes/">Para agentes</a> <a href="/cerne-design-system/busca/" class="ds-header__link nav-icon"> <svg class="ds-icon ds-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg> Busca
+</a> <button type="button" class="ds-icon-button ds-icon-button--sm ds-icon-button--bordered mode-toggle" data-mode-toggle aria-label="Alternar modo claro/escuro"> <span class="icon-sun"><svg class="ds-icon ds-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" /></svg></span> <span class="icon-moon"><svg class="ds-icon ds-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg></span> </button> </nav> </div> </header> <main id="conteudo" tabindex="-1" data-pagefind-body> <div class="wrap"> <p class="kicker">Componente · experimental</p> <h1 class="page">Menu</h1> <p class="lede">Lista de ações ou opções que abre de um botão e fecha com Esc.</p> <section class="preview" aria-label="Preview vivo — Menu" data-preview data-astro-cid-eecgn6du> <div class="preview-bar" data-astro-cid-eecgn6du> <span class="preview-label" data-astro-cid-eecgn6du>Preview vivo — mesma marcação, três marcas, claro e escuro</span> <div class="brand-switch" role="group" aria-label="Selecionar marca" data-astro-cid-eecgn6du> <button type="button" data-set-brand="cerne" aria-pressed="true" data-astro-cid-eecgn6du>Cerne</button><button type="button" data-set-brand="demo-terracota" aria-pressed="false" data-astro-cid-eecgn6du>Demo Terracota</button><button type="button" data-set-brand="demo-floresta" aria-pressed="false" data-astro-cid-eecgn6du>Demo Floresta</button> </div> <div class="brand-switch" role="group" aria-label="Selecionar modo" data-astro-cid-eecgn6du> <button type="button" data-set-mode="light" aria-pressed="true" data-astro-cid-eecgn6du><svg class="ds-icon ds-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" /></svg> Claro</button> <button type="button" data-set-mode="dark" aria-pressed="false" data-astro-cid-eecgn6du><svg class="ds-icon ds-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg> Escuro</button> </div> </div> <div class="preview-stage" data-brand="cerne" data-mode="light" data-preview-stage data-astro-cid-eecgn6du>  <div class="ds-menu" data-ds-menu> <button class="ds-button ds-button--secondary" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-idioma-lista">
+PT-BR <svg class="ds-icon ds-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="m6 9 6 6 6-6" /></svg> </button> <ul class="ds-menu__list" id="menu-idioma-lista" role="menu" aria-label="Idioma" hidden> <li><button class="ds-menu__item" type="button" role="menuitemradio" aria-checked="true" data-value="pt-BR"> <span><strong>PT</strong> Português</span><span class="ds-menu__check"><svg class="ds-icon ds-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M20 6 9 17l-5-5" /></svg></span> </button></li> <li><button class="ds-menu__item" type="button" role="menuitemradio" aria-checked="false" data-value="en"> <span><strong>EN</strong> English</span><span class="ds-menu__check"><svg class="ds-icon ds-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M20 6 9 17l-5-5" /></svg></span> </button></li> </ul> </div> <p class="preview-hint">Setas percorrem, Esc fecha e devolve o foco, clique fora fecha.</p>  </div> </section> <script type="module">document.querySelectorAll("[data-preview]").forEach(e=>{const c=e.querySelector("[data-preview-stage]"),r=(t,l)=>{e.querySelectorAll(t).forEach(a=>{a.addEventListener("click",()=>{c?.setAttribute(l,a.getAttribute(t.slice(1,-1))??""),e.querySelectorAll(t).forEach(d=>d.setAttribute("aria-pressed",d===a?"true":"false"))})})};r("[data-set-brand]","data-brand"),r("[data-set-mode]","data-mode")});</script> <script>/*
+ * Cerne — comportamento dos componentes (18/12/2026, expansão de cobertura para 39).
+ * Camada de comportamento separada do visual: HTML nativo faz o máximo
+ * (dialog, checkbox, radio, switch, details/summary); este arquivo só
+ * adiciona o que o nativo não entrega. Sem dependências:
+ *   [data-ds-tabs]            conjunto de abas (role=tablist/tab/tabpanel)
+ *   [data-ds-dialog-open=id]  botão que abre o <dialog> de id
+ *   [data-ds-dialog-close]    botão que fecha o dialog ancestral
+ *   [data-ds-toast-dismiss]   botão que dispensa o toast ancestral
+ *   [data-ds-counter-for=id]  contador de caracteres do textarea de id
+ *   [data-ds-accordion=single] details: abrir um fecha os irmãos
+ *   [data-ds-table]           tabela com cabeçalhos ordenáveis
+ *   [data-ds-avatar-img]      imagem com fallback de iniciais ao lado
+ *   [data-ds-menu]            menu suspenso (botão + lista)
+ *   [data-ds-command-open=id] abre a command palette de id (⌘K/Ctrl+K)
+ *   [data-ds-copy]            botão que copia texto (valor ou alvo)
+ *   [data-ds-toggle]          IconButton/Tag com aria-pressed alternável
+ *   [data-ds-slider-readout-for=id] valor ao vivo do slider de id
+ *   [data-ds-autocomplete]    combobox com filtro e aria-activedescendant
+ *   [data-ds-datagrid]        grade com seleção e paginação sobre a Table
+ *   [data-ds-datepicker]      campo dd/mm/aaaa + calendário pt-BR
+ *   [data-ds-rating]          avaliação por radios com valor em texto
+ *   [data-ds-treeview]        árvore com setas, expandir e typeahead
+ *   dialog.ds-drawer          painel lateral modal (backdrop fecha)
+ * Button com aria-busy="true" não ativa (loading sem perder o foco).
+ */
+
+function initTabs(root) {
+  const tabs = [...root.querySelectorAll('[role="tab"]')];
+  if (tabs.length === 0) return;
+
+  function select(tab, focus = false) {
+    for (const t of tabs) {
+      const selected = t === tab;
+      t.setAttribute('aria-selected', selected ? 'true' : 'false');
+      t.tabIndex = selected ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute('aria-controls') ?? '');
+      if (panel) panel.hidden = !selected;
+    }
+    if (focus) tab.focus();
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', (event) => {
+      let next = null;
+      if (event.key === 'ArrowRight') next = tabs[(index + 1) % tabs.length];
+      else if (event.key === 'ArrowLeft') next = tabs[(index - 1 + tabs.length) % tabs.length];
+      else if (event.key === 'Home') next = tabs[0];
+      else if (event.key === 'End') next = tabs[tabs.length - 1];
+      if (next) {
+        event.preventDefault();
+        select(next, true);
+      }
+    });
+  });
+
+  select(tabs.find((t) => t.getAttribute('aria-selected') === 'true') ?? tabs[0]);
+}
+
+function initDialogs(scope) {
+  scope.querySelectorAll('[data-ds-dialog-open]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const dialog = document.getElementById(button.getAttribute('data-ds-dialog-open') ?? '');
+      // showModal entrega Esc, foco preso e retorno de foco nativamente.
+      if (dialog && typeof dialog.showModal === 'function' && !dialog.open) dialog.showModal();
+    });
+  });
+  scope.querySelectorAll('[data-ds-dialog-close]').forEach((button) => {
+    button.addEventListener('click', () => {
+      button.closest('dialog')?.close();
+    });
+  });
+}
+
+function initToasts(scope) {
+  scope.querySelectorAll('[data-ds-toast-dismiss]').forEach((button) => {
+    button.addEventListener('click', () => {
+      button.closest('.ds-toast')?.remove();
+    });
+  });
+}
+
+function initLoading(scope) {
+  // Loading não usa disabled: o foco permanece onde estava e o estado é
+  // anunciado por aria-busy; a ativação duplicada é bloqueada aqui.
+  scope.addEventListener?.('click', (event) => {
+    const button = event.target.closest?.('.ds-button[aria-busy="true"]');
+    if (button) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }, true);
+}
+
+function initCounters(scope) {
+  scope.querySelectorAll('[data-ds-counter-for]').forEach((counter) => {
+    const field = document.getElementById(counter.getAttribute('data-ds-counter-for') ?? '');
+    if (!field) return;
+    const max = Number(field.getAttribute('maxlength'));
+    const update = () => {
+      // Sem aria-live: o contador é lido via aria-describedby ao focar,
+      // nunca anunciado a cada tecla.
+      counter.textContent = Number.isFinite(max) && max > 0
+        ? `${field.value.length} de ${max} caracteres`
+        : `${field.value.length} caracteres`;
+    };
+    field.addEventListener('input', update);
+    update();
+  });
+}
+
+function initAccordions(scope) {
+  scope.querySelectorAll('[data-ds-accordion="single"]').forEach((group) => {
+    const items = [...group.querySelectorAll('details.ds-accordion__item')];
+    items.forEach((item) => {
+      item.addEventListener('toggle', () => {
+        if (!item.open) return;
+        items.forEach((other) => { if (other !== item) other.open = false; });
+      });
+    });
+  });
+}
+
+function sortValue(cell) {
+  const raw = (cell?.getAttribute('data-sort-value') ?? cell?.textContent ?? '').trim();
+  const numeric = Number(raw.replace(/\./g, '').replace(',', '.').replace(/[^0-9.-]/g, ''));
+  return raw !== '' && /[0-9]/.test(raw) && Number.isFinite(numeric) && /^[\d.,\sR$%-]+$/.test(raw)
+    ? numeric
+    : raw.toLocaleLowerCase('pt-BR');
+}
+
+function initTables(scope) {
+  scope.querySelectorAll('table[data-ds-table]').forEach((table) => {
+    const body = table.tBodies[0];
+    if (!body) return;
+    table.querySelectorAll('th .ds-table__sort').forEach((button) => {
+      button.addEventListener('click', () => {
+        const th = button.closest('th');
+        const index = [...th.parentElement.children].indexOf(th);
+        const ascending = th.getAttribute('aria-sort') !== 'ascending';
+        table.querySelectorAll('th[aria-sort]').forEach((other) => other.removeAttribute('aria-sort'));
+        th.setAttribute('aria-sort', ascending ? 'ascending' : 'descending');
+        const rows = [...body.rows].filter((row) => !row.querySelector('.ds-table__empty'));
+        rows.sort((a, b) => {
+          const va = sortValue(a.cells[index]);
+          const vb = sortValue(b.cells[index]);
+          const cmp = typeof va === 'number' && typeof vb === 'number'
+            ? va - vb
+            : String(va).localeCompare(String(vb), 'pt-BR');
+          return ascending ? cmp : -cmp;
+        });
+        rows.forEach((row) => body.appendChild(row));
+      });
+    });
+  });
+}
+
+function initAvatars(scope) {
+  scope.querySelectorAll('img[data-ds-avatar-img]').forEach((img) => {
+    const showFallback = () => {
+      img.hidden = true;
+      const fallback = img.parentElement?.querySelector('[data-ds-avatar-fallback]');
+      if (fallback) fallback.hidden = false;
+    };
+    img.addEventListener('error', showFallback);
+    if (img.complete && img.naturalWidth === 0 && img.src) showFallback();
+  });
+}
+
+function initToggles(scope) {
+  scope.querySelectorAll('[data-ds-toggle]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const pressed = button.getAttribute('aria-pressed') === 'true';
+      button.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+    });
+  });
+}
+
+function initMenus(scope) {
+  scope.querySelectorAll('[data-ds-menu]').forEach((menu) => {
+    const button = menu.querySelector('[aria-haspopup]');
+    const list = menu.querySelector('.ds-menu__list');
+    if (!button || !list) return;
+    const items = [...list.querySelectorAll('.ds-menu__item')];
+    const close = (focus = false) => {
+      list.hidden = true;
+      button.setAttribute('aria-expanded', 'false');
+      if (focus) button.focus();
+    };
+    const open = () => {
+      list.hidden = false;
+      button.setAttribute('aria-expanded', 'true');
+      (items.find((i) => i.getAttribute('aria-checked') === 'true') ?? items[0])?.focus();
+    };
+    button.addEventListener('click', () => (list.hidden ? open() : close(true)));
+    button.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowDown' || event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        open();
+      }
+    });
+    items.forEach((item, index) => {
+      item.addEventListener('click', () => {
+        items.forEach((other) => other.setAttribute('aria-checked', other === item ? 'true' : 'false'));
+        menu.dispatchEvent(new CustomEvent('ds-menu-select', { bubbles: true, detail: { value: item.dataset.value ?? item.textContent.trim() } }));
+        close(true);
+      });
+      item.addEventListener('keydown', (event) => {
+        let next = null;
+        if (event.key === 'ArrowDown') next = items[(index + 1) % items.length];
+        else if (event.key === 'ArrowUp') next = items[(index - 1 + items.length) % items.length];
+        else if (event.key === 'Home') next = items[0];
+        else if (event.key === 'End') next = items[items.length - 1];
+        else if (event.key === 'Escape') { event.preventDefault(); close(true); return; }
+        if (next) { event.preventDefault(); next.focus(); }
+      });
+    });
+    document.addEventListener('click', (event) => {
+      if (!list.hidden && !menu.contains(event.target)) close();
+    });
+  });
+}
+
+function initCommandPalettes(scope) {
+  const palettes = [...scope.querySelectorAll('dialog[data-ds-command-palette]')];
+  const openPalette = (dialog) => {
+    if (dialog && typeof dialog.showModal === 'function' && !dialog.open) {
+      dialog.showModal();
+      dialog.querySelector('input[type="search"]')?.focus();
+    }
+  };
+  scope.querySelectorAll('[data-ds-command-open]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      openPalette(document.getElementById(trigger.getAttribute('data-ds-command-open') ?? ''));
+    });
+  });
+  document.addEventListener('keydown', (event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      openPalette(palettes[0]);
+    }
+  });
+  palettes.forEach((dialog) => {
+    const input = dialog.querySelector('input[type="search"]');
+    const results = [...dialog.querySelectorAll('.ds-command-palette__result')];
+    const empty = dialog.querySelector('[data-ds-command-empty]');
+    const filters = [...dialog.querySelectorAll('[data-ds-command-filter]')];
+    let activeFilter = '';
+    const visible = () => results.filter((r) => !r.hidden);
+    const select = (result) => {
+      results.forEach((r) => r.setAttribute('aria-selected', r === result ? 'true' : 'false'));
+      result?.scrollIntoView({ block: 'nearest' });
+    };
+    const apply = () => {
+      const term = (input?.value ?? '').trim().toLocaleLowerCase('pt-BR');
+      results.forEach((result) => {
+        const text = result.textContent.toLocaleLowerCase('pt-BR');
+        const category = result.dataset.category ?? '';
+        result.hidden = (term && !text.includes(term)) || (activeFilter && category !== activeFilter);
+      });
+      const shown = visible();
+      if (empty) empty.hidden = shown.length > 0;
+      select(shown[0] ?? null);
+    };
+    input?.addEventListener('input', apply);
+    input?.addEventListener('keydown', (event) => {
+      const shown = visible();
+      const current = shown.findIndex((r) => r.getAttribute('aria-selected') === 'true');
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        const delta = event.key === 'ArrowDown' ? 1 : -1;
+        select(shown[(current + delta + shown.length) % shown.length]);
+      } else if (event.key === 'Enter') {
+        const target = shown[current] ?? shown[0];
+        if (target) { event.preventDefault(); target.click(); }
+      }
+    });
+    filters.forEach((filter) => {
+      filter.addEventListener('click', () => {
+        const value = filter.getAttribute('data-ds-command-filter') ?? '';
+        activeFilter = activeFilter === value ? '' : value;
+        filters.forEach((f) => f.setAttribute('aria-pressed', f.getAttribute('data-ds-command-filter') === activeFilter && activeFilter !== '' ? 'true' : 'false'));
+        apply();
+      });
+    });
+    results.forEach((result) => {
+      result.addEventListener('mouseenter', () => select(result));
+      result.addEventListener('click', () => dialog.close());
+    });
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    apply();
+  });
+}
+
+function initCopy(scope) {
+  scope.querySelectorAll('[data-ds-copy]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const targetId = button.getAttribute('data-ds-copy-target');
+      const text = targetId
+        ? document.getElementById(targetId)?.textContent?.trim() ?? ''
+        : button.getAttribute('data-ds-copy') ?? '';
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const area = document.createElement('textarea');
+        area.value = text;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        area.remove();
+      }
+      const live = button.parentElement?.querySelector('[data-ds-copy-feedback]');
+      if (live) live.textContent = 'Copiado.';
+      button.dispatchEvent(new CustomEvent('ds-copy', { bubbles: true, detail: { text } }));
+    });
+  });
+}
+
+function initSliders(scope) {
+  scope.querySelectorAll('[data-ds-slider-readout-for]').forEach((readout) => {
+    const slider = document.getElementById(readout.getAttribute('data-ds-slider-readout-for') ?? '');
+    if (!slider) return;
+    const suffix = readout.getAttribute('data-suffix') ?? '';
+    const update = () => { readout.textContent = `${slider.value}${suffix}`; };
+    slider.addEventListener('input', update);
+    update();
+  });
+}
+
+function initSearchClear(scope) {
+  scope.querySelectorAll('[data-ds-search-clear]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const input = document.getElementById(button.getAttribute('data-ds-search-clear') ?? '');
+      if (!input) return;
+      input.value = '';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.focus();
+    });
+  });
+}
+
+function normalizeText(value) {
+  return String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR').trim();
+}
+
+function initAutocompletes(scope) {
+  scope.querySelectorAll('[data-ds-autocomplete]').forEach((root) => {
+    const input = root.querySelector('.ds-autocomplete__input');
+    const list = root.querySelector('.ds-autocomplete__listbox');
+    if (!input || !list) return;
+    const options = [...list.querySelectorAll('.ds-autocomplete__option')];
+    const empty = list.querySelector('.ds-autocomplete__empty');
+    const status = root.querySelector('[data-ds-autocomplete-status]');
+    let active = null;
+    const visible = () => options.filter((o) => !o.hidden);
+    const setActive = (option) => {
+      active = option ?? null;
+      options.forEach((o) => o.classList.toggle('ds-autocomplete__option--active', o === active));
+      if (active) {
+        input.setAttribute('aria-activedescendant', active.id);
+        active.scrollIntoView({ block: 'nearest' });
+      } else {
+        input.removeAttribute('aria-activedescendant');
+      }
+    };
+    const close = () => {
+      list.hidden = true;
+      input.setAttribute('aria-expanded', 'false');
+      setActive(null);
+    };
+    const apply = () => {
+      const term = normalizeText(input.value);
+      options.forEach((o) => { o.hidden = term !== '' && !normalizeText(o.dataset.value ?? o.textContent).includes(term); });
+      const shown = visible();
+      if (empty) empty.hidden = shown.length > 0;
+      list.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+      if (status) status.textContent = shown.length === 0
+        ? 'Nenhuma sugestão encontrada.'
+        : `${shown.length} ${shown.length === 1 ? 'sugestão disponível' : 'sugestões disponíveis'}.`;
+      setActive(shown.find((o) => o.getAttribute('aria-selected') === 'true') ?? shown[0] ?? null);
+    };
+    const choose = (option) => {
+      if (!option) return;
+      const value = option.dataset.value ?? option.textContent.trim();
+      input.value = value;
+      options.forEach((o) => o.setAttribute('aria-selected', o === option ? 'true' : 'false'));
+      root.dispatchEvent(new CustomEvent('ds-autocomplete-select', { bubbles: true, detail: { value } }));
+      close();
+      input.focus();
+    };
+    input.addEventListener('input', apply);
+    input.addEventListener('focus', () => { if (input.value) apply(); });
+    input.addEventListener('keydown', (event) => {
+      const shown = visible();
+      const index = shown.indexOf(active);
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (list.hidden) { apply(); return; }
+        const delta = event.key === 'ArrowDown' ? 1 : -1;
+        setActive(shown[(index + delta + shown.length) % shown.length] ?? null);
+      } else if (event.key === 'Home' && !list.hidden) {
+        event.preventDefault(); setActive(shown[0] ?? null);
+      } else if (event.key === 'End' && !list.hidden) {
+        event.preventDefault(); setActive(shown[shown.length - 1] ?? null);
+      } else if (event.key === 'Enter' && !list.hidden && active) {
+        event.preventDefault(); choose(active);
+      } else if (event.key === 'Escape' && !list.hidden) {
+        event.preventDefault(); close();
+      } else if (event.key === 'Tab') {
+        close();
+      }
+    });
+    options.forEach((option) => {
+      option.addEventListener('mousedown', (event) => { event.preventDefault(); choose(option); });
+      option.addEventListener('mouseenter', () => setActive(option));
+    });
+    document.addEventListener('click', (event) => {
+      if (!list.hidden && !root.contains(event.target)) close();
+    });
+  });
+}
+
+function initDataGrids(scope) {
+  scope.querySelectorAll('[data-ds-datagrid]').forEach((root) => {
+    const table = root.querySelector('table');
+    const body = table?.tBodies[0];
+    if (!body) return;
+    const pageSize = Math.max(1, Number(root.dataset.pageSize) || 10);
+    const status = root.querySelector('[data-ds-datagrid-status]');
+    const pageInfo = root.querySelector('[data-ds-datagrid-page-info]');
+    const prev = root.querySelector('[data-ds-datagrid-prev]');
+    const next = root.querySelector('[data-ds-datagrid-next]');
+    const selectAll = root.querySelector('[data-ds-datagrid-select-all]');
+    let page = 1;
+    const rows = () => [...body.rows].filter((r) => !r.querySelector('.ds-table__empty'));
+    const selected = () => rows().filter((r) => r.querySelector('[data-ds-datagrid-select]')?.checked);
+    const apply = () => {
+      const all = rows();
+      const pages = Math.max(1, Math.ceil(all.length / pageSize));
+      page = Math.min(Math.max(1, page), pages);
+      all.forEach((row, i) => { row.hidden = i < (page - 1) * pageSize || i >= page * pageSize; });
+      if (pageInfo) pageInfo.textContent = `Página ${page} de ${pages} · ${all.length} ${all.length === 1 ? 'item' : 'itens'}`;
+      if (prev) prev.disabled = page <= 1;
+      if (next) next.disabled = page >= pages;
+      const chosen = selected();
+      if (status) status.textContent = chosen.length === 0
+        ? 'Nenhum item selecionado.'
+        : `${chosen.length} ${chosen.length === 1 ? 'item selecionado' : 'itens selecionados'}.`;
+      if (selectAll) {
+        const visibleRows = all.filter((r) => !r.hidden);
+        const checkedVisible = visibleRows.filter((r) => r.querySelector('[data-ds-datagrid-select]')?.checked);
+        selectAll.checked = visibleRows.length > 0 && checkedVisible.length === visibleRows.length;
+        selectAll.indeterminate = checkedVisible.length > 0 && checkedVisible.length < visibleRows.length;
+      }
+    };
+    body.addEventListener('change', (event) => {
+      const box = event.target.closest?.('[data-ds-datagrid-select]');
+      if (!box) return;
+      box.closest('tr')?.classList.toggle('ds-data-grid__row--selected', box.checked);
+      apply();
+    });
+    selectAll?.addEventListener('change', () => {
+      rows().filter((r) => !r.hidden).forEach((row) => {
+        const box = row.querySelector('[data-ds-datagrid-select]');
+        if (box) { box.checked = selectAll.checked; row.classList.toggle('ds-data-grid__row--selected', box.checked); }
+      });
+      apply();
+    });
+    prev?.addEventListener('click', () => { page -= 1; apply(); });
+    next?.addEventListener('click', () => { page += 1; apply(); });
+    // Ordenação da Table reordena as linhas; a paginação reaplica depois.
+    table.querySelectorAll('.ds-table__sort').forEach((button) => {
+      button.addEventListener('click', () => setTimeout(apply, 0));
+    });
+    apply();
+  });
+}
+
+const MONTHS_PT = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const WEEKDAYS_PT = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+
+function parseDatePtBr(value) {
+  const m = String(value ?? '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (!m) return null;
+  const date = new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+  return date.getDate() === Number(m[1]) && date.getMonth() === Number(m[2]) - 1 ? date : null;
+}
+function formatDatePtBr(date) {
+  return `${String(date.getDate()).padStart(2, '0')}/${String(date.getMonth() + 1).padStart(2, '0')}/${date.getFullYear()}`;
+}
+function sameDay(a, b) {
+  return a && b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+}
+
+function initDatePickers(scope) {
+  scope.querySelectorAll('[data-ds-datepicker]').forEach((root) => {
+    const input = root.querySelector('.ds-date-picker__input');
+    const toggle = root.querySelector('[data-ds-datepicker-toggle]');
+    const calendar = root.querySelector('.ds-date-picker__calendar');
+    if (!input || !toggle || !calendar) return;
+    const min = parseDatePtBr(root.dataset.min);
+    const max = parseDatePtBr(root.dataset.max);
+    let view = parseDatePtBr(input.value) ?? new Date();
+    view = new Date(view.getFullYear(), view.getMonth(), 1);
+    let focusDate = parseDatePtBr(input.value) ?? new Date();
+    const inRange = (date) => (!min || date >= new Date(min.getFullYear(), min.getMonth(), min.getDate()))
+      && (!max || date <= new Date(max.getFullYear(), max.getMonth(), max.getDate(), 23, 59, 59));
+    const close = (focus = false) => {
+      calendar.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      if (focus) input.focus();
+    };
+    const render = () => {
+      const selected = parseDatePtBr(input.value);
+      const today = new Date();
+      const first = new Date(view.getFullYear(), view.getMonth(), 1);
+      const start = new Date(view.getFullYear(), view.getMonth(), 1 - first.getDay());
+      let rowsHtml = '';
+      for (let week = 0; week < 6; week += 1) {
+        let cells = '';
+        for (let dow = 0; dow < 7; dow += 1) {
+          const date = new Date(start.getFullYear(), start.getMonth(), start.getDate() + week * 7 + dow);
+          const outside = date.getMonth() !== view.getMonth();
+          const disabled = outside || !inRange(date);
+          const label = `${date.getDate()} de ${MONTHS_PT[date.getMonth()]} de ${date.getFullYear()}`;
+          cells += `<td role="gridcell" aria-selected="${sameDay(date, selected) ? 'true' : 'false'}">`
+            + `<button type="button" class="ds-date-picker__day${outside ? ' ds-date-picker__day--outside' : ''}"`
+            + ` data-date="${formatDatePtBr(date)}" aria-label="${label}"`
+            + `${sameDay(date, today) ? ' aria-current="date"' : ''}`
+            + ` tabindex="${sameDay(date, focusDate) ? '0' : '-1'}"${disabled ? ' disabled' : ''}>${date.getDate()}</button></td>`;
+        }
+        rowsHtml += `<tr>${cells}</tr>`;
+      }
+      calendar.innerHTML = `<div class="ds-date-picker__head">`
+        + `<button type="button" class="ds-icon-button ds-icon-button--sm" data-ds-datepicker-prev aria-label="Mês anterior">‹</button>`
+        + `<span class="ds-date-picker__month" aria-live="polite">${MONTHS_PT[view.getMonth()]} de ${view.getFullYear()}</span>`
+        + `<button type="button" class="ds-icon-button ds-icon-button--sm" data-ds-datepicker-next aria-label="Próximo mês">›</button></div>`
+        + `<table class="ds-date-picker__grid" role="grid" aria-label="Calendário de ${MONTHS_PT[view.getMonth()]} de ${view.getFullYear()}">`
+        + `<thead><tr>${WEEKDAYS_PT.map((d) => `<th class="ds-date-picker__weekday" scope="col" abbr="${d}">${d}</th>`).join('')}</tr></thead>`
+        + `<tbody>${rowsHtml}</tbody></table>`;
+      calendar.querySelector('[data-ds-datepicker-prev]').addEventListener('click', () => {
+        view = new Date(view.getFullYear(), view.getMonth() - 1, 1);
+        focusDate = new Date(view.getFullYear(), view.getMonth(), Math.min(focusDate.getDate(), 28));
+        render(); focusDay();
+      });
+      calendar.querySelector('[data-ds-datepicker-next]').addEventListener('click', () => {
+        view = new Date(view.getFullYear(), view.getMonth() + 1, 1);
+        focusDate = new Date(view.getFullYear(), view.getMonth(), Math.min(focusDate.getDate(), 28));
+        render(); focusDay();
+      });
+      calendar.querySelectorAll('.ds-date-picker__day').forEach((day) => {
+        day.addEventListener('click', () => choose(parseDatePtBr(day.dataset.date)));
+        day.addEventListener('keydown', onDayKeydown);
+      });
+    };
+    const focusDay = () => {
+      calendar.querySelector(`.ds-date-picker__day[data-date="${formatDatePtBr(focusDate)}"]`)?.focus();
+    };
+    const moveFocus = (date) => {
+      focusDate = date;
+      if (date.getMonth() !== view.getMonth() || date.getFullYear() !== view.getFullYear()) {
+        view = new Date(date.getFullYear(), date.getMonth(), 1);
+      }
+      render();
+      focusDay();
+    };
+    const onDayKeydown = (event) => {
+      const current = parseDatePtBr(event.currentTarget.dataset.date) ?? focusDate;
+      const delta = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 7, ArrowUp: -7 }[event.key];
+      if (delta) {
+        event.preventDefault();
+        moveFocus(new Date(current.getFullYear(), current.getMonth(), current.getDate() + delta));
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        moveFocus(new Date(current.getFullYear(), current.getMonth(), current.getDate() - current.getDay()));
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        moveFocus(new Date(current.getFullYear(), current.getMonth(), current.getDate() + (6 - current.getDay())));
+      } else if (event.key === 'PageUp' || event.key === 'PageDown') {
+        event.preventDefault();
+        const months = (event.key === 'PageDown' ? 1 : -1) * (event.shiftKey ? 12 : 1);
+        moveFocus(new Date(current.getFullYear(), current.getMonth() + months, Math.min(current.getDate(), 28)));
+      } else if (event.key === 'Escape') {
+        event.preventDefault(); close(true);
+      }
+    };
+    const choose = (date) => {
+      if (!date || !inRange(date)) return;
+      input.value = formatDatePtBr(date);
+      input.removeAttribute('aria-invalid');
+      root.dispatchEvent(new CustomEvent('ds-datepicker-select', { bubbles: true, detail: { value: input.value, date } }));
+      close(true);
+    };
+    const open = () => {
+      const selected = parseDatePtBr(input.value);
+      focusDate = selected ?? new Date();
+      view = new Date(focusDate.getFullYear(), focusDate.getMonth(), 1);
+      render();
+      calendar.hidden = false;
+      toggle.setAttribute('aria-expanded', 'true');
+      focusDay();
+    };
+    toggle.addEventListener('click', () => (calendar.hidden ? open() : close(true)));
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowDown' && calendar.hidden) { event.preventDefault(); open(); }
+      if (event.key === 'Escape' && !calendar.hidden) { event.preventDefault(); close(); }
+    });
+    input.addEventListener('change', () => {
+      if (input.value.trim() === '') { input.removeAttribute('aria-invalid'); return; }
+      const parsed = parseDatePtBr(input.value);
+      if (!parsed || !inRange(parsed)) input.setAttribute('aria-invalid', 'true');
+      else { input.value = formatDatePtBr(parsed); input.removeAttribute('aria-invalid'); }
+    });
+    document.addEventListener('click', (event) => {
+      if (!calendar.hidden && !root.contains(event.target)) close();
+    });
+  });
+}
+
+function initRatings(scope) {
+  scope.querySelectorAll('[data-ds-rating]').forEach((root) => {
+    const inputs = [...root.querySelectorAll('.ds-rating__input')];
+    const value = root.querySelector('[data-ds-rating-value]');
+    const update = () => {
+      const checked = inputs.find((i) => i.checked);
+      if (value) value.textContent = checked ? `${checked.value} de ${inputs.length}` : 'Sem avaliação';
+    };
+    inputs.forEach((input) => input.addEventListener('change', () => {
+      update();
+      root.dispatchEvent(new CustomEvent('ds-rating-change', { bubbles: true, detail: { value: Number(input.value) } }));
+    }));
+    update();
+  });
+}
+
+function initTreeViews(scope) {
+  scope.querySelectorAll('[data-ds-treeview]').forEach((tree) => {
+    const items = [...tree.querySelectorAll('.ds-tree-view__item')];
+    const rowOf = (item) => item.querySelector(':scope > .ds-tree-view__row');
+    const groupOf = (item) => item.querySelector(':scope > .ds-tree-view__group');
+    const visibleItems = () => items.filter((item) => {
+      let parent = item.parentElement?.closest('.ds-tree-view__item');
+      while (parent) {
+        if (parent.getAttribute('aria-expanded') !== 'true') return false;
+        parent = parent.parentElement?.closest('.ds-tree-view__item');
+      }
+      return true;
+    });
+    const setExpanded = (item, expanded) => {
+      if (!groupOf(item)) return;
+      item.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      groupOf(item).hidden = !expanded;
+    };
+    const select = (item) => {
+      items.forEach((other) => other.setAttribute('aria-selected', other === item ? 'true' : 'false'));
+      tree.dispatchEvent(new CustomEvent('ds-tree-select', {
+        bubbles: true,
+        detail: { value: item.dataset.value ?? rowOf(item)?.textContent.trim() },
+      }));
+    };
+    const focusItem = (item) => {
+      items.forEach((other) => { const row = rowOf(other); if (row) row.tabIndex = other === item ? 0 : -1; });
+      rowOf(item)?.focus();
+    };
+    items.forEach((item) => {
+      const row = rowOf(item);
+      if (!row) return;
+      row.addEventListener('click', (event) => {
+        if (event.target.closest('[data-ds-tree-toggle]') && groupOf(item)) {
+          setExpanded(item, item.getAttribute('aria-expanded') !== 'true');
+        }
+        select(item);
+        focusItem(item);
+      });
+      row.addEventListener('keydown', (event) => {
+        const shown = visibleItems();
+        const index = shown.indexOf(item);
+        if (event.key === 'ArrowDown') { event.preventDefault(); focusItem(shown[Math.min(index + 1, shown.length - 1)]); }
+        else if (event.key === 'ArrowUp') { event.preventDefault(); focusItem(shown[Math.max(index - 1, 0)]); }
+        else if (event.key === 'Home') { event.preventDefault(); focusItem(shown[0]); }
+        else if (event.key === 'End') { event.preventDefault(); focusItem(shown[shown.length - 1]); }
+        else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          if (groupOf(item) && item.getAttribute('aria-expanded') !== 'true') setExpanded(item, true);
+          else if (groupOf(item)) focusItem(shown[index + 1] ?? item);
+        } else if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          if (groupOf(item) && item.getAttribute('aria-expanded') === 'true') setExpanded(item, false);
+          else {
+            const parent = item.parentElement?.closest('.ds-tree-view__item');
+            if (parent) focusItem(parent);
+          }
+        } else if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          if (groupOf(item)) setExpanded(item, item.getAttribute('aria-expanded') !== 'true');
+          select(item);
+        } else if (/^[a-z0-9]$/i.test(event.key)) {
+          const term = normalizeText(event.key);
+          const next = [...shown.slice(index + 1), ...shown.slice(0, index + 1)]
+            .find((candidate) => normalizeText(rowOf(candidate)?.textContent).startsWith(term));
+          if (next) focusItem(next);
+        }
+      });
+    });
+    const first = visibleItems()[0];
+    if (first) items.forEach((item) => { const row = rowOf(item); if (row) row.tabIndex = item === first ? 0 : -1; });
+  });
+}
+
+function initDrawers(scope) {
+  scope.querySelectorAll('dialog.ds-drawer').forEach((drawer) => {
+    drawer.addEventListener('click', (event) => {
+      if (event.target === drawer) drawer.close();
+    });
+  });
+}
+
+function initCerne(scope = document) {
+  scope.querySelectorAll('[data-ds-tabs]').forEach(initTabs);
+  initDialogs(scope);
+  initToasts(scope);
+  initLoading(scope);
+  initCounters(scope);
+  initAccordions(scope);
+  initTables(scope);
+  initAvatars(scope);
+  initToggles(scope);
+  initMenus(scope);
+  initCommandPalettes(scope);
+  initCopy(scope);
+  initSliders(scope);
+  initSearchClear(scope);
+  initAutocompletes(scope);
+  initDataGrids(scope);
+  initDatePickers(scope);
+  initRatings(scope);
+  initTreeViews(scope);
+  initDrawers(scope);
+}
+
+if (typeof document !== 'undefined') {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => initCerne());
+  } else {
+    initCerne();
+  }
+}
+</script> <h2>Anatomia</h2> <ul class="clean"><li>botão com aria-haspopup e aria-expanded</li><li>lista flutuante de itens</li><li>marca de selecionado quando é escolha</li></ul> <h2>Variantes e tamanhos</h2> <ul class="clean"><li>ações — executar e fechar</li><li>escolha — menuitemradio com selecionado marcado</li><li>idioma — código, nome e marca no ativo</li></ul> <ul class="clean"><li>único — largura mínima de leitura</li></ul> <h2>Estados</h2> <ul class="clean"><li>fechado</li><li>aberto — foco no item selecionado ou primeiro</li><li>item sob teclado/cursor</li></ul> <h2>Acessibilidade</h2> <ul class="clean"><li>Setas percorrem, Esc fecha e devolve o foco</li><li>Clique fora fecha</li><li>Selecionado anunciado com aria-checked</li></ul> <h2>Tokens usados</h2> <div class="table-scroll"><table class="ds-table docs-table"> <thead><tr><th scope="col">Token</th><th scope="col">CSS</th><th scope="col">Cerne</th><th scope="col">Demo Terracota</th><th scope="col">Demo Floresta</th></tr></thead> <tbody> <tr> <td><code>component.menu.background</code></td><td><code>--ds-component-menu-background</code></td> <td><span class="swatch" style="background:#FFFFFF"></span><code>#FFFFFF</code></td><td><span class="swatch" style="background:#FFFFFF"></span><code>#FFFFFF</code></td><td><span class="swatch" style="background:#FFFFFF"></span><code>#FFFFFF</code></td> </tr><tr> <td><code>component.menu.border</code></td><td><code>--ds-component-menu-border</code></td> <td><span class="swatch" style="background:#DDD3C2"></span><code>#DDD3C2</code></td><td><span class="swatch" style="background:#D1D5DB"></span><code>#D1D5DB</code></td><td><span class="swatch" style="background:#86EFAC"></span><code>#86EFAC</code></td> </tr><tr> <td><code>component.menu.itemText</code></td><td><code>--ds-component-menu-item-text</code></td> <td><span class="swatch" style="background:#211D16"></span><code>#211D16</code></td><td><span class="swatch" style="background:#1C1917"></span><code>#1C1917</code></td><td><span class="swatch" style="background:#14532D"></span><code>#14532D</code></td> </tr><tr> <td><code>component.menu.itemHoverBackground</code></td><td><code>--ds-component-menu-item-hover-background</code></td> <td><span class="swatch" style="background:#F0E8DA"></span><code>#F0E8DA</code></td><td><span class="swatch" style="background:#FFEDD5"></span><code>#FFEDD5</code></td><td><span class="swatch" style="background:#DCFCE7"></span><code>#DCFCE7</code></td> </tr><tr> <td><code>component.menu.itemSelectedText</code></td><td><code>--ds-component-menu-item-selected-text</code></td> <td><span class="swatch" style="background:#5B4632"></span><code>#5B4632</code></td><td><span class="swatch" style="background:#9A3412"></span><code>#9A3412</code></td><td><span class="swatch" style="background:#166534"></span><code>#166534</code></td> </tr><tr> <td><code>component.menu.radius</code></td><td><code>--ds-component-menu-radius</code></td> <td><code>16px</code></td><td><code>4px</code></td><td><code>16px</code></td> </tr> </tbody> </table></div> <h2>Faça / Não faça</h2> <div class="do-dont" data-astro-cid-eyoetcf2> <figure class="do-dont__side do-dont__side--do" data-astro-cid-eyoetcf2> <div class="do-dont__specimen" data-astro-cid-eyoetcf2><ul class="ds-menu__list"><li class="ds-menu__item">Editar</li><li class="ds-menu__item">Duplicar</li><li class="ds-menu__item">Excluir</li></ul></div> <figcaption data-astro-cid-eyoetcf2><strong data-astro-cid-eyoetcf2>Faça</strong> — Use para poucas ações relacionadas ao botão</figcaption> </figure> <figure class="do-dont__side do-dont__side--dont" data-astro-cid-eyoetcf2> <div class="do-dont__specimen" aria-hidden="true" inert data-astro-cid-eyoetcf2><ul class="ds-menu__list"><li class="ds-menu__item">Opção</li><li class="ds-menu__item">Opção</li><li class="ds-menu__item">Opção</li></ul></div> <figcaption data-astro-cid-eyoetcf2><strong data-astro-cid-eyoetcf2>Não faça</strong> — Não esconda navegação principal em menu</figcaption> </figure> </div>  <div class="grid"> <div class="ds-card docs-card"><h3 class="ds-card__title">Faça</h3><ul class="clean"><li>Use para poucas ações relacionadas ao botão</li><li>Nomeie o botão pelo contexto: Idioma, Opções</li></ul></div> <div class="ds-card docs-card"><h3 class="ds-card__title">Não faça</h3><ul class="clean"><li>Não esconda navegação principal em menu</li><li>Não use Menu para formulário — isso é Select</li></ul></div> </div> <div class="prose"><h2 id="anatomia">Anatomia</h2>
+<p>Lista de ações ou opções que abre de um botão e fecha com Esc. Anatomia completa no frontmatter acima; o preview renderiza o
+HTML/CSS real nas três marcas, claro e escuro.</p>
+<h2 id="variantes">Variantes</h2>
+<p>ações — executar e fechar; escolha — menuitemradio com selecionado marcado; idioma — código, nome e marca no ativo.</p>
+<h2 id="estados">Estados</h2>
+<p>fechado; aberto — foco no item selecionado ou primeiro; item sob teclado/cursor.</p>
+<h2 id="acessibilidade">Acessibilidade</h2>
+<p>Setas percorrem, Esc fecha e devolve o foco Clique fora fecha Selecionado anunciado com aria-checked. Meta WCAG 2.2 AA nos pares declarados; sem garantia
+global além dos cenários verificados.</p>
+<h2 id="tokens">Tokens</h2>
+<p>Tokens de componente sobre semânticos, com justificativa registrada e
+contraste validado no build nas três marcas, claro e escuro.</p>
+<h2 id="faça--não-faça">Faça / Não faça</h2>
+<p>Use para poucas ações relacionadas ao botão Nomeie o botão pelo contexto: Idioma, Opções. Não esconda navegação principal em menu Não use Menu para formulário — isso é Select Quando não usar: Escolha em formulário é Select; alternar painel é Tabs; ação direta é Button.</p></div> </div> </main> <footer class="ds-footer site-footer"> <div class="wrap site-footer__inner">
+Cerne 0.1.0 experimental, licença MIT — núcleo vivo da madeira.
+        Ainda não publicado: publicação exige ordem explícita do mantenedor.
+</div> </footer> <script>
+      document.querySelector('[data-mode-toggle]')?.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-mode', next);
+        try { localStorage.setItem('cerne-mode', next); } catch {}
+      });
+    </script> </body> </html>

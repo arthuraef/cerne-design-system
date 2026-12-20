@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="pt-BR" data-brand="cerne"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Governança — Cerne</title><link rel="icon" href="/cerne-design-system/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/cerne-design-system/cerne-inline-1.css"><link rel="stylesheet" href="/cerne-design-system/cerne-inline-2.css"><script>
+      // Modo: escolha salva > preferência do sistema (sem flash).
+      try {
+        const saved = localStorage.getItem('cerne-mode');
+        const mode = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-mode', mode);
+      } catch { document.documentElement.setAttribute('data-mode', 'light'); }
+    </script><link rel="stylesheet" href="/cerne-design-system/_astro/agentes.BPI_xxXI.css"></head> <body> <a class="ds-skip-link" href="#conteudo">Pular para o conteúdo</a> <header class="ds-header site-header"> <div class="wrap site-header__inner"> <a class="ds-header__brand brand-mark" href="/cerne-design-system/" aria-label="Cerne Design System AI-native — início"> <svg class="brand-symbol" viewBox="0 0 64 64" aria-hidden="true">
+  <title>Cerne — núcleo vivo da madeira</title>
+  <!-- Símbolo A1, aprovado pelo mantenedor em 19/12/2026. Construção:
+       grade 48, traço 4, anel externo r20 com abertura de 56° para nordeste,
+       anel interno r12 com abertura de 72° para sudoeste, núcleo r4.
+       Respiro entre anéis: 4. Abaixo de 20px, usar só anel externo + núcleo. -->
+  <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+    <path d="M43.13 18.15 A20 20 0 1 1 29.85 4.87"/>
+    <path d="M12.15 25.88 A12 12 0 1 1 22.12 35.85"/>
+  </g>
+  <circle cx="24" cy="24" r="4" fill="currentColor"/>
+
+</svg> <span>Cerne <em>Design System AI-native</em></span> </a> <nav class="ds-header__nav" aria-label="Principal"> <a class="ds-header__link" href="/cerne-design-system/fundamentos/">Fundamentos</a><a class="ds-header__link" href="/cerne-design-system/tokens/">Tokens</a><a class="ds-header__link" href="/cerne-design-system/componentes/">Componentes</a><a class="ds-header__link" href="/cerne-design-system/playground/">Playground</a><a class="ds-header__link" href="/cerne-design-system/padroes/">Padrões</a><a class="ds-header__link" href="/cerne-design-system/governanca/" aria-current="page">Governança</a><a class="ds-header__link" href="/cerne-design-system/escrita/">Escrita</a><a class="ds-header__link" href="/cerne-design-system/agentes/">Para agentes</a> <a href="/cerne-design-system/busca/" class="ds-header__link nav-icon"> <svg class="ds-icon ds-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg> Busca
+</a> <button type="button" class="ds-icon-button ds-icon-button--sm ds-icon-button--bordered mode-toggle" data-mode-toggle aria-label="Alternar modo claro/escuro"> <span class="icon-sun"><svg class="ds-icon ds-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" /></svg></span> <span class="icon-moon"><svg class="ds-icon ds-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg></span> </button> </nav> </div> </header> <main id="conteudo" tabindex="-1" data-pagefind-body> <div class="wrap"> <p class="kicker">Governança</p> <h1 class="page">Decisões rastreáveis, exceções com prazo.</h1> <p class="lede">
+ADR proposto não é decisão aprovada. Exceção exige registro, escopo,
+    responsável, aprovação e expiração.
+</p> <h2>ADRs fundacionais</h2> <p class="muted">Gerado de <code>docs/decisions/</code> no build.</p> <div class="table-scroll"><table class="ds-table docs-table"> <thead><tr><th scope="col">Decisão</th><th scope="col">Status</th><th scope="col">Arquivo</th></tr></thead> <tbody> <tr><td>ADR-0001 — Formato canônico de tokens</td><td>Aceita — decidida pelo mantenedor em 18 de dezembro de 2026 (decisão 2: &quot;DTCG: sim&quot;)</td><td><code>0001-formato-canonico-de-tokens.md</code></td></tr><tr><td>ADR-0002 — Transformação de tokens</td><td>Aceita — decidida pelo mantenedor em 18 de dezembro de 2026 (decisão 3: &quot;Style Dictionary&quot;)</td><td><code>0002-transformacao-de-tokens.md</code></td></tr><tr><td>ADR-0003 — Estrutura do repositório e pacotes</td><td>Proposta — aguardando scaffold e aprovação</td><td><code>0003-estrutura-do-repositorio-e-pacotes.md</code></td></tr><tr><td>ADR-0004 — Herança, fallback e tokens obrigatórios de tema</td><td>Proposta — aguardando fixtures e aprovação</td><td><code>0004-heranca-fallback-e-tokens-obrigatorios.md</code></td></tr><tr><td>ADR-0005 — API e contrato do Button</td><td>Proposta — aguardando contrato detalhado, protótipo e aprovação</td><td><code>0005-api-do-button.md</code></td></tr><tr><td>ADR-0006 — Licença, registry e releases</td><td>Aceita quanto a licença e versão — decidida pelo mantenedor em 18 de dezembro de 2026 (decisão 1: MIT, &quot;pois quero me posicionar no mercado logo&quot;; decisão 4: publicar só com os 8 componentes). Registry/publicação aguardam ordem explícita dele.</td><td><code>0006-licenca-registry-e-releases.md</code></td></tr><tr><td>ADR-0007 — Gates de acessibilidade bloqueantes, informativos e manuais</td><td>Aceita quanto à meta — WCAG 2.2 AA decidida pelo mantenedor em 18 de dezembro de 2026 (decisão 12)</td><td><code>0007-gates-de-acessibilidade.md</code></td></tr><tr><td>ADR-0008 — Interface para agentes e papel do MCP</td><td>Proposta — aguardando evals do MVP e aprovação</td><td><code>0008-interface-para-agentes-e-mcp.md</code></td></tr><tr><td>ADR-0009 — Escopo CSS e distribuição por marca</td><td>Proposta — aguardando demonstração multimarcas e medição de payload</td><td><code>0009-escopo-css-e-distribuicao-por-marca.md</code></td></tr><tr><td>ADR-0010 — Contratos estruturados como fonte normativa</td><td>Proposta — aguardando contrato do Button e aprovação</td><td><code>0010-contratos-estruturados-como-fonte-normativa.md</code></td></tr><tr><td>ADR-0011 — Exceções explícitas e expirávéis</td><td>Proposta — aguardando implementação no validador e aprovação</td><td><code>0011-excecoes-explicitas-e-expiraveis.md</code></td></tr><tr><td>ADR-0012 — Nome do Design System: Cerne</td><td>Aceita — decidida pelo mantenedor (Arthur) em 18 de dezembro de 2026</td><td><code>0012-nome-cerne.md</code></td></tr><tr><td>ADR-0013 — Interface para agentes: CLI primeiro, MCP como espelho</td><td>Proposta — aguardando aprovação do mantenedor</td><td><code>0013-interface-para-agentes-cli-mcp.md</code></td></tr><tr><td>ADR-0014 — As 15 decisões do mantenedor (produto, identidade e governança)</td><td>Aceita — respostas de Arthur em 18 de dezembro de 2026, 21:40 -03</td><td><code>0014-decisoes-do-mantenedor-2026-12-18.md</code></td></tr> </tbody> </table></div> <h2>Auditor de drift</h2> <p> <code>npm run audit</code> (em <code>apps/docs</code>) verifica, sem LLM — só regras
+    determinísticas: componente registrado sem página, token documentado que não existe,
+    token semântico sem uso documentado e página sem seção obrigatória. Qualquer problema
+    sai com código diferente de zero, pronto para CI.
+</p> <h2>Decisões do mantenedor (18/12/2026)</h2> <p>As 15 decisões foram respondidas e implementadas localmente: MIT, DTCG 2025.10,
+  Style Dictionary, Cerne marca-mãe + 2 demos, dark mode oficial, fontes próprias,
+  Lucide, motion no sistema, WCAG 2.2 AA, código como fonte da verdade + Elyx como canvas.
+  Registro completo em <code>docs/decisoes-pendentes.md</code> (decisões tomadas) e nos ADRs.
+  Falta um passo só dele: ordenar a publicação.</p> </div> </main> <footer class="ds-footer site-footer"> <div class="wrap site-footer__inner">
+Cerne 0.1.0 experimental, licença MIT — núcleo vivo da madeira.
+        Ainda não publicado: publicação exige ordem explícita do mantenedor.
+</div> </footer> <script>
+      document.querySelector('[data-mode-toggle]')?.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-mode', next);
+        try { localStorage.setItem('cerne-mode', next); } catch {}
+      });
+    </script> </body> </html>

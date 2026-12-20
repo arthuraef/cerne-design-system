@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="pt-BR" data-brand="cerne"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Busca — Cerne</title><link rel="icon" href="/cerne-design-system/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/cerne-design-system/cerne-inline-1.css"><link rel="stylesheet" href="/cerne-design-system/cerne-inline-2.css"><script>
+      // Modo: escolha salva > preferência do sistema (sem flash).
+      try {
+        const saved = localStorage.getItem('cerne-mode');
+        const mode = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-mode', mode);
+      } catch { document.documentElement.setAttribute('data-mode', 'light'); }
+    </script><link rel="stylesheet" href="/cerne-design-system/_astro/agentes.BPI_xxXI.css"></head> <body> <a class="ds-skip-link" href="#conteudo">Pular para o conteúdo</a> <header class="ds-header site-header"> <div class="wrap site-header__inner"> <a class="ds-header__brand brand-mark" href="/cerne-design-system/" aria-label="Cerne Design System AI-native — início"> <svg class="brand-symbol" viewBox="0 0 64 64" aria-hidden="true">
+  <title>Cerne — núcleo vivo da madeira</title>
+  <!-- Símbolo A1, aprovado pelo mantenedor em 19/12/2026. Construção:
+       grade 48, traço 4, anel externo r20 com abertura de 56° para nordeste,
+       anel interno r12 com abertura de 72° para sudoeste, núcleo r4.
+       Respiro entre anéis: 4. Abaixo de 20px, usar só anel externo + núcleo. -->
+  <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+    <path d="M43.13 18.15 A20 20 0 1 1 29.85 4.87"/>
+    <path d="M12.15 25.88 A12 12 0 1 1 22.12 35.85"/>
+  </g>
+  <circle cx="24" cy="24" r="4" fill="currentColor"/>
+
+</svg> <span>Cerne <em>Design System AI-native</em></span> </a> <nav class="ds-header__nav" aria-label="Principal"> <a class="ds-header__link" href="/cerne-design-system/fundamentos/">Fundamentos</a><a class="ds-header__link" href="/cerne-design-system/tokens/">Tokens</a><a class="ds-header__link" href="/cerne-design-system/componentes/">Componentes</a><a class="ds-header__link" href="/cerne-design-system/playground/">Playground</a><a class="ds-header__link" href="/cerne-design-system/padroes/">Padrões</a><a class="ds-header__link" href="/cerne-design-system/governanca/">Governança</a><a class="ds-header__link" href="/cerne-design-system/escrita/">Escrita</a><a class="ds-header__link" href="/cerne-design-system/agentes/">Para agentes</a> <a href="/cerne-design-system/busca/" aria-current="page" class="ds-header__link nav-icon"> <svg class="ds-icon ds-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg> Busca
+</a> <button type="button" class="ds-icon-button ds-icon-button--sm ds-icon-button--bordered mode-toggle" data-mode-toggle aria-label="Alternar modo claro/escuro"> <span class="icon-sun"><svg class="ds-icon ds-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" /></svg></span> <span class="icon-moon"><svg class="ds-icon ds-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg></span> </button> </nav> </div> </header> <main id="conteudo" tabindex="-1" data-pagefind-body> <div class="wrap"> <p class="kicker">Busca</p> <h1 class="page">Encontre sem servidor.</h1> <p class="lede">Índice estático gerado no build com Pagefind — funciona offline, custo zero.</p> <div id="search"></div> <p class="muted" id="search-fallback">A busca fica disponível no build de produção
+  (<code>npm run build</code> + <code>npm run preview</code>).</p> <link href="/cerne-design-system/pagefind/pagefind-ui.css" rel="stylesheet"> <script src="/cerne-design-system/pagefind/pagefind-ui.js"></script> <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.PagefindUI) {
+        document.getElementById('search-fallback')?.remove();
+        new window.PagefindUI({ element: '#search', showSubResults: true, translations: { placeholder: 'Buscar no Design System…' } });
+      }
+    });
+  </script> </div> </main> <footer class="ds-footer site-footer"> <div class="wrap site-footer__inner">
+Cerne 0.1.0 experimental, licença MIT — núcleo vivo da madeira.
+        Ainda não publicado: publicação exige ordem explícita do mantenedor.
+</div> </footer> <script>
+      document.querySelector('[data-mode-toggle]')?.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-mode', next);
+        try { localStorage.setItem('cerne-mode', next); } catch {}
+      });
+    </script> </body> </html>
