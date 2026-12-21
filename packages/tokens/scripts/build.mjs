@@ -6,7 +6,9 @@
 import { mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import StyleDictionary from 'style-dictionary';
+// Style Dictionary é importado sob demanda em styleDictionaryCss():
+// o site de docs importa os helpers puros deste módulo sem instalar
+// as dependências da raiz (job Deploy docs só instala apps/docs).
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const packageDir = path.resolve(scriptDir, '..');
@@ -358,7 +360,7 @@ export function brandToCss({ brandId, metadata, mode = 'light', resolved, compon
 // ---------- Style Dictionary (transformador oficial) ----------
 
 let sdRegistered = false;
-function registerCerneTransforms() {
+function registerCerneTransforms(StyleDictionary) {
   if (sdRegistered) return;
   sdRegistered = true;
   StyleDictionary.registerTransform({
@@ -375,7 +377,8 @@ function registerCerneTransforms() {
 }
 
 async function styleDictionaryCss(brandId, mode) {
-  registerCerneTransforms();
+  const { default: StyleDictionary } = await import('style-dictionary');
+  registerCerneTransforms(StyleDictionary);
   const source = [
     path.join(srcDir, 'primitive.tokens.json'),
     path.join(srcDir, 'foundation.tokens.json'),
