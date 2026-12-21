@@ -377,7 +377,8 @@ function registerCerneTransforms(StyleDictionary) {
 }
 
 async function styleDictionaryCss(brandId, mode) {
-  const { default: StyleDictionary } = await import('style-dictionary');
+  const specifier = 'style-dictionary';
+  const { default: StyleDictionary } = await import(/* @vite-ignore */ specifier);
   registerCerneTransforms(StyleDictionary);
   const source = [
     path.join(srcDir, 'primitive.tokens.json'),
