@@ -1,21 +1,50 @@
 ---
 import Base from '../layouts/Base.astro';
+// Base do deploy ('' local, '/cerne-design-system' no GitHub Pages).
+// Nunca caminho absoluto fixo: era a causa da busca inativa no Pages.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <Base title="Busca" current="/busca/">
   <p class="kicker">Busca</p>
   <h1 class="page">Encontre sem servidor.</h1>
   <p class="lede">Índice estático gerado no build com Pagefind — funciona offline, custo zero.</p>
   <div id="search"></div>
-  <p class="muted" id="search-fallback">A busca fica disponível no build de produção
-  (<code>npm run build</code> + <code>npm run preview</code>).</p>
-  <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
-  <script src="/pagefind/pagefind-ui.js" is:inline></script>
-  <script is:inline>
-    window.addEventListener('DOMContentLoaded', () => {
-      if (window.PagefindUI) {
+  <div id="search-fallback">
+    <p class="muted">Carregando a busca… Se ela não aparecer, o índice não foi
+    gerado neste deploy — a documentação continua navegável:</p>
+    <ul>
+      <li><a href={`${base}/componentes/`}>Componentes</a></li>
+      <li><a href={`${base}/tokens/`}>Tokens</a></li>
+      <li><a href={`${base}/fundamentos/`}>Fundamentos</a></li>
+      <li><a href={`${base}/padroes/`}>Padrões</a></li>
+    </ul>
+  </div>
+  <link href={`${base}/pagefind/pagefind-ui.css`} rel="stylesheet" />
+  <script is:inline define:vars={{ base }}>
+    // Degradação graciosa: índice ausente/quebrado nunca quebra a página;
+    // o fallback com navegação permanece visível.
+    (async () => {
+      try {
+        await new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = `${base}/pagefind/pagefind-ui.js`;
+          s.onload = resolve;
+          s.onerror = reject;
+          document.head.appendChild(s);
+        });
+        if (!window.PagefindUI) throw new Error('PagefindUI indisponível');
+        new window.PagefindUI({
+          element: '#search',
+          bundlePath: `${base}/pagefind/`,
+          showSubResults: true,
+          translations: { placeholder: 'Buscar no Design System…' },
+        });
         document.getElementById('search-fallback')?.remove();
-        new window.PagefindUI({ element: '#search', showSubResults: true, translations: { placeholder: 'Buscar no Design System…' } });
+      } catch {
+        const el = document.getElementById('search-fallback');
+        if (el) el.querySelector('p').textContent =
+          'A busca está indisponível neste deploy (índice Pagefind ausente). A documentação continua navegável:';
       }
-    });
+    })();
   </script>
 </Base>

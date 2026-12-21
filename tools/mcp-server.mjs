@@ -110,9 +110,16 @@ function handle(request) {
   }
 }
 
+// Teto de entrada: mensagem gigante não derruba o servidor nem estoura a
+// memória do cliente; devolve erro acionável e segue vivo (resiliencia.md).
+const MAX_LINHA_BYTES = 1_000_000;
 const rl = createInterface({ input: process.stdin });
 rl.on('line', (line) => {
   if (!line.trim()) return;
+  if (Buffer.byteLength(line, 'utf8') > MAX_LINHA_BYTES) {
+    send({ jsonrpc: '2.0', id: null, error: { code: -32600, message: `mensagem acima de ${MAX_LINHA_BYTES} bytes: divida o conteúdo (ex.: verifique um arquivo por vez) ou use a CLI "cerne verify <arquivo>".` } });
+    return;
+  }
   let request;
   try {
     request = JSON.parse(line);

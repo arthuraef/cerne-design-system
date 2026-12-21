@@ -1,0 +1,39 @@
+# PREPARADO — copiar para .github/workflows/ci.yml (o conector GitHub do
+# Muse não escreve workflows; passo do mantenedor, ver docs/resiliencia.md).
+# Adaptações a limites: timeout curto (teto do Actions é 6 h/job), cache de
+# npm (cache do repo: 10 GB), concorrência que cancela run obsoleto e
+# instalação com retry+backoff (rede do registry é o ponto frágil).
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            apps/docs/package-lock.json
+      - name: Instalar dependências (retry com backoff)
+        run: |
+          for tentativa in 1 2 3; do
+            npm ci && npm --prefix apps/docs ci && exit 0
+            echo "npm ci falhou (tentativa $tentativa); aguardando backoff…"
+            sleep $((tentativa * 20))
+          done
+          echo "::error::npm ci falhou 3x. Provável instabilidade do registry — reexecute o job; se persistir, confira status.npmjs.org."
+          exit 1
+      - name: CI completo (tokens, site, testes, evals, CLI, auditor, limites)
+        run: npm run ci

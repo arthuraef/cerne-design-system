@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pkg = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'));
 const tag = process.argv[2] ?? `v${pkg.version}`;
-const base = `https://cdn.jsdelivr.net/gh/arthuraef/cerne@${tag}`;
+const base = `https://cdn.jsdelivr.net/gh/arthuraef/cerne-design-system@${tag}`;
 
 const FILES = [
   ['packages/tokens/dist/themes.css', 'css'],

@@ -1,0 +1,51 @@
+# PREPARADO — copiar para .github/workflows/deploy-docs.yml e trocar
+# Settings → Pages → Source para "GitHub Actions" (passo do mantenedor).
+# Sem essa troca, o Pages serve a branch gh-pages, cujo caminho não sobe o
+# índice binário do Pagefind e a busca degrada (fallback visível).
+# Adaptações: timeout 10 min (deploy do Pages expira em 10 min), cache de
+# npm, concorrência única de Pages, install com retry+backoff e
+# CERNE_BASE para os caminhos absolutos ganharem o prefixo do projeto.
+name: Deploy docs
+on:
+  push:
+    branches: [main]
+    paths: ["apps/docs/**", "packages/**", "assets/**", "docs/workflows-preparados/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/docs/package-lock.json
+      - name: Build docs (retry de install com backoff)
+        working-directory: apps/docs
+        env:
+          CERNE_BASE: /cerne-design-system
+        run: |
+          for tentativa in 1 2 3; do
+            npm ci && break
+            echo "npm ci falhou (tentativa $tentativa); aguardando backoff…"
+            sleep $((tentativa * 20))
+          done
+          npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/docs/dist
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -29,7 +29,9 @@
     "test:visual:update": "npm run build:docs && UPDATE_VISUAL=1 node --test tests/visual.test.mjs",
     "test:axe:browser": "npm run build:docs && node --test tests/axe-browser.test.mjs",
     "sri": "node scripts/sri.mjs",
-    "palette:generate": "node packages/tokens/scripts/generate-palette.mjs"
+    "palette:generate": "node packages/tokens/scripts/generate-palette.mjs",
+    "export:penpot": "node tools/export-penpot.mjs",
+    "limites": "node scripts/verificar-limites.mjs"
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
@@ -70,7 +72,8 @@
     "packages/tokens/src",
     "schemas",
     "skills",
-    "tools"
+    "tools",
+    "exports/penpot"
   ],
   "bin": {
     "cerne": "tools/cerne.mjs"
