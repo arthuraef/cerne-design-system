@@ -6,7 +6,7 @@ Registrada em 18/12/2026 (decisão 1: MIT). Projeto sob **MIT**
 | Item | Uso | Licença | Atribuição / onde |
 |---|---|---|---|
 | Style Dictionary 5.8.1 | devDependency, gera CSS dos tokens | Apache-2.0 | `package-lock.json`; não é redistribuído no artefato CSS |
-| lucide-static 1.94.0 (ícones Lucide) | devDependency; SVGs copiados para `assets/icons/` | ISC | aviso `@license` mantido em cada SVG + `assets/icons/LICENSE-lucide.txt` |
+| lucide-static 1.96.0 (ícones Lucide) | devDependency; SVGs copiados para `assets/icons/` | ISC | aviso `@license` mantido em cada SVG + `assets/icons/LICENSE-lucide.txt` |
 | Fraunces | fonte display self-hosted | SIL OFL 1.1 | `assets/fonts/LICENSE-Fraunces.txt` |
 | Hanken Grotesk | fonte UI self-hosted | SIL OFL 1.1 | `assets/fonts/LICENSE-HankenGrotesk.txt` |
 | IBM Plex Mono | fonte mono self-hosted | SIL OFL 1.1 (Reserved Font Name "Plex") | `assets/fonts/LICENSE-IBMPlexMono.txt` |
