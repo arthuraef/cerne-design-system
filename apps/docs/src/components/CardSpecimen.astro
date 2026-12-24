@@ -29,26 +29,39 @@ const { slug } = Astro.props;
     </div>
   )}
   {slug === 'avatar' && (
-    <div class="row">
-      <span class="ds-avatar ds-avatar--lg"><img src="/avatar-exemplo.svg" alt="" width="56" height="56" /></span>
+    <div class="col" style="justify-items:center;gap:16px">
+      <div class="row" style="gap:14px;text-align:left">
+        <span class="ds-avatar ds-avatar--lg"><img src="/avatar-exemplo.svg" alt="" width="56" height="56" /></span>
+        <span><strong style="display:block">Marina Costa</strong><span class="specimen-muted">Product Designer</span></span>
+      </div>
       <span class="ds-avatar-group">
-        <span class="ds-avatar">AE</span><span class="ds-avatar">MC</span><span class="ds-avatar ds-avatar--overflow">+3</span>
+        <span class="ds-avatar"><img src="/avatar-exemplo.svg" alt="" width="40" height="40" /></span><span class="ds-avatar">AE</span><span class="ds-avatar">MC</span><span class="ds-avatar ds-avatar--overflow">+3</span>
       </span>
     </div>
   )}
   {slug === 'badge' && (
-    <div class="row">
-      <span class="ds-badge ds-badge--success"><span class="ds-badge__dot"></span>Publicado</span>
-      <span class="ds-badge ds-badge--warning"><span class="ds-badge__dot"></span>Expira em breve</span>
-      <span class="ds-badge ds-badge--neutral">Arquivado</span>
+    <div class="col" style="justify-items:center;gap:12px">
+      <div class="row">
+        <span class="ds-badge ds-badge--success"><span class="ds-badge__dot"></span>Publicado</span>
+        <span class="ds-badge ds-badge--info"><span class="ds-badge__dot"></span>Em revisão</span>
+      </div>
+      <div class="row">
+        <span class="ds-badge ds-badge--warning"><span class="ds-badge__dot"></span>Expira em breve</span>
+        <span class="ds-badge ds-badge--neutral">Arquivado</span>
+        <span class="ds-badge ds-badge--error"><span class="ds-badge__dot"></span>Falhou</span>
+      </div>
     </div>
   )}
   {slug === 'breadcrumb' && (
+    <div class="w" style="display:grid;gap:14px">
     <ol class="ds-breadcrumb__list">
       <li class="ds-breadcrumb__item"><span class="ds-breadcrumb__link">Início</span><span class="ds-breadcrumb__separator"><Icon name="chevron-right" size="sm" /></span></li>
       <li class="ds-breadcrumb__item"><span class="ds-breadcrumb__link">Componentes</span><span class="ds-breadcrumb__separator"><Icon name="chevron-right" size="sm" /></span></li>
       <li class="ds-breadcrumb__item"><span class="ds-breadcrumb__current">Breadcrumb</span></li>
     </ol>
+    <p class="specimen-page-title">Breadcrumb</p>
+    <p class="specimen-muted" style="margin:0">Caminho de ancestrais até a página atual.</p>
+    </div>
   )}
   {slug === 'button' && (
     <div class="col">
@@ -71,15 +84,16 @@ const { slug } = Astro.props;
   )}
   {slug === 'card' && (
     <article class="ds-card w">
-      <h3 class="ds-card__title">Relatório de acessibilidade</h3>
-      <p class="ds-card__text">Contraste, foco e teclado verificados nas três marcas.</p>
+      <h3 class="ds-card__title">Acessibilidade verificada</h3>
+      <p class="ds-card__text">Contraste, foco e teclado nas três marcas.</p>
       <div class="ds-card__actions"><button class="ds-button ds-button--primary" type="button" tabindex="-1">Abrir relatório</button></div>
     </article>
   )}
   {slug === 'checkbox' && (
     <div class="col">
       <label class="ds-checkbox"><input class="ds-checkbox__box" type="checkbox" checked tabindex="-1" /><span><span class="ds-checkbox__label">Receber novidades</span></span></label>
-      <label class="ds-checkbox"><input class="ds-checkbox__box" type="checkbox" tabindex="-1" /><span><span class="ds-checkbox__label">Aceito os termos</span></span></label>
+      <label class="ds-checkbox"><input class="ds-checkbox__box" type="checkbox" tabindex="-1" /><span><span class="ds-checkbox__label">Resumo semanal</span></span></label>
+      <label class="ds-checkbox"><input class="ds-checkbox__box" type="checkbox" checked disabled tabindex="-1" /><span><span class="ds-checkbox__label">Aceito os termos</span></span></label>
     </div>
   )}
   {slug === 'code-block' && (
@@ -93,13 +107,13 @@ const { slug } = Astro.props;
       <div class="ds-search-field" style="max-width:none">
         <div class="ds-search-field__control">
           <span class="ds-search-field__icon"><Icon name="search" size="sm" /></span>
-          <input class="ds-search-field__input" type="search" placeholder="Buscar componentes…" tabindex="-1" />
+          <input class="ds-search-field__input" type="search" placeholder="Buscar…" tabindex="-1" />
           <kbd class="ds-kbd">Esc</kbd>
         </div>
       </div>
-      <ul class="ds-command-palette__results">
-        <li><span class="ds-command-palette__result" aria-selected="true"><span class="ds-command-palette__result-title">Button</span><span class="ds-command-palette__result-excerpt">Executa uma ação.</span></span></li>
-        <li><span class="ds-command-palette__result" aria-selected="false"><span class="ds-command-palette__result-title">Table</span><span class="ds-command-palette__result-excerpt">Dados tabulares.</span></span></li>
+      <ul class="ds-command-palette__results" style="padding:4px">
+        <li><span class="ds-command-palette__result" aria-selected="true" style="padding:8px 12px"><span class="ds-command-palette__result-title">Button</span><span class="ds-command-palette__result-excerpt">Executa uma ação.</span></span></li>
+        <li><span class="ds-command-palette__result" aria-selected="false" style="padding:8px 12px"><span class="ds-command-palette__result-title">Table</span></span></li>
       </ul>
     </div>
   )}
@@ -119,12 +133,14 @@ const { slug } = Astro.props;
         <input class="ds-date-picker__input" type="text" value="24/12/2026" tabindex="-1" />
         <button class="ds-button ds-button--secondary" type="button" tabindex="-1"><Icon name="calendar" size="sm" /></button>
       </div>
+      <p class="ds-field__help">Formato dd/mm/aaaa.</p>
     </div>
   )}
   {slug === 'description-list' && (
     <dl class="ds-description-list w">
       <div class="ds-description-list__item"><dt class="ds-description-list__term">Empresa</dt><dd class="ds-description-list__value">Track&amp;Field</dd></div>
       <div class="ds-description-list__item"><dt class="ds-description-list__term">Ano</dt><dd class="ds-description-list__value">2026</dd></div>
+      <div class="ds-description-list__item"><dt class="ds-description-list__term">Papel</dt><dd class="ds-description-list__value">UX Design Manager</dd></div>
     </dl>
   )}
   {slug === 'dialog' && (
@@ -147,10 +163,10 @@ const { slug } = Astro.props;
     </div>
   )}
   {slug === 'drawer' && (
-    <div class="specimen-drawer">
+    <div class="specimen-drawer w">
       <div class="ds-drawer__head"><span class="ds-drawer__title">Filtros</span><span class="ds-icon-button"><Icon name="x" size="sm" /></span></div>
       <p class="ds-drawer__text">Painel lateral para detalhe e filtros.</p>
-      <button class="ds-button ds-button--primary" type="button" tabindex="-1">Aplicar</button>
+      <div class="row" style="justify-content:flex-start"><button class="ds-button ds-button--primary" type="button" tabindex="-1">Aplicar</button><button class="ds-button ds-button--ghost" type="button" tabindex="-1">Limpar</button></div>
     </div>
   )}
   {slug === 'empty-state' && (
@@ -161,19 +177,20 @@ const { slug } = Astro.props;
     </div>
   )}
   {slug === 'figure' && (
-    <figure class="ds-figure w">
-      <div class="specimen-figure"><span set:html={symbolSvg}></span></div>
-      <figcaption class="ds-figure__caption">Anéis em volta do núcleo.</figcaption>
+    <figure class="ds-figure w specimen-figure-card">
+      <img src="/figura-exemplo.svg" alt="" width="800" height="533" />
+      <figcaption class="ds-figure__caption">Cabanas à beira do lago alpino.</figcaption>
     </figure>
   )}
   {slug === 'footer' && (
-    <footer class="ds-footer w">
-      <span>Cerne — núcleo vivo da madeira.</span>
-      <nav class="ds-footer__nav"><span>Componentes</span><span>Governança</span></nav>
+    <footer class="ds-footer w specimen-footer">
+      <span><strong>Cerne</strong> — núcleo vivo da madeira.</span>
+      <nav class="ds-footer__nav"><span>Componentes</span><span>Tokens</span><span>Governança</span></nav>
     </footer>
   )}
   {slug === 'header' && (
-    <header class="ds-header w">
+    <div class="w" style="display:grid;gap:16px">
+    <header class="ds-header">
       <span class="ds-header__brand"><span class="specimen-symbol" set:html={symbolSvg}></span>Cerne</span>
       <nav class="ds-header__nav">
         <span class="ds-header__link" aria-current="page">Componentes</span>
@@ -181,12 +198,21 @@ const { slug } = Astro.props;
         <span class="ds-icon-button"><Icon name="search" size="sm" /></span>
       </nav>
     </header>
+    <p class="specimen-page-title">Componentes</p>
+    </div>
   )}
   {slug === 'icon-button' && (
-    <div class="row">
-      <button class="ds-icon-button" type="button" tabindex="-1"><Icon name="search" /></button>
-      <button class="ds-icon-button ds-icon-button--bordered" type="button" tabindex="-1"><Icon name="moon" /></button>
-      <button class="ds-icon-button" type="button" tabindex="-1"><Icon name="x" /></button>
+    <div class="col" style="justify-items:center;gap:12px">
+      <div class="row">
+        <button class="ds-icon-button" type="button" tabindex="-1"><Icon name="search" /></button>
+        <button class="ds-icon-button ds-icon-button--bordered" type="button" tabindex="-1"><Icon name="moon" /></button>
+        <button class="ds-icon-button" type="button" tabindex="-1"><Icon name="x" /></button>
+      </div>
+      <div class="row">
+        <button class="ds-icon-button ds-icon-button--bordered" type="button" tabindex="-1"><Icon name="copy" /></button>
+        <button class="ds-icon-button" type="button" disabled tabindex="-1"><Icon name="check" /></button>
+        <button class="ds-icon-button ds-icon-button--sm" type="button" tabindex="-1"><Icon name="chevron-down" size="sm" /></button>
+      </div>
     </div>
   )}
   {slug === 'input' && (
@@ -197,14 +223,19 @@ const { slug } = Astro.props;
     </div>
   )}
   {slug === 'kbd' && (
-    <div class="row specimen-text"><span>Buscar</span><kbd class="ds-kbd">⌘K</kbd><span>Fechar</span><kbd class="ds-kbd">Esc</kbd></div>
+    <div class="col specimen-text" style="gap:14px">
+      <div class="row" style="justify-content:space-between;width:220px"><span>Buscar</span><kbd class="ds-kbd">⌘K</kbd></div>
+      <div class="row" style="justify-content:space-between;width:220px"><span>Fechar</span><kbd class="ds-kbd">Esc</kbd></div>
+      <div class="row" style="justify-content:space-between;width:220px"><span>Salvar</span><span><kbd class="ds-kbd">⌘</kbd> <kbd class="ds-kbd">S</kbd></span></div>
+    </div>
   )}
   {slug === 'link' && (
-    <p class="specimen-text">Leia a <span class="ds-link">página da Table</span> e o <span class="ds-link">guia de escrita</span>.</p>
+    <p class="specimen-text w" style="line-height:1.65;text-align:left">Leia a <span class="ds-link">página da Table</span> e o <span class="ds-link">guia de escrita</span> antes de publicar. A referência externa abre em <span class="ds-link ds-link--external">WCAG 2.2</span>.</p>
   )}
   {slug === 'list-row' && (
     <div class="w">
-      <div class="ds-list-row"><span><span class="ds-list-row__title">Psicologia Cognitiva</span><p class="ds-list-row__description">Como a mente decide.</p></span><span class="ds-list-row__meta">7 artigos <span class="ds-list-row__arrow"><Icon name="arrow-right" size="sm" /></span></span></div>
+      <div class="ds-list-row specimen-list-row"><span class="ds-list-row__number">01</span><span><span class="ds-list-row__title">Cognição</span><p class="ds-list-row__description">Mente e decisão.</p></span><span class="ds-list-row__meta">7 artigos <span class="ds-list-row__arrow"><Icon name="arrow-right" size="sm" /></span></span></div>
+      <div class="ds-list-row specimen-list-row"><span class="ds-list-row__number">02</span><span><span class="ds-list-row__title">Interação</span><p class="ds-list-row__description">Padrões de uso.</p></span><span class="ds-list-row__meta">4 artigos <span class="ds-list-row__arrow"><Icon name="arrow-right" size="sm" /></span></span></div>
     </div>
   )}
   {slug === 'media-card' && (
@@ -235,6 +266,8 @@ const { slug } = Astro.props;
     <div class="ds-progress w">
       <div class="ds-progress__head"><span class="ds-progress__label">Enviando fotos</span><span class="ds-progress__value">65%</span></div>
       <progress class="ds-progress__bar" value="65" max="100">65%</progress>
+      <div class="ds-progress__head" style="margin-top:14px"><span class="ds-progress__label">Gerando tokens</span><span class="ds-progress__value">30%</span></div>
+      <progress class="ds-progress__bar" value="30" max="100">30%</progress>
     </div>
   )}
   {slug === 'radio' && (
@@ -242,6 +275,7 @@ const { slug } = Astro.props;
       <legend class="ds-radio-group__legend">Como quer receber?</legend>
       <label class="ds-radio"><input class="ds-radio__circle" type="radio" name="specimen-entrega" checked tabindex="-1" /><span><span class="ds-radio__label">Por e-mail</span></span></label>
       <label class="ds-radio"><input class="ds-radio__circle" type="radio" name="specimen-entrega" tabindex="-1" /><span><span class="ds-radio__label">Pelo correio</span></span></label>
+      <label class="ds-radio"><input class="ds-radio__circle" type="radio" name="specimen-entrega" tabindex="-1" /><span><span class="ds-radio__label">Retirar no local</span></span></label>
     </fieldset>
   )}
   {slug === 'rating' && (
@@ -251,7 +285,7 @@ const { slug } = Astro.props;
         {[1,2,3,4].map(() => <span class="ds-rating__star ds-rating__star--filled"><Icon name="star" /></span>)}
         <span class="ds-rating__star"><Icon name="star" /></span>
       </span>
-      <span class="ds-rating__value">4 de 5</span>
+      <span class="ds-rating__value">4 de 5 · 128 avaliações</span>
     </div>
   )}
   {slug === 'search-field' && (
@@ -268,6 +302,7 @@ const { slug } = Astro.props;
     <div class="ds-field ds-field--select w">
       <span class="ds-field__label">Plano</span>
       <select class="ds-select" tabindex="-1"><option>Essencial</option><option selected>Profissional</option><option>Equipe</option></select>
+      <p class="ds-field__help">Você pode trocar quando quiser.</p>
     </div>
   )}
   {slug === 'sidebar' && (
@@ -275,8 +310,7 @@ const { slug } = Astro.props;
       <span class="ds-sidebar__section-title">Psicologia Cognitiva</span>
       <span class="ds-sidebar__item">Cognitive Load</span>
       <span class="ds-sidebar__item" aria-current="page">Hick's Law</span>
-      <span class="ds-sidebar__section-title">Inteligência Artificial</span>
-      <span class="ds-sidebar__empty">Em curadoria…</span>
+      <span class="ds-sidebar__item">Von Restorff</span>
     </nav>
   )}
   {slug === 'skeleton' && (
@@ -288,7 +322,10 @@ const { slug } = Astro.props;
     </div>
   )}
   {slug === 'skip-link' && (
-    <span class="specimen-skip">Pular para o conteúdo</span>
+    <div class="w" style="display:grid;gap:14px;justify-items:start">
+      <span class="specimen-skip">Pular para o conteúdo</span>
+      <span class="specimen-muted">Início&nbsp;&nbsp;Componentes&nbsp;&nbsp;Tokens&nbsp;&nbsp;Governança</span>
+    </div>
   )}
   {slug === 'slider' && (
     <div class="ds-slider w">
@@ -305,15 +342,16 @@ const { slug } = Astro.props;
   )}
   {slug === 'stepper' && (
     <ol class="ds-stepper w">
-      <li class="ds-stepper__step ds-stepper__step--completed"><span class="ds-stepper__marker"><Icon name="check" size="sm" /></span><span class="ds-stepper__body"><span class="ds-stepper__label">Dados</span></span></li>
-      <li class="ds-stepper__step ds-stepper__step--current"><span class="ds-stepper__marker">2</span><span class="ds-stepper__body"><span class="ds-stepper__label">Portfólio</span></span></li>
-      <li class="ds-stepper__step"><span class="ds-stepper__marker">3</span><span class="ds-stepper__body"><span class="ds-stepper__label">Revisão</span></span></li>
+      <li class="ds-stepper__step ds-stepper__step--completed"><span class="ds-stepper__marker"><Icon name="check" size="sm" /></span><span class="ds-stepper__body"><span class="ds-stepper__label">Dados</span><span class="ds-stepper__description">Nome e contato</span></span></li>
+      <li class="ds-stepper__step ds-stepper__step--current"><span class="ds-stepper__marker">2</span><span class="ds-stepper__body"><span class="ds-stepper__label">Portfólio</span><span class="ds-stepper__description">Trabalhos e cases</span></span></li>
+      <li class="ds-stepper__step"><span class="ds-stepper__marker">3</span><span class="ds-stepper__body"><span class="ds-stepper__label">Revisão</span><span class="ds-stepper__description">Conferir e enviar</span></span></li>
     </ol>
   )}
   {slug === 'switch' && (
     <div class="col">
       <label class="ds-switch"><input class="ds-switch__track" type="checkbox" role="switch" checked tabindex="-1" /><span><span class="ds-switch__label">Notificações por e-mail</span></span></label>
       <label class="ds-switch"><input class="ds-switch__track" type="checkbox" role="switch" tabindex="-1" /><span><span class="ds-switch__label">Resumo semanal</span></span></label>
+      <label class="ds-switch"><input class="ds-switch__track" type="checkbox" role="switch" checked tabindex="-1" /><span><span class="ds-switch__label">Modo escuro</span></span></label>
     </div>
   )}
   {slug === 'table' && (
@@ -336,10 +374,16 @@ const { slug } = Astro.props;
     </div>
   )}
   {slug === 'tag' && (
-    <div class="row">
-      <span class="ds-tag" aria-pressed="true">Formulário</span>
-      <span class="ds-tag" aria-pressed="false">Dados</span>
-      <span class="ds-tag" aria-pressed="false">Navegação</span>
+    <div class="col" style="justify-items:center;gap:12px">
+      <div class="row">
+        <span class="ds-tag" aria-pressed="true">Formulário</span>
+        <span class="ds-tag" aria-pressed="false">Dados</span>
+        <span class="ds-tag" aria-pressed="false">Navegação</span>
+      </div>
+      <div class="row">
+        <span class="ds-tag" aria-pressed="false">Feedback</span>
+        <span class="ds-tag" aria-pressed="true">Acessibilidade</span>
+      </div>
     </div>
   )}
   {slug === 'textarea' && (
@@ -379,12 +423,57 @@ const { slug } = Astro.props;
   .specimen .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
   .specimen .col { display: grid; gap: 14px; justify-items: start; }
   .specimen-text { margin: 0; font-size: .95rem; }
-  .specimen-panel { border: 1px solid var(--ds-color-border-default); border-radius: 14px; padding: 20px; background: var(--ds-color-surface-raised); display: grid; gap: 10px; box-shadow: 0 12px 32px rgb(0 0 0 / .12); }
+  .specimen-panel { border: 1px solid var(--ds-color-border-default); border-radius: 14px; padding: 18px; background: var(--ds-color-surface-raised); display: grid; gap: 8px; box-shadow: 0 12px 32px rgb(0 0 0 / .10); }
   .specimen-panel .ds-dialog__title, .specimen-panel .ds-dialog__text { margin: 0; }
-  .specimen-drawer { width: min(240px, 100%); margin-left: auto; border: 1px solid var(--ds-color-border-default); border-radius: 14px; padding: 18px; background: var(--ds-color-surface-raised); display: grid; gap: 10px; }
-  .specimen-menu { position: static; margin-top: 8px; }
-  .specimen-figure { display: grid; place-items: center; padding: 8px; }
-  .specimen-figure span { width: 72px; height: 72px; display: block; }
+  .specimen-drawer { max-width: 280px; margin-left: auto; border: 1px solid var(--ds-color-border-default); border-radius: 14px; padding: 16px 18px; background: var(--ds-color-surface-raised); display: grid; gap: 8px; box-shadow: 0 12px 32px rgb(0 0 0 / .10); }
+  .specimen-drawer .ds-drawer__head { margin-bottom: 0; }
+  .specimen-menu { position: static; margin-top: 8px; min-width: 0; width: 100%; }
+  .specimen-figure-card { padding: 10px; max-width: 300px; }
+  .specimen-figure-card img { border-radius: 8px; aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
+  .specimen-figure-card .ds-figure__caption { margin-top: 8px; }
+  .specimen-muted { color: var(--ds-color-text-secondary); font-size: .9rem; }
+  .specimen-page-title { margin: 0; font-family: var(--ds-font-family-display); font-size: 1.5rem; line-height: 1.15; }
+  /* Header/Footer/Sidebar são barras largas: no card, compactos e sem quebra */
+  .specimen :global(.ds-header) { padding: 8px 12px; gap: 12px; min-height: 0; border: 1px solid var(--ds-color-border-default); border-radius: 12px; }
+  .specimen :global(.ds-header__nav) { flex-wrap: nowrap; gap: 10px; }
+  .specimen :global(.ds-header__brand) { font-size: 1rem; }
+  .specimen-footer { flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px; border: 1px solid var(--ds-color-border-default); border-radius: 12px; }
+  .specimen-footer :global(.ds-footer__nav) { margin-left: 0; gap: 16px; }
+  .specimen :global(.ds-sidebar) { padding: 14px; gap: 4px; border: 1px solid var(--ds-color-border-default); border-radius: 12px; }
+  .specimen :global(.ds-sidebar__section-title) { margin: 0 8px 4px; }
+  .specimen :global(.ds-empty-state) { padding: 22px 20px; }
+  .specimen :global(.ds-accordion) { gap: 8px; }
+  .specimen :global(.ds-accordion__panel) { padding-bottom: 12px; }
+  .specimen :global(.ds-card) { padding: 18px; }
+  .specimen-list-row { padding-block: 12px; gap: 14px; }
+  .specimen :global(.ds-list-row__title) { font-size: 1.08rem; white-space: nowrap; }
+  .specimen :global(.ds-stepper__label) { background: var(--bg); font-size: .92rem; }
+  .specimen :global(.ds-stepper__step) { column-gap: 8px; padding-right: 8px; }
+  .specimen :global(.ds-timeline__item) { grid-template-columns: 6.2rem 1fr; gap: 16px; padding-bottom: 18px; }
+  .specimen :global(.ds-menu) { width: 100%; }
+  .specimen :global(.ds-menu > .ds-button) { justify-self: start; }
+  .specimen :global(.ds-code-block pre) { margin: 0; }
+  .specimen :global(.ds-autocomplete__listbox) { position: static; margin-top: 6px; }
+  .specimen :global(.ds-divider) { margin: 16px 0; }
+  .specimen :global(.ds-command-palette) { width: 100%; height: auto; max-height: none; }
+  .specimen :global(.ds-header__link) { font-size: .9rem; white-space: nowrap; }
+  .specimen :global(.ds-stepper__marker) { width: 2rem; height: 2rem; }
+  .specimen :global(.ds-stepper__label) { font-size: .88rem; }
+  .specimen :global(.ds-description-list) { grid-template-columns: repeat(3, 1fr); }
+  .specimen :global(.ds-pagination__link) { padding: 14px 16px; }
+  @media (max-width: 760px) {
+    .specimen :global(.ds-header__nav .ds-header__link:nth-child(2)) { display: none; }
+    .specimen :global(.ds-list-row__title) { font-size: .98rem; }
+    .specimen-list-row { gap: 10px; padding-inline: 8px; }
+    .specimen :global(.ds-description-list) { grid-template-columns: repeat(3, 1fr); }
+    .specimen-figure-card { max-width: 272px; }
+    .specimen :global(.ds-stepper__label) { font-size: .8rem; }
+    .specimen :global(.ds-stepper__step) { column-gap: 6px; padding-right: 4px; }
+    .specimen :global(.ds-command-palette__result-excerpt) { display: none; }
+  }
+  .specimen :global(.ds-stepper__description) { display: block; font-size: .82rem; }
+  .specimen :global(.ds-command-palette.specimen-panel) { padding: 14px; }
+  .specimen :global(.ds-search-field__input) { min-width: 0; width: 100%; }
   .specimen-symbol { width: 24px; height: 24px; display: inline-block; vertical-align: -6px; margin-right: 8px; }
   .specimen-skip { padding: 12px 18px; border-radius: 10px; background: var(--ds-component-button-primary-background); color: var(--ds-component-button-primary-text); font-weight: 700; outline: var(--ds-border-width-emphasis) solid var(--ds-color-focus-ring); outline-offset: 3px; }
   .specimen :global(.ds-media-card) { max-width: none; }

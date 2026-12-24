@@ -39,7 +39,7 @@ const componentes = (await getCollection('componentes')).sort((a, b) =>
     gap: 20px; margin: 40px 0 32px;
   }
   .component-card {
-    position: relative; display: grid; grid-template-rows: 224px 1fr;
+    position: relative; display: grid; grid-template-rows: 256px 1fr;
     border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
     background: var(--surface);
     transition: border-color var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
@@ -64,7 +64,7 @@ const componentes = (await getCollection('componentes')).sort((a, b) =>
   .component-note { font-size: .92rem; max-width: 42rem; }
   @media (max-width: 760px) {
     .component-grid { grid-template-columns: 1fr; gap: 16px; }
-    .component-card { grid-template-rows: 208px 1fr; }
+    .component-card { grid-template-rows: 240px 1fr; }
   }
   @media (prefers-reduced-motion: reduce) {
     .component-card { transition: none; }

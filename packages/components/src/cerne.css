@@ -674,6 +674,7 @@ th.ds-table__numeric, td.ds-table__numeric { text-align: right; }
 /* ---------- Link ---------- */
 .ds-link {
   color: var(--ds-component-link-text);
+  text-decoration: underline;
   text-underline-offset: 3px;
   border-radius: var(--ds-radius-control);
 }
@@ -911,7 +912,7 @@ pre.ds-code-block { margin: 0; padding: 16px; overflow-x: auto; }
   background: var(--ds-component-menu-background);
   border: var(--ds-border-width-subtle) solid var(--ds-component-menu-border);
   border-radius: var(--ds-component-menu-radius);
-  box-shadow: 0 16px 40px var(--ds-color-overlay-background);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--ds-color-overlay-background) 18%, transparent);
   z-index: 40;
 }
 .ds-menu__list[hidden] { display: none; }
@@ -1036,7 +1037,7 @@ pre.ds-code-block { margin: 0; padding: 16px; overflow-x: auto; }
   border-bottom: var(--ds-border-width-subtle) solid var(--ds-component-header-border);
   color: var(--ds-component-header-text);
 }
-.ds-header__brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--ds-font-family-display); font-size: 1.15rem; color: inherit; text-decoration: none; }
+.ds-header__brand { flex: none; display: inline-flex; align-items: center; gap: 10px; font-family: var(--ds-font-family-display); font-size: 1.15rem; color: inherit; text-decoration: none; }
 .ds-header__nav { display: flex; align-items: center; gap: 20px; margin-left: auto; flex-wrap: wrap; }
 .ds-header__link { color: var(--ds-component-header-link-text); text-decoration: none; padding-block: 6px; }
 .ds-header__link:hover { color: var(--ds-component-header-text); }
@@ -1289,7 +1290,7 @@ a.ds-media-card:focus-visible { outline: var(--ds-border-width-emphasis) solid v
   background: var(--ds-component-autocomplete-list-background);
   border: var(--ds-border-width-subtle) solid var(--ds-component-autocomplete-list-border);
   border-radius: var(--ds-component-autocomplete-radius);
-  box-shadow: 0 16px 40px var(--ds-color-overlay-background);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--ds-color-overlay-background) 18%, transparent);
 }
 .ds-autocomplete__listbox[hidden] { display: none; }
 .ds-autocomplete__option {
@@ -1414,7 +1415,7 @@ a.ds-media-card:focus-visible { outline: var(--ds-border-width-emphasis) solid v
   background: var(--ds-component-date-picker-calendar-background);
   border: var(--ds-border-width-subtle) solid var(--ds-component-date-picker-calendar-border);
   border-radius: var(--ds-component-date-picker-radius);
-  box-shadow: 0 16px 40px var(--ds-color-overlay-background);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--ds-color-overlay-background) 18%, transparent);
 }
 .ds-date-picker__calendar[hidden] { display: none; }
 .ds-date-picker__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
