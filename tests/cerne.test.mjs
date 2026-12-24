@@ -281,3 +281,24 @@ test('camadas de superfície: tokens, classes e contraste de texto', () => {
   assert.equal(layerPairs.length, 6, 'texto primário/secundário × 3 camadas');
   assert.ok(contrastRatio('#000000', '#FFFFFF') >= 7);
 });
+
+// ---------- fundação de layout (24/12/2026) ----------
+test('layout: tokens existem, CSS consome e media queries espelham breakpoints', () => {
+  const foundation = flattenTokens(readJson('packages/tokens/src/foundation.tokens.json'));
+  const layout = [...foundation.keys()].filter((k) => k.startsWith('layout.'));
+  assert.equal(layout.length, 26, `esperava 26 tokens de layout, há ${layout.length}`);
+  for (const p of layout) assert.ok(REQUIRED_TOKENS.includes(p), `${p} fora dos obrigatórios`);
+  const css = read('packages/components/src/cerne.css');
+  for (const v of ['--ds-layout-surface-dialog', '--ds-layout-surface-drawer',
+    '--ds-layout-surface-field', '--ds-layout-surface-sidebar', '--ds-layout-container-max-width',
+    '--ds-layout-grid-columns']) {
+    assert.ok(css.includes(`var(${v})`), `${v} não consumido no cerne.css`);
+  }
+  // breakpoint não pode ser var() em media query: literais devem igualar os tokens
+  for (const bp of ['sm', 'md', 'lg']) {
+    const px = foundation.get(`layout.breakpoint.${bp}`).$value.value;
+    assert.ok(css.includes(`@media (min-width: ${px}px)`), `media query de ${bp} (${px}px) divergiu do token`);
+  }
+  const themes = read('packages/tokens/dist/themes.css');
+  assert.ok(themes.includes('--ds-layout-container-max-width: 1180px'));
+});

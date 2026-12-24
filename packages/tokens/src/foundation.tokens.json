@@ -1,5 +1,5 @@
 {
-  "$description": "Semânticos de fundação (tipografia, motion, ícones) — iguais para todas as marcas; marca não redefine.",
+  "$description": "Semânticos de fundação (tipografia, motion, ícones, densidade, layout) — iguais para todas as marcas; marca não redefine.",
   "$extensions": {
     "com.cerne": {
       "layer": "semantic-foundation",
@@ -261,6 +261,215 @@
         },
         "$type": "dimension",
         "$description": "Respiro horizontal de célula na densidade confortável."
+      }
+    }
+  },
+  "layout": {
+    "breakpoint": {
+      "sm": {
+        "$value": {
+          "value": 640,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Celular grande: já era o corte dos componentes (pagination, timeline, media-card)."
+      },
+      "md": {
+        "$value": {
+          "value": 768,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Tablet em retrato (mesmo corte do Spectrum); grade passa a 8 colunas."
+      },
+      "lg": {
+        "$value": {
+          "value": 1024,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Tablet em paisagem / notebook pequeno; grade completa de 12 colunas."
+      },
+      "xl": {
+        "$value": {
+          "value": 1280,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Desktop padrão; container atinge a largura máxima com respiro."
+      },
+      "2xl": {
+        "$value": {
+          "value": 1536,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Monitor largo; só o container wide cresce além daqui."
+      }
+    },
+    "container": {
+      "maxWidth": {
+        "$value": {
+          "value": 1180,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Largura de página do Grimoar em produção; teto editorial do sistema."
+      },
+      "narrow": {
+        "$value": {
+          "value": 1080,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Largura atual do site de docs do Cerne (.wrap)."
+      },
+      "wide": {
+        "$value": {
+          "value": 1440,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Páginas de dados/dashboard; comparável ao teto do Spectrum/Carbon."
+      },
+      "gutterCompact": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Respiro lateral no celular."
+      },
+      "gutter": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Respiro lateral padrão — padding atual dos docs e do header."
+      },
+      "gutterWide": {
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Respiro lateral a partir de lg."
+      }
+    },
+    "grid": {
+      "columnsCompact": {
+        "$value": 4,
+        "$type": "number",
+        "$description": "Colunas até md (modelo Material)."
+      },
+      "columnsMedium": {
+        "$value": 8,
+        "$type": "number",
+        "$description": "Colunas de md até lg (modelo Material)."
+      },
+      "columns": {
+        "$value": 12,
+        "$type": "number",
+        "$description": "Colunas a partir de lg (padrão Carbon/Material/Spectrum)."
+      },
+      "gutter": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Calha da grade no compacto/médio."
+      },
+      "gutterWide": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Calha da grade a partir de lg."
+      }
+    },
+    "surface": {
+      "dialogSmall": {
+        "$value": {
+          "value": 24,
+          "unit": "rem"
+        },
+        "$type": "dimension",
+        "$description": "Confirmação curta."
+      },
+      "dialog": {
+        "$value": {
+          "value": 30,
+          "unit": "rem"
+        },
+        "$type": "dimension",
+        "$description": "Dialog e toast atuais do núcleo."
+      },
+      "dialogLarge": {
+        "$value": {
+          "value": 42,
+          "unit": "rem"
+        },
+        "$type": "dimension",
+        "$description": "Command palette atual; dialog com formulário/lista."
+      },
+      "drawer": {
+        "$value": {
+          "value": 26,
+          "unit": "rem"
+        },
+        "$type": "dimension",
+        "$description": "Drawer atual do núcleo."
+      },
+      "sidebar": {
+        "$value": {
+          "value": 15,
+          "unit": "rem"
+        },
+        "$type": "dimension",
+        "$description": "Sidebar atual (240px)."
+      },
+      "menu": {
+        "$value": {
+          "value": 13.75,
+          "unit": "rem"
+        },
+        "$type": "dimension",
+        "$description": "Largura mínima atual do menu (220px)."
+      },
+      "field": {
+        "$value": {
+          "value": 26,
+          "unit": "rem"
+        },
+        "$type": "dimension",
+        "$description": "Campo de formulário atual (field, radio-group, autocomplete, date-picker)."
+      },
+      "controlWide": {
+        "$value": {
+          "value": 32,
+          "unit": "rem"
+        },
+        "$type": "dimension",
+        "$description": "Busca, slider e progress atuais."
+      },
+      "reading": {
+        "$value": {
+          "value": 42,
+          "unit": "rem"
+        },
+        "$type": "dimension",
+        "$description": "Coluna de leitura (lede dos docs); ~65–75 caracteres por linha."
+      },
+      "headerHeight": {
+        "$value": {
+          "value": 64,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Altura mínima do header dos docs."
       }
     }
   }

@@ -26,7 +26,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.wrap { max-width: var(--ds-layout-container-narrow); margin: 0 auto; padding: 0 var(--ds-layout-container-gutter); }
 
 /* Header: ds-header + sticky/blur e largura do site */
 .site-header {
@@ -44,9 +44,7 @@ a { color: inherit; }
 .mode-toggle:hover { color: var(--ink); }
 html[data-mode='dark'] .icon-moon { display: none; }
 html:not([data-mode='dark']) .icon-sun { display: none; }
-.ds-icon { width: var(--ds-icon-size-base); height: var(--ds-icon-size-base); stroke-width: var(--ds-icon-stroke-width); flex: none; }
-.ds-icon--sm { width: var(--ds-icon-size-small); height: var(--ds-icon-size-small); }
-.ds-icon--lg { width: var(--ds-icon-size-large); height: var(--ds-icon-size-large); }
+/* .ds-icon vem do cerne.css injetado; não duplicar aqui (divergia do núcleo) */
 
 main { padding: 56px 0 96px; }
 .kicker {
@@ -124,6 +122,7 @@ ul.clean li { margin: 6px 0; max-width: 44rem; }
 .docs-form .ds-field, .playground-controls .ds-field { max-width: none; }
 .docs-choices { display: grid; gap: var(--docs-gap-choice); }
 .playground-controls .ds-checkbox { min-height: 44px; align-items: center; }
+.playground-controls .ds-checkbox__box { margin-top: 0; }
 
 /* Header mobile: marca numa linha, nav em rolagem horizontal limpa */
 @media (max-width: 760px) {

@@ -37,6 +37,16 @@ export const FOUNDATION_TOKENS = [
   'density.field.minHeight', 'density.field.paddingBlock', 'density.field.paddingInline',
   'density.search.minHeight', 'density.list.paddingBlock',
   'density.table.paddingBlock', 'density.table.paddingInline',
+  'layout.breakpoint.sm', 'layout.breakpoint.md', 'layout.breakpoint.lg',
+  'layout.breakpoint.xl', 'layout.breakpoint.2xl',
+  'layout.container.maxWidth', 'layout.container.narrow', 'layout.container.wide',
+  'layout.container.gutterCompact', 'layout.container.gutter', 'layout.container.gutterWide',
+  'layout.grid.columnsCompact', 'layout.grid.columnsMedium', 'layout.grid.columns',
+  'layout.grid.gutter', 'layout.grid.gutterWide',
+  'layout.surface.dialogSmall', 'layout.surface.dialog', 'layout.surface.dialogLarge',
+  'layout.surface.drawer', 'layout.surface.sidebar', 'layout.surface.menu',
+  'layout.surface.field', 'layout.surface.controlWide', 'layout.surface.reading',
+  'layout.surface.headerHeight',
 ];
 
 export const BRAND_TOKENS = [

@@ -6,6 +6,12 @@ mudanças incompatíveis podem ocorrer entre minors — sempre registradas aqui.
 ## [Não lançado]
 
 ### Adicionado
+- Fundação de layout (24/12/2026): 26 tokens `layout.*` — breakpoints
+  640/768/1024/1280/1536, container 1180 (narrow 1080, wide 1440) com
+  gutters 16/24/32, grade 4/8/12, larguras de superfície (dialog
+  24/30/42rem, drawer, sidebar, menu, campo, leitura, header).
+  Utilitários `ds-container`/`ds-grid`, variantes `ds-dialog--small/large`;
+  componentes consomem os tokens em vez de larguras soltas.
 - 9 componentes novos no núcleo CSS/HTML (expansão de 19/12/2026, ordem do
   mantenedor): Autocomplete/Combobox (filtro sem acento, teclado completo,
   aria-activedescendant), Skeleton, Progress (determinado/indeterminado),

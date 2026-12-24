@@ -9,7 +9,7 @@
   "publicado": false,
   "idioma": "pt-BR",
   "geradoDe": "fontes reais do repositório (tokens JSON, verbetes, registro, CSS) via tools/generate-manifest.mjs — não editar à mão",
-  "hashDasFontes": "4065793315ce577b7495de848cc3df69fcfe31f3a4e0abb6b2934d1d2b39ee27",
+  "hashDasFontes": "0b836dc857db2fd6c3d5355c8431c27297823cf0a843baf5bd182cc2c2ca4048",
   "principios": [
     "Decisões explícitas: resolvida, delegável, julgamento e exceção são categorias visíveis.",
     "Marca escolhe valores dentro da superfície configurável; não redefine semântica, comportamento ou acessibilidade.",
@@ -566,6 +566,8 @@
       ],
       "classes": [
         "ds-dialog",
+        "ds-dialog--large",
+        "ds-dialog--small",
         "ds-dialog__actions",
         "ds-dialog__text",
         "ds-dialog__title"
@@ -5248,6 +5250,630 @@
           "demo-floresta": {
             "light": "16px",
             "dark": "16px"
+          }
+        }
+      },
+      {
+        "caminho": "layout.breakpoint.sm",
+        "variavelCss": "--ds-layout-breakpoint-sm",
+        "valoresPorMarca": {
+          "cerne": "640px",
+          "demo-terracota": "640px",
+          "demo-floresta": "640px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "640px",
+            "dark": "640px",
+            "contrast": "640px"
+          },
+          "demo-terracota": {
+            "light": "640px",
+            "dark": "640px"
+          },
+          "demo-floresta": {
+            "light": "640px",
+            "dark": "640px"
+          }
+        }
+      },
+      {
+        "caminho": "layout.breakpoint.md",
+        "variavelCss": "--ds-layout-breakpoint-md",
+        "valoresPorMarca": {
+          "cerne": "768px",
+          "demo-terracota": "768px",
+          "demo-floresta": "768px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "768px",
+            "dark": "768px",
+            "contrast": "768px"
+          },
+          "demo-terracota": {
+            "light": "768px",
+            "dark": "768px"
+          },
+          "demo-floresta": {
+            "light": "768px",
+            "dark": "768px"
+          }
+        }
+      },
+      {
+        "caminho": "layout.breakpoint.lg",
+        "variavelCss": "--ds-layout-breakpoint-lg",
+        "valoresPorMarca": {
+          "cerne": "1024px",
+          "demo-terracota": "1024px",
+          "demo-floresta": "1024px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "1024px",
+            "dark": "1024px",
+            "contrast": "1024px"
+          },
+          "demo-terracota": {
+            "light": "1024px",
+            "dark": "1024px"
+          },
+          "demo-floresta": {
+            "light": "1024px",
+            "dark": "1024px"
+          }
+        }
+      },
+      {
+        "caminho": "layout.breakpoint.xl",
+        "variavelCss": "--ds-layout-breakpoint-xl",
+        "valoresPorMarca": {
+          "cerne": "1280px",
+          "demo-terracota": "1280px",
+          "demo-floresta": "1280px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "1280px",
+            "dark": "1280px",
+            "contrast": "1280px"
+          },
+          "demo-terracota": {
+            "light": "1280px",
+            "dark": "1280px"
+          },
+          "demo-floresta": {
+            "light": "1280px",
+            "dark": "1280px"
+          }
+        }
+      },
+      {
+        "caminho": "layout.breakpoint.2xl",
+        "variavelCss": "--ds-layout-breakpoint-2xl",
+        "valoresPorMarca": {
+          "cerne": "1536px",
+          "demo-terracota": "1536px",
+          "demo-floresta": "1536px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "1536px",
+            "dark": "1536px",
+            "contrast": "1536px"
+          },
+          "demo-terracota": {
+            "light": "1536px",
+            "dark": "1536px"
+          },
+          "demo-floresta": {
+            "light": "1536px",
+            "dark": "1536px"
+          }
+        }
+      },
+      {
+        "caminho": "layout.container.maxWidth",
+        "variavelCss": "--ds-layout-container-max-width",
+        "valoresPorMarca": {
+          "cerne": "1180px",
+          "demo-terracota": "1180px",
+          "demo-floresta": "1180px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "1180px",
+            "dark": "1180px",
+            "contrast": "1180px"
+          },
+          "demo-terracota": {
+            "light": "1180px",
+            "dark": "1180px"
+          },
+          "demo-floresta": {
+            "light": "1180px",
+            "dark": "1180px"
+          }
+        }
+      },
+      {
+        "caminho": "layout.container.narrow",
+        "variavelCss": "--ds-layout-container-narrow",
+        "valoresPorMarca": {
+          "cerne": "1080px",
+          "demo-terracota": "1080px",
+          "demo-floresta": "1080px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "1080px",
+            "dark": "1080px",
+            "contrast": "1080px"
+          },
+          "demo-terracota": {
+            "light": "1080px",
+            "dark": "1080px"
+          },
+          "demo-floresta": {
+            "light": "1080px",
+            "dark": "1080px"
+          }
+        }
+      },
+      {
+        "caminho": "layout.container.wide",
+        "variavelCss": "--ds-layout-container-wide",
+        "valoresPorMarca": {
+          "cerne": "1440px",
+          "demo-terracota": "1440px",
+          "demo-floresta": "1440px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "1440px",
+            "dark": "1440px",
+            "contrast": "1440px"
+          },
+          "demo-terracota": {
+            "light": "1440px",
+            "dark": "1440px"
+          },
+          "demo-floresta": {
+            "light": "1440px",
+            "dark": "1440px"
+          }
+        }
+      },
+      {
+        "caminho": "layout.container.gutterCompact",
+        "variavelCss": "--ds-layout-container-gutter-compact",
+        "valoresPorMarca": {
+          "cerne": "16px",
+          "demo-terracota": "16px",
+          "demo-floresta": "16px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "16px",
+            "dark": "16px",
+            "contrast": "16px"
+          },
+          "demo-terracota": {
+            "light": "16px",
+            "dark": "16px"
+          },
+          "demo-floresta": {
+            "light": "16px",
+            "dark": "16px"
+          }
+        }
+      },
+      {
+        "caminho": "layout.container.gutter",
+        "variavelCss": "--ds-layout-container-gutter",
+        "valoresPorMarca": {
+          "cerne": "24px",
+          "demo-terracota": "24px",
+          "demo-floresta": "24px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "24px",
+            "dark": "24px",
+            "contrast": "24px"
+          },
+          "demo-terracota": {
+            "light": "24px",
+            "dark": "24px"
+          },
+          "demo-floresta": {
+            "light": "24px",
+            "dark": "24px"
+          }
+        }
+      },
+      {
+        "caminho": "layout.container.gutterWide",
+        "variavelCss": "--ds-layout-container-gutter-wide",
+        "valoresPorMarca": {
+          "cerne": "32px",
+          "demo-terracota": "32px",
+          "demo-floresta": "32px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "32px",
+            "dark": "32px",
+            "contrast": "32px"
+          },
+          "demo-terracota": {
+            "light": "32px",
+            "dark": "32px"
+          },
+          "demo-floresta": {
+            "light": "32px",
+            "dark": "32px"
+          }
+        }
+      },
+      {
+        "caminho": "layout.grid.columnsCompact",
+        "variavelCss": "--ds-layout-grid-columns-compact",
+        "valoresPorMarca": {
+          "cerne": "4",
+          "demo-terracota": "4",
+          "demo-floresta": "4"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "4",
+            "dark": "4",
+            "contrast": "4"
+          },
+          "demo-terracota": {
+            "light": "4",
+            "dark": "4"
+          },
+          "demo-floresta": {
+            "light": "4",
+            "dark": "4"
+          }
+        }
+      },
+      {
+        "caminho": "layout.grid.columnsMedium",
+        "variavelCss": "--ds-layout-grid-columns-medium",
+        "valoresPorMarca": {
+          "cerne": "8",
+          "demo-terracota": "8",
+          "demo-floresta": "8"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "8",
+            "dark": "8",
+            "contrast": "8"
+          },
+          "demo-terracota": {
+            "light": "8",
+            "dark": "8"
+          },
+          "demo-floresta": {
+            "light": "8",
+            "dark": "8"
+          }
+        }
+      },
+      {
+        "caminho": "layout.grid.columns",
+        "variavelCss": "--ds-layout-grid-columns",
+        "valoresPorMarca": {
+          "cerne": "12",
+          "demo-terracota": "12",
+          "demo-floresta": "12"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "12",
+            "dark": "12",
+            "contrast": "12"
+          },
+          "demo-terracota": {
+            "light": "12",
+            "dark": "12"
+          },
+          "demo-floresta": {
+            "light": "12",
+            "dark": "12"
+          }
+        }
+      },
+      {
+        "caminho": "layout.grid.gutter",
+        "variavelCss": "--ds-layout-grid-gutter",
+        "valoresPorMarca": {
+          "cerne": "16px",
+          "demo-terracota": "16px",
+          "demo-floresta": "16px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "16px",
+            "dark": "16px",
+            "contrast": "16px"
+          },
+          "demo-terracota": {
+            "light": "16px",
+            "dark": "16px"
+          },
+          "demo-floresta": {
+            "light": "16px",
+            "dark": "16px"
+          }
+        }
+      },
+      {
+        "caminho": "layout.grid.gutterWide",
+        "variavelCss": "--ds-layout-grid-gutter-wide",
+        "valoresPorMarca": {
+          "cerne": "24px",
+          "demo-terracota": "24px",
+          "demo-floresta": "24px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "24px",
+            "dark": "24px",
+            "contrast": "24px"
+          },
+          "demo-terracota": {
+            "light": "24px",
+            "dark": "24px"
+          },
+          "demo-floresta": {
+            "light": "24px",
+            "dark": "24px"
+          }
+        }
+      },
+      {
+        "caminho": "layout.surface.dialogSmall",
+        "variavelCss": "--ds-layout-surface-dialog-small",
+        "valoresPorMarca": {
+          "cerne": "24rem",
+          "demo-terracota": "24rem",
+          "demo-floresta": "24rem"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "24rem",
+            "dark": "24rem",
+            "contrast": "24rem"
+          },
+          "demo-terracota": {
+            "light": "24rem",
+            "dark": "24rem"
+          },
+          "demo-floresta": {
+            "light": "24rem",
+            "dark": "24rem"
+          }
+        }
+      },
+      {
+        "caminho": "layout.surface.dialog",
+        "variavelCss": "--ds-layout-surface-dialog",
+        "valoresPorMarca": {
+          "cerne": "30rem",
+          "demo-terracota": "30rem",
+          "demo-floresta": "30rem"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "30rem",
+            "dark": "30rem",
+            "contrast": "30rem"
+          },
+          "demo-terracota": {
+            "light": "30rem",
+            "dark": "30rem"
+          },
+          "demo-floresta": {
+            "light": "30rem",
+            "dark": "30rem"
+          }
+        }
+      },
+      {
+        "caminho": "layout.surface.dialogLarge",
+        "variavelCss": "--ds-layout-surface-dialog-large",
+        "valoresPorMarca": {
+          "cerne": "42rem",
+          "demo-terracota": "42rem",
+          "demo-floresta": "42rem"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "42rem",
+            "dark": "42rem",
+            "contrast": "42rem"
+          },
+          "demo-terracota": {
+            "light": "42rem",
+            "dark": "42rem"
+          },
+          "demo-floresta": {
+            "light": "42rem",
+            "dark": "42rem"
+          }
+        }
+      },
+      {
+        "caminho": "layout.surface.drawer",
+        "variavelCss": "--ds-layout-surface-drawer",
+        "valoresPorMarca": {
+          "cerne": "26rem",
+          "demo-terracota": "26rem",
+          "demo-floresta": "26rem"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "26rem",
+            "dark": "26rem",
+            "contrast": "26rem"
+          },
+          "demo-terracota": {
+            "light": "26rem",
+            "dark": "26rem"
+          },
+          "demo-floresta": {
+            "light": "26rem",
+            "dark": "26rem"
+          }
+        }
+      },
+      {
+        "caminho": "layout.surface.sidebar",
+        "variavelCss": "--ds-layout-surface-sidebar",
+        "valoresPorMarca": {
+          "cerne": "15rem",
+          "demo-terracota": "15rem",
+          "demo-floresta": "15rem"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "15rem",
+            "dark": "15rem",
+            "contrast": "15rem"
+          },
+          "demo-terracota": {
+            "light": "15rem",
+            "dark": "15rem"
+          },
+          "demo-floresta": {
+            "light": "15rem",
+            "dark": "15rem"
+          }
+        }
+      },
+      {
+        "caminho": "layout.surface.menu",
+        "variavelCss": "--ds-layout-surface-menu",
+        "valoresPorMarca": {
+          "cerne": "13.75rem",
+          "demo-terracota": "13.75rem",
+          "demo-floresta": "13.75rem"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "13.75rem",
+            "dark": "13.75rem",
+            "contrast": "13.75rem"
+          },
+          "demo-terracota": {
+            "light": "13.75rem",
+            "dark": "13.75rem"
+          },
+          "demo-floresta": {
+            "light": "13.75rem",
+            "dark": "13.75rem"
+          }
+        }
+      },
+      {
+        "caminho": "layout.surface.field",
+        "variavelCss": "--ds-layout-surface-field",
+        "valoresPorMarca": {
+          "cerne": "26rem",
+          "demo-terracota": "26rem",
+          "demo-floresta": "26rem"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "26rem",
+            "dark": "26rem",
+            "contrast": "26rem"
+          },
+          "demo-terracota": {
+            "light": "26rem",
+            "dark": "26rem"
+          },
+          "demo-floresta": {
+            "light": "26rem",
+            "dark": "26rem"
+          }
+        }
+      },
+      {
+        "caminho": "layout.surface.controlWide",
+        "variavelCss": "--ds-layout-surface-control-wide",
+        "valoresPorMarca": {
+          "cerne": "32rem",
+          "demo-terracota": "32rem",
+          "demo-floresta": "32rem"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "32rem",
+            "dark": "32rem",
+            "contrast": "32rem"
+          },
+          "demo-terracota": {
+            "light": "32rem",
+            "dark": "32rem"
+          },
+          "demo-floresta": {
+            "light": "32rem",
+            "dark": "32rem"
+          }
+        }
+      },
+      {
+        "caminho": "layout.surface.reading",
+        "variavelCss": "--ds-layout-surface-reading",
+        "valoresPorMarca": {
+          "cerne": "42rem",
+          "demo-terracota": "42rem",
+          "demo-floresta": "42rem"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "42rem",
+            "dark": "42rem",
+            "contrast": "42rem"
+          },
+          "demo-terracota": {
+            "light": "42rem",
+            "dark": "42rem"
+          },
+          "demo-floresta": {
+            "light": "42rem",
+            "dark": "42rem"
+          }
+        }
+      },
+      {
+        "caminho": "layout.surface.headerHeight",
+        "variavelCss": "--ds-layout-surface-header-height",
+        "valoresPorMarca": {
+          "cerne": "64px",
+          "demo-terracota": "64px",
+          "demo-floresta": "64px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "64px",
+            "dark": "64px",
+            "contrast": "64px"
+          },
+          "demo-terracota": {
+            "light": "64px",
+            "dark": "64px"
+          },
+          "demo-floresta": {
+            "light": "64px",
+            "dark": "64px"
           }
         }
       }

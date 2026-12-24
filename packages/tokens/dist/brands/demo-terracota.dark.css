@@ -77,6 +77,32 @@
   --ds-density-list-padding-block: 20px; /** Respiro vertical de linha de lista editorial na densidade confortável. */
   --ds-density-table-padding-block: 12px; /** Respiro vertical de célula na densidade confortável. */
   --ds-density-table-padding-inline: 16px; /** Respiro horizontal de célula na densidade confortável. */
+  --ds-layout-breakpoint-sm: 640px; /** Celular grande: já era o corte dos componentes (pagination, timeline, media-card). */
+  --ds-layout-breakpoint-md: 768px; /** Tablet em retrato (mesmo corte do Spectrum); grade passa a 8 colunas. */
+  --ds-layout-breakpoint-lg: 1024px; /** Tablet em paisagem / notebook pequeno; grade completa de 12 colunas. */
+  --ds-layout-breakpoint-xl: 1280px; /** Desktop padrão; container atinge a largura máxima com respiro. */
+  --ds-layout-breakpoint-2xl: 1536px; /** Monitor largo; só o container wide cresce além daqui. */
+  --ds-layout-container-max-width: 1180px; /** Largura de página do Grimoar em produção; teto editorial do sistema. */
+  --ds-layout-container-narrow: 1080px; /** Largura atual do site de docs do Cerne (.wrap). */
+  --ds-layout-container-wide: 1440px; /** Páginas de dados/dashboard; comparável ao teto do Spectrum/Carbon. */
+  --ds-layout-container-gutter-compact: 16px; /** Respiro lateral no celular. */
+  --ds-layout-container-gutter: 24px; /** Respiro lateral padrão — padding atual dos docs e do header. */
+  --ds-layout-container-gutter-wide: 32px; /** Respiro lateral a partir de lg. */
+  --ds-layout-grid-columns-compact: 4; /** Colunas até md (modelo Material). */
+  --ds-layout-grid-columns-medium: 8; /** Colunas de md até lg (modelo Material). */
+  --ds-layout-grid-columns: 12; /** Colunas a partir de lg (padrão Carbon/Material/Spectrum). */
+  --ds-layout-grid-gutter: 16px; /** Calha da grade no compacto/médio. */
+  --ds-layout-grid-gutter-wide: 24px; /** Calha da grade a partir de lg. */
+  --ds-layout-surface-dialog-small: 24rem; /** Confirmação curta. */
+  --ds-layout-surface-dialog: 30rem; /** Dialog e toast atuais do núcleo. */
+  --ds-layout-surface-dialog-large: 42rem; /** Command palette atual; dialog com formulário/lista. */
+  --ds-layout-surface-drawer: 26rem; /** Drawer atual do núcleo. */
+  --ds-layout-surface-sidebar: 15rem; /** Sidebar atual (240px). */
+  --ds-layout-surface-menu: 13.75rem; /** Largura mínima atual do menu (220px). */
+  --ds-layout-surface-field: 26rem; /** Campo de formulário atual (field, radio-group, autocomplete, date-picker). */
+  --ds-layout-surface-control-wide: 32rem; /** Busca, slider e progress atuais. */
+  --ds-layout-surface-reading: 42rem; /** Coluna de leitura (lede dos docs); ~65–75 caracteres por linha. */
+  --ds-layout-surface-header-height: 64px; /** Altura mínima do header dos docs. */
   --ds-component-button-primary-background: #E8A37C; /** Fundo da ação principal; hierarquia máxima vem do papel action.primary. */
   --ds-component-button-primary-background-hover: #F2BE9E; /** Hover dedicado já validado em contraste com o texto primário. */
   --ds-component-button-primary-text: #2A1B12; /** Texto sobre o fundo primário; par de contraste validado no build. */

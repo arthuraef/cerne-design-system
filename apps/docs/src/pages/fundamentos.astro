@@ -49,6 +49,37 @@ import { lucideIcons } from '../lib/icons';
     </div>
   </div>
 
+  <h2>Layout</h2>
+  <p>Página, grade e superfícies têm tokens próprios (<code>layout.*</code>), iguais
+  para todas as marcas. Valores derivados do uso real: container de 1180px é a
+  página do Grimoar, o estreito de 1080px é este site, dialog/drawer/campo são as
+  larguras que o núcleo já usava — agora nomeadas, não soltas no CSS. Grade de
+  4/8/12 colunas no modelo Material; breakpoints comparáveis aos do Spectrum.</p>
+  <div class="table-scroll"><table class="ds-table docs-table">
+    <thead><tr><th scope="col">Token</th><th scope="col">Valor</th><th scope="col">Uso</th></tr></thead>
+    <tbody>
+      <tr><td><code>layout.breakpoint.sm/md/lg/xl/2xl</code></td><td>640/768/1024/1280/1536px</td><td>Cortes responsivos</td></tr>
+      <tr><td><code>layout.container.maxWidth</code></td><td>1180px</td><td>Página padrão</td></tr>
+      <tr><td><code>layout.container.narrow/wide</code></td><td>1080/1440px</td><td>Docs / dados</td></tr>
+      <tr><td><code>layout.container.gutter*</code></td><td>16/24/32px</td><td>Respiro lateral</td></tr>
+      <tr><td><code>layout.grid.columns*</code></td><td>4/8/12</td><td>Colunas por faixa</td></tr>
+      <tr><td><code>layout.surface.dialog*</code></td><td>24/30/42rem</td><td>Dialog pequeno/padrão/grande</td></tr>
+      <tr><td><code>layout.surface.drawer/sidebar/menu</code></td><td>26/15/13,75rem</td><td>Painéis</td></tr>
+      <tr><td><code>layout.surface.field/controlWide</code></td><td>26/32rem</td><td>Formulário / busca</td></tr>
+      <tr><td><code>layout.surface.reading</code></td><td>42rem</td><td>Coluna de leitura</td></tr>
+    </tbody>
+  </table></div>
+  <p>Consumo: <code>ds-container</code> (com <code>--narrow</code>/<code>--wide</code>) centra a
+  página com o gutter da faixa; <code>ds-grid</code> monta a grade 4/8/12. Dialog ganha
+  <code>ds-dialog--small</code> e <code>ds-dialog--large</code>. Breakpoint não pode ser
+  <code>var()</code> em media query — os literais do CSS espelham os tokens e um teste
+  confere a igualdade.</p>
+  <div class="ds-grid" aria-hidden="true">
+    {Array.from({ length: 12 }).map(() => (
+      <div class="ds-layer-02" style="min-height:40px;border-radius:var(--ds-radius-control)"></div>
+    ))}
+  </div>
+
   <h2>Tipografia própria</h2>
   <p>Aprovadas pelo mantenedor em 19/12/2026, todas com licença livre (SIL OFL 1.1),
   self-hosted em subsets latin/latin-ext:</p>
