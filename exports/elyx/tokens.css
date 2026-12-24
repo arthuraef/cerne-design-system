@@ -505,7 +505,7 @@
   --ds-color-action-secondary-text: #E6D2AE;
   --ds-color-action-secondary-border: #A98F68;
   --ds-color-action-ghost-text: #D8BE96;
-  --ds-color-action-danger-background: #E07868;
+  --ds-color-action-danger-background: #D9654F;
   --ds-color-action-danger-background-hover: #F5B8AE;
   --ds-color-action-danger-text: #000000;
   --ds-color-focus-ring: #D8BE96;
@@ -525,7 +525,7 @@
   --ds-color-chart-category-08: #F87171;
   --ds-color-feedback-error-background: #3A1714;
   --ds-color-feedback-error-text: #F5B8AE;
-  --ds-color-feedback-error-border: #E07868;
+  --ds-color-feedback-error-border: #D9654F;
   --ds-color-feedback-success-background: #14301F;
   --ds-color-feedback-success-text: #A9DFBB;
   --ds-color-feedback-success-border: #5FA873;
@@ -611,7 +611,7 @@
   --ds-component-button-secondary-text: #E6D2AE;
   --ds-component-button-secondary-border: #A98F68;
   --ds-component-button-ghost-text: #D8BE96;
-  --ds-component-button-danger-background: #E07868;
+  --ds-component-button-danger-background: #D9654F;
   --ds-component-button-danger-background-hover: #F5B8AE;
   --ds-component-button-danger-text: #000000;
   --ds-component-button-disabled-background: #2A251F;
@@ -624,7 +624,7 @@
   --ds-component-input-label: #F3EEE6;
   --ds-component-input-help: #C9BFAE;
   --ds-component-input-border: #A79C8C;
-  --ds-component-input-border-error: #E07868;
+  --ds-component-input-border-error: #D9654F;
   --ds-component-input-error-text: #F5B8AE;
   --ds-component-input-disabled-background: #2A251F;
   --ds-component-input-disabled-text: #A79C8C;
@@ -637,7 +637,7 @@
   --ds-component-select-label: #F3EEE6;
   --ds-component-select-help: #C9BFAE;
   --ds-component-select-border: #A79C8C;
-  --ds-component-select-border-error: #E07868;
+  --ds-component-select-border-error: #D9654F;
   --ds-component-select-error-text: #F5B8AE;
   --ds-component-select-radius: 10px;
   --ds-component-select-min-height: 44px;
@@ -672,7 +672,7 @@
   --ds-component-toast-success-border: #5FA873;
   --ds-component-toast-error-background: #3A1714;
   --ds-component-toast-error-text: #F5B8AE;
-  --ds-component-toast-error-border: #E07868;
+  --ds-component-toast-error-border: #D9654F;
   --ds-component-toast-warning-background: #38270E;
   --ds-component-toast-warning-text: #F2CE8F;
   --ds-component-toast-warning-border: #C99A45;
@@ -702,7 +702,7 @@
   --ds-component-textarea-help: #C9BFAE;
   --ds-component-textarea-counter: #C9BFAE;
   --ds-component-textarea-border: #A79C8C;
-  --ds-component-textarea-border-error: #E07868;
+  --ds-component-textarea-border-error: #D9654F;
   --ds-component-textarea-error-text: #F5B8AE;
   --ds-component-textarea-disabled-background: #2A251F;
   --ds-component-textarea-disabled-text: #A79C8C;
@@ -721,14 +721,14 @@
   --ds-component-badge-warning-border: #C99A45;
   --ds-component-badge-error-background: #3A1714;
   --ds-component-badge-error-text: #F5B8AE;
-  --ds-component-badge-error-border: #E07868;
+  --ds-component-badge-error-border: #D9654F;
   --ds-component-badge-radius: 999px;
   --ds-component-avatar-background: #2E2820;
   --ds-component-avatar-text: #E6D2AE;
   --ds-component-avatar-border: #171410;
   --ds-component-avatar-presence-online: #5FA873;
   --ds-component-avatar-presence-away: #C99A45;
-  --ds-component-avatar-presence-busy: #E07868;
+  --ds-component-avatar-presence-busy: #D9654F;
   --ds-component-avatar-presence-offline: #A79C8C;
   --ds-component-avatar-presence-ring: #171410;
   --ds-component-avatar-overflow-background: #D8BE96;
@@ -887,7 +887,7 @@
   --ds-component-autocomplete-label: #F3EEE6;
   --ds-component-autocomplete-help: #C9BFAE;
   --ds-component-autocomplete-border: #A79C8C;
-  --ds-component-autocomplete-border-error: #E07868;
+  --ds-component-autocomplete-border-error: #D9654F;
   --ds-component-autocomplete-error-text: #F5B8AE;
   --ds-component-autocomplete-list-background: #211D18;
   --ds-component-autocomplete-list-border: #3D362C;
@@ -936,7 +936,7 @@
   --ds-component-date-picker-label: #F3EEE6;
   --ds-component-date-picker-help: #C9BFAE;
   --ds-component-date-picker-border: #A79C8C;
-  --ds-component-date-picker-border-error: #E07868;
+  --ds-component-date-picker-border-error: #D9654F;
   --ds-component-date-picker-error-text: #F5B8AE;
   --ds-component-date-picker-calendar-background: #211D18;
   --ds-component-date-picker-calendar-border: #3D362C;
@@ -1481,7 +1481,7 @@
   --ds-color-action-secondary-text: #F2BE9E;
   --ds-color-action-secondary-border: #E8A37C;
   --ds-color-action-ghost-text: #E8A37C;
-  --ds-color-action-danger-background: #E07868;
+  --ds-color-action-danger-background: #D9654F;
   --ds-color-action-danger-background-hover: #F5B8AE;
   --ds-color-action-danger-text: #000000;
   --ds-color-focus-ring: #E8A37C;
@@ -1501,7 +1501,7 @@
   --ds-color-chart-category-08: #F87171;
   --ds-color-feedback-error-background: #3A1714;
   --ds-color-feedback-error-text: #F5B8AE;
-  --ds-color-feedback-error-border: #E07868;
+  --ds-color-feedback-error-border: #D9654F;
   --ds-color-feedback-success-background: #14301F;
   --ds-color-feedback-success-text: #A9DFBB;
   --ds-color-feedback-success-border: #5FA873;
@@ -1587,7 +1587,7 @@
   --ds-component-button-secondary-text: #F2BE9E;
   --ds-component-button-secondary-border: #E8A37C;
   --ds-component-button-ghost-text: #E8A37C;
-  --ds-component-button-danger-background: #E07868;
+  --ds-component-button-danger-background: #D9654F;
   --ds-component-button-danger-background-hover: #F5B8AE;
   --ds-component-button-danger-text: #000000;
   --ds-component-button-disabled-background: #2A251F;
@@ -1600,7 +1600,7 @@
   --ds-component-input-label: #F3EEE6;
   --ds-component-input-help: #C9BFAE;
   --ds-component-input-border: #A79C8C;
-  --ds-component-input-border-error: #E07868;
+  --ds-component-input-border-error: #D9654F;
   --ds-component-input-error-text: #F5B8AE;
   --ds-component-input-disabled-background: #2A251F;
   --ds-component-input-disabled-text: #A79C8C;
@@ -1613,7 +1613,7 @@
   --ds-component-select-label: #F3EEE6;
   --ds-component-select-help: #C9BFAE;
   --ds-component-select-border: #A79C8C;
-  --ds-component-select-border-error: #E07868;
+  --ds-component-select-border-error: #D9654F;
   --ds-component-select-error-text: #F5B8AE;
   --ds-component-select-radius: 4px;
   --ds-component-select-min-height: 44px;
@@ -1648,7 +1648,7 @@
   --ds-component-toast-success-border: #5FA873;
   --ds-component-toast-error-background: #3A1714;
   --ds-component-toast-error-text: #F5B8AE;
-  --ds-component-toast-error-border: #E07868;
+  --ds-component-toast-error-border: #D9654F;
   --ds-component-toast-warning-background: #38270E;
   --ds-component-toast-warning-text: #F2CE8F;
   --ds-component-toast-warning-border: #C99A45;
@@ -1678,7 +1678,7 @@
   --ds-component-textarea-help: #C9BFAE;
   --ds-component-textarea-counter: #C9BFAE;
   --ds-component-textarea-border: #A79C8C;
-  --ds-component-textarea-border-error: #E07868;
+  --ds-component-textarea-border-error: #D9654F;
   --ds-component-textarea-error-text: #F5B8AE;
   --ds-component-textarea-disabled-background: #2A251F;
   --ds-component-textarea-disabled-text: #A79C8C;
@@ -1697,14 +1697,14 @@
   --ds-component-badge-warning-border: #C99A45;
   --ds-component-badge-error-background: #3A1714;
   --ds-component-badge-error-text: #F5B8AE;
-  --ds-component-badge-error-border: #E07868;
+  --ds-component-badge-error-border: #D9654F;
   --ds-component-badge-radius: 999px;
   --ds-component-avatar-background: #2E2820;
   --ds-component-avatar-text: #F2BE9E;
   --ds-component-avatar-border: #2A1B12;
   --ds-component-avatar-presence-online: #5FA873;
   --ds-component-avatar-presence-away: #C99A45;
-  --ds-component-avatar-presence-busy: #E07868;
+  --ds-component-avatar-presence-busy: #D9654F;
   --ds-component-avatar-presence-offline: #A79C8C;
   --ds-component-avatar-presence-ring: #2A1B12;
   --ds-component-avatar-overflow-background: #E8A37C;
@@ -1863,7 +1863,7 @@
   --ds-component-autocomplete-label: #F3EEE6;
   --ds-component-autocomplete-help: #C9BFAE;
   --ds-component-autocomplete-border: #A79C8C;
-  --ds-component-autocomplete-border-error: #E07868;
+  --ds-component-autocomplete-border-error: #D9654F;
   --ds-component-autocomplete-error-text: #F5B8AE;
   --ds-component-autocomplete-list-background: #3A2417;
   --ds-component-autocomplete-list-border: #3D362C;
@@ -1912,7 +1912,7 @@
   --ds-component-date-picker-label: #F3EEE6;
   --ds-component-date-picker-help: #C9BFAE;
   --ds-component-date-picker-border: #A79C8C;
-  --ds-component-date-picker-border-error: #E07868;
+  --ds-component-date-picker-border-error: #D9654F;
   --ds-component-date-picker-error-text: #F5B8AE;
   --ds-component-date-picker-calendar-background: #3A2417;
   --ds-component-date-picker-calendar-border: #3D362C;
@@ -2457,7 +2457,7 @@
   --ds-color-action-secondary-text: #BFE0BE;
   --ds-color-action-secondary-border: #9CCB9B;
   --ds-color-action-ghost-text: #9CCB9B;
-  --ds-color-action-danger-background: #E07868;
+  --ds-color-action-danger-background: #D9654F;
   --ds-color-action-danger-background-hover: #F5B8AE;
   --ds-color-action-danger-text: #000000;
   --ds-color-focus-ring: #9CCB9B;
@@ -2477,7 +2477,7 @@
   --ds-color-chart-category-08: #F87171;
   --ds-color-feedback-error-background: #3A1714;
   --ds-color-feedback-error-text: #F5B8AE;
-  --ds-color-feedback-error-border: #E07868;
+  --ds-color-feedback-error-border: #D9654F;
   --ds-color-feedback-success-background: #14301F;
   --ds-color-feedback-success-text: #A9DFBB;
   --ds-color-feedback-success-border: #5FA873;
@@ -2563,7 +2563,7 @@
   --ds-component-button-secondary-text: #BFE0BE;
   --ds-component-button-secondary-border: #9CCB9B;
   --ds-component-button-ghost-text: #9CCB9B;
-  --ds-component-button-danger-background: #E07868;
+  --ds-component-button-danger-background: #D9654F;
   --ds-component-button-danger-background-hover: #F5B8AE;
   --ds-component-button-danger-text: #000000;
   --ds-component-button-disabled-background: #2A251F;
@@ -2576,7 +2576,7 @@
   --ds-component-input-label: #F3EEE6;
   --ds-component-input-help: #C9BFAE;
   --ds-component-input-border: #A79C8C;
-  --ds-component-input-border-error: #E07868;
+  --ds-component-input-border-error: #D9654F;
   --ds-component-input-error-text: #F5B8AE;
   --ds-component-input-disabled-background: #2A251F;
   --ds-component-input-disabled-text: #A79C8C;
@@ -2589,7 +2589,7 @@
   --ds-component-select-label: #F3EEE6;
   --ds-component-select-help: #C9BFAE;
   --ds-component-select-border: #A79C8C;
-  --ds-component-select-border-error: #E07868;
+  --ds-component-select-border-error: #D9654F;
   --ds-component-select-error-text: #F5B8AE;
   --ds-component-select-radius: 999px;
   --ds-component-select-min-height: 44px;
@@ -2624,7 +2624,7 @@
   --ds-component-toast-success-border: #5FA873;
   --ds-component-toast-error-background: #3A1714;
   --ds-component-toast-error-text: #F5B8AE;
-  --ds-component-toast-error-border: #E07868;
+  --ds-component-toast-error-border: #D9654F;
   --ds-component-toast-warning-background: #38270E;
   --ds-component-toast-warning-text: #F2CE8F;
   --ds-component-toast-warning-border: #C99A45;
@@ -2654,7 +2654,7 @@
   --ds-component-textarea-help: #C9BFAE;
   --ds-component-textarea-counter: #C9BFAE;
   --ds-component-textarea-border: #A79C8C;
-  --ds-component-textarea-border-error: #E07868;
+  --ds-component-textarea-border-error: #D9654F;
   --ds-component-textarea-error-text: #F5B8AE;
   --ds-component-textarea-disabled-background: #2A251F;
   --ds-component-textarea-disabled-text: #A79C8C;
@@ -2673,14 +2673,14 @@
   --ds-component-badge-warning-border: #C99A45;
   --ds-component-badge-error-background: #3A1714;
   --ds-component-badge-error-text: #F5B8AE;
-  --ds-component-badge-error-border: #E07868;
+  --ds-component-badge-error-border: #D9654F;
   --ds-component-badge-radius: 999px;
   --ds-component-avatar-background: #2E2820;
   --ds-component-avatar-text: #BFE0BE;
   --ds-component-avatar-border: #12241A;
   --ds-component-avatar-presence-online: #5FA873;
   --ds-component-avatar-presence-away: #C99A45;
-  --ds-component-avatar-presence-busy: #E07868;
+  --ds-component-avatar-presence-busy: #D9654F;
   --ds-component-avatar-presence-offline: #A79C8C;
   --ds-component-avatar-presence-ring: #12241A;
   --ds-component-avatar-overflow-background: #9CCB9B;
@@ -2839,7 +2839,7 @@
   --ds-component-autocomplete-label: #F3EEE6;
   --ds-component-autocomplete-help: #C9BFAE;
   --ds-component-autocomplete-border: #A79C8C;
-  --ds-component-autocomplete-border-error: #E07868;
+  --ds-component-autocomplete-border-error: #D9654F;
   --ds-component-autocomplete-error-text: #F5B8AE;
   --ds-component-autocomplete-list-background: #1B3324;
   --ds-component-autocomplete-list-border: #3D362C;
@@ -2888,7 +2888,7 @@
   --ds-component-date-picker-label: #F3EEE6;
   --ds-component-date-picker-help: #C9BFAE;
   --ds-component-date-picker-border: #A79C8C;
-  --ds-component-date-picker-border-error: #E07868;
+  --ds-component-date-picker-border-error: #D9654F;
   --ds-component-date-picker-error-text: #F5B8AE;
   --ds-component-date-picker-calendar-background: #1B3324;
   --ds-component-date-picker-calendar-border: #3D362C;

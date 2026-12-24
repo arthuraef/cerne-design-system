@@ -18,7 +18,8 @@
           ],
           "hex": "#FFFBEB"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Âmbar de aviso no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "700": {
         "$value": {
@@ -30,7 +31,8 @@
           ],
           "hex": "#B45309"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Âmbar de aviso no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "800": {
         "$value": {
@@ -42,7 +44,8 @@
           ],
           "hex": "#92400E"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Âmbar de aviso no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       }
     },
     "blue": {
@@ -56,7 +59,8 @@
           ],
           "hex": "#93C5FD"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Azul informativo (demo Floresta). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "50": {
         "$value": {
@@ -68,7 +72,8 @@
           ],
           "hex": "#EFF6FF"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Azul informativo (demo Floresta). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "600": {
         "$value": {
@@ -80,7 +85,8 @@
           ],
           "hex": "#2563EB"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Azul informativo (demo Floresta). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "700": {
         "$value": {
@@ -92,7 +98,8 @@
           ],
           "hex": "#1D4ED8"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Azul informativo (demo Floresta). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "800": {
         "$value": {
@@ -104,7 +111,8 @@
           ],
           "hex": "#1E40AF"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Azul informativo (demo Floresta). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       }
     },
     "feedbackDark": {
@@ -118,19 +126,21 @@
           ],
           "hex": "#3A1714"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Feedback no modo escuro (fundo/texto/borda por intenção). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "errorBorder": {
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.878431,
-            0.470588,
-            0.407843
+            0.85098,
+            0.396078,
+            0.309804
           ],
-          "hex": "#E07868"
+          "hex": "#D9654F"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Feedback no modo escuro (fundo/texto/borda por intenção). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "errorText": {
         "$value": {
@@ -142,7 +152,8 @@
           ],
           "hex": "#F5B8AE"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Feedback no modo escuro (fundo/texto/borda por intenção). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "infoBg": {
         "$value": {
@@ -154,7 +165,8 @@
           ],
           "hex": "#17293D"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Feedback no modo escuro (fundo/texto/borda por intenção). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "infoBorder": {
         "$value": {
@@ -166,7 +178,8 @@
           ],
           "hex": "#6E9BC4"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Feedback no modo escuro (fundo/texto/borda por intenção). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "infoText": {
         "$value": {
@@ -178,7 +191,8 @@
           ],
           "hex": "#AECDF0"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Feedback no modo escuro (fundo/texto/borda por intenção). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "successBg": {
         "$value": {
@@ -190,7 +204,8 @@
           ],
           "hex": "#14301F"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Feedback no modo escuro (fundo/texto/borda por intenção). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "successBorder": {
         "$value": {
@@ -202,7 +217,8 @@
           ],
           "hex": "#5FA873"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Feedback no modo escuro (fundo/texto/borda por intenção). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "successText": {
         "$value": {
@@ -214,7 +230,8 @@
           ],
           "hex": "#A9DFBB"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Feedback no modo escuro (fundo/texto/borda por intenção). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "warningBg": {
         "$value": {
@@ -226,7 +243,8 @@
           ],
           "hex": "#38270E"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Feedback no modo escuro (fundo/texto/borda por intenção). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "warningBorder": {
         "$value": {
@@ -238,7 +256,8 @@
           ],
           "hex": "#C99A45"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Feedback no modo escuro (fundo/texto/borda por intenção). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "warningText": {
         "$value": {
@@ -250,7 +269,8 @@
           ],
           "hex": "#F2CE8F"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Feedback no modo escuro (fundo/texto/borda por intenção). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       }
     },
     "floresta": {
@@ -264,7 +284,8 @@
           ],
           "hex": "#BFE0BE"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Verde da demo Floresta. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "300": {
         "$value": {
@@ -276,7 +297,8 @@
           ],
           "hex": "#9CCB9B"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Verde da demo Floresta. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "800": {
         "$value": {
@@ -288,7 +310,8 @@
           ],
           "hex": "#1B3324"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Verde da demo Floresta. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "900": {
         "$value": {
@@ -300,7 +323,8 @@
           ],
           "hex": "#12241A"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Verde da demo Floresta. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "700": {
         "$value": {
@@ -312,7 +336,8 @@
           ],
           "hex": "#24402E"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Verde da demo Floresta. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "600": {
         "$value": {
@@ -324,7 +349,8 @@
           ],
           "hex": "#2E4F38"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Verde da demo Floresta. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       }
     },
     "green": {
@@ -338,7 +364,8 @@
           ],
           "hex": "#DCFCE7"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Verde de sucesso no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "300": {
         "$value": {
@@ -350,7 +377,8 @@
           ],
           "hex": "#86EFAC"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Verde de sucesso no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "50": {
         "$value": {
@@ -362,7 +390,8 @@
           ],
           "hex": "#F0FDF4"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Verde de sucesso no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "600": {
         "$value": {
@@ -374,7 +403,8 @@
           ],
           "hex": "#16A34A"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Verde de sucesso no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "700": {
         "$value": {
@@ -386,7 +416,8 @@
           ],
           "hex": "#15803D"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Verde de sucesso no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "800": {
         "$value": {
@@ -398,7 +429,8 @@
           ],
           "hex": "#166534"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Verde de sucesso no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "900": {
         "$value": {
@@ -410,7 +442,8 @@
           ],
           "hex": "#14532D"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Verde de sucesso no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       }
     },
     "neutral": {
@@ -424,7 +457,8 @@
           ],
           "hex": "#FFFFFF"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Neutro de apoio (branco/preto/cinzas). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "100": {
         "$value": {
@@ -436,7 +470,8 @@
           ],
           "hex": "#F3F4F6"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Neutro de apoio (branco/preto/cinzas). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "1000": {
         "$value": {
@@ -448,7 +483,8 @@
           ],
           "hex": "#000000"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Neutro de apoio (branco/preto/cinzas). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "300": {
         "$value": {
@@ -460,7 +496,8 @@
           ],
           "hex": "#D1D5DB"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Neutro de apoio (branco/preto/cinzas). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "600": {
         "$value": {
@@ -472,7 +509,8 @@
           ],
           "hex": "#4B5563"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Neutro de apoio (branco/preto/cinzas). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "900": {
         "$value": {
@@ -484,7 +522,8 @@
           ],
           "hex": "#111827"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Neutro de apoio (branco/preto/cinzas). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "950": {
         "$value": {
@@ -496,7 +535,8 @@
           ],
           "hex": "#1C1917"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Neutro de apoio (branco/preto/cinzas). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       }
     },
     "night": {
@@ -510,7 +550,8 @@
           ],
           "hex": "#2A251F"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Noite quente: superfícies do modo escuro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "700": {
         "$value": {
@@ -522,7 +563,8 @@
           ],
           "hex": "#3D362C"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Noite quente: superfícies do modo escuro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "800": {
         "$value": {
@@ -534,7 +576,8 @@
           ],
           "hex": "#2E2820"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Noite quente: superfícies do modo escuro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "850": {
         "$value": {
@@ -546,7 +589,8 @@
           ],
           "hex": "#211D18"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Noite quente: superfícies do modo escuro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "900": {
         "$value": {
@@ -558,7 +602,8 @@
           ],
           "hex": "#171410"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Noite quente: superfícies do modo escuro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       }
     },
     "orange": {
@@ -572,7 +617,8 @@
           ],
           "hex": "#FFEDD5"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Laranja da demo Terracota. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "300": {
         "$value": {
@@ -584,7 +630,8 @@
           ],
           "hex": "#FDBA74"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Laranja da demo Terracota. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "50": {
         "$value": {
@@ -596,7 +643,8 @@
           ],
           "hex": "#FFF7ED"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Laranja da demo Terracota. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "700": {
         "$value": {
@@ -608,7 +656,8 @@
           ],
           "hex": "#C2410C"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Laranja da demo Terracota. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "800": {
         "$value": {
@@ -620,7 +669,8 @@
           ],
           "hex": "#9A3412"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Laranja da demo Terracota. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "900": {
         "$value": {
@@ -632,7 +682,8 @@
           ],
           "hex": "#7C2D12"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Laranja da demo Terracota. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       }
     },
     "paper": {
@@ -646,7 +697,8 @@
           ],
           "hex": "#F3EEE6"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Papel das demos claras. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "300": {
         "$value": {
@@ -658,7 +710,8 @@
           ],
           "hex": "#C9BFAE"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Papel das demos claras. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "500": {
         "$value": {
@@ -670,7 +723,8 @@
           ],
           "hex": "#A79C8C"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Papel das demos claras. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       }
     },
     "red": {
@@ -684,7 +738,8 @@
           ],
           "hex": "#FEF2F2"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Vermelho de erro/perigo no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "600": {
         "$value": {
@@ -696,7 +751,8 @@
           ],
           "hex": "#DC2626"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Vermelho de erro/perigo no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "800": {
         "$value": {
@@ -708,7 +764,8 @@
           ],
           "hex": "#991B1B"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Vermelho de erro/perigo no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "900": {
         "$value": {
@@ -720,7 +777,8 @@
           ],
           "hex": "#7F1D1D"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Vermelho de erro/perigo no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       }
     },
     "terracota": {
@@ -734,7 +792,8 @@
           ],
           "hex": "#F2BE9E"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Terracota da demo homônima. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "300": {
         "$value": {
@@ -746,7 +805,8 @@
           ],
           "hex": "#E8A37C"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Terracota da demo homônima. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "800": {
         "$value": {
@@ -758,7 +818,8 @@
           ],
           "hex": "#3A2417"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Terracota da demo homônima. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "900": {
         "$value": {
@@ -770,7 +831,8 @@
           ],
           "hex": "#2A1B12"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Terracota da demo homônima. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "700": {
         "$value": {
@@ -782,7 +844,8 @@
           ],
           "hex": "#4A2E1D"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Terracota da demo homônima. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "600": {
         "$value": {
@@ -794,7 +857,8 @@
           ],
           "hex": "#5C3A24"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Terracota da demo homônima. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       }
     },
     "warm": {
@@ -808,7 +872,8 @@
           ],
           "hex": "#F0E8DA"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Paleta quente da marca-mãe (papel/madeira). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "200": {
         "$value": {
@@ -820,7 +885,8 @@
           ],
           "hex": "#E3D8C4"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Paleta quente da marca-mãe (papel/madeira). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "300": {
         "$value": {
@@ -832,7 +898,8 @@
           ],
           "hex": "#DDD3C2"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Paleta quente da marca-mãe (papel/madeira). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "50": {
         "$value": {
@@ -844,7 +911,8 @@
           ],
           "hex": "#FAF8F3"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Paleta quente da marca-mãe (papel/madeira). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "500": {
         "$value": {
@@ -856,7 +924,8 @@
           ],
           "hex": "#8A6D4B"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Paleta quente da marca-mãe (papel/madeira). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "600": {
         "$value": {
@@ -868,7 +937,8 @@
           ],
           "hex": "#7A6A55"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Paleta quente da marca-mãe (papel/madeira). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "700": {
         "$value": {
@@ -880,7 +950,8 @@
           ],
           "hex": "#5C554A"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Paleta quente da marca-mãe (papel/madeira). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "800": {
         "$value": {
@@ -892,7 +963,8 @@
           ],
           "hex": "#5B4632"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Paleta quente da marca-mãe (papel/madeira). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "900": {
         "$value": {
@@ -904,7 +976,8 @@
           ],
           "hex": "#463625"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Paleta quente da marca-mãe (papel/madeira). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "950": {
         "$value": {
@@ -916,7 +989,8 @@
           ],
           "hex": "#211D16"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Paleta quente da marca-mãe (papel/madeira). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       }
     },
     "wood": {
@@ -930,7 +1004,8 @@
           ],
           "hex": "#E6D2AE"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Madeira clara da marca-mãe no escuro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "300": {
         "$value": {
@@ -942,7 +1017,8 @@
           ],
           "hex": "#D8BE96"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Madeira clara da marca-mãe no escuro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "700": {
         "$value": {
@@ -954,7 +1030,8 @@
           ],
           "hex": "#A98F68"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Madeira clara da marca-mãe no escuro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       }
     },
     "chartLight": {
@@ -968,7 +1045,8 @@
           ],
           "hex": "#1D4ED8"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Categoria de gráfico no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "02": {
         "$value": {
@@ -980,7 +1058,8 @@
           ],
           "hex": "#EA580C"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Categoria de gráfico no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "03": {
         "$value": {
@@ -992,7 +1071,8 @@
           ],
           "hex": "#0F766E"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Categoria de gráfico no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "04": {
         "$value": {
@@ -1004,7 +1084,8 @@
           ],
           "hex": "#C026D3"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Categoria de gráfico no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "05": {
         "$value": {
@@ -1016,7 +1097,8 @@
           ],
           "hex": "#15803D"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Categoria de gráfico no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "06": {
         "$value": {
@@ -1028,7 +1110,8 @@
           ],
           "hex": "#7C3AED"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Categoria de gráfico no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "07": {
         "$value": {
@@ -1040,7 +1123,8 @@
           ],
           "hex": "#B45309"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Categoria de gráfico no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "08": {
         "$value": {
@@ -1052,7 +1136,8 @@
           ],
           "hex": "#DC2626"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Categoria de gráfico no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       }
     },
     "chartDark": {
@@ -1066,7 +1151,8 @@
           ],
           "hex": "#60A5FA"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Categoria de gráfico no escuro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "02": {
         "$value": {
@@ -1078,7 +1164,8 @@
           ],
           "hex": "#FB923C"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Categoria de gráfico no escuro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "03": {
         "$value": {
@@ -1090,7 +1177,8 @@
           ],
           "hex": "#2DD4BF"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Categoria de gráfico no escuro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "04": {
         "$value": {
@@ -1102,7 +1190,8 @@
           ],
           "hex": "#E879F9"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Categoria de gráfico no escuro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "05": {
         "$value": {
@@ -1114,7 +1203,8 @@
           ],
           "hex": "#4ADE80"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Categoria de gráfico no escuro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "06": {
         "$value": {
@@ -1126,7 +1216,8 @@
           ],
           "hex": "#A78BFA"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Categoria de gráfico no escuro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "07": {
         "$value": {
@@ -1138,7 +1229,8 @@
           ],
           "hex": "#FBBF24"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Categoria de gráfico no escuro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "08": {
         "$value": {
@@ -1150,7 +1242,8 @@
           ],
           "hex": "#F87171"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Categoria de gráfico no escuro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       }
     },
     "chartContrast": {
@@ -1164,7 +1257,8 @@
           ],
           "hex": "#1E40AF"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Categoria de gráfico em alto contraste. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "02": {
         "$value": {
@@ -1176,7 +1270,8 @@
           ],
           "hex": "#9A3412"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Categoria de gráfico em alto contraste. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "03": {
         "$value": {
@@ -1188,7 +1283,8 @@
           ],
           "hex": "#115E59"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Categoria de gráfico em alto contraste. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "04": {
         "$value": {
@@ -1200,7 +1296,8 @@
           ],
           "hex": "#86198F"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Categoria de gráfico em alto contraste. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "05": {
         "$value": {
@@ -1212,7 +1309,8 @@
           ],
           "hex": "#166534"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Categoria de gráfico em alto contraste. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "06": {
         "$value": {
@@ -1224,7 +1322,8 @@
           ],
           "hex": "#5B21B6"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Categoria de gráfico em alto contraste. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "07": {
         "$value": {
@@ -1236,7 +1335,8 @@
           ],
           "hex": "#854D0E"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Categoria de gráfico em alto contraste. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       "08": {
         "$value": {
@@ -1248,7 +1348,8 @@
           ],
           "hex": "#991B1B"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primitivo — Categoria de gráfico em alto contraste. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       }
     }
   },
@@ -1289,35 +1390,40 @@
         "value": 16,
         "unit": "px"
       },
-      "$type": "dimension"
+      "$type": "dimension",
+      "$description": "Primitivo de raio. Não consumir direto: use radius.control/surface/pill conforme o papel."
     },
     "md": {
       "$value": {
         "value": 10,
         "unit": "px"
       },
-      "$type": "dimension"
+      "$type": "dimension",
+      "$description": "Primitivo de raio. Não consumir direto: use radius.control/surface/pill conforme o papel."
     },
     "pill": {
       "$value": {
         "value": 999,
         "unit": "px"
       },
-      "$type": "dimension"
+      "$type": "dimension",
+      "$description": "Primitivo de raio. Não consumir direto: use radius.control/surface/pill conforme o papel."
     },
     "sm": {
       "$value": {
         "value": 4,
         "unit": "px"
       },
-      "$type": "dimension"
+      "$type": "dimension",
+      "$description": "Primitivo de raio. Não consumir direto: use radius.control/surface/pill conforme o papel."
     },
     "full": {
       "$value": {
         "value": 999,
         "unit": "px"
       },
-      "$type": "dimension"
+      "$type": "dimension",
+      "$description": "Primitivo de raio. Não consumir direto: use radius.control/surface/pill conforme o papel."
     }
   }
 }

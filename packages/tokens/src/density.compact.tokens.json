@@ -14,14 +14,16 @@
           "value": 32,
           "unit": "px"
         },
-        "$type": "dimension"
+        "$type": "dimension",
+        "$description": "Altura do controle na densidade compacta (ponteiro denso: tabela, painel). Não usar como padrão móvel — alvo de toque é o confortável da fundação."
       },
       "paddingInline": {
         "$value": {
           "value": 12,
           "unit": "px"
         },
-        "$type": "dimension"
+        "$type": "dimension",
+        "$description": "Respiro horizontal do controle compacto. Só dentro de data-density=\"compact\"; fora dele vale a fundação."
       }
     },
     "field": {
@@ -30,21 +32,24 @@
           "value": 36,
           "unit": "px"
         },
-        "$type": "dimension"
+        "$type": "dimension",
+        "$description": "Altura de campo compacto para formulário denso de desktop. Não usar em fluxo móvel primário."
       },
       "paddingBlock": {
         "$value": {
           "value": 6,
           "unit": "px"
         },
-        "$type": "dimension"
+        "$type": "dimension",
+        "$description": "Respiro vertical de campo compacto. Acompanha density.field.minHeight compacto; não misturar com o confortável."
       },
       "paddingInline": {
         "$value": {
           "value": 10,
           "unit": "px"
         },
-        "$type": "dimension"
+        "$type": "dimension",
+        "$description": "Respiro horizontal de campo compacto. Ícone interno mantém respiro; não zerar."
       }
     },
     "search": {
@@ -53,7 +58,8 @@
           "value": 40,
           "unit": "px"
         },
-        "$type": "dimension"
+        "$type": "dimension",
+        "$description": "Altura da busca compacta em painel denso. Busca principal da página usa o confortável."
       }
     },
     "list": {
@@ -62,7 +68,8 @@
           "value": 12,
           "unit": "px"
         },
-        "$type": "dimension"
+        "$type": "dimension",
+        "$description": "Respiro vertical de linha de lista compacta. Lista editorial de leitura usa o confortável."
       }
     },
     "table": {
@@ -71,14 +78,16 @@
           "value": 8,
           "unit": "px"
         },
-        "$type": "dimension"
+        "$type": "dimension",
+        "$description": "Respiro vertical de célula em tabela densa. É o caso principal da densidade compacta."
       },
       "paddingInline": {
         "$value": {
           "value": 12,
           "unit": "px"
         },
-        "$type": "dimension"
+        "$type": "dimension",
+        "$description": "Respiro horizontal de célula em tabela densa. Não confundir com gutter de grade."
       }
     }
   }

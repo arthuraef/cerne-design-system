@@ -26,6 +26,13 @@ export const primitives = [...primitiveTokens.entries()]
 
 export const semanticTokenPaths: string[] = [...BRAND_TOKENS];
 export const foundationTokenPaths: string[] = [...FOUNDATION_TOKENS];
+// Descrição de uso ($description) por token semântico/fundação: o papel é o
+// mesmo em toda marca/modo; a fonte é a fundação ou a marca-mãe (claro).
+const motherBrandTokens = flattenTokens(readJson(path.join(tokensRoot, 'src/brands/cerne.tokens.json')));
+export const tokenDescriptions: Record<string, string> = Object.fromEntries(
+  [...foundationTokens.entries(), ...motherBrandTokens.entries()]
+    .map(([p, t]: [string, any]) => [p, String(t.$description ?? '—')]),
+);
 export const componentTokenPaths: string[] = [...componentTokens.keys()].sort();
 export const componentTokenInfo = componentTokenPaths.map((p) => ({
   path: p,

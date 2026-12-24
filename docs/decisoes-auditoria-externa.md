@@ -58,3 +58,24 @@ registrado aqui, sem mudança de valor.
   que Carbon e Spectrum também usam; em tela comum arredonda para 1px,
   perdendo leveza, não estrutura — nenhuma informação depende do
   divisor. Quem precisa de linha garantida usa `subtle` (1px).
+
+## Segunda rodada (24/12/2026, mesma auditoria)
+
+- **Borda negativa a 2,97:1**: o valor apontado (`#E07868`) é o
+  primitivo `color.feedbackDark.errorBorder`, usado só nos modos
+  escuros, onde o par real `color.feedback.error.border` × superfície
+  já passava (5,46–6,17:1) e estava declarado no gate. A ferramenta
+  avaliou o valor escuro sobre canvas claro. Mesmo assim o primitivo foi
+  aprofundado para `#D9654F`, que passa ≥3:1 também sobre canvas claro
+  (3,34:1 sobre `surface.default` claro) mantendo o escuro com margem
+  (5,18:1 sobre a superfície escura da marca-mãe). Pares novos no gate:
+  borda de cada intenção de feedback sobre `surface.raised` e sobre o
+  próprio fundo suave.
+- **AI readiness NAMED (2/4)**: os tokens semânticos tinham nome/papel,
+  mas não explicação de uso. Todos os tokens de marca (51 papéis × 7
+  arquivos), fundação (65), densidade compacta (9) e primitivos (109)
+  ganharam `$description` em pt-BR — quando usar, quando não e como
+  difere do vizinho parecido. Gate novo no build
+  (`validateDescriptions`): token semântico/fundação/densidade sem
+  descrição falha a compilação. Manifesto, llms.txt, exportação Penpot
+  e página de tokens dos docs carregam as descrições.

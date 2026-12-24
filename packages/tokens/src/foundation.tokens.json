@@ -11,22 +11,22 @@
       "display": {
         "$value": "{font.primitive.display}",
         "$type": "fontFamily",
-        "$description": "Títulos e display (Sora)."
+        "$description": "Títulos e display (Sora). Não usar em corpo de texto nem em rótulo de interface — isso é font.family.ui."
       },
       "ui": {
         "$value": "{font.primitive.ui}",
         "$type": "fontFamily",
-        "$description": "Interface e texto corrido (Gabarito)."
+        "$description": "Interface e texto corrido (Gabarito): corpo, rótulos, botões, campos. Título de destaque usa font.family.display; código usa font.family.mono."
       },
       "mono": {
         "$value": "{font.primitive.mono}",
         "$type": "fontFamily",
-        "$description": "Código e dados (Chivo Mono)."
+        "$description": "Código, dados tabulares e valores técnicos (Chivo Mono). Não usar em texto corrido nem título."
       },
       "base": {
         "$value": "{font.family.ui}",
         "$type": "fontFamily",
-        "$description": "Compatibilidade: base é a família de UI."
+        "$description": "Compatibilidade: base é a família de UI. Código novo usa font.family.ui direto."
       }
     },
     "size": {
@@ -35,70 +35,82 @@
           "value": 0.75,
           "unit": "rem"
         },
-        "$type": "dimension"
+        "$type": "dimension",
+        "$description": "Legenda, metadado e texto auxiliar mínimo. Não usar em corpo nem em informação essencial para a tarefa."
       },
       "small": {
         "$value": {
           "value": 0.875,
           "unit": "rem"
         },
-        "$type": "dimension"
+        "$type": "dimension",
+        "$description": "Texto secundário denso: ajuda de campo, tabela, rodapé. Corpo padrão é font.size.body."
       },
       "body": {
         "$value": {
           "value": 1,
           "unit": "rem"
         },
-        "$type": "dimension"
+        "$type": "dimension",
+        "$description": "Corpo padrão de leitura e interface. Não usar para título (font.size.title/display) nem legenda (font.size.caption)."
       },
       "lede": {
         "$value": {
           "value": 1.125,
           "unit": "rem"
         },
-        "$type": "dimension"
+        "$type": "dimension",
+        "$description": "Parágrafo de abertura/resumo (lede) logo abaixo do título. Não usar no corpo inteiro — cansa e achata a hierarquia."
       },
       "title": {
         "$value": {
           "value": 1.375,
           "unit": "rem"
         },
-        "$type": "dimension"
+        "$type": "dimension",
+        "$description": "Título de seção/cartão. Título de página/display é font.size.display; subtítulo de apoio é font.size.lede/body."
       },
       "display": {
         "$value": {
           "value": 2.75,
           "unit": "rem"
         },
-        "$type": "dimension"
+        "$type": "dimension",
+        "$description": "Título de página e display editorial. Um por página; não usar em título de cartão (font.size.title)."
       }
     },
     "weight": {
       "regular": {
         "$value": 400,
-        "$type": "fontWeight"
+        "$type": "fontWeight",
+        "$description": "Peso padrão de corpo e texto corrido. Ênfase dentro do texto é font.weight.semibold/bold, não cor sozinha."
       },
       "medium": {
         "$value": 500,
-        "$type": "fontWeight"
+        "$type": "fontWeight",
+        "$description": "Ênfase leve: rótulo ativo, item de navegação corrente. Não substitui semibold em rótulo de campo/botão."
       },
       "semibold": {
         "$value": 600,
-        "$type": "fontWeight"
+        "$type": "fontWeight",
+        "$description": "Rótulo de campo, título pequeno e ênfase forte em UI. Botão e destaque máximo usam font.weight.bold."
       },
       "bold": {
         "$value": 700,
-        "$type": "fontWeight"
+        "$type": "fontWeight",
+        "$description": "Botão, título e ênfase máxima (700, decisão do sistema — não rebaixar para 600). Não usar em corpo corrido."
       }
     },
     "lineHeight": {
       "tight": {
         "$value": 1.15,
-        "$type": "number"
+        "$type": "number",
+        "$description": "Entrelinha de título/display (linhas curtas e grandes). Não usar em parágrafo — corpo é font.lineHeight.body."
       },
       "body": {
         "$value": 1.6,
-        "$type": "number"
+        "$type": "number",
+        "$description": "Entrelinha de corpo e leitura longa. Não usar em título grande (font.lineHeight.tight)."
       }
     }
   },
@@ -110,7 +122,7 @@
           "unit": "ms"
         },
         "$type": "duration",
-        "$description": "Micro-interações (hover, checkbox)."
+        "$description": "Micro-interação: hover, checkbox, troca de estado pequena. Entrada de superfície é motion.duration.base/slow."
       },
       "base": {
         "$value": {
@@ -118,7 +130,7 @@
           "unit": "ms"
         },
         "$type": "duration",
-        "$description": "Transições de superfície e preview."
+        "$description": "Transição padrão de superfície e preview (abrir painel, trocar aba). Micro-interação é fast; dialog/toast é slow."
       },
       "slow": {
         "$value": {
@@ -126,7 +138,7 @@
           "unit": "ms"
         },
         "$type": "duration",
-        "$description": "Entradas de dialog/toast."
+        "$description": "Entrada de dialog/toast e mudança grande de contexto. Não usar em hover — parece atraso."
       }
     },
     "easing": {
@@ -137,7 +149,8 @@
           0,
           1
         ],
-        "$type": "cubicBezier"
+        "$type": "cubicBezier",
+        "$description": "Curva padrão de transição (entra e assenta sem salto). Ênfase de entrada usa motion.easing.emphasized."
       },
       "emphasized": {
         "$value": [
@@ -146,7 +159,8 @@
           0,
           1
         ],
-        "$type": "cubicBezier"
+        "$type": "cubicBezier",
+        "$description": "Curva de entrada enfatizada (dialog, elemento que chama atenção). Não usar em toda micro-interação — vira ruído."
       }
     }
   },
@@ -157,27 +171,30 @@
           "value": 16,
           "unit": "px"
         },
-        "$type": "dimension"
+        "$type": "dimension",
+        "$description": "Ícone inline com texto pequeno/badge. Ícone de controle padrão é icon.size.base."
       },
       "base": {
         "$value": {
           "value": 20,
           "unit": "px"
         },
-        "$type": "dimension"
+        "$type": "dimension",
+        "$description": "Ícone padrão de controle e navegação (20px). Não aumentar para decorar — destaque é icon.size.large."
       },
       "large": {
         "$value": {
           "value": 24,
           "unit": "px"
         },
-        "$type": "dimension"
+        "$type": "dimension",
+        "$description": "Ícone de destaque: estado vazio, cabeçalho de seção. Não usar dentro de botão/campo comum."
       }
     },
     "strokeWidth": {
       "$value": 1.75,
       "$type": "number",
-      "$description": "Traço padrão Lucide do Cerne (unidade: px em viewBox 24)."
+      "$description": "Traço padrão Lucide do Cerne (px em viewBox 24). Não variar por ícone — consistência do conjunto vale mais que ajuste local."
     }
   },
   "density": {
@@ -188,7 +205,7 @@
           "unit": "px"
         },
         "$type": "dimension",
-        "$description": "Altura mínima do controle padrão (Button) na densidade confortável — valor histórico do núcleo."
+        "$description": "Altura mínima do controle padrão (Button) na densidade confortável. Campo é density.field.minHeight (maior, alvo de toque); compacto sobrescreve via data-density."
       },
       "paddingInline": {
         "$value": {
@@ -196,7 +213,7 @@
           "unit": "px"
         },
         "$type": "dimension",
-        "$description": "Respiro horizontal do controle padrão na densidade confortável."
+        "$description": "Respiro horizontal do controle padrão na densidade confortável. Não usar como padding de página/seção (layout.container.gutter)."
       }
     },
     "field": {
@@ -206,7 +223,7 @@
           "unit": "px"
         },
         "$type": "dimension",
-        "$description": "Altura mínima de campo (Input/Select) — alvo de toque confortável."
+        "$description": "Altura mínima de campo (Input/Select) — alvo de toque confortável. Botão é density.control.minHeight; busca é density.search.minHeight."
       },
       "paddingBlock": {
         "$value": {
@@ -214,7 +231,7 @@
           "unit": "px"
         },
         "$type": "dimension",
-        "$description": "Respiro vertical de campo na densidade confortável."
+        "$description": "Respiro vertical de campo na densidade confortável. Não usar como espaçamento entre campos — isso é layout da página."
       },
       "paddingInline": {
         "$value": {
@@ -222,7 +239,7 @@
           "unit": "px"
         },
         "$type": "dimension",
-        "$description": "Respiro horizontal de campo na densidade confortável."
+        "$description": "Respiro horizontal de campo na densidade confortável. Texto do campo nunca encosta na borda; ícone interno mantém este respiro."
       }
     },
     "search": {
@@ -232,7 +249,7 @@
           "unit": "px"
         },
         "$type": "dimension",
-        "$description": "Altura mínima da busca na densidade confortável."
+        "$description": "Altura mínima da busca na densidade confortável (maior que campo comum: é ação de entrada). Campo comum é density.field.minHeight."
       }
     },
     "list": {
@@ -242,7 +259,7 @@
           "unit": "px"
         },
         "$type": "dimension",
-        "$description": "Respiro vertical de linha de lista editorial na densidade confortável."
+        "$description": "Respiro vertical de linha de lista editorial na densidade confortável. Célula de tabela é density.table.paddingBlock (mais densa)."
       }
     },
     "table": {
@@ -252,7 +269,7 @@
           "unit": "px"
         },
         "$type": "dimension",
-        "$description": "Respiro vertical de célula na densidade confortável."
+        "$description": "Respiro vertical de célula de tabela na densidade confortável. Linha de lista editorial é density.list.paddingBlock."
       },
       "paddingInline": {
         "$value": {
@@ -260,7 +277,7 @@
           "unit": "px"
         },
         "$type": "dimension",
-        "$description": "Respiro horizontal de célula na densidade confortável."
+        "$description": "Respiro horizontal de célula de tabela na densidade confortável. Não usar como gutter de grade (layout.grid.gutter)."
       }
     }
   },
@@ -272,7 +289,7 @@
           "unit": "px"
         },
         "$type": "dimension",
-        "$description": "Celular grande: já era o corte dos componentes (pagination, timeline, media-card)."
+        "$description": "Celular grande: já era o corte dos componentes (pagination, timeline, media-card). Abaixo dele, grade de 4 colunas e gutter compacto."
       },
       "md": {
         "$value": {
@@ -280,7 +297,7 @@
           "unit": "px"
         },
         "$type": "dimension",
-        "$description": "Tablet em retrato (mesmo corte do Spectrum); grade passa a 8 colunas."
+        "$description": "Tablet em retrato (mesmo corte do Spectrum); grade passa a 8 colunas. Não criar corte intermediário fora da escala."
       },
       "lg": {
         "$value": {
@@ -288,7 +305,7 @@
           "unit": "px"
         },
         "$type": "dimension",
-        "$description": "Tablet em paisagem / notebook pequeno; grade completa de 12 colunas."
+        "$description": "Tablet em paisagem / notebook pequeno; grade completa de 12 colunas e gutter largo. Desktop padrão é layout.breakpoint.xl."
       },
       "xl": {
         "$value": {
@@ -296,7 +313,7 @@
           "unit": "px"
         },
         "$type": "dimension",
-        "$description": "Desktop padrão; container atinge a largura máxima com respiro."
+        "$description": "Desktop padrão; container atinge a largura máxima com respiro. Monitor largo é layout.breakpoint.2xl."
       },
       "2xl": {
         "$value": {
@@ -304,7 +321,7 @@
           "unit": "px"
         },
         "$type": "dimension",
-        "$description": "Monitor largo; só o container wide cresce além daqui."
+        "$description": "Monitor largo; só o container wide cresce além daqui. Não esticar texto de leitura — coluna é layout.surface.reading."
       }
     },
     "container": {
@@ -314,7 +331,7 @@
           "unit": "px"
         },
         "$type": "dimension",
-        "$description": "Largura de página do Grimoar em produção; teto editorial do sistema."
+        "$description": "Largura máxima de página padrão (1180px, página do Grimoar em produção). Docs estreitos usam container.narrow; dashboard usa container.wide."
       },
       "narrow": {
         "$value": {
@@ -322,7 +339,7 @@
           "unit": "px"
         },
         "$type": "dimension",
-        "$description": "Largura atual do site de docs do Cerne (.wrap)."
+        "$description": "Container estreito de documentação/leitura guiada (1080px, docs do Cerne). Página comum é container.maxWidth."
       },
       "wide": {
         "$value": {
@@ -330,7 +347,7 @@
           "unit": "px"
         },
         "$type": "dimension",
-        "$description": "Páginas de dados/dashboard; comparável ao teto do Spectrum/Carbon."
+        "$description": "Container largo de dados/dashboard (1440px). Não usar para texto corrido — leitura é layout.surface.reading."
       },
       "gutterCompact": {
         "$value": {
@@ -338,7 +355,7 @@
           "unit": "px"
         },
         "$type": "dimension",
-        "$description": "Respiro lateral no celular."
+        "$description": "Respiro lateral de página no celular. A partir de sm/md vale layout.container.gutter; de lg, gutterWide."
       },
       "gutter": {
         "$value": {
@@ -346,7 +363,7 @@
           "unit": "px"
         },
         "$type": "dimension",
-        "$description": "Respiro lateral padrão — padding atual dos docs e do header."
+        "$description": "Respiro lateral padrão de página. Celular usa gutterCompact; telas de lg para cima, gutterWide."
       },
       "gutterWide": {
         "$value": {
@@ -354,24 +371,24 @@
           "unit": "px"
         },
         "$type": "dimension",
-        "$description": "Respiro lateral a partir de lg."
+        "$description": "Respiro lateral de página a partir de lg. Não usar no celular — rouba largura útil."
       }
     },
     "grid": {
       "columnsCompact": {
         "$value": 4,
         "$type": "number",
-        "$description": "Colunas até md (modelo Material)."
+        "$description": "Colunas da grade até md (4, modelo Material). Não forçar 12 colunas no celular."
       },
       "columnsMedium": {
         "$value": 8,
         "$type": "number",
-        "$description": "Colunas de md até lg (modelo Material)."
+        "$description": "Colunas da grade de md até lg (8, modelo Material). Desktop é layout.grid.columns (12)."
       },
       "columns": {
         "$value": 12,
         "$type": "number",
-        "$description": "Colunas a partir de lg (padrão Carbon/Material/Spectrum)."
+        "$description": "Colunas da grade a partir de lg (12, padrão Carbon/Material/Spectrum). Abaixo de lg, 8/4 colunas."
       },
       "gutter": {
         "$value": {
@@ -379,7 +396,7 @@
           "unit": "px"
         },
         "$type": "dimension",
-        "$description": "Calha da grade no compacto/médio."
+        "$description": "Calha entre colunas no compacto/médio. A partir de lg, layout.grid.gutterWide; respiro de página é container.gutter."
       },
       "gutterWide": {
         "$value": {
@@ -387,7 +404,7 @@
           "unit": "px"
         },
         "$type": "dimension",
-        "$description": "Calha da grade a partir de lg."
+        "$description": "Calha entre colunas a partir de lg. Não confundir com gutter de página (layout.container.gutterWide)."
       }
     },
     "surface": {
@@ -397,7 +414,7 @@
           "unit": "rem"
         },
         "$type": "dimension",
-        "$description": "Confirmação curta."
+        "$description": "Largura de confirmação curta (sim/não). Dialog comum é layout.surface.dialog; formulário/lista é dialogLarge."
       },
       "dialog": {
         "$value": {
@@ -405,7 +422,7 @@
           "unit": "rem"
         },
         "$type": "dimension",
-        "$description": "Dialog e toast atuais do núcleo."
+        "$description": "Largura padrão de dialog e toast. Confirmação curta usa dialogSmall; conteúdo extenso, dialogLarge — não esticar o padrão."
       },
       "dialogLarge": {
         "$value": {
@@ -413,7 +430,7 @@
           "unit": "rem"
         },
         "$type": "dimension",
-        "$description": "Command palette atual; dialog com formulário/lista."
+        "$description": "Dialog com formulário/lista e command palette. Não usar para confirmação simples (dialogSmall)."
       },
       "drawer": {
         "$value": {
@@ -421,7 +438,7 @@
           "unit": "rem"
         },
         "$type": "dimension",
-        "$description": "Drawer atual do núcleo."
+        "$description": "Largura do drawer lateral. Não usar como dialog central (layout.surface.dialog) nem sidebar fixa (layout.surface.sidebar)."
       },
       "sidebar": {
         "$value": {
@@ -429,7 +446,7 @@
           "unit": "rem"
         },
         "$type": "dimension",
-        "$description": "Sidebar atual (240px)."
+        "$description": "Largura da sidebar de navegação fixa (240px). Drawer temporário é layout.surface.drawer."
       },
       "menu": {
         "$value": {
@@ -437,7 +454,7 @@
           "unit": "rem"
         },
         "$type": "dimension",
-        "$description": "Largura mínima atual do menu (220px)."
+        "$description": "Largura mínima de menu suspenso (220px). Menu cresce com o conteúdo; não fixar largura de dialog."
       },
       "field": {
         "$value": {
@@ -445,7 +462,7 @@
           "unit": "rem"
         },
         "$type": "dimension",
-        "$description": "Campo de formulário atual (field, radio-group, autocomplete, date-picker)."
+        "$description": "Largura máxima de campo de formulário (field, radio-group, autocomplete, date-picker). Busca/slider/progress usam layout.surface.controlWide."
       },
       "controlWide": {
         "$value": {
@@ -453,7 +470,7 @@
           "unit": "rem"
         },
         "$type": "dimension",
-        "$description": "Busca, slider e progress atuais."
+        "$description": "Largura de controle largo: busca, slider e progress. Campo comum é layout.surface.field (mais estreito)."
       },
       "reading": {
         "$value": {
@@ -461,7 +478,7 @@
           "unit": "rem"
         },
         "$type": "dimension",
-        "$description": "Coluna de leitura (lede dos docs); ~65–75 caracteres por linha."
+        "$description": "Coluna de leitura longa (~65–75 caracteres por linha). Não usar como container de página (layout.container.maxWidth)."
       },
       "headerHeight": {
         "$value": {
@@ -469,7 +486,7 @@
           "unit": "px"
         },
         "$type": "dimension",
-        "$description": "Altura mínima do header dos docs."
+        "$description": "Altura mínima do header. Não usar como altura de controle (density.control.minHeight)."
       }
     }
   },
@@ -480,35 +497,40 @@
           "value": 0.5,
           "unit": "px"
         },
-        "$type": "dimension"
+        "$type": "dimension",
+        "$description": "Divisória fina intencional (0,5px: retina mostra hairline, tela comum arredonda para 1px). Linha garantida em qualquer tela é border.width.subtle."
       },
       "subtle": {
         "$value": {
           "value": 1,
           "unit": "px"
         },
-        "$type": "dimension"
+        "$type": "dimension",
+        "$description": "Linha padrão garantida (1px): divisória e contorno comum. Ênfase de controle/seleção usa standard/strong."
       },
       "standard": {
         "$value": {
           "value": 1.5,
           "unit": "px"
         },
-        "$type": "dimension"
+        "$type": "dimension",
+        "$description": "Peso padrão de borda de controle (1,5px), um degrau acima de subtle. Foco/seleção forte usa border.width.strong."
       },
       "strong": {
         "$value": {
           "value": 2,
           "unit": "px"
         },
-        "$type": "dimension"
+        "$type": "dimension",
+        "$description": "Borda forte: foco, seleção e estado que precisa saltar (2px). Não usar como divisória comum."
       },
       "emphasis": {
         "$value": {
           "value": 3,
           "unit": "px"
         },
-        "$type": "dimension"
+        "$type": "dimension",
+        "$description": "Ênfase máxima de borda (3px): indicador ativo e destaque raro. Uso frequente achata a hierarquia — padrão é standard."
       }
     }
   }

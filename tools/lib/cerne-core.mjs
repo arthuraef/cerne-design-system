@@ -160,7 +160,13 @@ export const DECISIONS_TAKEN = [
 ];
 
 export function buildManifest(sources = loadSources()) {
-  const { pkg, primitiveTokens, componentTokens, brands, components } = sources;
+  const { pkg, primitiveTokens, foundationTokens, componentTokens, brands, components } = sources;
+  // Descrição de uso do token semântico: fundação ou marca-mãe (claro);
+  // o papel é o mesmo em toda marca/modo, só o valor muda.
+  const semanticDescriptions = new Map([
+    ...[...foundationTokens.entries()].map(([p, t]) => [p, t.$description ?? '']),
+    ...[...flattenTokens(brands[0].brand).entries()].map(([p, t]) => [p, t.$description ?? '']),
+  ]);
   const valueOf = (result, tokenPath) => String(
     result.resolved.get(tokenPath) ?? result.componentResolved.get(tokenPath) ?? '',
   );
@@ -250,9 +256,10 @@ export function buildManifest(sources = loadSources()) {
     ],
     tokens: {
       primitivos: [...primitiveTokens.entries()].sort(([a], [b]) => a.localeCompare(b))
-        .map(([p, t]) => ({ caminho: p, tipo: t.$type ?? null, valor: cssValue(t.$value, t.$type) })),
+        .map(([p, t]) => ({ caminho: p, tipo: t.$type ?? null, valor: cssValue(t.$value, t.$type), descricao: t.$description ?? '' })),
       semanticos: REQUIRED_TOKENS.map((p) => ({
-        caminho: p, variavelCss: cssVarName(p), valoresPorMarca: brandValues(p),
+        caminho: p, variavelCss: cssVarName(p), descricao: semanticDescriptions.get(p) ?? '',
+        valoresPorMarca: brandValues(p),
         valoresPorMarcaModo: brandModeValues(p),
       })),
       componente: [...componentTokens.entries()].sort(([a], [b]) => a.localeCompare(b))
@@ -320,6 +327,10 @@ export function buildLlmsTxt(sources = loadSources()) {
     '- Fontes próprias: Sora (display), Gabarito (UI, brasileira), Chivo Mono (mono) — aprovadas em 19/12/2026. Ícones Lucide. Motion via tokens, com prefers-reduced-motion.',
     '- Consumidores usam variáveis CSS `--ds-*` geradas por marca; nunca valores brutos de cor/raio.',
     '- Página de tokens: /tokens/ (gerada dos JSON reais, com contraste validado nos pares declarados).',
+    '',
+    '## Tokens semânticos — quando usar',
+    '',
+    ...m.tokens.semanticos.map((t) => `- \`${t.caminho}\` (${t.variavelCss}): ${t.descricao}`),
     '',
     '## Como verificar (sem login, sem MCP obrigatório)',
     '',

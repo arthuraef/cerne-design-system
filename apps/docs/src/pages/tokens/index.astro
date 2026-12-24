@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { brands, primitives, semanticTokenPaths, foundationTokenPaths, componentTokenInfo, contrastResults, cssVarName } from '../../lib/tokens';
+import { brands, primitives, semanticTokenPaths, foundationTokenPaths, componentTokenInfo, contrastResults, cssVarName, tokenDescriptions } from '../../lib/tokens';
 const isColor = (v: string) => /^#[0-9a-f]{6}$/i.test(v);
 ---
 <Base title="Tokens" current="/tokens/" description="Tokens gerados dos JSON reais, por marca, com contraste validado.">
@@ -15,12 +15,13 @@ const isColor = (v: string) => /^#[0-9a-f]{6}$/i.test(v);
   <p class="muted">Cerne é a marca-mãe; Demo Terracota e Demo Floresta são temas de demonstração. Valores escuros oficiais existem para cada marca; a marca-mãe tem ainda alto contraste (<code>data-mode="contrast"</code>, AAA para texto). Densidade via <code>data-density</code> e camadas <code>color.layer.01–03</code> estão em Fundamentos.</p>
   <div class="table-scroll"><table class="ds-table docs-table tokens-semantic">
     <thead>
-      <tr><th scope="col">Token</th>{brands.map((b) => <th scope="col">{b.name}</th>)}</tr>
+      <tr><th scope="col">Token</th><th scope="col">Quando usar</th>{brands.map((b) => <th scope="col">{b.name}</th>)}</tr>
     </thead>
     <tbody>
       {semanticTokenPaths.map((p) => (
         <tr>
           <td><code>{p}</code><br /><span class="muted"><code>{cssVarName(p)}</code></span></td>
+          <td>{tokenDescriptions[p]}</td>
           {brands.map((b) => (
             <td>
               {isColor(b.resolved[p]) && <span class="swatch" style={`background:${b.resolved[p]}`}></span>}
@@ -36,10 +37,10 @@ const isColor = (v: string) => /^#[0-9a-f]{6}$/i.test(v);
   <h2>Fundação: tipografia, motion, ícones e densidade</h2>
   <p class="muted">Iguais para todas as marcas e modos — marca não redefine fundação.</p>
   <div class="table-scroll"><table class="ds-table docs-table">
-    <thead><tr><th scope="col">Token</th><th scope="col">CSS</th><th scope="col">Valor</th></tr></thead>
+    <thead><tr><th scope="col">Token</th><th scope="col">CSS</th><th scope="col">Valor</th><th scope="col">Quando usar</th></tr></thead>
     <tbody>
       {foundationTokenPaths.map((p) => (
-        <tr><td><code>{p}</code></td><td><code>{cssVarName(p)}</code></td><td><code>{brands[0].resolved[p]}</code></td></tr>
+        <tr><td><code>{p}</code></td><td><code>{cssVarName(p)}</code></td><td><code>{brands[0].resolved[p]}</code></td><td>{tokenDescriptions[p]}</td></tr>
       ))}
     </tbody>
   </table></div>

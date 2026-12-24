@@ -15,194 +15,234 @@
     "surface": {
       "default": {
         "$value": "{color.orange.50}",
-        "$type": "color"
+        "$type": "color",
+        "$description": "Fundo da página e de áreas sem elevação. É a base sobre a qual layer.01 assenta; não usar para cartão ou painel — isso é surface.raised/layer.01."
       },
       "raised": {
         "$value": "{color.neutral.0}",
-        "$type": "color"
+        "$type": "color",
+        "$description": "Superfície elevada sobre a página: cartão, painel, menu, dialog (= layer.01). Não usar como fundo de página (surface.default) nem empilhar raised sobre raised — suba para layer.02."
       },
       "inverse": {
         "$value": "{color.neutral.950}",
-        "$type": "color"
+        "$type": "color",
+        "$description": "Fundo escuro de destaque sobre página clara (faixa invertida, bloco de código, rodapé de contraste). Texto sobre ele é text.inverse; não usar como superfície comum nem com text.primary."
       }
     },
     "layer": {
       "01": {
         "$value": "{color.neutral.0}",
-        "$type": "color"
+        "$type": "color",
+        "$description": "Primeiro nível aninhado sobre surface.default (cartão/painel; mesmo valor de surface.raised). Não pular nem repetir camada adjacente; dentro dele, o próximo nível é layer.02."
       },
       "02": {
         "$value": "{color.orange.100}",
-        "$type": "color"
+        "$type": "color",
+        "$description": "Segundo nível aninhado, dentro de layer.01 (área interna de cartão, cabeçalho de tabela). Não usar direto sobre a página — sem layer.01 antes, a hierarquia quebra."
       },
       "03": {
         "$value": "{color.terracota.200}",
-        "$type": "color"
+        "$type": "color",
+        "$description": "Terceiro nível aninhado, dentro de layer.02 (detalhe interno, trilha de progresso). É o teto da pilha: não criar um quarto nível nem usar como fundo geral."
       }
     },
     "text": {
       "primary": {
         "$value": "{color.neutral.950}",
-        "$type": "color"
+        "$type": "color",
+        "$description": "Texto principal: títulos, corpo e rótulos sobre surface/layer. Não usar para apoio/metadado (text.secondary) nem sobre surface.inverse (text.inverse) ou preenchimento forte (text.onColor)."
       },
       "secondary": {
         "$value": "{color.neutral.600}",
-        "$type": "color"
+        "$type": "color",
+        "$description": "Texto de apoio: legenda, metadado, ajuda de campo, placeholder legível. Não usar no texto que a pessoa precisa ler para decidir — esse é text.primary."
       },
       "inverse": {
         "$value": "{color.orange.50}",
-        "$type": "color"
+        "$type": "color",
+        "$description": "Texto sobre surface.inverse. Não usar sobre superfície clara nem sobre preenchimento de ação/feedback — nesses, o par é text.onColor."
       },
       "onColor": {
         "$value": "{color.neutral.0}",
-        "$type": "color"
+        "$type": "color",
+        "$description": "Texto e ícone sobre preenchimento forte (ação primária/perigo, feedback sólido). Branco no claro, tinta escura no escuro — nunca presumir branco. Não usar sobre superfície comum."
       }
     },
     "action": {
       "primary": {
         "background": {
           "$value": "{color.orange.800}",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Fundo da ação principal da tela (uma por contexto) e de controles marcados (checkbox/radio/switch). Não usar para ação secundária nem como cor decorativa de fundo."
         },
         "backgroundHover": {
           "$value": "{color.orange.900}",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Hover da ação principal, par validado com action.primary.text. Só no estado hover; repouso é action.primary.background."
         },
         "text": {
           "$value": "{color.neutral.0}",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Texto/ícone sobre action.primary.background e seu hover. Não usar como cor de texto sobre superfície — para isso, text.primary ou action.ghost.text."
         }
       },
       "secondary": {
         "background": {
           "$value": "{color.orange.100}",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Fundo suave da ação alternativa e de áreas neutras de apoio (cabeçalho de tabela, avatar). Não compete com a primária; não usar para destacar a ação principal."
         },
         "text": {
           "$value": "{color.orange.900}",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Texto da ação secundária sobre seu fundo suave. Sobre superfície comum, prefira text.primary; ação só-texto é action.ghost.text."
         },
         "border": {
           "$value": "{color.orange.700}",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Borda essencial que delimita a ação secundária e badges neutros (mínimo 3:1 sobre a superfície). Não é divisória decorativa — essa é border.default."
         }
       },
       "ghost": {
         "text": {
           "$value": "{color.orange.800}",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Ação de baixa ênfase só com texto (cancelar, ver mais) sobre a superfície. Não usar quando a ação precisa de presença de botão — secundária ou primária."
         }
       },
       "danger": {
         "background": {
           "$value": "{color.red.800}",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Fundo da ação destrutiva/irreversível (excluir, revogar). Não usar para erro de validação (feedback.error) nem como ênfase genérica."
         },
         "backgroundHover": {
           "$value": "{color.red.900}",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Hover da ação destrutiva, par validado com action.danger.text. Só no hover; repouso é action.danger.background."
         },
         "text": {
           "$value": "{color.neutral.0}",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Texto/ícone sobre action.danger.background e seu hover. Não usar como texto de erro sobre superfície — esse é feedback.error.text."
         }
       }
     },
     "focus": {
       "ring": {
         "$value": "{color.orange.700}",
-        "$type": "color"
+        "$type": "color",
+        "$description": "Anel de foco visível sobre superfície clara/comum (mínimo 3:1). Sobre fundo invertido ou ação primária, use focus.inverse; nunca remover o anel sem substituto."
       },
       "inverse": {
         "$value": "{color.neutral.0}",
-        "$type": "color"
+        "$type": "color",
+        "$description": "Anel de foco sobre surface.inverse e sobre action.primary.background, onde focus.ring some. Não usar sobre superfície comum — lá o par validado é focus.ring."
       }
     },
     "disabled": {
       "background": {
         "$value": "{color.neutral.100}",
-        "$type": "color"
+        "$type": "color",
+        "$description": "Fundo de controle indisponível. Não usar para indicar apenas baixa prioridade (isso é hierarquia, não disabled) nem esconder informação essencial."
       },
       "text": {
         "$value": "{color.neutral.600}",
-        "$type": "color"
+        "$type": "color",
+        "$description": "Texto/ícone indisponível e ponto de presença offline. Disabled não é canal de informação: o motivo da indisponibilidade vai em texto legível (text.secondary)."
       }
     },
     "border": {
       "default": {
         "$value": "{color.neutral.300}",
-        "$type": "color"
+        "$type": "color",
+        "$description": "Divisória e contorno decorativo de baixa ênfase (separador, borda de cartão). Não delimita controle essencial — campo e ação secundária usam border.strong/action.secondary.border (3:1)."
       },
       "strong": {
         "$value": "{color.orange.700}",
-        "$type": "color"
+        "$type": "color",
+        "$description": "Borda essencial de campo e controle sobre a superfície (mínimo 3:1). Não usar como divisória comum (border.default) nem para seleção (border.selected)."
       },
       "selected": {
         "$value": "{color.orange.800}",
-        "$type": "color"
+        "$type": "color",
+        "$description": "Borda/indicador de item selecionado (aba ativa, opção escolhida), mínimo 3:1 sobre surface.default/raised. Não usar para foco (focus.ring) nem erro (feedback.error.border)."
       }
     },
     "overlay": {
       "background": {
         "$value": "{color.neutral.950}",
-        "$type": "color"
+        "$type": "color",
+        "$description": "Véu atrás de dialog/drawer/menu modal, com opacidade aplicada pelo componente. Não usar como superfície de conteúdo nem como fundo de página."
       }
     },
     "feedback": {
       "error": {
         "background": {
           "$value": "{color.red.50}",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Fundo suave de erro (callout/toast/badge de erro). O texto sobre ele é feedback.error.text; não usar como fundo de ação destrutiva (action.danger.background)."
         },
         "text": {
           "$value": "{color.red.800}",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Texto de erro sobre feedback.error.background e mensagem de erro de campo sobre a superfície. Não usar para ação destrutiva nem como vermelho decorativo."
         },
         "border": {
           "$value": "{color.red.600}",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Borda/ícone de erro e preenchimento forte de erro (badge sólido, com text.onColor), mínimo 3:1 sobre superfície e fundo de erro. Não confundir com action.danger.background, que é botão."
         }
       },
       "success": {
         "background": {
           "$value": "{color.green.50}",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Fundo suave de sucesso/confirmação. Texto sobre ele é feedback.success.text; não usar como fundo de ação primária."
         },
         "text": {
           "$value": "{color.green.800}",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Texto de sucesso sobre feedback.success.background. Não usar como cor de link ou ênfase genérica."
         },
         "border": {
           "$value": "{color.green.700}",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Borda/ícone de sucesso, ponto de presença online e preenchimento forte de sucesso (com text.onColor), mínimo 3:1. Não usar para seleção (border.selected)."
         }
       },
       "warning": {
         "background": {
           "$value": "{color.amber.50}",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Fundo suave de aviso que pede atenção sem bloquear. Texto sobre ele é feedback.warning.text; erro que bloqueia é feedback.error."
         },
         "text": {
           "$value": "{color.amber.800}",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Texto de aviso sobre feedback.warning.background. Não usar para erro nem para destaque promocional."
         },
         "border": {
           "$value": "{color.amber.700}",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Borda/ícone de aviso e preenchimento forte de aviso (com text.onColor), mínimo 3:1. Não usar como borda de campo comum (border.strong)."
         }
       },
       "info": {
         "background": {
           "$value": "{color.orange.100}",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Fundo suave informativo/neutro (callout de informação). Texto sobre ele é feedback.info.text; não usar para sucesso/aviso disfarçado."
         },
         "text": {
           "$value": "{color.orange.900}",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Texto informativo sobre feedback.info.background. Não substitui text.primary no corpo da página."
         },
         "border": {
           "$value": "{color.orange.700}",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Borda/ícone informativo e preenchimento forte de info (com text.onColor), mínimo 3:1. Não usar para foco (focus.ring) nem seleção."
         }
       }
     },
@@ -210,35 +250,43 @@
       "category": {
         "01": {
           "$value": "{color.chartLight.01}",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Categoria 01 de gráfico: primeira série, na ordem fixa 01→08. Cor categórica não carrega significado de status — erro/sucesso são feedback.*; sempre acompanhar de legenda/rótulo direto."
         },
         "02": {
           "$value": "{color.chartLight.02}",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Categoria 02 de gráfico: segunda série, na ordem fixa 01→08. Não trocar a ordem por preferência; não usar como cor de ação ou status."
         },
         "03": {
           "$value": "{color.chartLight.03}",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Categoria 03 de gráfico: terceira série, na ordem fixa 01→08. Distinguível das vizinhas por construção; legenda continua obrigatória."
         },
         "04": {
           "$value": "{color.chartLight.04}",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Categoria 04 de gráfico: quarta série, na ordem fixa 01→08. Não usar fora de visualização de dados."
         },
         "05": {
           "$value": "{color.chartLight.05}",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Categoria 05 de gráfico: quinta série, na ordem fixa 01→08; par 05×08 com ΔE mínimo garantido no build. Não usar como verde de sucesso (feedback.success)."
         },
         "06": {
           "$value": "{color.chartLight.06}",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Categoria 06 de gráfico: sexta série, na ordem fixa 01→08. Não usar como cor de marca ou ação."
         },
         "07": {
           "$value": "{color.chartLight.07}",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Categoria 07 de gráfico: sétima série, na ordem fixa 01→08. Não usar como âmbar de aviso (feedback.warning)."
         },
         "08": {
           "$value": "{color.chartLight.08}",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Categoria 08 de gráfico: oitava série, na ordem fixa 01→08; par 05×08 com ΔE mínimo garantido no build. Mais de 8 categorias: agrupe em \"outros\", não invente cor."
         }
       }
     }
@@ -246,15 +294,18 @@
   "radius": {
     "control": {
       "$value": "{radius.sm}",
-      "$type": "dimension"
+      "$type": "dimension",
+      "$description": "Canto de controle interativo (botão, campo, select, chip de ação). Superfície grande usa radius.surface; pílula/avatar usa radius.pill."
     },
     "surface": {
       "$value": "{radius.sm}",
-      "$type": "dimension"
+      "$type": "dimension",
+      "$description": "Canto de superfície (cartão, dialog, painel, menu). Não usar em controle pequeno — fica redondo demais; controle é radius.control."
     },
     "pill": {
       "$value": "{radius.full}",
-      "$type": "dimension"
+      "$type": "dimension",
+      "$description": "Canto totalmente arredondado: badge, tag, avatar, trilho de switch. Não usar em cartão/dialog (radius.surface) nem botão retangular (radius.control)."
     }
   }
 }

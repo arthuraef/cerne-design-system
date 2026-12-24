@@ -130,6 +130,16 @@ export const CONTRAST_PAIRS = [
   ['color.focus.inverse', 'color.action.primary.background', 3, 'anel de foco invertido sobre ação primária'],
   ['color.border.selected', 'color.surface.default', 3, 'borda de seleção sobre superfície'],
   ['color.border.selected', 'color.surface.raised', 3, 'borda de seleção sobre superfície elevada'],
+  // Borda negativa/positiva/aviso/info também sobre superfície elevada e
+  // sobre o próprio fundo suave (badge/callout aninhado) — auditoria
+  // designsystems.surf 24/12/2026 apontou border.intent.negative a 2,97:1;
+  // o par real (feedback.error.border × superfície) já passava em todos os
+  // modos, e o primitivo escuro foi aprofundado para passar também sobre
+  // canvas claro. Estes pares travam a regressão nos dois aninhamentos.
+  ...['error', 'success', 'warning', 'info'].flatMap((intent) => [
+    [`color.feedback.${intent}.border`, 'color.surface.raised', 3, `borda de ${intent} sobre superfície elevada`],
+    [`color.feedback.${intent}.border`, `color.feedback.${intent}.background`, 3, `borda de ${intent} sobre fundo de ${intent}`],
+  ]),
   ...['01', '02', '03', '04', '05', '06', '07', '08'].map((n) => [
     `color.chart.category.${n}`, 'color.surface.default', 3, `categoria ${n} de gráfico sobre superfície`,
   ]),
@@ -379,6 +389,24 @@ export function validateBrand(brand, primitiveTokens, componentTokens = new Map(
   return { brandId, metadata, mode, resolved, componentResolved, errors, allTokens };
 }
 
+/**
+ * Cobertura de descrição de uso (AI readiness, auditoria designsystems.surf
+ * 24/12/2026): token semântico/fundação/densidade sem $description dizendo
+ * quando usar falha o build — nome sem explicação faz agente chutar valor.
+ * Recebe mapas achatados {rótulo: Map<caminho, token>}.
+ */
+export function validateDescriptions(tokenMaps) {
+  const errors = [];
+  for (const [label, tokens] of Object.entries(tokenMaps)) {
+    for (const [tokenPath, token] of tokens) {
+      if (!token.$description || String(token.$description).trim() === '') {
+        errors.push(`[TOKEN_DESCRIPTION] ${label}: ${tokenPath} sem $description de uso (quando usar / quando não / vizinho parecido).`);
+      }
+    }
+  }
+  return errors;
+}
+
 export function validateComponentTokens(componentTokens) {
   const errors = [];
   for (const [tokenPath, token] of componentTokens) {
@@ -548,9 +576,21 @@ export async function buildTokens() {
   const foundationTokens = flattenTokens(docs.foundation);
   const componentTokens = flattenTokens(docs.component);
 
+  const descriptionMaps = {
+    fundacao: foundationTokens,
+    'densidade-compacta': flattenTokens(docs.densityCompact),
+  };
+  for (const id of BRAND_IDS) {
+    descriptionMaps[`${id}-claro`] = flattenTokens(docs.brands[id].light);
+    descriptionMaps[`${id}-escuro`] = flattenTokens(docs.brands[id].dark);
+    for (const extra of EXTRA_MODES[id] ?? []) {
+      descriptionMaps[`${id}-${extra}`] = flattenTokens(docs.brands[id][extra]);
+    }
+  }
   const gateErrors = [
     ...[...primitiveTokens, ...foundationTokens].flatMap(([p, t]) => validateDtcgToken(p, t)),
     ...validateComponentTokens(componentTokens),
+    ...validateDescriptions(descriptionMaps),
   ];
 
   const results = [];

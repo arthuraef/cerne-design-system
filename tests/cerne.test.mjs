@@ -11,7 +11,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  flattenTokens, validateComponentTokens, REQUIRED_TOKENS, CONTRAST_PAIRS,
+  flattenTokens, validateComponentTokens, validateDescriptions, REQUIRED_TOKENS, CONTRAST_PAIRS,
   contrastRatio, contrastMinimum, densityCss, DENSITY_COMPONENT_MAP, validateBrand,
 } from '../packages/tokens/scripts/build.mjs';
 
@@ -29,6 +29,32 @@ test('tokens de componente: justificativa e referência semântica obrigatórias
   broken.set('component.x.y', { $value: '{color.blue.700}', $type: 'color' });
   const errors = validateComponentTokens(broken);
   assert.equal(errors.length, 2);
+});
+
+test('tokens semânticos/fundação/densidade têm descrição de uso (AI readiness)', () => {
+  const maps = {
+    fundacao: flattenTokens(readJson('packages/tokens/src/foundation.tokens.json')),
+    'densidade-compacta': flattenTokens(readJson('packages/tokens/src/density.compact.tokens.json')),
+  };
+  for (const f of readdirSync(path.join(root, 'packages/tokens/src/brands'))) {
+    if (f.endsWith('.json')) maps[f] = flattenTokens(readJson(`packages/tokens/src/brands/${f}`));
+  }
+  assert.deepEqual(validateDescriptions(maps), []);
+  // caminho de falha: token semântico novo sem descrição
+  const broken = { fundacao: new Map(maps.fundacao) };
+  broken.fundacao.set('layout.surface.nova', { $value: { value: 10, unit: 'rem' }, $type: 'dimension' });
+  const errors = validateDescriptions(broken);
+  assert.equal(errors.length, 1);
+  assert.ok(errors[0].includes('layout.surface.nova'));
+  // borda de feedback declarada sobre superfície, elevada e próprio fundo
+  for (const intent of ['error', 'success', 'warning', 'info']) {
+    for (const bg of ['color.surface.default', 'color.surface.raised', `color.feedback.${intent}.background`]) {
+      assert.ok(
+        CONTRAST_PAIRS.some(([fg, b, min]) => fg === `color.feedback.${intent}.border` && b === bg && min === 3),
+        `par ausente: feedback.${intent}.border sobre ${bg}`,
+      );
+    }
+  }
 });
 
 test('CSS gerado expõe tokens nas 3 marcas, claro e escuro', () => {

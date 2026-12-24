@@ -9,7 +9,7 @@
   "publicado": false,
   "idioma": "pt-BR",
   "geradoDe": "fontes reais do repositório (tokens JSON, verbetes, registro, CSS) via tools/generate-manifest.mjs — não editar à mão",
-  "hashDasFontes": "28d34ce57425b3c07260dfea1a4cfe6c04b6c4d828a80f0dbf5407fdce64c778",
+  "hashDasFontes": "e6afc012c5429667ced6f2f552ad8a153e778c51d4878bdfcc5c99d90b92e648",
   "principios": [
     "Decisões explícitas: resolvida, delegável, julgamento e exceção são categorias visíveis.",
     "Marca escolhe valores dentro da superfície configurável; não redefine semântica, comportamento ou acessibilidade.",
@@ -3084,553 +3084,663 @@
       {
         "caminho": "color.amber.50",
         "tipo": "color",
-        "valor": "#FFFBEB"
+        "valor": "#FFFBEB",
+        "descricao": "Primitivo — Âmbar de aviso no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.amber.700",
         "tipo": "color",
-        "valor": "#B45309"
+        "valor": "#B45309",
+        "descricao": "Primitivo — Âmbar de aviso no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.amber.800",
         "tipo": "color",
-        "valor": "#92400E"
+        "valor": "#92400E",
+        "descricao": "Primitivo — Âmbar de aviso no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.blue.300",
         "tipo": "color",
-        "valor": "#93C5FD"
+        "valor": "#93C5FD",
+        "descricao": "Primitivo — Azul informativo (demo Floresta). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.blue.50",
         "tipo": "color",
-        "valor": "#EFF6FF"
+        "valor": "#EFF6FF",
+        "descricao": "Primitivo — Azul informativo (demo Floresta). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.blue.600",
         "tipo": "color",
-        "valor": "#2563EB"
+        "valor": "#2563EB",
+        "descricao": "Primitivo — Azul informativo (demo Floresta). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.blue.700",
         "tipo": "color",
-        "valor": "#1D4ED8"
+        "valor": "#1D4ED8",
+        "descricao": "Primitivo — Azul informativo (demo Floresta). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.blue.800",
         "tipo": "color",
-        "valor": "#1E40AF"
+        "valor": "#1E40AF",
+        "descricao": "Primitivo — Azul informativo (demo Floresta). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.chartContrast.01",
         "tipo": "color",
-        "valor": "#1E40AF"
+        "valor": "#1E40AF",
+        "descricao": "Primitivo — Categoria de gráfico em alto contraste. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.chartContrast.02",
         "tipo": "color",
-        "valor": "#9A3412"
+        "valor": "#9A3412",
+        "descricao": "Primitivo — Categoria de gráfico em alto contraste. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.chartContrast.03",
         "tipo": "color",
-        "valor": "#115E59"
+        "valor": "#115E59",
+        "descricao": "Primitivo — Categoria de gráfico em alto contraste. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.chartContrast.04",
         "tipo": "color",
-        "valor": "#86198F"
+        "valor": "#86198F",
+        "descricao": "Primitivo — Categoria de gráfico em alto contraste. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.chartContrast.05",
         "tipo": "color",
-        "valor": "#166534"
+        "valor": "#166534",
+        "descricao": "Primitivo — Categoria de gráfico em alto contraste. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.chartContrast.06",
         "tipo": "color",
-        "valor": "#5B21B6"
+        "valor": "#5B21B6",
+        "descricao": "Primitivo — Categoria de gráfico em alto contraste. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.chartContrast.07",
         "tipo": "color",
-        "valor": "#854D0E"
+        "valor": "#854D0E",
+        "descricao": "Primitivo — Categoria de gráfico em alto contraste. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.chartContrast.08",
         "tipo": "color",
-        "valor": "#991B1B"
+        "valor": "#991B1B",
+        "descricao": "Primitivo — Categoria de gráfico em alto contraste. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.chartDark.01",
         "tipo": "color",
-        "valor": "#60A5FA"
+        "valor": "#60A5FA",
+        "descricao": "Primitivo — Categoria de gráfico no escuro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.chartDark.02",
         "tipo": "color",
-        "valor": "#FB923C"
+        "valor": "#FB923C",
+        "descricao": "Primitivo — Categoria de gráfico no escuro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.chartDark.03",
         "tipo": "color",
-        "valor": "#2DD4BF"
+        "valor": "#2DD4BF",
+        "descricao": "Primitivo — Categoria de gráfico no escuro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.chartDark.04",
         "tipo": "color",
-        "valor": "#E879F9"
+        "valor": "#E879F9",
+        "descricao": "Primitivo — Categoria de gráfico no escuro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.chartDark.05",
         "tipo": "color",
-        "valor": "#4ADE80"
+        "valor": "#4ADE80",
+        "descricao": "Primitivo — Categoria de gráfico no escuro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.chartDark.06",
         "tipo": "color",
-        "valor": "#A78BFA"
+        "valor": "#A78BFA",
+        "descricao": "Primitivo — Categoria de gráfico no escuro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.chartDark.07",
         "tipo": "color",
-        "valor": "#FBBF24"
+        "valor": "#FBBF24",
+        "descricao": "Primitivo — Categoria de gráfico no escuro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.chartDark.08",
         "tipo": "color",
-        "valor": "#F87171"
+        "valor": "#F87171",
+        "descricao": "Primitivo — Categoria de gráfico no escuro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.chartLight.01",
         "tipo": "color",
-        "valor": "#1D4ED8"
+        "valor": "#1D4ED8",
+        "descricao": "Primitivo — Categoria de gráfico no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.chartLight.02",
         "tipo": "color",
-        "valor": "#EA580C"
+        "valor": "#EA580C",
+        "descricao": "Primitivo — Categoria de gráfico no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.chartLight.03",
         "tipo": "color",
-        "valor": "#0F766E"
+        "valor": "#0F766E",
+        "descricao": "Primitivo — Categoria de gráfico no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.chartLight.04",
         "tipo": "color",
-        "valor": "#C026D3"
+        "valor": "#C026D3",
+        "descricao": "Primitivo — Categoria de gráfico no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.chartLight.05",
         "tipo": "color",
-        "valor": "#15803D"
+        "valor": "#15803D",
+        "descricao": "Primitivo — Categoria de gráfico no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.chartLight.06",
         "tipo": "color",
-        "valor": "#7C3AED"
+        "valor": "#7C3AED",
+        "descricao": "Primitivo — Categoria de gráfico no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.chartLight.07",
         "tipo": "color",
-        "valor": "#B45309"
+        "valor": "#B45309",
+        "descricao": "Primitivo — Categoria de gráfico no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.chartLight.08",
         "tipo": "color",
-        "valor": "#DC2626"
+        "valor": "#DC2626",
+        "descricao": "Primitivo — Categoria de gráfico no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.feedbackDark.errorBg",
         "tipo": "color",
-        "valor": "#3A1714"
+        "valor": "#3A1714",
+        "descricao": "Primitivo — Feedback no modo escuro (fundo/texto/borda por intenção). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.feedbackDark.errorBorder",
         "tipo": "color",
-        "valor": "#E07868"
+        "valor": "#D9654F",
+        "descricao": "Primitivo — Feedback no modo escuro (fundo/texto/borda por intenção). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.feedbackDark.errorText",
         "tipo": "color",
-        "valor": "#F5B8AE"
+        "valor": "#F5B8AE",
+        "descricao": "Primitivo — Feedback no modo escuro (fundo/texto/borda por intenção). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.feedbackDark.infoBg",
         "tipo": "color",
-        "valor": "#17293D"
+        "valor": "#17293D",
+        "descricao": "Primitivo — Feedback no modo escuro (fundo/texto/borda por intenção). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.feedbackDark.infoBorder",
         "tipo": "color",
-        "valor": "#6E9BC4"
+        "valor": "#6E9BC4",
+        "descricao": "Primitivo — Feedback no modo escuro (fundo/texto/borda por intenção). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.feedbackDark.infoText",
         "tipo": "color",
-        "valor": "#AECDF0"
+        "valor": "#AECDF0",
+        "descricao": "Primitivo — Feedback no modo escuro (fundo/texto/borda por intenção). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.feedbackDark.successBg",
         "tipo": "color",
-        "valor": "#14301F"
+        "valor": "#14301F",
+        "descricao": "Primitivo — Feedback no modo escuro (fundo/texto/borda por intenção). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.feedbackDark.successBorder",
         "tipo": "color",
-        "valor": "#5FA873"
+        "valor": "#5FA873",
+        "descricao": "Primitivo — Feedback no modo escuro (fundo/texto/borda por intenção). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.feedbackDark.successText",
         "tipo": "color",
-        "valor": "#A9DFBB"
+        "valor": "#A9DFBB",
+        "descricao": "Primitivo — Feedback no modo escuro (fundo/texto/borda por intenção). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.feedbackDark.warningBg",
         "tipo": "color",
-        "valor": "#38270E"
+        "valor": "#38270E",
+        "descricao": "Primitivo — Feedback no modo escuro (fundo/texto/borda por intenção). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.feedbackDark.warningBorder",
         "tipo": "color",
-        "valor": "#C99A45"
+        "valor": "#C99A45",
+        "descricao": "Primitivo — Feedback no modo escuro (fundo/texto/borda por intenção). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.feedbackDark.warningText",
         "tipo": "color",
-        "valor": "#F2CE8F"
+        "valor": "#F2CE8F",
+        "descricao": "Primitivo — Feedback no modo escuro (fundo/texto/borda por intenção). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.floresta.200",
         "tipo": "color",
-        "valor": "#BFE0BE"
+        "valor": "#BFE0BE",
+        "descricao": "Primitivo — Verde da demo Floresta. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.floresta.300",
         "tipo": "color",
-        "valor": "#9CCB9B"
+        "valor": "#9CCB9B",
+        "descricao": "Primitivo — Verde da demo Floresta. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.floresta.600",
         "tipo": "color",
-        "valor": "#2E4F38"
+        "valor": "#2E4F38",
+        "descricao": "Primitivo — Verde da demo Floresta. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.floresta.700",
         "tipo": "color",
-        "valor": "#24402E"
+        "valor": "#24402E",
+        "descricao": "Primitivo — Verde da demo Floresta. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.floresta.800",
         "tipo": "color",
-        "valor": "#1B3324"
+        "valor": "#1B3324",
+        "descricao": "Primitivo — Verde da demo Floresta. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.floresta.900",
         "tipo": "color",
-        "valor": "#12241A"
+        "valor": "#12241A",
+        "descricao": "Primitivo — Verde da demo Floresta. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.green.100",
         "tipo": "color",
-        "valor": "#DCFCE7"
+        "valor": "#DCFCE7",
+        "descricao": "Primitivo — Verde de sucesso no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.green.300",
         "tipo": "color",
-        "valor": "#86EFAC"
+        "valor": "#86EFAC",
+        "descricao": "Primitivo — Verde de sucesso no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.green.50",
         "tipo": "color",
-        "valor": "#F0FDF4"
+        "valor": "#F0FDF4",
+        "descricao": "Primitivo — Verde de sucesso no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.green.600",
         "tipo": "color",
-        "valor": "#16A34A"
+        "valor": "#16A34A",
+        "descricao": "Primitivo — Verde de sucesso no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.green.700",
         "tipo": "color",
-        "valor": "#15803D"
+        "valor": "#15803D",
+        "descricao": "Primitivo — Verde de sucesso no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.green.800",
         "tipo": "color",
-        "valor": "#166534"
+        "valor": "#166534",
+        "descricao": "Primitivo — Verde de sucesso no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.green.900",
         "tipo": "color",
-        "valor": "#14532D"
+        "valor": "#14532D",
+        "descricao": "Primitivo — Verde de sucesso no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.neutral.0",
         "tipo": "color",
-        "valor": "#FFFFFF"
+        "valor": "#FFFFFF",
+        "descricao": "Primitivo — Neutro de apoio (branco/preto/cinzas). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.neutral.100",
         "tipo": "color",
-        "valor": "#F3F4F6"
+        "valor": "#F3F4F6",
+        "descricao": "Primitivo — Neutro de apoio (branco/preto/cinzas). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.neutral.1000",
         "tipo": "color",
-        "valor": "#000000"
+        "valor": "#000000",
+        "descricao": "Primitivo — Neutro de apoio (branco/preto/cinzas). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.neutral.300",
         "tipo": "color",
-        "valor": "#D1D5DB"
+        "valor": "#D1D5DB",
+        "descricao": "Primitivo — Neutro de apoio (branco/preto/cinzas). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.neutral.600",
         "tipo": "color",
-        "valor": "#4B5563"
+        "valor": "#4B5563",
+        "descricao": "Primitivo — Neutro de apoio (branco/preto/cinzas). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.neutral.900",
         "tipo": "color",
-        "valor": "#111827"
+        "valor": "#111827",
+        "descricao": "Primitivo — Neutro de apoio (branco/preto/cinzas). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.neutral.950",
         "tipo": "color",
-        "valor": "#1C1917"
+        "valor": "#1C1917",
+        "descricao": "Primitivo — Neutro de apoio (branco/preto/cinzas). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.night.600",
         "tipo": "color",
-        "valor": "#2A251F"
+        "valor": "#2A251F",
+        "descricao": "Primitivo — Noite quente: superfícies do modo escuro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.night.700",
         "tipo": "color",
-        "valor": "#3D362C"
+        "valor": "#3D362C",
+        "descricao": "Primitivo — Noite quente: superfícies do modo escuro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.night.800",
         "tipo": "color",
-        "valor": "#2E2820"
+        "valor": "#2E2820",
+        "descricao": "Primitivo — Noite quente: superfícies do modo escuro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.night.850",
         "tipo": "color",
-        "valor": "#211D18"
+        "valor": "#211D18",
+        "descricao": "Primitivo — Noite quente: superfícies do modo escuro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.night.900",
         "tipo": "color",
-        "valor": "#171410"
+        "valor": "#171410",
+        "descricao": "Primitivo — Noite quente: superfícies do modo escuro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.orange.100",
         "tipo": "color",
-        "valor": "#FFEDD5"
+        "valor": "#FFEDD5",
+        "descricao": "Primitivo — Laranja da demo Terracota. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.orange.300",
         "tipo": "color",
-        "valor": "#FDBA74"
+        "valor": "#FDBA74",
+        "descricao": "Primitivo — Laranja da demo Terracota. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.orange.50",
         "tipo": "color",
-        "valor": "#FFF7ED"
+        "valor": "#FFF7ED",
+        "descricao": "Primitivo — Laranja da demo Terracota. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.orange.700",
         "tipo": "color",
-        "valor": "#C2410C"
+        "valor": "#C2410C",
+        "descricao": "Primitivo — Laranja da demo Terracota. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.orange.800",
         "tipo": "color",
-        "valor": "#9A3412"
+        "valor": "#9A3412",
+        "descricao": "Primitivo — Laranja da demo Terracota. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.orange.900",
         "tipo": "color",
-        "valor": "#7C2D12"
+        "valor": "#7C2D12",
+        "descricao": "Primitivo — Laranja da demo Terracota. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.paper.100",
         "tipo": "color",
-        "valor": "#F3EEE6"
+        "valor": "#F3EEE6",
+        "descricao": "Primitivo — Papel das demos claras. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.paper.300",
         "tipo": "color",
-        "valor": "#C9BFAE"
+        "valor": "#C9BFAE",
+        "descricao": "Primitivo — Papel das demos claras. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.paper.500",
         "tipo": "color",
-        "valor": "#A79C8C"
+        "valor": "#A79C8C",
+        "descricao": "Primitivo — Papel das demos claras. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.red.50",
         "tipo": "color",
-        "valor": "#FEF2F2"
+        "valor": "#FEF2F2",
+        "descricao": "Primitivo — Vermelho de erro/perigo no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.red.600",
         "tipo": "color",
-        "valor": "#DC2626"
+        "valor": "#DC2626",
+        "descricao": "Primitivo — Vermelho de erro/perigo no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.red.800",
         "tipo": "color",
-        "valor": "#991B1B"
+        "valor": "#991B1B",
+        "descricao": "Primitivo — Vermelho de erro/perigo no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.red.900",
         "tipo": "color",
-        "valor": "#7F1D1D"
+        "valor": "#7F1D1D",
+        "descricao": "Primitivo — Vermelho de erro/perigo no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.terracota.200",
         "tipo": "color",
-        "valor": "#F2BE9E"
+        "valor": "#F2BE9E",
+        "descricao": "Primitivo — Terracota da demo homônima. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.terracota.300",
         "tipo": "color",
-        "valor": "#E8A37C"
+        "valor": "#E8A37C",
+        "descricao": "Primitivo — Terracota da demo homônima. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.terracota.600",
         "tipo": "color",
-        "valor": "#5C3A24"
+        "valor": "#5C3A24",
+        "descricao": "Primitivo — Terracota da demo homônima. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.terracota.700",
         "tipo": "color",
-        "valor": "#4A2E1D"
+        "valor": "#4A2E1D",
+        "descricao": "Primitivo — Terracota da demo homônima. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.terracota.800",
         "tipo": "color",
-        "valor": "#3A2417"
+        "valor": "#3A2417",
+        "descricao": "Primitivo — Terracota da demo homônima. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.terracota.900",
         "tipo": "color",
-        "valor": "#2A1B12"
+        "valor": "#2A1B12",
+        "descricao": "Primitivo — Terracota da demo homônima. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.warm.100",
         "tipo": "color",
-        "valor": "#F0E8DA"
+        "valor": "#F0E8DA",
+        "descricao": "Primitivo — Paleta quente da marca-mãe (papel/madeira). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.warm.200",
         "tipo": "color",
-        "valor": "#E3D8C4"
+        "valor": "#E3D8C4",
+        "descricao": "Primitivo — Paleta quente da marca-mãe (papel/madeira). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.warm.300",
         "tipo": "color",
-        "valor": "#DDD3C2"
+        "valor": "#DDD3C2",
+        "descricao": "Primitivo — Paleta quente da marca-mãe (papel/madeira). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.warm.50",
         "tipo": "color",
-        "valor": "#FAF8F3"
+        "valor": "#FAF8F3",
+        "descricao": "Primitivo — Paleta quente da marca-mãe (papel/madeira). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.warm.500",
         "tipo": "color",
-        "valor": "#8A6D4B"
+        "valor": "#8A6D4B",
+        "descricao": "Primitivo — Paleta quente da marca-mãe (papel/madeira). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.warm.600",
         "tipo": "color",
-        "valor": "#7A6A55"
+        "valor": "#7A6A55",
+        "descricao": "Primitivo — Paleta quente da marca-mãe (papel/madeira). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.warm.700",
         "tipo": "color",
-        "valor": "#5C554A"
+        "valor": "#5C554A",
+        "descricao": "Primitivo — Paleta quente da marca-mãe (papel/madeira). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.warm.800",
         "tipo": "color",
-        "valor": "#5B4632"
+        "valor": "#5B4632",
+        "descricao": "Primitivo — Paleta quente da marca-mãe (papel/madeira). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.warm.900",
         "tipo": "color",
-        "valor": "#463625"
+        "valor": "#463625",
+        "descricao": "Primitivo — Paleta quente da marca-mãe (papel/madeira). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.warm.950",
         "tipo": "color",
-        "valor": "#211D16"
+        "valor": "#211D16",
+        "descricao": "Primitivo — Paleta quente da marca-mãe (papel/madeira). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.wood.200",
         "tipo": "color",
-        "valor": "#E6D2AE"
+        "valor": "#E6D2AE",
+        "descricao": "Primitivo — Madeira clara da marca-mãe no escuro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.wood.300",
         "tipo": "color",
-        "valor": "#D8BE96"
+        "valor": "#D8BE96",
+        "descricao": "Primitivo — Madeira clara da marca-mãe no escuro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.wood.700",
         "tipo": "color",
-        "valor": "#A98F68"
+        "valor": "#A98F68",
+        "descricao": "Primitivo — Madeira clara da marca-mãe no escuro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "font.primitive.display",
         "tipo": "fontFamily",
-        "valor": "Sora, system-ui, sans-serif"
+        "valor": "Sora, system-ui, sans-serif",
+        "descricao": "Display do Cerne (Sora, OFL), aprovada pelo mantenedor em 19/12/2026."
       },
       {
         "caminho": "font.primitive.mono",
         "tipo": "fontFamily",
-        "valor": "'Chivo Mono', ui-monospace, monospace"
+        "valor": "'Chivo Mono', ui-monospace, monospace",
+        "descricao": "Mono do Cerne (Chivo Mono, OFL, Omnibus-Type) para código e dados, aprovada em 19/12/2026."
       },
       {
         "caminho": "font.primitive.ui",
         "tipo": "fontFamily",
-        "valor": "Gabarito, system-ui, sans-serif"
+        "valor": "Gabarito, system-ui, sans-serif",
+        "descricao": "Sans de interface do Cerne (Gabarito, OFL, Naipe Foundry — brasileira), aprovada em 19/12/2026."
       },
       {
         "caminho": "radius.full",
         "tipo": "dimension",
-        "valor": "999px"
+        "valor": "999px",
+        "descricao": "Primitivo de raio. Não consumir direto: use radius.control/surface/pill conforme o papel."
       },
       {
         "caminho": "radius.lg",
         "tipo": "dimension",
-        "valor": "16px"
+        "valor": "16px",
+        "descricao": "Primitivo de raio. Não consumir direto: use radius.control/surface/pill conforme o papel."
       },
       {
         "caminho": "radius.md",
         "tipo": "dimension",
-        "valor": "10px"
+        "valor": "10px",
+        "descricao": "Primitivo de raio. Não consumir direto: use radius.control/surface/pill conforme o papel."
       },
       {
         "caminho": "radius.pill",
         "tipo": "dimension",
-        "valor": "999px"
+        "valor": "999px",
+        "descricao": "Primitivo de raio. Não consumir direto: use radius.control/surface/pill conforme o papel."
       },
       {
         "caminho": "radius.sm",
         "tipo": "dimension",
-        "valor": "4px"
+        "valor": "4px",
+        "descricao": "Primitivo de raio. Não consumir direto: use radius.control/surface/pill conforme o papel."
       }
     ],
     "semanticos": [
       {
         "caminho": "color.surface.default",
         "variavelCss": "--ds-color-surface-default",
+        "descricao": "Fundo da página e de áreas sem elevação. É a base sobre a qual layer.01 assenta; não usar para cartão ou painel — isso é surface.raised/layer.01.",
         "valoresPorMarca": {
           "cerne": "#FAF8F3",
           "demo-terracota": "#FFF7ED",
@@ -3655,6 +3765,7 @@
       {
         "caminho": "color.surface.raised",
         "variavelCss": "--ds-color-surface-raised",
+        "descricao": "Superfície elevada sobre a página: cartão, painel, menu, dialog (= layer.01). Não usar como fundo de página (surface.default) nem empilhar raised sobre raised — suba para layer.02.",
         "valoresPorMarca": {
           "cerne": "#FFFFFF",
           "demo-terracota": "#FFFFFF",
@@ -3679,6 +3790,7 @@
       {
         "caminho": "color.surface.inverse",
         "variavelCss": "--ds-color-surface-inverse",
+        "descricao": "Fundo escuro de destaque sobre página clara (faixa invertida, bloco de código, rodapé de contraste). Texto sobre ele é text.inverse; não usar como superfície comum nem com text.primary.",
         "valoresPorMarca": {
           "cerne": "#211D16",
           "demo-terracota": "#1C1917",
@@ -3703,6 +3815,7 @@
       {
         "caminho": "color.layer.01",
         "variavelCss": "--ds-color-layer-01",
+        "descricao": "Primeiro nível aninhado sobre surface.default (cartão/painel; mesmo valor de surface.raised). Não pular nem repetir camada adjacente; dentro dele, o próximo nível é layer.02.",
         "valoresPorMarca": {
           "cerne": "#FFFFFF",
           "demo-terracota": "#FFFFFF",
@@ -3727,6 +3840,7 @@
       {
         "caminho": "color.layer.02",
         "variavelCss": "--ds-color-layer-02",
+        "descricao": "Segundo nível aninhado, dentro de layer.01 (área interna de cartão, cabeçalho de tabela). Não usar direto sobre a página — sem layer.01 antes, a hierarquia quebra.",
         "valoresPorMarca": {
           "cerne": "#F0E8DA",
           "demo-terracota": "#FFEDD5",
@@ -3751,6 +3865,7 @@
       {
         "caminho": "color.layer.03",
         "variavelCss": "--ds-color-layer-03",
+        "descricao": "Terceiro nível aninhado, dentro de layer.02 (detalhe interno, trilha de progresso). É o teto da pilha: não criar um quarto nível nem usar como fundo geral.",
         "valoresPorMarca": {
           "cerne": "#E3D8C4",
           "demo-terracota": "#F2BE9E",
@@ -3775,6 +3890,7 @@
       {
         "caminho": "color.text.primary",
         "variavelCss": "--ds-color-text-primary",
+        "descricao": "Texto principal: títulos, corpo e rótulos sobre surface/layer. Não usar para apoio/metadado (text.secondary) nem sobre surface.inverse (text.inverse) ou preenchimento forte (text.onColor).",
         "valoresPorMarca": {
           "cerne": "#211D16",
           "demo-terracota": "#1C1917",
@@ -3799,6 +3915,7 @@
       {
         "caminho": "color.text.secondary",
         "variavelCss": "--ds-color-text-secondary",
+        "descricao": "Texto de apoio: legenda, metadado, ajuda de campo, placeholder legível. Não usar no texto que a pessoa precisa ler para decidir — esse é text.primary.",
         "valoresPorMarca": {
           "cerne": "#5C554A",
           "demo-terracota": "#4B5563",
@@ -3823,6 +3940,7 @@
       {
         "caminho": "color.text.inverse",
         "variavelCss": "--ds-color-text-inverse",
+        "descricao": "Texto sobre surface.inverse. Não usar sobre superfície clara nem sobre preenchimento de ação/feedback — nesses, o par é text.onColor.",
         "valoresPorMarca": {
           "cerne": "#FAF8F3",
           "demo-terracota": "#FFF7ED",
@@ -3847,6 +3965,7 @@
       {
         "caminho": "color.text.onColor",
         "variavelCss": "--ds-color-text-on-color",
+        "descricao": "Texto e ícone sobre preenchimento forte (ação primária/perigo, feedback sólido). Branco no claro, tinta escura no escuro — nunca presumir branco. Não usar sobre superfície comum.",
         "valoresPorMarca": {
           "cerne": "#FFFFFF",
           "demo-terracota": "#FFFFFF",
@@ -3871,6 +3990,7 @@
       {
         "caminho": "color.action.primary.background",
         "variavelCss": "--ds-color-action-primary-background",
+        "descricao": "Fundo da ação principal da tela (uma por contexto) e de controles marcados (checkbox/radio/switch). Não usar para ação secundária nem como cor decorativa de fundo.",
         "valoresPorMarca": {
           "cerne": "#5B4632",
           "demo-terracota": "#9A3412",
@@ -3895,6 +4015,7 @@
       {
         "caminho": "color.action.primary.backgroundHover",
         "variavelCss": "--ds-color-action-primary-background-hover",
+        "descricao": "Hover da ação principal, par validado com action.primary.text. Só no estado hover; repouso é action.primary.background.",
         "valoresPorMarca": {
           "cerne": "#463625",
           "demo-terracota": "#7C2D12",
@@ -3919,6 +4040,7 @@
       {
         "caminho": "color.action.primary.text",
         "variavelCss": "--ds-color-action-primary-text",
+        "descricao": "Texto/ícone sobre action.primary.background e seu hover. Não usar como cor de texto sobre superfície — para isso, text.primary ou action.ghost.text.",
         "valoresPorMarca": {
           "cerne": "#FFFFFF",
           "demo-terracota": "#FFFFFF",
@@ -3943,6 +4065,7 @@
       {
         "caminho": "color.action.secondary.background",
         "variavelCss": "--ds-color-action-secondary-background",
+        "descricao": "Fundo suave da ação alternativa e de áreas neutras de apoio (cabeçalho de tabela, avatar). Não compete com a primária; não usar para destacar a ação principal.",
         "valoresPorMarca": {
           "cerne": "#F0E8DA",
           "demo-terracota": "#FFEDD5",
@@ -3967,6 +4090,7 @@
       {
         "caminho": "color.action.secondary.text",
         "variavelCss": "--ds-color-action-secondary-text",
+        "descricao": "Texto da ação secundária sobre seu fundo suave. Sobre superfície comum, prefira text.primary; ação só-texto é action.ghost.text.",
         "valoresPorMarca": {
           "cerne": "#463625",
           "demo-terracota": "#7C2D12",
@@ -3991,6 +4115,7 @@
       {
         "caminho": "color.action.secondary.border",
         "variavelCss": "--ds-color-action-secondary-border",
+        "descricao": "Borda essencial que delimita a ação secundária e badges neutros (mínimo 3:1 sobre a superfície). Não é divisória decorativa — essa é border.default.",
         "valoresPorMarca": {
           "cerne": "#8A6D4B",
           "demo-terracota": "#C2410C",
@@ -4015,6 +4140,7 @@
       {
         "caminho": "color.action.ghost.text",
         "variavelCss": "--ds-color-action-ghost-text",
+        "descricao": "Ação de baixa ênfase só com texto (cancelar, ver mais) sobre a superfície. Não usar quando a ação precisa de presença de botão — secundária ou primária.",
         "valoresPorMarca": {
           "cerne": "#5B4632",
           "demo-terracota": "#9A3412",
@@ -4039,6 +4165,7 @@
       {
         "caminho": "color.action.danger.background",
         "variavelCss": "--ds-color-action-danger-background",
+        "descricao": "Fundo da ação destrutiva/irreversível (excluir, revogar). Não usar para erro de validação (feedback.error) nem como ênfase genérica.",
         "valoresPorMarca": {
           "cerne": "#991B1B",
           "demo-terracota": "#991B1B",
@@ -4047,22 +4174,23 @@
         "valoresPorMarcaModo": {
           "cerne": {
             "light": "#991B1B",
-            "dark": "#E07868",
+            "dark": "#D9654F",
             "contrast": "#7F1D1D"
           },
           "demo-terracota": {
             "light": "#991B1B",
-            "dark": "#E07868"
+            "dark": "#D9654F"
           },
           "demo-floresta": {
             "light": "#991B1B",
-            "dark": "#E07868"
+            "dark": "#D9654F"
           }
         }
       },
       {
         "caminho": "color.action.danger.backgroundHover",
         "variavelCss": "--ds-color-action-danger-background-hover",
+        "descricao": "Hover da ação destrutiva, par validado com action.danger.text. Só no hover; repouso é action.danger.background.",
         "valoresPorMarca": {
           "cerne": "#7F1D1D",
           "demo-terracota": "#7F1D1D",
@@ -4087,6 +4215,7 @@
       {
         "caminho": "color.action.danger.text",
         "variavelCss": "--ds-color-action-danger-text",
+        "descricao": "Texto/ícone sobre action.danger.background e seu hover. Não usar como texto de erro sobre superfície — esse é feedback.error.text.",
         "valoresPorMarca": {
           "cerne": "#FFFFFF",
           "demo-terracota": "#FFFFFF",
@@ -4111,6 +4240,7 @@
       {
         "caminho": "color.focus.ring",
         "variavelCss": "--ds-color-focus-ring",
+        "descricao": "Anel de foco visível sobre superfície clara/comum (mínimo 3:1). Sobre fundo invertido ou ação primária, use focus.inverse; nunca remover o anel sem substituto.",
         "valoresPorMarca": {
           "cerne": "#8A6D4B",
           "demo-terracota": "#C2410C",
@@ -4135,6 +4265,7 @@
       {
         "caminho": "color.focus.inverse",
         "variavelCss": "--ds-color-focus-inverse",
+        "descricao": "Anel de foco sobre surface.inverse e sobre action.primary.background, onde focus.ring some. Não usar sobre superfície comum — lá o par validado é focus.ring.",
         "valoresPorMarca": {
           "cerne": "#FFFFFF",
           "demo-terracota": "#FFFFFF",
@@ -4159,6 +4290,7 @@
       {
         "caminho": "color.disabled.background",
         "variavelCss": "--ds-color-disabled-background",
+        "descricao": "Fundo de controle indisponível. Não usar para indicar apenas baixa prioridade (isso é hierarquia, não disabled) nem esconder informação essencial.",
         "valoresPorMarca": {
           "cerne": "#F0E8DA",
           "demo-terracota": "#F3F4F6",
@@ -4183,6 +4315,7 @@
       {
         "caminho": "color.disabled.text",
         "variavelCss": "--ds-color-disabled-text",
+        "descricao": "Texto/ícone indisponível e ponto de presença offline. Disabled não é canal de informação: o motivo da indisponibilidade vai em texto legível (text.secondary).",
         "valoresPorMarca": {
           "cerne": "#5C554A",
           "demo-terracota": "#4B5563",
@@ -4207,6 +4340,7 @@
       {
         "caminho": "color.border.default",
         "variavelCss": "--ds-color-border-default",
+        "descricao": "Divisória e contorno decorativo de baixa ênfase (separador, borda de cartão). Não delimita controle essencial — campo e ação secundária usam border.strong/action.secondary.border (3:1).",
         "valoresPorMarca": {
           "cerne": "#DDD3C2",
           "demo-terracota": "#D1D5DB",
@@ -4231,6 +4365,7 @@
       {
         "caminho": "color.border.strong",
         "variavelCss": "--ds-color-border-strong",
+        "descricao": "Borda essencial de campo e controle sobre a superfície (mínimo 3:1). Não usar como divisória comum (border.default) nem para seleção (border.selected).",
         "valoresPorMarca": {
           "cerne": "#7A6A55",
           "demo-terracota": "#C2410C",
@@ -4255,6 +4390,7 @@
       {
         "caminho": "color.border.selected",
         "variavelCss": "--ds-color-border-selected",
+        "descricao": "Borda/indicador de item selecionado (aba ativa, opção escolhida), mínimo 3:1 sobre surface.default/raised. Não usar para foco (focus.ring) nem erro (feedback.error.border).",
         "valoresPorMarca": {
           "cerne": "#5B4632",
           "demo-terracota": "#9A3412",
@@ -4279,6 +4415,7 @@
       {
         "caminho": "color.chart.category.01",
         "variavelCss": "--ds-color-chart-category-01",
+        "descricao": "Categoria 01 de gráfico: primeira série, na ordem fixa 01→08. Cor categórica não carrega significado de status — erro/sucesso são feedback.*; sempre acompanhar de legenda/rótulo direto.",
         "valoresPorMarca": {
           "cerne": "#1D4ED8",
           "demo-terracota": "#1D4ED8",
@@ -4303,6 +4440,7 @@
       {
         "caminho": "color.chart.category.02",
         "variavelCss": "--ds-color-chart-category-02",
+        "descricao": "Categoria 02 de gráfico: segunda série, na ordem fixa 01→08. Não trocar a ordem por preferência; não usar como cor de ação ou status.",
         "valoresPorMarca": {
           "cerne": "#EA580C",
           "demo-terracota": "#EA580C",
@@ -4327,6 +4465,7 @@
       {
         "caminho": "color.chart.category.03",
         "variavelCss": "--ds-color-chart-category-03",
+        "descricao": "Categoria 03 de gráfico: terceira série, na ordem fixa 01→08. Distinguível das vizinhas por construção; legenda continua obrigatória.",
         "valoresPorMarca": {
           "cerne": "#0F766E",
           "demo-terracota": "#0F766E",
@@ -4351,6 +4490,7 @@
       {
         "caminho": "color.chart.category.04",
         "variavelCss": "--ds-color-chart-category-04",
+        "descricao": "Categoria 04 de gráfico: quarta série, na ordem fixa 01→08. Não usar fora de visualização de dados.",
         "valoresPorMarca": {
           "cerne": "#C026D3",
           "demo-terracota": "#C026D3",
@@ -4375,6 +4515,7 @@
       {
         "caminho": "color.chart.category.05",
         "variavelCss": "--ds-color-chart-category-05",
+        "descricao": "Categoria 05 de gráfico: quinta série, na ordem fixa 01→08; par 05×08 com ΔE mínimo garantido no build. Não usar como verde de sucesso (feedback.success).",
         "valoresPorMarca": {
           "cerne": "#15803D",
           "demo-terracota": "#15803D",
@@ -4399,6 +4540,7 @@
       {
         "caminho": "color.chart.category.06",
         "variavelCss": "--ds-color-chart-category-06",
+        "descricao": "Categoria 06 de gráfico: sexta série, na ordem fixa 01→08. Não usar como cor de marca ou ação.",
         "valoresPorMarca": {
           "cerne": "#7C3AED",
           "demo-terracota": "#7C3AED",
@@ -4423,6 +4565,7 @@
       {
         "caminho": "color.chart.category.07",
         "variavelCss": "--ds-color-chart-category-07",
+        "descricao": "Categoria 07 de gráfico: sétima série, na ordem fixa 01→08. Não usar como âmbar de aviso (feedback.warning).",
         "valoresPorMarca": {
           "cerne": "#B45309",
           "demo-terracota": "#B45309",
@@ -4447,6 +4590,7 @@
       {
         "caminho": "color.chart.category.08",
         "variavelCss": "--ds-color-chart-category-08",
+        "descricao": "Categoria 08 de gráfico: oitava série, na ordem fixa 01→08; par 05×08 com ΔE mínimo garantido no build. Mais de 8 categorias: agrupe em \"outros\", não invente cor.",
         "valoresPorMarca": {
           "cerne": "#DC2626",
           "demo-terracota": "#DC2626",
@@ -4471,6 +4615,7 @@
       {
         "caminho": "color.feedback.error.background",
         "variavelCss": "--ds-color-feedback-error-background",
+        "descricao": "Fundo suave de erro (callout/toast/badge de erro). O texto sobre ele é feedback.error.text; não usar como fundo de ação destrutiva (action.danger.background).",
         "valoresPorMarca": {
           "cerne": "#FEF2F2",
           "demo-terracota": "#FEF2F2",
@@ -4495,6 +4640,7 @@
       {
         "caminho": "color.feedback.error.text",
         "variavelCss": "--ds-color-feedback-error-text",
+        "descricao": "Texto de erro sobre feedback.error.background e mensagem de erro de campo sobre a superfície. Não usar para ação destrutiva nem como vermelho decorativo.",
         "valoresPorMarca": {
           "cerne": "#991B1B",
           "demo-terracota": "#991B1B",
@@ -4519,6 +4665,7 @@
       {
         "caminho": "color.feedback.error.border",
         "variavelCss": "--ds-color-feedback-error-border",
+        "descricao": "Borda/ícone de erro e preenchimento forte de erro (badge sólido, com text.onColor), mínimo 3:1 sobre superfície e fundo de erro. Não confundir com action.danger.background, que é botão.",
         "valoresPorMarca": {
           "cerne": "#DC2626",
           "demo-terracota": "#DC2626",
@@ -4527,22 +4674,23 @@
         "valoresPorMarcaModo": {
           "cerne": {
             "light": "#DC2626",
-            "dark": "#E07868",
+            "dark": "#D9654F",
             "contrast": "#7F1D1D"
           },
           "demo-terracota": {
             "light": "#DC2626",
-            "dark": "#E07868"
+            "dark": "#D9654F"
           },
           "demo-floresta": {
             "light": "#DC2626",
-            "dark": "#E07868"
+            "dark": "#D9654F"
           }
         }
       },
       {
         "caminho": "color.feedback.success.background",
         "variavelCss": "--ds-color-feedback-success-background",
+        "descricao": "Fundo suave de sucesso/confirmação. Texto sobre ele é feedback.success.text; não usar como fundo de ação primária.",
         "valoresPorMarca": {
           "cerne": "#F0FDF4",
           "demo-terracota": "#F0FDF4",
@@ -4567,6 +4715,7 @@
       {
         "caminho": "color.feedback.success.text",
         "variavelCss": "--ds-color-feedback-success-text",
+        "descricao": "Texto de sucesso sobre feedback.success.background. Não usar como cor de link ou ênfase genérica.",
         "valoresPorMarca": {
           "cerne": "#166534",
           "demo-terracota": "#166534",
@@ -4591,6 +4740,7 @@
       {
         "caminho": "color.feedback.success.border",
         "variavelCss": "--ds-color-feedback-success-border",
+        "descricao": "Borda/ícone de sucesso, ponto de presença online e preenchimento forte de sucesso (com text.onColor), mínimo 3:1. Não usar para seleção (border.selected).",
         "valoresPorMarca": {
           "cerne": "#15803D",
           "demo-terracota": "#15803D",
@@ -4615,6 +4765,7 @@
       {
         "caminho": "color.feedback.warning.background",
         "variavelCss": "--ds-color-feedback-warning-background",
+        "descricao": "Fundo suave de aviso que pede atenção sem bloquear. Texto sobre ele é feedback.warning.text; erro que bloqueia é feedback.error.",
         "valoresPorMarca": {
           "cerne": "#FFFBEB",
           "demo-terracota": "#FFFBEB",
@@ -4639,6 +4790,7 @@
       {
         "caminho": "color.feedback.warning.text",
         "variavelCss": "--ds-color-feedback-warning-text",
+        "descricao": "Texto de aviso sobre feedback.warning.background. Não usar para erro nem para destaque promocional.",
         "valoresPorMarca": {
           "cerne": "#92400E",
           "demo-terracota": "#92400E",
@@ -4663,6 +4815,7 @@
       {
         "caminho": "color.feedback.warning.border",
         "variavelCss": "--ds-color-feedback-warning-border",
+        "descricao": "Borda/ícone de aviso e preenchimento forte de aviso (com text.onColor), mínimo 3:1. Não usar como borda de campo comum (border.strong).",
         "valoresPorMarca": {
           "cerne": "#B45309",
           "demo-terracota": "#B45309",
@@ -4687,6 +4840,7 @@
       {
         "caminho": "color.feedback.info.background",
         "variavelCss": "--ds-color-feedback-info-background",
+        "descricao": "Fundo suave informativo/neutro (callout de informação). Texto sobre ele é feedback.info.text; não usar para sucesso/aviso disfarçado.",
         "valoresPorMarca": {
           "cerne": "#F0E8DA",
           "demo-terracota": "#FFEDD5",
@@ -4711,6 +4865,7 @@
       {
         "caminho": "color.feedback.info.text",
         "variavelCss": "--ds-color-feedback-info-text",
+        "descricao": "Texto informativo sobre feedback.info.background. Não substitui text.primary no corpo da página.",
         "valoresPorMarca": {
           "cerne": "#463625",
           "demo-terracota": "#7C2D12",
@@ -4735,6 +4890,7 @@
       {
         "caminho": "color.feedback.info.border",
         "variavelCss": "--ds-color-feedback-info-border",
+        "descricao": "Borda/ícone informativo e preenchimento forte de info (com text.onColor), mínimo 3:1. Não usar para foco (focus.ring) nem seleção.",
         "valoresPorMarca": {
           "cerne": "#8A6D4B",
           "demo-terracota": "#C2410C",
@@ -4759,6 +4915,7 @@
       {
         "caminho": "color.overlay.background",
         "variavelCss": "--ds-color-overlay-background",
+        "descricao": "Véu atrás de dialog/drawer/menu modal, com opacidade aplicada pelo componente. Não usar como superfície de conteúdo nem como fundo de página.",
         "valoresPorMarca": {
           "cerne": "#211D16",
           "demo-terracota": "#1C1917",
@@ -4783,6 +4940,7 @@
       {
         "caminho": "radius.control",
         "variavelCss": "--ds-radius-control",
+        "descricao": "Canto de controle interativo (botão, campo, select, chip de ação). Superfície grande usa radius.surface; pílula/avatar usa radius.pill.",
         "valoresPorMarca": {
           "cerne": "10px",
           "demo-terracota": "4px",
@@ -4807,6 +4965,7 @@
       {
         "caminho": "radius.surface",
         "variavelCss": "--ds-radius-surface",
+        "descricao": "Canto de superfície (cartão, dialog, painel, menu). Não usar em controle pequeno — fica redondo demais; controle é radius.control.",
         "valoresPorMarca": {
           "cerne": "16px",
           "demo-terracota": "4px",
@@ -4831,6 +4990,7 @@
       {
         "caminho": "radius.pill",
         "variavelCss": "--ds-radius-pill",
+        "descricao": "Canto totalmente arredondado: badge, tag, avatar, trilho de switch. Não usar em cartão/dialog (radius.surface) nem botão retangular (radius.control).",
         "valoresPorMarca": {
           "cerne": "999px",
           "demo-terracota": "999px",
@@ -4855,6 +5015,7 @@
       {
         "caminho": "font.family.display",
         "variavelCss": "--ds-font-family-display",
+        "descricao": "Títulos e display (Sora). Não usar em corpo de texto nem em rótulo de interface — isso é font.family.ui.",
         "valoresPorMarca": {
           "cerne": "Sora, system-ui, sans-serif",
           "demo-terracota": "Sora, system-ui, sans-serif",
@@ -4879,6 +5040,7 @@
       {
         "caminho": "font.family.ui",
         "variavelCss": "--ds-font-family-ui",
+        "descricao": "Interface e texto corrido (Gabarito): corpo, rótulos, botões, campos. Título de destaque usa font.family.display; código usa font.family.mono.",
         "valoresPorMarca": {
           "cerne": "Gabarito, system-ui, sans-serif",
           "demo-terracota": "Gabarito, system-ui, sans-serif",
@@ -4903,6 +5065,7 @@
       {
         "caminho": "font.family.mono",
         "variavelCss": "--ds-font-family-mono",
+        "descricao": "Código, dados tabulares e valores técnicos (Chivo Mono). Não usar em texto corrido nem título.",
         "valoresPorMarca": {
           "cerne": "'Chivo Mono', ui-monospace, monospace",
           "demo-terracota": "'Chivo Mono', ui-monospace, monospace",
@@ -4927,6 +5090,7 @@
       {
         "caminho": "font.family.base",
         "variavelCss": "--ds-font-family-base",
+        "descricao": "Compatibilidade: base é a família de UI. Código novo usa font.family.ui direto.",
         "valoresPorMarca": {
           "cerne": "Gabarito, system-ui, sans-serif",
           "demo-terracota": "Gabarito, system-ui, sans-serif",
@@ -4951,6 +5115,7 @@
       {
         "caminho": "font.size.caption",
         "variavelCss": "--ds-font-size-caption",
+        "descricao": "Legenda, metadado e texto auxiliar mínimo. Não usar em corpo nem em informação essencial para a tarefa.",
         "valoresPorMarca": {
           "cerne": "0.75rem",
           "demo-terracota": "0.75rem",
@@ -4975,6 +5140,7 @@
       {
         "caminho": "font.size.small",
         "variavelCss": "--ds-font-size-small",
+        "descricao": "Texto secundário denso: ajuda de campo, tabela, rodapé. Corpo padrão é font.size.body.",
         "valoresPorMarca": {
           "cerne": "0.875rem",
           "demo-terracota": "0.875rem",
@@ -4999,6 +5165,7 @@
       {
         "caminho": "font.size.body",
         "variavelCss": "--ds-font-size-body",
+        "descricao": "Corpo padrão de leitura e interface. Não usar para título (font.size.title/display) nem legenda (font.size.caption).",
         "valoresPorMarca": {
           "cerne": "1rem",
           "demo-terracota": "1rem",
@@ -5023,6 +5190,7 @@
       {
         "caminho": "font.size.lede",
         "variavelCss": "--ds-font-size-lede",
+        "descricao": "Parágrafo de abertura/resumo (lede) logo abaixo do título. Não usar no corpo inteiro — cansa e achata a hierarquia.",
         "valoresPorMarca": {
           "cerne": "1.125rem",
           "demo-terracota": "1.125rem",
@@ -5047,6 +5215,7 @@
       {
         "caminho": "font.size.title",
         "variavelCss": "--ds-font-size-title",
+        "descricao": "Título de seção/cartão. Título de página/display é font.size.display; subtítulo de apoio é font.size.lede/body.",
         "valoresPorMarca": {
           "cerne": "1.375rem",
           "demo-terracota": "1.375rem",
@@ -5071,6 +5240,7 @@
       {
         "caminho": "font.size.display",
         "variavelCss": "--ds-font-size-display",
+        "descricao": "Título de página e display editorial. Um por página; não usar em título de cartão (font.size.title).",
         "valoresPorMarca": {
           "cerne": "2.75rem",
           "demo-terracota": "2.75rem",
@@ -5095,6 +5265,7 @@
       {
         "caminho": "font.weight.regular",
         "variavelCss": "--ds-font-weight-regular",
+        "descricao": "Peso padrão de corpo e texto corrido. Ênfase dentro do texto é font.weight.semibold/bold, não cor sozinha.",
         "valoresPorMarca": {
           "cerne": "400",
           "demo-terracota": "400",
@@ -5119,6 +5290,7 @@
       {
         "caminho": "font.weight.medium",
         "variavelCss": "--ds-font-weight-medium",
+        "descricao": "Ênfase leve: rótulo ativo, item de navegação corrente. Não substitui semibold em rótulo de campo/botão.",
         "valoresPorMarca": {
           "cerne": "500",
           "demo-terracota": "500",
@@ -5143,6 +5315,7 @@
       {
         "caminho": "font.weight.semibold",
         "variavelCss": "--ds-font-weight-semibold",
+        "descricao": "Rótulo de campo, título pequeno e ênfase forte em UI. Botão e destaque máximo usam font.weight.bold.",
         "valoresPorMarca": {
           "cerne": "600",
           "demo-terracota": "600",
@@ -5167,6 +5340,7 @@
       {
         "caminho": "font.weight.bold",
         "variavelCss": "--ds-font-weight-bold",
+        "descricao": "Botão, título e ênfase máxima (700, decisão do sistema — não rebaixar para 600). Não usar em corpo corrido.",
         "valoresPorMarca": {
           "cerne": "700",
           "demo-terracota": "700",
@@ -5191,6 +5365,7 @@
       {
         "caminho": "font.lineHeight.tight",
         "variavelCss": "--ds-font-line-height-tight",
+        "descricao": "Entrelinha de título/display (linhas curtas e grandes). Não usar em parágrafo — corpo é font.lineHeight.body.",
         "valoresPorMarca": {
           "cerne": "1.15",
           "demo-terracota": "1.15",
@@ -5215,6 +5390,7 @@
       {
         "caminho": "font.lineHeight.body",
         "variavelCss": "--ds-font-line-height-body",
+        "descricao": "Entrelinha de corpo e leitura longa. Não usar em título grande (font.lineHeight.tight).",
         "valoresPorMarca": {
           "cerne": "1.6",
           "demo-terracota": "1.6",
@@ -5239,6 +5415,7 @@
       {
         "caminho": "motion.duration.fast",
         "variavelCss": "--ds-motion-duration-fast",
+        "descricao": "Micro-interação: hover, checkbox, troca de estado pequena. Entrada de superfície é motion.duration.base/slow.",
         "valoresPorMarca": {
           "cerne": "120ms",
           "demo-terracota": "120ms",
@@ -5263,6 +5440,7 @@
       {
         "caminho": "motion.duration.base",
         "variavelCss": "--ds-motion-duration-base",
+        "descricao": "Transição padrão de superfície e preview (abrir painel, trocar aba). Micro-interação é fast; dialog/toast é slow.",
         "valoresPorMarca": {
           "cerne": "200ms",
           "demo-terracota": "200ms",
@@ -5287,6 +5465,7 @@
       {
         "caminho": "motion.duration.slow",
         "variavelCss": "--ds-motion-duration-slow",
+        "descricao": "Entrada de dialog/toast e mudança grande de contexto. Não usar em hover — parece atraso.",
         "valoresPorMarca": {
           "cerne": "320ms",
           "demo-terracota": "320ms",
@@ -5311,6 +5490,7 @@
       {
         "caminho": "motion.easing.standard",
         "variavelCss": "--ds-motion-easing-standard",
+        "descricao": "Curva padrão de transição (entra e assenta sem salto). Ênfase de entrada usa motion.easing.emphasized.",
         "valoresPorMarca": {
           "cerne": "cubic-bezier(0.2, 0, 0, 1)",
           "demo-terracota": "cubic-bezier(0.2, 0, 0, 1)",
@@ -5335,6 +5515,7 @@
       {
         "caminho": "motion.easing.emphasized",
         "variavelCss": "--ds-motion-easing-emphasized",
+        "descricao": "Curva de entrada enfatizada (dialog, elemento que chama atenção). Não usar em toda micro-interação — vira ruído.",
         "valoresPorMarca": {
           "cerne": "cubic-bezier(0.3, 0, 0, 1)",
           "demo-terracota": "cubic-bezier(0.3, 0, 0, 1)",
@@ -5359,6 +5540,7 @@
       {
         "caminho": "icon.size.small",
         "variavelCss": "--ds-icon-size-small",
+        "descricao": "Ícone inline com texto pequeno/badge. Ícone de controle padrão é icon.size.base.",
         "valoresPorMarca": {
           "cerne": "16px",
           "demo-terracota": "16px",
@@ -5383,6 +5565,7 @@
       {
         "caminho": "icon.size.base",
         "variavelCss": "--ds-icon-size-base",
+        "descricao": "Ícone padrão de controle e navegação (20px). Não aumentar para decorar — destaque é icon.size.large.",
         "valoresPorMarca": {
           "cerne": "20px",
           "demo-terracota": "20px",
@@ -5407,6 +5590,7 @@
       {
         "caminho": "icon.size.large",
         "variavelCss": "--ds-icon-size-large",
+        "descricao": "Ícone de destaque: estado vazio, cabeçalho de seção. Não usar dentro de botão/campo comum.",
         "valoresPorMarca": {
           "cerne": "24px",
           "demo-terracota": "24px",
@@ -5431,6 +5615,7 @@
       {
         "caminho": "icon.strokeWidth",
         "variavelCss": "--ds-icon-stroke-width",
+        "descricao": "Traço padrão Lucide do Cerne (px em viewBox 24). Não variar por ícone — consistência do conjunto vale mais que ajuste local.",
         "valoresPorMarca": {
           "cerne": "1.75",
           "demo-terracota": "1.75",
@@ -5455,6 +5640,7 @@
       {
         "caminho": "density.control.minHeight",
         "variavelCss": "--ds-density-control-min-height",
+        "descricao": "Altura mínima do controle padrão (Button) na densidade confortável. Campo é density.field.minHeight (maior, alvo de toque); compacto sobrescreve via data-density.",
         "valoresPorMarca": {
           "cerne": "40px",
           "demo-terracota": "40px",
@@ -5479,6 +5665,7 @@
       {
         "caminho": "density.control.paddingInline",
         "variavelCss": "--ds-density-control-padding-inline",
+        "descricao": "Respiro horizontal do controle padrão na densidade confortável. Não usar como padding de página/seção (layout.container.gutter).",
         "valoresPorMarca": {
           "cerne": "18px",
           "demo-terracota": "18px",
@@ -5503,6 +5690,7 @@
       {
         "caminho": "density.field.minHeight",
         "variavelCss": "--ds-density-field-min-height",
+        "descricao": "Altura mínima de campo (Input/Select) — alvo de toque confortável. Botão é density.control.minHeight; busca é density.search.minHeight.",
         "valoresPorMarca": {
           "cerne": "44px",
           "demo-terracota": "44px",
@@ -5527,6 +5715,7 @@
       {
         "caminho": "density.field.paddingBlock",
         "variavelCss": "--ds-density-field-padding-block",
+        "descricao": "Respiro vertical de campo na densidade confortável. Não usar como espaçamento entre campos — isso é layout da página.",
         "valoresPorMarca": {
           "cerne": "10px",
           "demo-terracota": "10px",
@@ -5551,6 +5740,7 @@
       {
         "caminho": "density.field.paddingInline",
         "variavelCss": "--ds-density-field-padding-inline",
+        "descricao": "Respiro horizontal de campo na densidade confortável. Texto do campo nunca encosta na borda; ícone interno mantém este respiro.",
         "valoresPorMarca": {
           "cerne": "14px",
           "demo-terracota": "14px",
@@ -5575,6 +5765,7 @@
       {
         "caminho": "density.search.minHeight",
         "variavelCss": "--ds-density-search-min-height",
+        "descricao": "Altura mínima da busca na densidade confortável (maior que campo comum: é ação de entrada). Campo comum é density.field.minHeight.",
         "valoresPorMarca": {
           "cerne": "48px",
           "demo-terracota": "48px",
@@ -5599,6 +5790,7 @@
       {
         "caminho": "density.list.paddingBlock",
         "variavelCss": "--ds-density-list-padding-block",
+        "descricao": "Respiro vertical de linha de lista editorial na densidade confortável. Célula de tabela é density.table.paddingBlock (mais densa).",
         "valoresPorMarca": {
           "cerne": "20px",
           "demo-terracota": "20px",
@@ -5623,6 +5815,7 @@
       {
         "caminho": "density.table.paddingBlock",
         "variavelCss": "--ds-density-table-padding-block",
+        "descricao": "Respiro vertical de célula de tabela na densidade confortável. Linha de lista editorial é density.list.paddingBlock.",
         "valoresPorMarca": {
           "cerne": "12px",
           "demo-terracota": "12px",
@@ -5647,6 +5840,7 @@
       {
         "caminho": "density.table.paddingInline",
         "variavelCss": "--ds-density-table-padding-inline",
+        "descricao": "Respiro horizontal de célula de tabela na densidade confortável. Não usar como gutter de grade (layout.grid.gutter).",
         "valoresPorMarca": {
           "cerne": "16px",
           "demo-terracota": "16px",
@@ -5671,6 +5865,7 @@
       {
         "caminho": "layout.breakpoint.sm",
         "variavelCss": "--ds-layout-breakpoint-sm",
+        "descricao": "Celular grande: já era o corte dos componentes (pagination, timeline, media-card). Abaixo dele, grade de 4 colunas e gutter compacto.",
         "valoresPorMarca": {
           "cerne": "640px",
           "demo-terracota": "640px",
@@ -5695,6 +5890,7 @@
       {
         "caminho": "layout.breakpoint.md",
         "variavelCss": "--ds-layout-breakpoint-md",
+        "descricao": "Tablet em retrato (mesmo corte do Spectrum); grade passa a 8 colunas. Não criar corte intermediário fora da escala.",
         "valoresPorMarca": {
           "cerne": "768px",
           "demo-terracota": "768px",
@@ -5719,6 +5915,7 @@
       {
         "caminho": "layout.breakpoint.lg",
         "variavelCss": "--ds-layout-breakpoint-lg",
+        "descricao": "Tablet em paisagem / notebook pequeno; grade completa de 12 colunas e gutter largo. Desktop padrão é layout.breakpoint.xl.",
         "valoresPorMarca": {
           "cerne": "1024px",
           "demo-terracota": "1024px",
@@ -5743,6 +5940,7 @@
       {
         "caminho": "layout.breakpoint.xl",
         "variavelCss": "--ds-layout-breakpoint-xl",
+        "descricao": "Desktop padrão; container atinge a largura máxima com respiro. Monitor largo é layout.breakpoint.2xl.",
         "valoresPorMarca": {
           "cerne": "1280px",
           "demo-terracota": "1280px",
@@ -5767,6 +5965,7 @@
       {
         "caminho": "layout.breakpoint.2xl",
         "variavelCss": "--ds-layout-breakpoint-2xl",
+        "descricao": "Monitor largo; só o container wide cresce além daqui. Não esticar texto de leitura — coluna é layout.surface.reading.",
         "valoresPorMarca": {
           "cerne": "1536px",
           "demo-terracota": "1536px",
@@ -5791,6 +5990,7 @@
       {
         "caminho": "layout.container.maxWidth",
         "variavelCss": "--ds-layout-container-max-width",
+        "descricao": "Largura máxima de página padrão (1180px, página do Grimoar em produção). Docs estreitos usam container.narrow; dashboard usa container.wide.",
         "valoresPorMarca": {
           "cerne": "1180px",
           "demo-terracota": "1180px",
@@ -5815,6 +6015,7 @@
       {
         "caminho": "layout.container.narrow",
         "variavelCss": "--ds-layout-container-narrow",
+        "descricao": "Container estreito de documentação/leitura guiada (1080px, docs do Cerne). Página comum é container.maxWidth.",
         "valoresPorMarca": {
           "cerne": "1080px",
           "demo-terracota": "1080px",
@@ -5839,6 +6040,7 @@
       {
         "caminho": "layout.container.wide",
         "variavelCss": "--ds-layout-container-wide",
+        "descricao": "Container largo de dados/dashboard (1440px). Não usar para texto corrido — leitura é layout.surface.reading.",
         "valoresPorMarca": {
           "cerne": "1440px",
           "demo-terracota": "1440px",
@@ -5863,6 +6065,7 @@
       {
         "caminho": "layout.container.gutterCompact",
         "variavelCss": "--ds-layout-container-gutter-compact",
+        "descricao": "Respiro lateral de página no celular. A partir de sm/md vale layout.container.gutter; de lg, gutterWide.",
         "valoresPorMarca": {
           "cerne": "16px",
           "demo-terracota": "16px",
@@ -5887,6 +6090,7 @@
       {
         "caminho": "layout.container.gutter",
         "variavelCss": "--ds-layout-container-gutter",
+        "descricao": "Respiro lateral padrão de página. Celular usa gutterCompact; telas de lg para cima, gutterWide.",
         "valoresPorMarca": {
           "cerne": "24px",
           "demo-terracota": "24px",
@@ -5911,6 +6115,7 @@
       {
         "caminho": "layout.container.gutterWide",
         "variavelCss": "--ds-layout-container-gutter-wide",
+        "descricao": "Respiro lateral de página a partir de lg. Não usar no celular — rouba largura útil.",
         "valoresPorMarca": {
           "cerne": "32px",
           "demo-terracota": "32px",
@@ -5935,6 +6140,7 @@
       {
         "caminho": "layout.grid.columnsCompact",
         "variavelCss": "--ds-layout-grid-columns-compact",
+        "descricao": "Colunas da grade até md (4, modelo Material). Não forçar 12 colunas no celular.",
         "valoresPorMarca": {
           "cerne": "4",
           "demo-terracota": "4",
@@ -5959,6 +6165,7 @@
       {
         "caminho": "layout.grid.columnsMedium",
         "variavelCss": "--ds-layout-grid-columns-medium",
+        "descricao": "Colunas da grade de md até lg (8, modelo Material). Desktop é layout.grid.columns (12).",
         "valoresPorMarca": {
           "cerne": "8",
           "demo-terracota": "8",
@@ -5983,6 +6190,7 @@
       {
         "caminho": "layout.grid.columns",
         "variavelCss": "--ds-layout-grid-columns",
+        "descricao": "Colunas da grade a partir de lg (12, padrão Carbon/Material/Spectrum). Abaixo de lg, 8/4 colunas.",
         "valoresPorMarca": {
           "cerne": "12",
           "demo-terracota": "12",
@@ -6007,6 +6215,7 @@
       {
         "caminho": "layout.grid.gutter",
         "variavelCss": "--ds-layout-grid-gutter",
+        "descricao": "Calha entre colunas no compacto/médio. A partir de lg, layout.grid.gutterWide; respiro de página é container.gutter.",
         "valoresPorMarca": {
           "cerne": "16px",
           "demo-terracota": "16px",
@@ -6031,6 +6240,7 @@
       {
         "caminho": "layout.grid.gutterWide",
         "variavelCss": "--ds-layout-grid-gutter-wide",
+        "descricao": "Calha entre colunas a partir de lg. Não confundir com gutter de página (layout.container.gutterWide).",
         "valoresPorMarca": {
           "cerne": "24px",
           "demo-terracota": "24px",
@@ -6055,6 +6265,7 @@
       {
         "caminho": "layout.surface.dialogSmall",
         "variavelCss": "--ds-layout-surface-dialog-small",
+        "descricao": "Largura de confirmação curta (sim/não). Dialog comum é layout.surface.dialog; formulário/lista é dialogLarge.",
         "valoresPorMarca": {
           "cerne": "24rem",
           "demo-terracota": "24rem",
@@ -6079,6 +6290,7 @@
       {
         "caminho": "layout.surface.dialog",
         "variavelCss": "--ds-layout-surface-dialog",
+        "descricao": "Largura padrão de dialog e toast. Confirmação curta usa dialogSmall; conteúdo extenso, dialogLarge — não esticar o padrão.",
         "valoresPorMarca": {
           "cerne": "30rem",
           "demo-terracota": "30rem",
@@ -6103,6 +6315,7 @@
       {
         "caminho": "layout.surface.dialogLarge",
         "variavelCss": "--ds-layout-surface-dialog-large",
+        "descricao": "Dialog com formulário/lista e command palette. Não usar para confirmação simples (dialogSmall).",
         "valoresPorMarca": {
           "cerne": "42rem",
           "demo-terracota": "42rem",
@@ -6127,6 +6340,7 @@
       {
         "caminho": "layout.surface.drawer",
         "variavelCss": "--ds-layout-surface-drawer",
+        "descricao": "Largura do drawer lateral. Não usar como dialog central (layout.surface.dialog) nem sidebar fixa (layout.surface.sidebar).",
         "valoresPorMarca": {
           "cerne": "26rem",
           "demo-terracota": "26rem",
@@ -6151,6 +6365,7 @@
       {
         "caminho": "layout.surface.sidebar",
         "variavelCss": "--ds-layout-surface-sidebar",
+        "descricao": "Largura da sidebar de navegação fixa (240px). Drawer temporário é layout.surface.drawer.",
         "valoresPorMarca": {
           "cerne": "15rem",
           "demo-terracota": "15rem",
@@ -6175,6 +6390,7 @@
       {
         "caminho": "layout.surface.menu",
         "variavelCss": "--ds-layout-surface-menu",
+        "descricao": "Largura mínima de menu suspenso (220px). Menu cresce com o conteúdo; não fixar largura de dialog.",
         "valoresPorMarca": {
           "cerne": "13.75rem",
           "demo-terracota": "13.75rem",
@@ -6199,6 +6415,7 @@
       {
         "caminho": "layout.surface.field",
         "variavelCss": "--ds-layout-surface-field",
+        "descricao": "Largura máxima de campo de formulário (field, radio-group, autocomplete, date-picker). Busca/slider/progress usam layout.surface.controlWide.",
         "valoresPorMarca": {
           "cerne": "26rem",
           "demo-terracota": "26rem",
@@ -6223,6 +6440,7 @@
       {
         "caminho": "layout.surface.controlWide",
         "variavelCss": "--ds-layout-surface-control-wide",
+        "descricao": "Largura de controle largo: busca, slider e progress. Campo comum é layout.surface.field (mais estreito).",
         "valoresPorMarca": {
           "cerne": "32rem",
           "demo-terracota": "32rem",
@@ -6247,6 +6465,7 @@
       {
         "caminho": "layout.surface.reading",
         "variavelCss": "--ds-layout-surface-reading",
+        "descricao": "Coluna de leitura longa (~65–75 caracteres por linha). Não usar como container de página (layout.container.maxWidth).",
         "valoresPorMarca": {
           "cerne": "42rem",
           "demo-terracota": "42rem",
@@ -6271,6 +6490,7 @@
       {
         "caminho": "layout.surface.headerHeight",
         "variavelCss": "--ds-layout-surface-header-height",
+        "descricao": "Altura mínima do header. Não usar como altura de controle (density.control.minHeight).",
         "valoresPorMarca": {
           "cerne": "64px",
           "demo-terracota": "64px",
@@ -6295,6 +6515,7 @@
       {
         "caminho": "border.width.hairline",
         "variavelCss": "--ds-border-width-hairline",
+        "descricao": "Divisória fina intencional (0,5px: retina mostra hairline, tela comum arredonda para 1px). Linha garantida em qualquer tela é border.width.subtle.",
         "valoresPorMarca": {
           "cerne": "0.5px",
           "demo-terracota": "0.5px",
@@ -6319,6 +6540,7 @@
       {
         "caminho": "border.width.subtle",
         "variavelCss": "--ds-border-width-subtle",
+        "descricao": "Linha padrão garantida (1px): divisória e contorno comum. Ênfase de controle/seleção usa standard/strong.",
         "valoresPorMarca": {
           "cerne": "1px",
           "demo-terracota": "1px",
@@ -6343,6 +6565,7 @@
       {
         "caminho": "border.width.standard",
         "variavelCss": "--ds-border-width-standard",
+        "descricao": "Peso padrão de borda de controle (1,5px), um degrau acima de subtle. Foco/seleção forte usa border.width.strong.",
         "valoresPorMarca": {
           "cerne": "1.5px",
           "demo-terracota": "1.5px",
@@ -6367,6 +6590,7 @@
       {
         "caminho": "border.width.strong",
         "variavelCss": "--ds-border-width-strong",
+        "descricao": "Borda forte: foco, seleção e estado que precisa saltar (2px). Não usar como divisória comum.",
         "valoresPorMarca": {
           "cerne": "2px",
           "demo-terracota": "2px",
@@ -6391,6 +6615,7 @@
       {
         "caminho": "border.width.emphasis",
         "variavelCss": "--ds-border-width-emphasis",
+        "descricao": "Ênfase máxima de borda (3px): indicador ativo e destaque raro. Uso frequente achata a hierarquia — padrão é standard.",
         "valoresPorMarca": {
           "cerne": "3px",
           "demo-terracota": "3px",
@@ -6644,16 +6869,16 @@
         "valoresPorMarcaModo": {
           "cerne": {
             "light": "#DC2626",
-            "dark": "#E07868",
+            "dark": "#D9654F",
             "contrast": "#7F1D1D"
           },
           "demo-terracota": {
             "light": "#DC2626",
-            "dark": "#E07868"
+            "dark": "#D9654F"
           },
           "demo-floresta": {
             "light": "#DC2626",
-            "dark": "#E07868"
+            "dark": "#D9654F"
           }
         }
       },
@@ -7157,16 +7382,16 @@
         "valoresPorMarcaModo": {
           "cerne": {
             "light": "#DC2626",
-            "dark": "#E07868",
+            "dark": "#D9654F",
             "contrast": "#7F1D1D"
           },
           "demo-terracota": {
             "light": "#DC2626",
-            "dark": "#E07868"
+            "dark": "#D9654F"
           },
           "demo-floresta": {
             "light": "#DC2626",
-            "dark": "#E07868"
+            "dark": "#D9654F"
           }
         }
       },
@@ -7346,16 +7571,16 @@
         "valoresPorMarcaModo": {
           "cerne": {
             "light": "#DC2626",
-            "dark": "#E07868",
+            "dark": "#D9654F",
             "contrast": "#7F1D1D"
           },
           "demo-terracota": {
             "light": "#DC2626",
-            "dark": "#E07868"
+            "dark": "#D9654F"
           },
           "demo-floresta": {
             "light": "#DC2626",
-            "dark": "#E07868"
+            "dark": "#D9654F"
           }
         }
       },
@@ -7832,16 +8057,16 @@
         "valoresPorMarcaModo": {
           "cerne": {
             "light": "#991B1B",
-            "dark": "#E07868",
+            "dark": "#D9654F",
             "contrast": "#7F1D1D"
           },
           "demo-terracota": {
             "light": "#991B1B",
-            "dark": "#E07868"
+            "dark": "#D9654F"
           },
           "demo-floresta": {
             "light": "#991B1B",
-            "dark": "#E07868"
+            "dark": "#D9654F"
           }
         }
       },
@@ -9533,16 +9758,16 @@
         "valoresPorMarcaModo": {
           "cerne": {
             "light": "#DC2626",
-            "dark": "#E07868",
+            "dark": "#D9654F",
             "contrast": "#7F1D1D"
           },
           "demo-terracota": {
             "light": "#DC2626",
-            "dark": "#E07868"
+            "dark": "#D9654F"
           },
           "demo-floresta": {
             "light": "#DC2626",
-            "dark": "#E07868"
+            "dark": "#D9654F"
           }
         }
       },
@@ -11180,16 +11405,16 @@
         "valoresPorMarcaModo": {
           "cerne": {
             "light": "#DC2626",
-            "dark": "#E07868",
+            "dark": "#D9654F",
             "contrast": "#7F1D1D"
           },
           "demo-terracota": {
             "light": "#DC2626",
-            "dark": "#E07868"
+            "dark": "#D9654F"
           },
           "demo-floresta": {
             "light": "#DC2626",
-            "dark": "#E07868"
+            "dark": "#D9654F"
           }
         }
       },
@@ -13259,16 +13484,16 @@
         "valoresPorMarcaModo": {
           "cerne": {
             "light": "#DC2626",
-            "dark": "#E07868",
+            "dark": "#D9654F",
             "contrast": "#7F1D1D"
           },
           "demo-terracota": {
             "light": "#DC2626",
-            "dark": "#E07868"
+            "dark": "#D9654F"
           },
           "demo-floresta": {
             "light": "#DC2626",
-            "dark": "#E07868"
+            "dark": "#D9654F"
           }
         }
       },
@@ -15392,16 +15617,16 @@
         "valoresPorMarcaModo": {
           "cerne": {
             "light": "#DC2626",
-            "dark": "#E07868",
+            "dark": "#D9654F",
             "contrast": "#7F1D1D"
           },
           "demo-terracota": {
             "light": "#DC2626",
-            "dark": "#E07868"
+            "dark": "#D9654F"
           },
           "demo-floresta": {
             "light": "#DC2626",
-            "dark": "#E07868"
+            "dark": "#D9654F"
           }
         }
       },
@@ -15797,16 +16022,16 @@
         "valoresPorMarcaModo": {
           "cerne": {
             "light": "#DC2626",
-            "dark": "#E07868",
+            "dark": "#D9654F",
             "contrast": "#7F1D1D"
           },
           "demo-terracota": {
             "light": "#DC2626",
-            "dark": "#E07868"
+            "dark": "#D9654F"
           },
           "demo-floresta": {
             "light": "#DC2626",
-            "dark": "#E07868"
+            "dark": "#D9654F"
           }
         }
       },
@@ -16634,6 +16859,54 @@
       "fundo": "color.surface.raised",
       "minimo": 3,
       "rotulo": "borda de seleção sobre superfície elevada"
+    },
+    {
+      "texto": "color.feedback.error.border",
+      "fundo": "color.surface.raised",
+      "minimo": 3,
+      "rotulo": "borda de error sobre superfície elevada"
+    },
+    {
+      "texto": "color.feedback.error.border",
+      "fundo": "color.feedback.error.background",
+      "minimo": 3,
+      "rotulo": "borda de error sobre fundo de error"
+    },
+    {
+      "texto": "color.feedback.success.border",
+      "fundo": "color.surface.raised",
+      "minimo": 3,
+      "rotulo": "borda de success sobre superfície elevada"
+    },
+    {
+      "texto": "color.feedback.success.border",
+      "fundo": "color.feedback.success.background",
+      "minimo": 3,
+      "rotulo": "borda de success sobre fundo de success"
+    },
+    {
+      "texto": "color.feedback.warning.border",
+      "fundo": "color.surface.raised",
+      "minimo": 3,
+      "rotulo": "borda de warning sobre superfície elevada"
+    },
+    {
+      "texto": "color.feedback.warning.border",
+      "fundo": "color.feedback.warning.background",
+      "minimo": 3,
+      "rotulo": "borda de warning sobre fundo de warning"
+    },
+    {
+      "texto": "color.feedback.info.border",
+      "fundo": "color.surface.raised",
+      "minimo": 3,
+      "rotulo": "borda de info sobre superfície elevada"
+    },
+    {
+      "texto": "color.feedback.info.border",
+      "fundo": "color.feedback.info.background",
+      "minimo": 3,
+      "rotulo": "borda de info sobre fundo de info"
     },
     {
       "texto": "color.chart.category.01",

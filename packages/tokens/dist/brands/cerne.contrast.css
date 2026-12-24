@@ -3,122 +3,122 @@
  */
 
 [data-brand="cerne"][data-mode="contrast"] {
-  --ds-color-surface-default: #FFFFFF;
-  --ds-color-surface-raised: #FFFFFF;
-  --ds-color-surface-inverse: #000000;
-  --ds-color-layer-01: #FFFFFF;
-  --ds-color-layer-02: #F3F4F6;
-  --ds-color-layer-03: #D1D5DB;
-  --ds-color-text-primary: #000000;
-  --ds-color-text-secondary: #111827;
-  --ds-color-text-inverse: #FFFFFF;
-  --ds-color-text-on-color: #FFFFFF;
-  --ds-color-action-primary-background: #000000;
-  --ds-color-action-primary-background-hover: #111827;
-  --ds-color-action-primary-text: #FFFFFF;
-  --ds-color-action-secondary-background: #FFFFFF;
-  --ds-color-action-secondary-text: #000000;
-  --ds-color-action-secondary-border: #000000;
-  --ds-color-action-ghost-text: #000000;
-  --ds-color-action-danger-background: #7F1D1D;
-  --ds-color-action-danger-background-hover: #991B1B;
-  --ds-color-action-danger-text: #FFFFFF;
-  --ds-color-focus-ring: #1E40AF;
-  --ds-color-focus-inverse: #FFFFFF;
-  --ds-color-disabled-background: #F3F4F6;
-  --ds-color-disabled-text: #111827;
-  --ds-color-border-default: #4B5563;
-  --ds-color-border-strong: #000000;
-  --ds-color-border-selected: #000000;
-  --ds-color-overlay-background: #000000;
-  --ds-color-feedback-error-background: #FFFFFF;
-  --ds-color-feedback-error-text: #7F1D1D;
-  --ds-color-feedback-error-border: #7F1D1D;
-  --ds-color-feedback-success-background: #FFFFFF;
-  --ds-color-feedback-success-text: #14532D;
-  --ds-color-feedback-success-border: #14532D;
-  --ds-color-feedback-warning-background: #FFFFFF;
-  --ds-color-feedback-warning-text: #92400E;
-  --ds-color-feedback-warning-border: #92400E;
-  --ds-color-feedback-info-background: #FFFFFF;
-  --ds-color-feedback-info-text: #1E40AF;
-  --ds-color-feedback-info-border: #1E40AF;
-  --ds-color-chart-category-01: #1E40AF;
-  --ds-color-chart-category-02: #9A3412;
-  --ds-color-chart-category-03: #115E59;
-  --ds-color-chart-category-04: #86198F;
-  --ds-color-chart-category-05: #166534;
-  --ds-color-chart-category-06: #5B21B6;
-  --ds-color-chart-category-07: #854D0E;
-  --ds-color-chart-category-08: #991B1B;
-  --ds-font-family-display: Sora, system-ui, sans-serif; /** Títulos e display (Sora). */
-  --ds-font-family-ui: Gabarito, system-ui, sans-serif; /** Interface e texto corrido (Gabarito). */
-  --ds-font-family-mono: 'Chivo Mono', ui-monospace, monospace; /** Código e dados (Chivo Mono). */
-  --ds-font-family-base: Gabarito, system-ui, sans-serif; /** Compatibilidade: base é a família de UI. */
-  --ds-font-size-caption: 0.75rem;
-  --ds-font-size-small: 0.875rem;
-  --ds-font-size-body: 1rem;
-  --ds-font-size-lede: 1.125rem;
-  --ds-font-size-title: 1.375rem;
-  --ds-font-size-display: 2.75rem;
-  --ds-font-weight-regular: 400;
-  --ds-font-weight-medium: 500;
-  --ds-font-weight-semibold: 600;
-  --ds-font-weight-bold: 700;
-  --ds-font-line-height-tight: 1.15;
-  --ds-font-line-height-body: 1.6;
-  --ds-radius-pill: 999px;
-  --ds-radius-control: 10px;
-  --ds-radius-surface: 16px;
-  --ds-motion-duration-fast: 120ms; /** Micro-interações (hover, checkbox). */
-  --ds-motion-duration-base: 200ms; /** Transições de superfície e preview. */
-  --ds-motion-duration-slow: 320ms; /** Entradas de dialog/toast. */
-  --ds-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
-  --ds-motion-easing-emphasized: cubic-bezier(0.3, 0, 0, 1);
-  --ds-icon-size-small: 16px;
-  --ds-icon-size-base: 20px;
-  --ds-icon-size-large: 24px;
-  --ds-icon-stroke-width: 1.75; /** Traço padrão Lucide do Cerne (unidade: px em viewBox 24). */
-  --ds-density-control-min-height: 40px; /** Altura mínima do controle padrão (Button) na densidade confortável — valor histórico do núcleo. */
-  --ds-density-control-padding-inline: 18px; /** Respiro horizontal do controle padrão na densidade confortável. */
-  --ds-density-field-min-height: 44px; /** Altura mínima de campo (Input/Select) — alvo de toque confortável. */
-  --ds-density-field-padding-block: 10px; /** Respiro vertical de campo na densidade confortável. */
-  --ds-density-field-padding-inline: 14px; /** Respiro horizontal de campo na densidade confortável. */
-  --ds-density-search-min-height: 48px; /** Altura mínima da busca na densidade confortável. */
-  --ds-density-list-padding-block: 20px; /** Respiro vertical de linha de lista editorial na densidade confortável. */
-  --ds-density-table-padding-block: 12px; /** Respiro vertical de célula na densidade confortável. */
-  --ds-density-table-padding-inline: 16px; /** Respiro horizontal de célula na densidade confortável. */
-  --ds-layout-breakpoint-sm: 640px; /** Celular grande: já era o corte dos componentes (pagination, timeline, media-card). */
-  --ds-layout-breakpoint-md: 768px; /** Tablet em retrato (mesmo corte do Spectrum); grade passa a 8 colunas. */
-  --ds-layout-breakpoint-lg: 1024px; /** Tablet em paisagem / notebook pequeno; grade completa de 12 colunas. */
-  --ds-layout-breakpoint-xl: 1280px; /** Desktop padrão; container atinge a largura máxima com respiro. */
-  --ds-layout-breakpoint-2xl: 1536px; /** Monitor largo; só o container wide cresce além daqui. */
-  --ds-layout-container-max-width: 1180px; /** Largura de página do Grimoar em produção; teto editorial do sistema. */
-  --ds-layout-container-narrow: 1080px; /** Largura atual do site de docs do Cerne (.wrap). */
-  --ds-layout-container-wide: 1440px; /** Páginas de dados/dashboard; comparável ao teto do Spectrum/Carbon. */
-  --ds-layout-container-gutter-compact: 16px; /** Respiro lateral no celular. */
-  --ds-layout-container-gutter: 24px; /** Respiro lateral padrão — padding atual dos docs e do header. */
-  --ds-layout-container-gutter-wide: 32px; /** Respiro lateral a partir de lg. */
-  --ds-layout-grid-columns-compact: 4; /** Colunas até md (modelo Material). */
-  --ds-layout-grid-columns-medium: 8; /** Colunas de md até lg (modelo Material). */
-  --ds-layout-grid-columns: 12; /** Colunas a partir de lg (padrão Carbon/Material/Spectrum). */
-  --ds-layout-grid-gutter: 16px; /** Calha da grade no compacto/médio. */
-  --ds-layout-grid-gutter-wide: 24px; /** Calha da grade a partir de lg. */
-  --ds-layout-surface-dialog-small: 24rem; /** Confirmação curta. */
-  --ds-layout-surface-dialog: 30rem; /** Dialog e toast atuais do núcleo. */
-  --ds-layout-surface-dialog-large: 42rem; /** Command palette atual; dialog com formulário/lista. */
-  --ds-layout-surface-drawer: 26rem; /** Drawer atual do núcleo. */
-  --ds-layout-surface-sidebar: 15rem; /** Sidebar atual (240px). */
-  --ds-layout-surface-menu: 13.75rem; /** Largura mínima atual do menu (220px). */
-  --ds-layout-surface-field: 26rem; /** Campo de formulário atual (field, radio-group, autocomplete, date-picker). */
-  --ds-layout-surface-control-wide: 32rem; /** Busca, slider e progress atuais. */
-  --ds-layout-surface-reading: 42rem; /** Coluna de leitura (lede dos docs); ~65–75 caracteres por linha. */
-  --ds-layout-surface-header-height: 64px; /** Altura mínima do header dos docs. */
-  --ds-border-width-hairline: 0.5px;
-  --ds-border-width-subtle: 1px;
-  --ds-border-width-standard: 1.5px;
-  --ds-border-width-strong: 2px;
-  --ds-border-width-emphasis: 3px;
+  --ds-color-surface-default: #FFFFFF; /** Fundo da página e de áreas sem elevação. É a base sobre a qual layer.01 assenta; não usar para cartão ou painel — isso é surface.raised/layer.01. */
+  --ds-color-surface-raised: #FFFFFF; /** Superfície elevada sobre a página: cartão, painel, menu, dialog (= layer.01). Não usar como fundo de página (surface.default) nem empilhar raised sobre raised — suba para layer.02. */
+  --ds-color-surface-inverse: #000000; /** Fundo escuro de destaque sobre página clara (faixa invertida, bloco de código, rodapé de contraste). Texto sobre ele é text.inverse; não usar como superfície comum nem com text.primary. */
+  --ds-color-layer-01: #FFFFFF; /** Primeiro nível aninhado sobre surface.default (cartão/painel; mesmo valor de surface.raised). Não pular nem repetir camada adjacente; dentro dele, o próximo nível é layer.02. */
+  --ds-color-layer-02: #F3F4F6; /** Segundo nível aninhado, dentro de layer.01 (área interna de cartão, cabeçalho de tabela). Não usar direto sobre a página — sem layer.01 antes, a hierarquia quebra. */
+  --ds-color-layer-03: #D1D5DB; /** Terceiro nível aninhado, dentro de layer.02 (detalhe interno, trilha de progresso). É o teto da pilha: não criar um quarto nível nem usar como fundo geral. */
+  --ds-color-text-primary: #000000; /** Texto principal: títulos, corpo e rótulos sobre surface/layer. Não usar para apoio/metadado (text.secondary) nem sobre surface.inverse (text.inverse) ou preenchimento forte (text.onColor). */
+  --ds-color-text-secondary: #111827; /** Texto de apoio: legenda, metadado, ajuda de campo, placeholder legível. Não usar no texto que a pessoa precisa ler para decidir — esse é text.primary. */
+  --ds-color-text-inverse: #FFFFFF; /** Texto sobre surface.inverse. Não usar sobre superfície clara nem sobre preenchimento de ação/feedback — nesses, o par é text.onColor. */
+  --ds-color-text-on-color: #FFFFFF; /** Texto e ícone sobre preenchimento forte (ação primária/perigo, feedback sólido). Branco no claro, tinta escura no escuro — nunca presumir branco. Não usar sobre superfície comum. */
+  --ds-color-action-primary-background: #000000; /** Fundo da ação principal da tela (uma por contexto) e de controles marcados (checkbox/radio/switch). Não usar para ação secundária nem como cor decorativa de fundo. */
+  --ds-color-action-primary-background-hover: #111827; /** Hover da ação principal, par validado com action.primary.text. Só no estado hover; repouso é action.primary.background. */
+  --ds-color-action-primary-text: #FFFFFF; /** Texto/ícone sobre action.primary.background e seu hover. Não usar como cor de texto sobre superfície — para isso, text.primary ou action.ghost.text. */
+  --ds-color-action-secondary-background: #FFFFFF; /** Fundo suave da ação alternativa e de áreas neutras de apoio (cabeçalho de tabela, avatar). Não compete com a primária; não usar para destacar a ação principal. */
+  --ds-color-action-secondary-text: #000000; /** Texto da ação secundária sobre seu fundo suave. Sobre superfície comum, prefira text.primary; ação só-texto é action.ghost.text. */
+  --ds-color-action-secondary-border: #000000; /** Borda essencial que delimita a ação secundária e badges neutros (mínimo 3:1 sobre a superfície). Não é divisória decorativa — essa é border.default. */
+  --ds-color-action-ghost-text: #000000; /** Ação de baixa ênfase só com texto (cancelar, ver mais) sobre a superfície. Não usar quando a ação precisa de presença de botão — secundária ou primária. */
+  --ds-color-action-danger-background: #7F1D1D; /** Fundo da ação destrutiva/irreversível (excluir, revogar). Não usar para erro de validação (feedback.error) nem como ênfase genérica. */
+  --ds-color-action-danger-background-hover: #991B1B; /** Hover da ação destrutiva, par validado com action.danger.text. Só no hover; repouso é action.danger.background. */
+  --ds-color-action-danger-text: #FFFFFF; /** Texto/ícone sobre action.danger.background e seu hover. Não usar como texto de erro sobre superfície — esse é feedback.error.text. */
+  --ds-color-focus-ring: #1E40AF; /** Anel de foco visível sobre superfície clara/comum (mínimo 3:1). Sobre fundo invertido ou ação primária, use focus.inverse; nunca remover o anel sem substituto. */
+  --ds-color-focus-inverse: #FFFFFF; /** Anel de foco sobre surface.inverse e sobre action.primary.background, onde focus.ring some. Não usar sobre superfície comum — lá o par validado é focus.ring. */
+  --ds-color-disabled-background: #F3F4F6; /** Fundo de controle indisponível. Não usar para indicar apenas baixa prioridade (isso é hierarquia, não disabled) nem esconder informação essencial. */
+  --ds-color-disabled-text: #111827; /** Texto/ícone indisponível e ponto de presença offline. Disabled não é canal de informação: o motivo da indisponibilidade vai em texto legível (text.secondary). */
+  --ds-color-border-default: #4B5563; /** Divisória e contorno decorativo de baixa ênfase (separador, borda de cartão). Não delimita controle essencial — campo e ação secundária usam border.strong/action.secondary.border (3:1). */
+  --ds-color-border-strong: #000000; /** Borda essencial de campo e controle sobre a superfície (mínimo 3:1). Não usar como divisória comum (border.default) nem para seleção (border.selected). */
+  --ds-color-border-selected: #000000; /** Borda/indicador de item selecionado (aba ativa, opção escolhida), mínimo 3:1 sobre surface.default/raised. Não usar para foco (focus.ring) nem erro (feedback.error.border). */
+  --ds-color-overlay-background: #000000; /** Véu atrás de dialog/drawer/menu modal, com opacidade aplicada pelo componente. Não usar como superfície de conteúdo nem como fundo de página. */
+  --ds-color-feedback-error-background: #FFFFFF; /** Fundo suave de erro (callout/toast/badge de erro). O texto sobre ele é feedback.error.text; não usar como fundo de ação destrutiva (action.danger.background). */
+  --ds-color-feedback-error-text: #7F1D1D; /** Texto de erro sobre feedback.error.background e mensagem de erro de campo sobre a superfície. Não usar para ação destrutiva nem como vermelho decorativo. */
+  --ds-color-feedback-error-border: #7F1D1D; /** Borda/ícone de erro e preenchimento forte de erro (badge sólido, com text.onColor), mínimo 3:1 sobre superfície e fundo de erro. Não confundir com action.danger.background, que é botão. */
+  --ds-color-feedback-success-background: #FFFFFF; /** Fundo suave de sucesso/confirmação. Texto sobre ele é feedback.success.text; não usar como fundo de ação primária. */
+  --ds-color-feedback-success-text: #14532D; /** Texto de sucesso sobre feedback.success.background. Não usar como cor de link ou ênfase genérica. */
+  --ds-color-feedback-success-border: #14532D; /** Borda/ícone de sucesso, ponto de presença online e preenchimento forte de sucesso (com text.onColor), mínimo 3:1. Não usar para seleção (border.selected). */
+  --ds-color-feedback-warning-background: #FFFFFF; /** Fundo suave de aviso que pede atenção sem bloquear. Texto sobre ele é feedback.warning.text; erro que bloqueia é feedback.error. */
+  --ds-color-feedback-warning-text: #92400E; /** Texto de aviso sobre feedback.warning.background. Não usar para erro nem para destaque promocional. */
+  --ds-color-feedback-warning-border: #92400E; /** Borda/ícone de aviso e preenchimento forte de aviso (com text.onColor), mínimo 3:1. Não usar como borda de campo comum (border.strong). */
+  --ds-color-feedback-info-background: #FFFFFF; /** Fundo suave informativo/neutro (callout de informação). Texto sobre ele é feedback.info.text; não usar para sucesso/aviso disfarçado. */
+  --ds-color-feedback-info-text: #1E40AF; /** Texto informativo sobre feedback.info.background. Não substitui text.primary no corpo da página. */
+  --ds-color-feedback-info-border: #1E40AF; /** Borda/ícone informativo e preenchimento forte de info (com text.onColor), mínimo 3:1. Não usar para foco (focus.ring) nem seleção. */
+  --ds-color-chart-category-01: #1E40AF; /** Categoria 01 de gráfico: primeira série, na ordem fixa 01→08. Cor categórica não carrega significado de status — erro/sucesso são feedback.*; sempre acompanhar de legenda/rótulo direto. */
+  --ds-color-chart-category-02: #9A3412; /** Categoria 02 de gráfico: segunda série, na ordem fixa 01→08. Não trocar a ordem por preferência; não usar como cor de ação ou status. */
+  --ds-color-chart-category-03: #115E59; /** Categoria 03 de gráfico: terceira série, na ordem fixa 01→08. Distinguível das vizinhas por construção; legenda continua obrigatória. */
+  --ds-color-chart-category-04: #86198F; /** Categoria 04 de gráfico: quarta série, na ordem fixa 01→08. Não usar fora de visualização de dados. */
+  --ds-color-chart-category-05: #166534; /** Categoria 05 de gráfico: quinta série, na ordem fixa 01→08; par 05×08 com ΔE mínimo garantido no build. Não usar como verde de sucesso (feedback.success). */
+  --ds-color-chart-category-06: #5B21B6; /** Categoria 06 de gráfico: sexta série, na ordem fixa 01→08. Não usar como cor de marca ou ação. */
+  --ds-color-chart-category-07: #854D0E; /** Categoria 07 de gráfico: sétima série, na ordem fixa 01→08. Não usar como âmbar de aviso (feedback.warning). */
+  --ds-color-chart-category-08: #991B1B; /** Categoria 08 de gráfico: oitava série, na ordem fixa 01→08; par 05×08 com ΔE mínimo garantido no build. Mais de 8 categorias: agrupe em "outros", não invente cor. */
+  --ds-font-family-display: Sora, system-ui, sans-serif; /** Títulos e display (Sora). Não usar em corpo de texto nem em rótulo de interface — isso é font.family.ui. */
+  --ds-font-family-ui: Gabarito, system-ui, sans-serif; /** Interface e texto corrido (Gabarito): corpo, rótulos, botões, campos. Título de destaque usa font.family.display; código usa font.family.mono. */
+  --ds-font-family-mono: 'Chivo Mono', ui-monospace, monospace; /** Código, dados tabulares e valores técnicos (Chivo Mono). Não usar em texto corrido nem título. */
+  --ds-font-family-base: Gabarito, system-ui, sans-serif; /** Compatibilidade: base é a família de UI. Código novo usa font.family.ui direto. */
+  --ds-font-size-caption: 0.75rem; /** Legenda, metadado e texto auxiliar mínimo. Não usar em corpo nem em informação essencial para a tarefa. */
+  --ds-font-size-small: 0.875rem; /** Texto secundário denso: ajuda de campo, tabela, rodapé. Corpo padrão é font.size.body. */
+  --ds-font-size-body: 1rem; /** Corpo padrão de leitura e interface. Não usar para título (font.size.title/display) nem legenda (font.size.caption). */
+  --ds-font-size-lede: 1.125rem; /** Parágrafo de abertura/resumo (lede) logo abaixo do título. Não usar no corpo inteiro — cansa e achata a hierarquia. */
+  --ds-font-size-title: 1.375rem; /** Título de seção/cartão. Título de página/display é font.size.display; subtítulo de apoio é font.size.lede/body. */
+  --ds-font-size-display: 2.75rem; /** Título de página e display editorial. Um por página; não usar em título de cartão (font.size.title). */
+  --ds-font-weight-regular: 400; /** Peso padrão de corpo e texto corrido. Ênfase dentro do texto é font.weight.semibold/bold, não cor sozinha. */
+  --ds-font-weight-medium: 500; /** Ênfase leve: rótulo ativo, item de navegação corrente. Não substitui semibold em rótulo de campo/botão. */
+  --ds-font-weight-semibold: 600; /** Rótulo de campo, título pequeno e ênfase forte em UI. Botão e destaque máximo usam font.weight.bold. */
+  --ds-font-weight-bold: 700; /** Botão, título e ênfase máxima (700, decisão do sistema — não rebaixar para 600). Não usar em corpo corrido. */
+  --ds-font-line-height-tight: 1.15; /** Entrelinha de título/display (linhas curtas e grandes). Não usar em parágrafo — corpo é font.lineHeight.body. */
+  --ds-font-line-height-body: 1.6; /** Entrelinha de corpo e leitura longa. Não usar em título grande (font.lineHeight.tight). */
+  --ds-radius-pill: 999px; /** Canto totalmente arredondado: badge, tag, avatar, trilho de switch. Não usar em cartão/dialog (radius.surface) nem botão retangular (radius.control). */
+  --ds-radius-control: 10px; /** Canto de controle interativo (botão, campo, select, chip de ação). Superfície grande usa radius.surface; pílula/avatar usa radius.pill. */
+  --ds-radius-surface: 16px; /** Canto de superfície (cartão, dialog, painel, menu). Não usar em controle pequeno — fica redondo demais; controle é radius.control. */
+  --ds-motion-duration-fast: 120ms; /** Micro-interação: hover, checkbox, troca de estado pequena. Entrada de superfície é motion.duration.base/slow. */
+  --ds-motion-duration-base: 200ms; /** Transição padrão de superfície e preview (abrir painel, trocar aba). Micro-interação é fast; dialog/toast é slow. */
+  --ds-motion-duration-slow: 320ms; /** Entrada de dialog/toast e mudança grande de contexto. Não usar em hover — parece atraso. */
+  --ds-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1); /** Curva padrão de transição (entra e assenta sem salto). Ênfase de entrada usa motion.easing.emphasized. */
+  --ds-motion-easing-emphasized: cubic-bezier(0.3, 0, 0, 1); /** Curva de entrada enfatizada (dialog, elemento que chama atenção). Não usar em toda micro-interação — vira ruído. */
+  --ds-icon-size-small: 16px; /** Ícone inline com texto pequeno/badge. Ícone de controle padrão é icon.size.base. */
+  --ds-icon-size-base: 20px; /** Ícone padrão de controle e navegação (20px). Não aumentar para decorar — destaque é icon.size.large. */
+  --ds-icon-size-large: 24px; /** Ícone de destaque: estado vazio, cabeçalho de seção. Não usar dentro de botão/campo comum. */
+  --ds-icon-stroke-width: 1.75; /** Traço padrão Lucide do Cerne (px em viewBox 24). Não variar por ícone — consistência do conjunto vale mais que ajuste local. */
+  --ds-density-control-min-height: 40px; /** Altura mínima do controle padrão (Button) na densidade confortável. Campo é density.field.minHeight (maior, alvo de toque); compacto sobrescreve via data-density. */
+  --ds-density-control-padding-inline: 18px; /** Respiro horizontal do controle padrão na densidade confortável. Não usar como padding de página/seção (layout.container.gutter). */
+  --ds-density-field-min-height: 44px; /** Altura mínima de campo (Input/Select) — alvo de toque confortável. Botão é density.control.minHeight; busca é density.search.minHeight. */
+  --ds-density-field-padding-block: 10px; /** Respiro vertical de campo na densidade confortável. Não usar como espaçamento entre campos — isso é layout da página. */
+  --ds-density-field-padding-inline: 14px; /** Respiro horizontal de campo na densidade confortável. Texto do campo nunca encosta na borda; ícone interno mantém este respiro. */
+  --ds-density-search-min-height: 48px; /** Altura mínima da busca na densidade confortável (maior que campo comum: é ação de entrada). Campo comum é density.field.minHeight. */
+  --ds-density-list-padding-block: 20px; /** Respiro vertical de linha de lista editorial na densidade confortável. Célula de tabela é density.table.paddingBlock (mais densa). */
+  --ds-density-table-padding-block: 12px; /** Respiro vertical de célula de tabela na densidade confortável. Linha de lista editorial é density.list.paddingBlock. */
+  --ds-density-table-padding-inline: 16px; /** Respiro horizontal de célula de tabela na densidade confortável. Não usar como gutter de grade (layout.grid.gutter). */
+  --ds-layout-breakpoint-sm: 640px; /** Celular grande: já era o corte dos componentes (pagination, timeline, media-card). Abaixo dele, grade de 4 colunas e gutter compacto. */
+  --ds-layout-breakpoint-md: 768px; /** Tablet em retrato (mesmo corte do Spectrum); grade passa a 8 colunas. Não criar corte intermediário fora da escala. */
+  --ds-layout-breakpoint-lg: 1024px; /** Tablet em paisagem / notebook pequeno; grade completa de 12 colunas e gutter largo. Desktop padrão é layout.breakpoint.xl. */
+  --ds-layout-breakpoint-xl: 1280px; /** Desktop padrão; container atinge a largura máxima com respiro. Monitor largo é layout.breakpoint.2xl. */
+  --ds-layout-breakpoint-2xl: 1536px; /** Monitor largo; só o container wide cresce além daqui. Não esticar texto de leitura — coluna é layout.surface.reading. */
+  --ds-layout-container-max-width: 1180px; /** Largura máxima de página padrão (1180px, página do Grimoar em produção). Docs estreitos usam container.narrow; dashboard usa container.wide. */
+  --ds-layout-container-narrow: 1080px; /** Container estreito de documentação/leitura guiada (1080px, docs do Cerne). Página comum é container.maxWidth. */
+  --ds-layout-container-wide: 1440px; /** Container largo de dados/dashboard (1440px). Não usar para texto corrido — leitura é layout.surface.reading. */
+  --ds-layout-container-gutter-compact: 16px; /** Respiro lateral de página no celular. A partir de sm/md vale layout.container.gutter; de lg, gutterWide. */
+  --ds-layout-container-gutter: 24px; /** Respiro lateral padrão de página. Celular usa gutterCompact; telas de lg para cima, gutterWide. */
+  --ds-layout-container-gutter-wide: 32px; /** Respiro lateral de página a partir de lg. Não usar no celular — rouba largura útil. */
+  --ds-layout-grid-columns-compact: 4; /** Colunas da grade até md (4, modelo Material). Não forçar 12 colunas no celular. */
+  --ds-layout-grid-columns-medium: 8; /** Colunas da grade de md até lg (8, modelo Material). Desktop é layout.grid.columns (12). */
+  --ds-layout-grid-columns: 12; /** Colunas da grade a partir de lg (12, padrão Carbon/Material/Spectrum). Abaixo de lg, 8/4 colunas. */
+  --ds-layout-grid-gutter: 16px; /** Calha entre colunas no compacto/médio. A partir de lg, layout.grid.gutterWide; respiro de página é container.gutter. */
+  --ds-layout-grid-gutter-wide: 24px; /** Calha entre colunas a partir de lg. Não confundir com gutter de página (layout.container.gutterWide). */
+  --ds-layout-surface-dialog-small: 24rem; /** Largura de confirmação curta (sim/não). Dialog comum é layout.surface.dialog; formulário/lista é dialogLarge. */
+  --ds-layout-surface-dialog: 30rem; /** Largura padrão de dialog e toast. Confirmação curta usa dialogSmall; conteúdo extenso, dialogLarge — não esticar o padrão. */
+  --ds-layout-surface-dialog-large: 42rem; /** Dialog com formulário/lista e command palette. Não usar para confirmação simples (dialogSmall). */
+  --ds-layout-surface-drawer: 26rem; /** Largura do drawer lateral. Não usar como dialog central (layout.surface.dialog) nem sidebar fixa (layout.surface.sidebar). */
+  --ds-layout-surface-sidebar: 15rem; /** Largura da sidebar de navegação fixa (240px). Drawer temporário é layout.surface.drawer. */
+  --ds-layout-surface-menu: 13.75rem; /** Largura mínima de menu suspenso (220px). Menu cresce com o conteúdo; não fixar largura de dialog. */
+  --ds-layout-surface-field: 26rem; /** Largura máxima de campo de formulário (field, radio-group, autocomplete, date-picker). Busca/slider/progress usam layout.surface.controlWide. */
+  --ds-layout-surface-control-wide: 32rem; /** Largura de controle largo: busca, slider e progress. Campo comum é layout.surface.field (mais estreito). */
+  --ds-layout-surface-reading: 42rem; /** Coluna de leitura longa (~65–75 caracteres por linha). Não usar como container de página (layout.container.maxWidth). */
+  --ds-layout-surface-header-height: 64px; /** Altura mínima do header. Não usar como altura de controle (density.control.minHeight). */
+  --ds-border-width-hairline: 0.5px; /** Divisória fina intencional (0,5px: retina mostra hairline, tela comum arredonda para 1px). Linha garantida em qualquer tela é border.width.subtle. */
+  --ds-border-width-subtle: 1px; /** Linha padrão garantida (1px): divisória e contorno comum. Ênfase de controle/seleção usa standard/strong. */
+  --ds-border-width-standard: 1.5px; /** Peso padrão de borda de controle (1,5px), um degrau acima de subtle. Foco/seleção forte usa border.width.strong. */
+  --ds-border-width-strong: 2px; /** Borda forte: foco, seleção e estado que precisa saltar (2px). Não usar como divisória comum. */
+  --ds-border-width-emphasis: 3px; /** Ênfase máxima de borda (3px): indicador ativo e destaque raro. Uso frequente achata a hierarquia — padrão é standard. */
   --ds-component-button-primary-background: #000000; /** Fundo da ação principal; hierarquia máxima vem do papel action.primary. */
   --ds-component-button-primary-background-hover: #111827; /** Hover dedicado já validado em contraste com o texto primário. */
   --ds-component-button-primary-text: #FFFFFF; /** Texto sobre o fundo primário; par de contraste validado no build. */
