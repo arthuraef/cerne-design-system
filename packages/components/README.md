@@ -22,8 +22,8 @@ depois, sem reescrever o contrato. Licença MIT.
   contador do Textarea, Accordion de abertura única, Table ordenável, Avatar
   com fallback, Button loading sem clique, Menu, CommandPalette (⌘K, filtros,
   setas), copiar com feedback, readout do Slider e limpar busca. Marcação
-  declarativa via atributos `data-ds-*` documentados nos verbetes.
+  declarativa via atributos `data-ds-*` documentados na documentação.
 
-Cada componente tem verbete e preview vivo no site (`apps/docs`).
+Cada componente tem página e preview vivo no site (`apps/docs`).
 Contratos experimentais (0.1.0);
 nenhuma garantia global de acessibilidade deve ser inferida.

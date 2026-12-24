@@ -68,7 +68,7 @@ e adicionou suporte ao formato de tokens do W3C.
   documentados; os temas já nascem mirando WCAG AA; contribuição externa é
   bem-vinda e o processo é público.
 - **Roubar:** (1) a definição de pronto em quatro partes (uso/estilo/código/
-  acessibilidade) como gate do verbete — o schema do Cerne já exige os campos,
+  acessibilidade) como gate da página — o schema do Cerne já exige os campos,
   falta o gate de processo; (2) grupos de token por papel com modelo de
   camadas (layer sobre background) para superfícies aninhadas de marcas
   diferentes; (3) deprecação versionada: nada some de uma versão para outra
@@ -98,7 +98,7 @@ oficial para o React Spectrum.
   consome comportamento testado, não reinventa foco e teclado; (3) a ideia de
   especificação de dados de design legível por máquina, com vocabulário de
   acessibilidade no contrato do componente (papel, intenções de teclado,
-  comportamento de foco, critérios WCAG) — é exatamente o formato verbete
+  comportamento de foco, critérios WCAG) — é exatamente o formato de página de componente
   levado a schema.
 - **Não copiar:** a identidade de ferramenta criativa nem a densidade de
   aplicativo profissional como padrão único; e não assumir que escala de
@@ -211,9 +211,9 @@ trocou o servidor MCP por skills. Vale como leitura histórica, não como modelo
 | Dimensão | Quem faz melhor | Leitura para o Cerne |
 |---|---|---|
 | Tokens | Material (papéis com contraste por construção), Atlassian (gramática de nome), Polaris (semântico enxuto) | Papéis pareados + nome previsível + semântico como camada principal. Formato: a especificação do W3C Design Tokens Community Group chegou à primeira versão estável (2025.10) em outubro de 2025, com theming/multimarcas e suporte em Style Dictionary, Figma e Tokens Studio — o ADR-0001 deve ser relido com esse fato novo. |
-| Acessibilidade | Adobe/React Aria (primitivas), Carbon (gate de pronto), GOV.UK (evidência com usuários), Fluent (alto contraste como tema) | Comportamento acessível como camada separada e testada; acessibilidade no contrato do verbete; tema de alto contraste desde o início. |
+| Acessibilidade | Adobe/React Aria (primitivas), Carbon (gate de pronto), GOV.UK (evidência com usuários), Fluent (alto contraste como tema) | Comportamento acessível como camada separada e testada; acessibilidade no contrato do componente; tema de alto contraste desde o início. |
 | Governança e contribuição | GOV.UK (critérios por evidência), Carbon (aberto, deprecação versionada) | Critérios públicos de entrada + deprecação sem quebra silenciosa. Atlassian/Polaris ensinam o contrário: dizer claramente o que não se aceita também é governança. |
-| Documentação | Polaris (escrita), Carbon (uso/estilo/código/a11y), Apple (princípio antes da regra) | Verbete com as quatro partes + guia de escrita curto + princípios testáveis. |
+| Documentação | Polaris (escrita), Carbon (uso/estilo/código/a11y), Apple (princípio antes da regra) | Página com as quatro partes + guia de escrita curto + princípios testáveis. |
 | Prontidão para agentes de IA | Atlassian (MCP + DESIGN.md + evals publicados), Adobe (spec de dados legível por máquina + MCP), Carbon/Ant/shadcn (MCP oficial), Polaris (skill que exige busca+validação) | Ver seção abaixo. |
 
 ## Prontidão para agentes: onde o Cerne ganha ou perde
@@ -233,7 +233,7 @@ diferencial — é o piso. O que ainda diferencia, pelo que as referências most
    sem contexto acerta Y" prova a tese em vez de afirmá-la.
 3. **Fonte única gerando todas as superfícies.** Docs humanas, `llms.txt`,
    registry, MCP e skills gerados dos mesmos arquivos canônicos (tokens +
-   verbetes com schema) — é a arquitetura que o Cerne já tem via Grimoar.
+   páginas com schema) — é a arquitetura que o Cerne já tem via Grimoar.
    Quem mantém cada superfície à mão diverge.
 4. **Sem login.** Carbon exige IBMid para o MCP; Atlassian mantém skills
    privadas. Contexto público e sem conta é vantagem de adoção para um
@@ -252,7 +252,7 @@ fechadas, e é o espaço que um DS aberto e AI-native ocupa.
 |---|---|---|---|
 | Tokens | Material 3 | Papéis pareados com contraste por construção; evolução sem ruptura | Atlassian (gramática de nome), Polaris (escala e semântico enxuto), DTCG 2025.10 (formato — reler ADR-0001) |
 | Componentes | Adobe (React Aria/Spectrum) | Comportamento acessível como primitivas separadas do visual | Radix/shadcn (distribuição e registry), Carbon (definição de pronto) |
-| Documentação | Polaris + Carbon | Escrita como sistema; verbete em uso/estilo/código/acessibilidade | Apple (princípio antes da regra) |
+| Documentação | Polaris + Carbon | Escrita como sistema; página em uso/estilo/código/acessibilidade | Apple (princípio antes da regra) |
 | Governança | GOV.UK | Critérios de entrada por evidência, públicos e em duas etapas | Carbon (deprecação versionada, abertura) |
 | Acessibilidade | Adobe + GOV.UK | Primitivas testadas + evidência com usuários com deficiência | Fluent (alto contraste como tema), Material (contraste por construção) |
 | AI-native | Atlassian (método) + Cerne (tese) | Evals publicados e contexto medido; diferencial do Cerne é contrato verificável (auditor como ferramenta), não só contexto | Adobe (spec de dados legível por máquina), Polaris (regra de desconfiança) |

@@ -8,8 +8,8 @@
   "publicoPrioritario": "prova pública (busca de emprego) > open-source",
   "publicado": false,
   "idioma": "pt-BR",
-  "geradoDe": "fontes reais do repositório (tokens JSON, verbetes, registro, CSS) via tools/generate-manifest.mjs — não editar à mão",
-  "hashDasFontes": "26b08e27be89da9c47f6a5326696a586923e36881f7d23dcce2fb2e74a180611",
+  "geradoDe": "fontes reais do repositório (tokens JSON, páginas de componente, registro, CSS) via tools/generate-manifest.mjs — não editar à mão",
+  "hashDasFontes": "7a15a78da21919f9bd207fce8b32eb3870141742b399fa7feb718b345a013cb1",
   "principios": [
     "Decisões explícitas: resolvida, delegável, julgamento e exceção são categorias visíveis.",
     "Marca escolhe valores dentro da superfície configurável; não redefine semântica, comportamento ou acessibilidade.",
@@ -188,8 +188,8 @@
     {
       "slug": "button",
       "nome": "Button",
-      "origem": "packages/components + ADR-0005 (proposta)",
-      "status": "proposta",
+      "origem": "packages/components + ADR-0005",
+      "status": "experimental",
       "resumo": "Executa uma ação. Navegação usa link — mesmo quando o link recebe aparência semelhante.",
       "anatomia": [
         "root — o elemento interativo nativo (button)",
@@ -274,7 +274,7 @@
         "ds-button--sm",
         "ds-button__spinner"
       ],
-      "verbete": "apps/docs/src/content/componentes/button.md",
+      "documentacao": "apps/docs/src/content/componentes/button.md",
       "pagina": "/componentes/button/"
     },
     {
@@ -345,7 +345,7 @@
         "ds-field__label",
         "ds-input"
       ],
-      "verbete": "apps/docs/src/content/componentes/input.md",
+      "documentacao": "apps/docs/src/content/componentes/input.md",
       "pagina": "/componentes/input/"
     },
     {
@@ -411,7 +411,7 @@
         "ds-field__label",
         "ds-select"
       ],
-      "verbete": "apps/docs/src/content/componentes/select.md",
+      "documentacao": "apps/docs/src/content/componentes/select.md",
       "pagina": "/componentes/select/"
     },
     {
@@ -468,7 +468,7 @@
         "ds-checkbox__help",
         "ds-checkbox__label"
       ],
-      "verbete": "apps/docs/src/content/componentes/checkbox.md",
+      "documentacao": "apps/docs/src/content/componentes/checkbox.md",
       "pagina": "/componentes/checkbox/"
     },
     {
@@ -524,7 +524,7 @@
         "ds-card__text",
         "ds-card__title"
       ],
-      "verbete": "apps/docs/src/content/componentes/card.md",
+      "documentacao": "apps/docs/src/content/componentes/card.md",
       "pagina": "/componentes/card/"
     },
     {
@@ -581,7 +581,7 @@
         "ds-dialog__text",
         "ds-dialog__title"
       ],
-      "verbete": "apps/docs/src/content/componentes/dialog.md",
+      "documentacao": "apps/docs/src/content/componentes/dialog.md",
       "pagina": "/componentes/dialog/"
     },
     {
@@ -634,7 +634,7 @@
         "ds-tabs__panel",
         "ds-tabs__tab"
       ],
-      "verbete": "apps/docs/src/content/componentes/tabs.md",
+      "documentacao": "apps/docs/src/content/componentes/tabs.md",
       "pagina": "/componentes/tabs/"
     },
     {
@@ -701,7 +701,7 @@
         "ds-toast__icon",
         "ds-toast__text"
       ],
-      "verbete": "apps/docs/src/content/componentes/toast.md",
+      "documentacao": "apps/docs/src/content/componentes/toast.md",
       "pagina": "/componentes/toast/"
     },
     {
@@ -767,7 +767,7 @@
         "ds-radio__help",
         "ds-radio__label"
       ],
-      "verbete": "apps/docs/src/content/componentes/radio.md",
+      "documentacao": "apps/docs/src/content/componentes/radio.md",
       "pagina": "/componentes/radio/"
     },
     {
@@ -827,7 +827,7 @@
         "ds-switch__label",
         "ds-switch__track"
       ],
-      "verbete": "apps/docs/src/content/componentes/switch.md",
+      "documentacao": "apps/docs/src/content/componentes/switch.md",
       "pagina": "/componentes/switch/"
     },
     {
@@ -897,7 +897,7 @@
         "ds-field__label",
         "ds-textarea"
       ],
-      "verbete": "apps/docs/src/content/componentes/textarea.md",
+      "documentacao": "apps/docs/src/content/componentes/textarea.md",
       "pagina": "/componentes/textarea/"
     },
     {
@@ -967,7 +967,7 @@
         "ds-badge--warning",
         "ds-badge__dot"
       ],
-      "verbete": "apps/docs/src/content/componentes/badge.md",
+      "documentacao": "apps/docs/src/content/componentes/badge.md",
       "pagina": "/componentes/badge/"
     },
     {
@@ -1041,7 +1041,7 @@
         "ds-avatar__presence--offline",
         "ds-avatar__presence--online"
       ],
-      "verbete": "apps/docs/src/content/componentes/avatar.md",
+      "documentacao": "apps/docs/src/content/componentes/avatar.md",
       "pagina": "/componentes/avatar/"
     },
     {
@@ -1098,7 +1098,7 @@
         "ds-accordion__panel",
         "ds-accordion__summary"
       ],
-      "verbete": "apps/docs/src/content/componentes/accordion.md",
+      "documentacao": "apps/docs/src/content/componentes/accordion.md",
       "pagina": "/componentes/accordion/"
     },
     {
@@ -1153,7 +1153,7 @@
         "ds-breadcrumb__list",
         "ds-breadcrumb__separator"
       ],
-      "verbete": "apps/docs/src/content/componentes/breadcrumb.md",
+      "documentacao": "apps/docs/src/content/componentes/breadcrumb.md",
       "pagina": "/componentes/breadcrumb/"
     },
     {
@@ -1229,7 +1229,7 @@
         "ds-table__sort",
         "ds-table__sort-icon"
       ],
-      "verbete": "apps/docs/src/content/componentes/table.md",
+      "documentacao": "apps/docs/src/content/componentes/table.md",
       "pagina": "/componentes/table/"
     },
     {
@@ -1282,7 +1282,7 @@
         "ds-link--external",
         "ds-link--pending"
       ],
-      "verbete": "apps/docs/src/content/componentes/link.md",
+      "documentacao": "apps/docs/src/content/componentes/link.md",
       "pagina": "/componentes/link/"
     },
     {
@@ -1340,7 +1340,7 @@
         "ds-icon-button--bordered",
         "ds-icon-button--sm"
       ],
-      "verbete": "apps/docs/src/content/componentes/icon-button.md",
+      "documentacao": "apps/docs/src/content/componentes/icon-button.md",
       "pagina": "/componentes/icon-button/"
     },
     {
@@ -1395,7 +1395,7 @@
         "ds-tag",
         "ds-tag__remove"
       ],
-      "verbete": "apps/docs/src/content/componentes/tag.md",
+      "documentacao": "apps/docs/src/content/componentes/tag.md",
       "pagina": "/componentes/tag/"
     },
     {
@@ -1442,7 +1442,7 @@
       "classes": [
         "ds-kbd"
       ],
-      "verbete": "apps/docs/src/content/componentes/kbd.md",
+      "documentacao": "apps/docs/src/content/componentes/kbd.md",
       "pagina": "/componentes/kbd/"
     },
     {
@@ -1483,7 +1483,7 @@
         "ds-divider",
         "ds-divider--strong"
       ],
-      "verbete": "apps/docs/src/content/componentes/divider.md",
+      "documentacao": "apps/docs/src/content/componentes/divider.md",
       "pagina": "/componentes/divider/"
     },
     {
@@ -1538,7 +1538,7 @@
         "ds-callout--warning",
         "ds-callout__title"
       ],
-      "verbete": "apps/docs/src/content/componentes/callout.md",
+      "documentacao": "apps/docs/src/content/componentes/callout.md",
       "pagina": "/componentes/callout/"
     },
     {
@@ -1589,7 +1589,7 @@
         "ds-code-block",
         "ds-code-block__bar"
       ],
-      "verbete": "apps/docs/src/content/componentes/code-block.md",
+      "documentacao": "apps/docs/src/content/componentes/code-block.md",
       "pagina": "/componentes/code-block/"
     },
     {
@@ -1649,7 +1649,7 @@
         "ds-figure-gallery",
         "ds-figure__caption"
       ],
-      "verbete": "apps/docs/src/content/componentes/figure.md",
+      "documentacao": "apps/docs/src/content/componentes/figure.md",
       "pagina": "/componentes/figure/"
     },
     {
@@ -1705,7 +1705,7 @@
         "ds-slider__label",
         "ds-slider__readout"
       ],
-      "verbete": "apps/docs/src/content/componentes/slider.md",
+      "documentacao": "apps/docs/src/content/componentes/slider.md",
       "pagina": "/componentes/slider/"
     },
     {
@@ -1758,7 +1758,7 @@
         "ds-empty-state__text",
         "ds-empty-state__title"
       ],
-      "verbete": "apps/docs/src/content/componentes/empty-state.md",
+      "documentacao": "apps/docs/src/content/componentes/empty-state.md",
       "pagina": "/componentes/empty-state/"
     },
     {
@@ -1812,7 +1812,7 @@
         "ds-pagination__link--next",
         "ds-pagination__title"
       ],
-      "verbete": "apps/docs/src/content/componentes/pagination.md",
+      "documentacao": "apps/docs/src/content/componentes/pagination.md",
       "pagina": "/componentes/pagination/"
     },
     {
@@ -1866,7 +1866,7 @@
         "ds-menu__item",
         "ds-menu__list"
       ],
-      "verbete": "apps/docs/src/content/componentes/menu.md",
+      "documentacao": "apps/docs/src/content/componentes/menu.md",
       "pagina": "/componentes/menu/"
     },
     {
@@ -1910,7 +1910,7 @@
         "component.searchField.minHeight"
       ],
       "faca": [
-        "Diga o escopo: Buscar verbetes, Buscar cases",
+        "Diga o escopo: Buscar artigos, Buscar cases",
         "Mantenha o termo visível ao voltar dos resultados"
       ],
       "naoFaca": [
@@ -1927,7 +1927,7 @@
         "ds-search-field__label",
         "ds-search-field__placeholder"
       ],
-      "verbete": "apps/docs/src/content/componentes/search-field.md",
+      "documentacao": "apps/docs/src/content/componentes/search-field.md",
       "pagina": "/componentes/search-field/"
     },
     {
@@ -1993,7 +1993,7 @@
         "ds-command-palette__result-title",
         "ds-command-palette__results"
       ],
-      "verbete": "apps/docs/src/content/componentes/command-palette.md",
+      "documentacao": "apps/docs/src/content/componentes/command-palette.md",
       "pagina": "/componentes/command-palette/"
     },
     {
@@ -2044,7 +2044,7 @@
         "ds-header__link",
         "ds-header__nav"
       ],
-      "verbete": "apps/docs/src/content/componentes/header.md",
+      "documentacao": "apps/docs/src/content/componentes/header.md",
       "pagina": "/componentes/header/"
     },
     {
@@ -2089,7 +2089,7 @@
         "ds-footer",
         "ds-footer__nav"
       ],
-      "verbete": "apps/docs/src/content/componentes/footer.md",
+      "documentacao": "apps/docs/src/content/componentes/footer.md",
       "pagina": "/componentes/footer/"
     },
     {
@@ -2144,7 +2144,7 @@
         "ds-sidebar__item",
         "ds-sidebar__section-title"
       ],
-      "verbete": "apps/docs/src/content/componentes/sidebar.md",
+      "documentacao": "apps/docs/src/content/componentes/sidebar.md",
       "pagina": "/componentes/sidebar/"
     },
     {
@@ -2204,7 +2204,7 @@
         "ds-list-row__number",
         "ds-list-row__title"
       ],
-      "verbete": "apps/docs/src/content/componentes/list-row.md",
+      "documentacao": "apps/docs/src/content/componentes/list-row.md",
       "pagina": "/componentes/list-row/"
     },
     {
@@ -2246,7 +2246,7 @@
       "classes": [
         "ds-skip-link"
       ],
-      "verbete": "apps/docs/src/content/componentes/skip-link.md",
+      "documentacao": "apps/docs/src/content/componentes/skip-link.md",
       "pagina": "/componentes/skip-link/"
     },
     {
@@ -2317,7 +2317,7 @@
         "ds-media-card__text",
         "ds-media-card__title"
       ],
-      "verbete": "apps/docs/src/content/componentes/media-card.md",
+      "documentacao": "apps/docs/src/content/componentes/media-card.md",
       "pagina": "/componentes/media-card/"
     },
     {
@@ -2363,7 +2363,7 @@
         "ds-stat__label",
         "ds-stat__value"
       ],
-      "verbete": "apps/docs/src/content/componentes/stat.md",
+      "documentacao": "apps/docs/src/content/componentes/stat.md",
       "pagina": "/componentes/stat/"
     },
     {
@@ -2414,7 +2414,7 @@
         "ds-timeline__text",
         "ds-timeline__title"
       ],
-      "verbete": "apps/docs/src/content/componentes/timeline.md",
+      "documentacao": "apps/docs/src/content/componentes/timeline.md",
       "pagina": "/componentes/timeline/"
     },
     {
@@ -2430,7 +2430,7 @@
         "valor em dd, podendo conter link ou Badge"
       ],
       "variantes": [
-        "grade — pares lado a lado no cabeçalho de case ou verbete",
+        "grade — pares lado a lado no cabeçalho de case ou artigo",
         "superfície — grade sobre superfície elevada",
         "empilhada — uma coluna em largura estreita"
       ],
@@ -2466,7 +2466,7 @@
         "ds-description-list__term",
         "ds-description-list__value"
       ],
-      "verbete": "apps/docs/src/content/componentes/description-list.md",
+      "documentacao": "apps/docs/src/content/componentes/description-list.md",
       "pagina": "/componentes/description-list/"
     },
     {
@@ -2541,7 +2541,7 @@
         "ds-autocomplete__option",
         "ds-autocomplete__option--active"
       ],
-      "verbete": "apps/docs/src/content/componentes/autocomplete.md",
+      "documentacao": "apps/docs/src/content/componentes/autocomplete.md",
       "pagina": "/componentes/autocomplete/"
     },
     {
@@ -2597,7 +2597,7 @@
         "ds-skeleton--title",
         "ds-skeleton-group"
       ],
-      "verbete": "apps/docs/src/content/componentes/skeleton.md",
+      "documentacao": "apps/docs/src/content/componentes/skeleton.md",
       "pagina": "/componentes/skeleton/"
     },
     {
@@ -2653,7 +2653,7 @@
         "ds-progress__label",
         "ds-progress__value"
       ],
-      "verbete": "apps/docs/src/content/componentes/progress.md",
+      "documentacao": "apps/docs/src/content/componentes/progress.md",
       "pagina": "/componentes/progress/"
     },
     {
@@ -2720,7 +2720,7 @@
         "ds-stepper__step--completed",
         "ds-stepper__step--current"
       ],
-      "verbete": "apps/docs/src/content/componentes/stepper.md",
+      "documentacao": "apps/docs/src/content/componentes/stepper.md",
       "pagina": "/componentes/stepper/"
     },
     {
@@ -2787,7 +2787,7 @@
         "ds-data-grid__table",
         "ds-data-grid__toolbar"
       ],
-      "verbete": "apps/docs/src/content/componentes/data-grid.md",
+      "documentacao": "apps/docs/src/content/componentes/data-grid.md",
       "pagina": "/componentes/data-grid/"
     },
     {
@@ -2866,7 +2866,7 @@
         "ds-date-picker__month",
         "ds-date-picker__weekday"
       ],
-      "verbete": "apps/docs/src/content/componentes/date-picker.md",
+      "documentacao": "apps/docs/src/content/componentes/date-picker.md",
       "pagina": "/componentes/date-picker/"
     },
     {
@@ -2927,7 +2927,7 @@
         "ds-rating__stars",
         "ds-rating__value"
       ],
-      "verbete": "apps/docs/src/content/componentes/rating.md",
+      "documentacao": "apps/docs/src/content/componentes/rating.md",
       "pagina": "/componentes/rating/"
     },
     {
@@ -2989,7 +2989,7 @@
         "ds-tree-view__toggle",
         "ds-tree-view__toggle--leaf"
       ],
-      "verbete": "apps/docs/src/content/componentes/tree-view.md",
+      "documentacao": "apps/docs/src/content/componentes/tree-view.md",
       "pagina": "/componentes/tree-view/"
     },
     {
@@ -3048,7 +3048,7 @@
         "ds-drawer__text",
         "ds-drawer__title"
       ],
-      "verbete": "apps/docs/src/content/componentes/drawer.md",
+      "documentacao": "apps/docs/src/content/componentes/drawer.md",
       "pagina": "/componentes/drawer/"
     }
   ],
@@ -3074,7 +3074,7 @@
       "resumo": "Eyebrow, título display, manifesto, SearchField gatilho da CommandPalette e Tags de exploração."
     },
     {
-      "nome": "Cabeçalho de verbete e de case",
+      "nome": "Cabeçalho de artigo e de case",
       "pagina": "/padroes/",
       "resumo": "Breadcrumb, eyebrow, título, resumo em essência, Avatar, Badge, Tag, Stat e DescriptionList."
     },

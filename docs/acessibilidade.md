@@ -25,7 +25,7 @@ o que é garantido, o que é testado e o que não é — sem promessa global.
 - Comportamento nativo onde existe: `<dialog>` (Esc, foco preso e retorno),
   checkbox/select nativos, teclado completo nas Tabs.
 - **Axe-core em jsdom** (`npm run test:axe`, também no CI) sobre o HTML
-  gerado de home, tokens, verbetes Button/Tabs/Menu e padrões: zero
+  gerado de home, tokens, páginas Button/Tabs/Menu e padrões: zero
   violações. Teclado testado de verdade em jsdom: Tabs (setas/Home/End com
   roving tabindex), Menu (ArrowDown abre e foca, setas navegam, Escape fecha
   e devolve o foco), skip link presente e nenhum tabindex positivo.

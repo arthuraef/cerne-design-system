@@ -4,11 +4,11 @@ import Icon from '../Icon.astro';
 ---
 <Preview label="SearchField">
   <form class="ds-search-field" role="search" style="width:100%" onsubmit="return false">
-    <label class="ds-search-field__label" for="busca-verbetes">Buscar verbetes</label>
+    <label class="ds-search-field__label" for="busca-artigos">Buscar artigos</label>
     <div class="ds-search-field__control">
       <span class="ds-search-field__icon"><Icon name="search" size="sm" /></span>
-      <input class="ds-search-field__input" id="busca-verbetes" type="search" placeholder="Ex.: carga cognitiva" autocomplete="off" value="carga cognitiva" />
-      <button class="ds-icon-button ds-icon-button--sm" type="button" aria-label="Limpar busca" data-ds-search-clear="busca-verbetes"><Icon name="x" size="sm" /></button>
+      <input class="ds-search-field__input" id="busca-artigos" type="search" placeholder="Ex.: carga cognitiva" autocomplete="off" value="carga cognitiva" />
+      <button class="ds-icon-button ds-icon-button--sm" type="button" aria-label="Limpar busca" data-ds-search-clear="busca-artigos"><Icon name="x" size="sm" /></button>
     </div>
   </form>
   <button class="ds-search-field ds-search-field--trigger" type="button" data-ds-command-open="preview-command-palette" style="width:100%">

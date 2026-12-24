@@ -254,7 +254,7 @@ test('previews vivos presentes nas páginas de componente e padrões', () => {
     'componentes/rating/index.html': ['ds-rating', 'name="rating-atendimento"', 'Avaliação: 4 de 5'],
     'componentes/tree-view/index.html': ['ds-tree-view', 'role="tree"', 'aria-expanded="true"'],
     'componentes/drawer/index.html': ['ds-drawer', 'ds-drawer--left', 'data-ds-dialog-open="drawer-detalhe"'],
-    'padroes/index.html': ['padrao-formulario', 'padrao-dialog-excluir', 'aria-live', 'ds-table', 'ds-breadcrumb__current', 'ds-button--danger', 'Hero com busca', 'Cabeçalho de verbete e de case', 'Página 404', 'Índice editorial', 'ds-command-palette'],
+    'padroes/index.html': ['padrao-formulario', 'padrao-dialog-excluir', 'aria-live', 'ds-table', 'ds-breadcrumb__current', 'ds-button--danger', 'Hero com busca', 'Cabeçalho de artigo e de case', 'Página 404', 'Índice editorial', 'ds-command-palette'],
     'tokens/index.html': ['component.button.primary.background', 'Justificativa'],
   };
   for (const [page, terms] of Object.entries(expect)) {
@@ -267,12 +267,12 @@ test('previews vivos presentes nas páginas de componente e padrões', () => {
   }
 });
 
-// ---------- contrato verbete ↔ registro ----------
-test('registro e verbetes cobrem os 48 componentes', () => {
+// ---------- contrato página ↔ registro ----------
+test('registro e páginas cobrem os 48 componentes', () => {
   const registry = readJson('apps/docs/src/lib/registry.json');
   assert.equal(registry.length, 48);
   const files = readdirSync(path.join(root, 'apps/docs/src/content/componentes'));
-  for (const c of registry) assert.ok(files.includes(`${c.slug}.md`), `verbete ausente: ${c.slug}`);
+  for (const c of registry) assert.ok(files.includes(`${c.slug}.md`), `página ausente: ${c.slug}`);
 });
 
 

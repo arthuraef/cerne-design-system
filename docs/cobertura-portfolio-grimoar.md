@@ -33,7 +33,7 @@ prosa/eyebrow. Button ganhou as variações **danger** e **loading**.
 | “Em curadoria...” na sidebar | Sidebar empty / EmptyState | variação | criado agora |
 | Header fixo com blur, uma linha no mobile | Header | componente | criado agora |
 | Logo-link do Grimoar | Header brand (primitivo); marca é do site | exceção | exceção declarada |
-| Breadcrumbs do verbete no header | Breadcrumb | componente | criado agora |
+| Breadcrumbs do artigo no header | Breadcrumb | componente | criado agora |
 | Botão/ícone de busca no header | IconButton / SearchField gatilho | variação | criado agora |
 | Toggle de tema claro/escuro | IconButton com `aria-pressed` | variação | criado agora |
 | Botão de idioma (bandeira/PT-BR) | Menu (gatilho) | variação | criado agora |
@@ -50,17 +50,17 @@ prosa/eyebrow. Button ganhou as variações **danger** e **loading**.
 | Título e descrição de seção | prosa/display | fundação | criado agora |
 | Linha editorial clicável (domínios e A–Z) | ListRow | componente | criado agora |
 | Linha editorial vazia/desabilitada | ListRow vazia (não é link) | variação | criado agora |
-| Verbete em destaque invertido | MediaCard featured (rotação diária é regra do site) | variação | criado agora |
-| Cabeçalho de verbete (kicker/título/divisória) | padrão Cabeçalho de verbete e de case | padrão | criado agora |
+| Artigo em destaque invertido | MediaCard featured (rotação diária é regra do site) | variação | criado agora |
+| Cabeçalho de artigo (kicker/título/divisória) | padrão Cabeçalho de artigo e de case | padrão | criado agora |
 | Resumo “EM ESSÊNCIA” | padrão Cabeçalho + Callout | padrão | criado agora |
 | Figura interativa (container) | Figure | componente | criado agora |
-| Slider da curva de Hick + leitura ao vivo | Slider com readout (a curva em si é conteúdo do verbete) | componente | criado agora |
+| Slider da curva de Hick + leitura ao vivo | Slider com readout (a curva em si é conteúdo do artigo) | componente | criado agora |
 | Legenda de figura | Figure caption | variação | criado agora |
 | Bloco “Mencionado em (n)” | padrão de lista com ListRow | padrão | criado agora |
 | Item de backlink | ListRow | variação | criado agora |
-| Anterior/próximo verbete | Pagination | componente | criado agora |
+| Anterior/próximo artigo | Pagination | componente | criado agora |
 | H1 do corpo sem numeração | prosa/display | fundação | criado agora |
-| H2/H3 do verbete | `ds-prose` | fundação | criado agora |
+| H2/H3 do artigo | `ds-prose` | fundação | criado agora |
 | Parágrafo com strong/em | `ds-prose` | fundação | criado agora |
 | Listas com marcadores | `ds-prose` | fundação | criado agora |
 | Link inline na prosa | Link | componente | criado agora |
@@ -121,7 +121,7 @@ prosa/eyebrow. Button ganhou as variações **danger** e **loading**.
 | Título de artigo externo | Link external | variação | criado agora |
 | Resumo de artigo | MediaCard text / prosa | variação | criado agora |
 | Back link com seta | Link / Breadcrumb | variação | criado agora |
-| Header do case título + subtítulo | padrão Cabeçalho de verbete e de case | padrão | criado agora |
+| Header do case título + subtítulo | padrão Cabeçalho de artigo e de case | padrão | criado agora |
 | Metadados `dl` rótulo/valor | DescriptionList | componente | criado agora |
 | Link de protótipo (só template) | Link external | variação | criado agora |
 | Figura de capa do case | Figure | componente | criado agora |

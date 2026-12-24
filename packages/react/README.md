@@ -21,7 +21,7 @@ os contratos em `apps/docs/src/content/componentes/`. Pacote
 | `CerneBadge` | texto | status em palavras, nunca clicável |
 | `CerneTag` | ToggleButton/Link/texto | estática, link, filtro, removível |
 | `CerneTabs` | Aria Tabs | setas/Home/End, roving tabindex |
-| `CerneSelect` | **select nativo** | o verbete proíbe dropdown customizado |
+| `CerneSelect` | **select nativo** | o contrato proíbe dropdown customizado |
 | `CerneSlider` | Aria Slider | readout com unidade |
 | `CerneCheckbox` | Aria Checkbox | ajuda, indeterminado |
 | `CerneRadioGroup` | Aria RadioGroup | grupo nomeado, erro no grupo |
@@ -84,7 +84,7 @@ o comportamento é provado pelos testes em jsdom).
 
 ## Atritos conhecidos com o Aria
 
-- `aria-haspopup="true"` no Menu (o verbete diz `"menu"`; ambos válidos).
+- `aria-haspopup="true"` no Menu (o contrato diz `"menu"`; ambos válidos).
 - Loading do Button é `isPending` do Aria (`data-pending`, foco mantido,
   ativação bloqueada); o `aria-busy` do contrato não atravessa o Aria.
 - RadioGroup do Aria é `div[role=radiogroup]` + Label, não

@@ -8,7 +8,7 @@ import { Button, Input, Label, SearchField } from 'react-aria-components';
  * A variante gatilho (abre CommandPalette) é um Button no consumidor.
  */
 export interface CerneSearchFieldProps {
-  /** Nomeia o escopo: "Buscar verbetes". */
+  /** Nomeia o escopo: "Buscar artigos". */
   label: string;
   value?: string;
   defaultValue?: string;

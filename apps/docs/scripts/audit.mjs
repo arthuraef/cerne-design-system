@@ -3,14 +3,14 @@
 // determinístico, sem LLM). Sai com código != 0 listando problemas.
 //
 // Checa:
-//  1. componente registrado (src/lib/registry.json) sem página (verbete);
-//  2. verbete sem registro (página órfã);
+//  1. componente registrado (src/lib/registry.json) sem página;
+//  2. página sem registro (página órfã);
 //  3. token documentado no frontmatter que não existe em packages/tokens;
-//  4. token semântico obrigatório sem uso documentado em nenhum verbete;
+//  4. token semântico obrigatório sem uso documentado em nenhuma página;
 //  5. página sem campo obrigatório no frontmatter ou sem seção obrigatória;
 //  6. primitivos não referenciados por nenhuma marca (aviso, não bloqueia);
 //  7. token de componente sem justificativa, referenciando primitivo ou
-//     sem uso documentado em verbete (MVP-104);
+//     sem uso documentado em página (MVP-104);
 //  8. componente registrado sem preview vivo;
 //  9. cor/raio bruto no CSS dos componentes (MVP-208);
 // 10. manifesto/llms.txt/exportação Elyx desatualizados vs fontes (fase 3);
@@ -69,8 +69,8 @@ for (const prefix of ['font.family.', 'font.size.', 'motion.duration.', 'motion.
 }
 void FOUNDATION_TOKENS;
 
-// --- verbetes ---
-function parseVerbete(file) {
+// --- páginas de componente ---
+function parsePagina(file) {
   const raw = readFileSync(path.join(contentDir, file), 'utf8');
   const match = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
   if (!match) return { file, fields: {}, lists: {}, body: raw, frontmatterOk: false };
@@ -93,26 +93,26 @@ function parseVerbete(file) {
 }
 
 const registry = JSON.parse(readFileSync(path.join(docsRoot, 'src/lib/registry.json'), 'utf8'));
-const verbeteFiles = existsSync(contentDir)
+const paginaFiles = existsSync(contentDir)
   ? readdirSync(contentDir).filter((f) => f.endsWith('.md')) : [];
-const verbetes = verbeteFiles.map(parseVerbete);
-const verbeteSlugs = new Set(verbeteFiles.map((f) => f.replace(/\.md$/, '')));
+const paginas = paginaFiles.map(parsePagina);
+const paginaSlugs = new Set(paginaFiles.map((f) => f.replace(/\.md$/, '')));
 
 // 1 e 2: registro ↔ páginas
 for (const c of registry) {
-  if (!verbeteSlugs.has(c.slug)) {
-    errors.push(`componente sem página: "${c.nome}" (${c.slug}) está no registro mas não tem verbete em src/content/componentes/${c.slug}.md`);
+  if (!paginaSlugs.has(c.slug)) {
+    errors.push(`componente sem página: "${c.nome}" (${c.slug}) está no registro mas não tem página em src/content/componentes/${c.slug}.md`);
   }
 }
-for (const slug of verbeteSlugs) {
+for (const slug of paginaSlugs) {
   if (!registry.some((c) => c.slug === slug)) {
-    errors.push(`página órfã: verbete "${slug}" existe mas o componente não está em src/lib/registry.json`);
+    errors.push(`página órfã: "${slug}" existe mas o componente não está em src/lib/registry.json`);
   }
 }
 
 // 3, 5: campos, seções e tokens documentados
 const documentedTokens = new Set();
-for (const v of verbetes) {
+for (const v of paginas) {
   if (!v.frontmatterOk) { errors.push(`${v.file}: frontmatter ausente ou inválido`); continue; }
   for (const field of REQUIRED_FIELDS) {
     const value = v.fields[field] ?? v.lists[field];
@@ -141,14 +141,14 @@ for (const tokenPath of documentedTokens) {
 }
 for (const tokenPath of BRAND_TOKENS) {
   if (!usedSemantics.has(tokenPath)) {
-    errors.push(`token semântico obrigatório sem uso documentado: ${tokenPath} (nenhum verbete o referencia, nem via token de componente)`);
+    errors.push(`token semântico obrigatório sem uso documentado: ${tokenPath} (nenhuma página o referencia, nem via token de componente)`);
   }
 }
 
 // 7: token de componente sem uso documentado
 for (const tokenPath of componentTokens.keys()) {
   if (!documentedTokens.has(tokenPath)) {
-    errors.push(`token de componente sem uso documentado: ${tokenPath} (nenhum verbete o referencia)`);
+    errors.push(`token de componente sem uso documentado: ${tokenPath} (nenhuma página o referencia)`);
   }
 }
 
@@ -184,7 +184,7 @@ try {
       errors.push(`artefato gerado desatualizado: ${relative} — rode "npm run manifest" e/ou "npm run export:elyx" e revise o diff`);
     }
   }
-  const example = verifyFile(path.join(repoRoot, 'examples/verbete-card/index.html'), sources);
+  const example = verifyFile(path.join(repoRoot, 'examples/cabecalho-de-artigo/index.html'), sources);
   for (const problem of example.problems) {
     errors.push(`exemplo consumidor inválido [${problem.code}] ${problem.file}:${problem.line ?? '?'} ${problem.message}`);
   }
@@ -196,7 +196,7 @@ try {
 }
 
 // --- relatório ---
-console.log(`Auditoria de drift — ${verbetes.length} verbete(s), ${registry.length} componente(s) registrado(s), ${knownTokens.size} tokens conhecidos`);
+console.log(`Auditoria de drift — ${paginas.length} página(s), ${registry.length} componente(s) registrado(s), ${knownTokens.size} tokens conhecidos`);
 for (const w of warnings) console.log(`  aviso: ${w}`);
 if (errors.length > 0) {
   console.error(`\n${errors.length} problema(s):`);

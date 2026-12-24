@@ -307,10 +307,10 @@ continuam pendentes.
 | MVP-104 tokens de componente | **Concluído** — camada em `packages/tokens/src/component.json` (65 tokens), cada um referenciando semântico com justificativa em `$description`; build bloqueia sem justificativa ou apontando para primitivo | `npm run build:tokens`, página `/tokens/` gerada |
 | MVP-103 semânticos e contraste | Expandido — superfícies, texto secundário, bordas, feedback (erro/sucesso/aviso/info), overlay e raio de superfície; 16 pares de contraste validados por marca | build de tokens |
 | MVP-106/108/109 validação e CSS | Expandidos para a nova camada — CSS por marca inclui `--ds-component-*` | `packages/tokens/dist/themes.css` |
-| Componentes além do Button | **Entregues (experimentais)** — Input, Select, Checkbox, Card, Dialog, Tabs e Toast em HTML/CSS acessível + JS sem dependências (`packages/components/`), cada um com verbete schema-validado e preview vivo com seletor de marca | site local, `npm run audit` |
+| Componentes além do Button | **Entregues (experimentais)** — Input, Select, Checkbox, Card, Dialog, Tabs e Toast em HTML/CSS acessível + JS sem dependências (`packages/components/`), cada um com página validada por schema e preview vivo com seletor de marca | site local, `npm run audit` |
 | Padrões de composição | **Entregues** — formulário com validação e confirmação destrutiva, compostos dos componentes reais | página `/padroes/` |
-| MVP-201 schema de contrato | Parcial — o formato verbete (frontmatter Zod + seções obrigatórias) cobre anatomia/variantes/estados/acessibilidade/tokens/do-don't; contrato estruturado completo segue pendente | `apps/docs/src/content.config.ts` |
-| MVP-207 hierarquia de ações | Parcial — regras registradas nos verbetes de Button, Card e Dialog e no padrão de confirmação destrutiva | verbetes e `/padroes/` |
+| MVP-201 schema de contrato | Parcial — o formato de página de componente (frontmatter Zod + seções obrigatórias) cobre anatomia/variantes/estados/acessibilidade/tokens/do-don't; contrato estruturado completo segue pendente | `apps/docs/src/content.config.ts` |
+| MVP-207 hierarquia de ações | Parcial — regras registradas nas páginas de Button, Card e Dialog e no padrão de confirmação destrutiva | páginas e `/padroes/` |
 | MVP-208 valores brutos | Parcial — auditor e testes bloqueiam cor bruta no CSS dos componentes | `npm run audit`, `tests/cerne.test.mjs` |
 | MVP-301/303 testes | Parcial — 20 testes determinísticos (contrato, tokens, CSS/JS, HTML gerado: labels, aria, roles, ids, foco); **sem axe/jsdom/Playwright neste ambiente**, limite declarado | `npm test` |
 | MVP-306 divergência no CI | **Concluído localmente** — `npm run ci` roda tokens, site, testes e auditor e falha em qualquer etapa | `scripts/ci.mjs` |
@@ -332,11 +332,11 @@ organizados com recomendação e consequência em
 
 | Item | Estado em 18/12/2026 | Evidência |
 |---|---|---|
-| MVP-401 manifesto | **Concluído localmente** — `cerne.manifest.json` gerado das fontes reais (tokens, verbetes, registro, CSS) com hash das fontes; desatualizado bloqueia auditoria/CI | `npm run manifest`, `npm run manifest:check`, auditor |
+| MVP-401 manifesto | **Concluído localmente** — `cerne.manifest.json` gerado das fontes reais (tokens, páginas de componente, registro, CSS) com hash das fontes; desatualizado bloqueia auditoria/CI | `npm run manifest`, `npm run manifest:check`, auditor |
 | MVP-402 AGENTS.md | Expandido — comandos da fase 3 e regra de lógica única CLI/MCP | `AGENTS.md` |
 | MVP-403 schemas | **Concluído localmente** — manifesto, tema, contrato e exceção em `schemas/`; manifesto validado estruturalmente nos testes | `tests/agent.test.mjs` |
 | MVP-404 CLI | **Concluído localmente** — `npm run cerne --` com audit, components/component, tokens/token, context, verify, evals, exceptions, manifest; `--json` e exit codes testados (válido 0, inválido 1, uso errado 2) | `tools/cerne.mjs`, testes |
-| MVP-405 exemplos | **Concluído localmente** — fixtures válidas/inválidas em `evals/fixtures/` + exemplo consumidor real em `examples/verbete-card/` verificado pela CLI no CI | `npm run evals`, CI |
+| MVP-405 exemplos | **Concluído localmente** — fixtures válidas/inválidas em `evals/fixtures/` + exemplo consumidor real em `examples/cabecalho-de-artigo/` verificado pela CLI no CI | `npm run evals`, CI |
 | MVP-406 exceções | **Concluído localmente** — registro em `governance/exceptions/`, schema, ativa avisa, vencida/incompleta bloqueia auditoria | `npm run cerne -- exceptions`, testes |
 | MVP-407/408 evals | Parcial honesto — 10 casos determinísticos executados e verdes medindo o **verificador**; 2 casos de julgamento marcados não executados (exigem agente real com registro). Nenhum desempenho de modelo é alegado | `evals/`, `npm run evals` |
 | MCP (Should pós-MVP) | **Entregue localmente** — servidor stdio JSON-RPC somente leitura/validação, mesma lógica da CLI (`tools/lib/cerne-core.mjs`); handshake/tools/list/tools/call testados deterministicamente. Não testado num cliente MCP real | `npm run mcp`, testes |
@@ -396,11 +396,11 @@ de cada site (primitivos existentes). **Nada foi publicado**; versão continua
 
 | Item | Estado em 18/12/2026 | Evidência |
 |---|---|---|
-| Primeiros 8 novos | **Entregues** — Radio, Switch, Textarea, Badge, Avatar, Accordion, Breadcrumb, Table, no padrão completo (verbete, preview marca+dark, tokens DTCG justificados, CSS/JS só com tokens, Lucide, motion por token, AA/teclado) | verbetes, previews, `npm run ci` |
-| Button danger + loading | **Entregues** — danger semântico nas 3 marcas claro/escuro, loading com `aria-busy`, spinner por token de motion, largura estável e clique bloqueado sem perder foco; padrão destrutivo usa danger | verbete do Button, `/padroes/` |
+| Primeiros 8 novos | **Entregues** — Radio, Switch, Textarea, Badge, Avatar, Accordion, Breadcrumb, Table, no padrão completo (página, preview marca+dark, tokens DTCG justificados, CSS/JS só com tokens, Lucide, motion por token, AA/teclado) | páginas, previews, `npm run ci` |
+| Button danger + loading | **Entregues** — danger semântico nas 3 marcas claro/escuro, loading com `aria-busy`, spinner por token de motion, largura estável e clique bloqueado sem perder foco; padrão destrutivo usa danger | página do Button, `/padroes/` |
 | Cobertura além dos 16 | **Entregue** — Link, IconButton, Tag, Kbd, Divider, Callout, CodeBlock, Figure, Slider, EmptyState, Pagination, Menu, SearchField, CommandPalette, Header, Footer, Sidebar, ListRow, SkipLink, MediaCard, Stat, Timeline, DescriptionList + fundação de prosa/eyebrow. Total: **39 componentes, 266 tokens de componente** | matriz de cobertura, registro, manifesto |
 | Não criado de propósito | SegmentedControl, Tooltip customizado, Progress e Skeleton: nenhum elemento auditado os pede (idioma é Menu, tema é IconButton toggle, pendente é Link pending) | matriz, seção “Não criado de propósito” |
-| Padrões | **7 padrões** — formulário, confirmação destrutiva, lista de dados, hero com busca, cabeçalho de verbete/case, página 404 e índice editorial, só com componentes do Cerne | `/padroes/`, manifesto |
+| Padrões | **7 padrões** — formulário, confirmação destrutiva, lista de dados, hero com busca, cabeçalho de artigo/case, página 404 e índice editorial, só com componentes do Cerne | `/padroes/`, manifesto |
 | Verificação | CLI/MCP/manifesto/llms/Elyx regenerados das fontes; evals com fixtures válidas/inválidas dos contratos novos; auditor sem drift | `npm run ci`, `npm run evals`, `npm run audit` |
 
 ## 23. Registro — revisão no Mac (19/12/2026)

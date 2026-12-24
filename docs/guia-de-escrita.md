@@ -16,7 +16,7 @@ corrigido (divergência é defeito).
   publicado", "sem garantia global" aparecem por escrito, não em nota
   escondida. O Cerne não promete o que não verificou.
 - **Português brasileiro primeiro.** Termo técnico consagrado pode ficar em
-  inglês (token, drift, verbete é nosso), com explicação na primeira vez
+  inglês (token, drift), com explicação na primeira vez
   que aparece para quem está chegando.
 
 ## Gramática e forma
@@ -67,7 +67,7 @@ fica, se volta. Botões com o verbo da decisão, foco inicial na ação
 segura, Esc sempre cancela (contrato do Dialog). Danger é só para
 destrutivo de verdade — perigo banalizado deixa de sinalizar (Button).
 
-- Faça: "Excluir o projeto?" + "O projeto e seus verbetes somem para toda
+- Faça: "Excluir o projeto?" + "O projeto e seus artigos somem para toda
   a equipe. Não há como desfazer." + [Manter projeto] [Excluir]
 - Não faça: "Tem certeza?" + [Não] [Sim]
 
@@ -85,7 +85,7 @@ próprio: "Dispensar aviso de erro" (contrato do Toast).
 Diga por que está vazio e o que fazer, diferenciando primeiro uso de
 busca sem resultado (contrato do EmptyState).
 
-- Faça: "Nenhum verbete encontrado. Ajuste a busca ou limpe os filtros."
+- Faça: "Nenhum artigo encontrado. Ajuste a busca ou limpe os filtros."
 - Não faça: tela em branco, tabela fantasma ou "Nada aqui :(".
 
 ### Rótulos e ajuda
@@ -97,6 +97,6 @@ acontece (contrato do Input).
 ## Para agentes
 
 O mesmo texto que a pessoa lê é o contexto do agente: manifesto,
-`llms.txt` e verbetes usam esta voz. Agente que escreve interface com o
+`llms.txt` e a documentação usam esta voz. Agente que escreve interface com o
 Cerne segue este guia e prova conformidade com a CLI verificadora — a
 regra de escrita também é contrato, não gosto pessoal de quem gerou.

@@ -43,14 +43,14 @@ Requer Node ≥ 22.11.
 npm ci && npm --prefix apps/docs ci
 npm run ci        # tokens, site, testes, evals, CLI, consumo externo, auditor
 npm run cerne -- components
-npm run cerne -- verify examples/verbete-card/index.html
+npm run cerne -- verify examples/cabecalho-de-artigo/index.html
 npm run cerne -- context --component button   # contexto para colar num agente
 npm run mcp       # servidor MCP local (stdio, leitura/validação)
 ```
 
 Site de documentação local: `npm --prefix apps/docs run dev` (ou `build` +
 `preview`). Exemplo consumidor fora do site:
-[examples/verbete-card/](examples/verbete-card/index.html).
+[examples/cabecalho-de-artigo/](examples/cabecalho-de-artigo/index.html).
 
 ## O que tem dentro
 
@@ -63,7 +63,7 @@ Site de documentação local: `npm --prefix apps/docs run dev` (ou `build` +
   ListRow, SkipLink, MediaCard, Stat, Timeline, DescriptionList) e os 9 de
   19/12/2026 (Autocomplete, Skeleton, Progress, Stepper, DataGrid,
   DatePicker, Rating, TreeView, Drawer), cada um com
-  verbete (anatomia, variantes, estados, acessibilidade, tokens, faça/não
+  página (anatomia, variantes, estados, acessibilidade, tokens, faça/não
   faça) e preview vivo por marca/modo. Matriz de cobertura em
   [docs/cobertura-portfolio-grimoar.md](docs/cobertura-portfolio-grimoar.md).
   React é camada futura sobre este núcleo, ainda não construída.
@@ -74,7 +74,7 @@ Site de documentação local: `npm --prefix apps/docs run dev` (ou `build` +
   tokens com `prefers-reduced-motion`, símbolo em SVG monocromático.
 - **7 padrões** compostos dos componentes reais (formulário com validação,
   confirmação destrutiva, lista de dados, hero com busca, cabeçalho de
-  verbete/case, página 404 e índice editorial).
+  artigo/case, página 404 e índice editorial).
 
 ## Como consumir (artefatos)
 

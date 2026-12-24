@@ -26,7 +26,7 @@ mudanças incompatíveis podem ocorrer entre minors — sempre registradas aqui.
   Stepper, DataGrid (ordenação, seleção e paginação sobre a Table),
   DatePicker (calendário pt-BR acessível, digitação dd/mm/aaaa), Rating,
   TreeView e Drawer. Total: **48 componentes, 368 tokens de componente**.
-  Cada um com verbete, preview vivo, tokens justificados, regras novas no
+  Cada um com página, preview vivo, tokens justificados, regras novas no
   verificador e evals de uso incorreto (eval-20/21).
 - Ícones Lucide novos: star, calendar, chevron-left.
 

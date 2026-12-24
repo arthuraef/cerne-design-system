@@ -4,7 +4,7 @@
 // (tools/mcp-server.mjs), manifesto (cerne.manifest.json), llms.txt,
 // evals e o auditor de drift — nenhuma regra é duplicada entre interfaces
 // (ADR-0008, proposta). Tudo é derivado das fontes reais: tokens JSON,
-// verbetes markdown, registro de componentes e CSS dos componentes.
+// páginas de componente em markdown, registro de componentes e CSS dos componentes.
 // Sem dependências novas: só Node >= 20.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -26,7 +26,7 @@ export function cssVarName(tokenPath) {
 
 // ---------- leitura das fontes reais ----------
 
-function parseVerbete(slug) {
+function parsePagina(slug) {
   const raw = read(`apps/docs/src/content/componentes/${slug}.md`);
   const match = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
   const fields = {};
@@ -101,24 +101,24 @@ export function loadSources() {
   });
 
   const components = registry.map((entry) => {
-    const verbete = parseVerbete(entry.slug);
+    const pagina = parsePagina(entry.slug);
     const prefixes = CLASS_PREFIXES[entry.slug] ?? [`ds-${entry.slug}`];
     return {
       slug: entry.slug,
       nome: entry.nome,
       origem: entry.origem,
-      status: verbete.fields.status ?? 'experimental',
-      resumo: verbete.fields.resumo ?? '',
-      anatomia: verbete.lists.anatomia ?? [],
-      variantes: verbete.lists.variantes ?? [],
-      tamanhos: verbete.lists.tamanhos ?? [],
-      estados: verbete.lists.estados ?? [],
-      acessibilidade: verbete.lists.acessibilidade ?? [],
-      tokens: verbete.lists.tokens ?? [],
-      faca: verbete.lists.faca ?? [],
-      naoFaca: verbete.lists.naoFaca ?? [],
+      status: pagina.fields.status ?? 'experimental',
+      resumo: pagina.fields.resumo ?? '',
+      anatomia: pagina.lists.anatomia ?? [],
+      variantes: pagina.lists.variantes ?? [],
+      tamanhos: pagina.lists.tamanhos ?? [],
+      estados: pagina.lists.estados ?? [],
+      acessibilidade: pagina.lists.acessibilidade ?? [],
+      tokens: pagina.lists.tokens ?? [],
+      faca: pagina.lists.faca ?? [],
+      naoFaca: pagina.lists.naoFaca ?? [],
       classes: classes.filter((c) => prefixes.some((p) => c === p || c.startsWith(`${p}--`) || c.startsWith(`${p}__`) || c.startsWith(`${p}-`))),
-      verbete: `apps/docs/src/content/componentes/${entry.slug}.md`,
+      documentacao: `apps/docs/src/content/componentes/${entry.slug}.md`,
       pagina: `/componentes/${entry.slug}/`,
     };
   });
@@ -186,7 +186,7 @@ export function buildManifest(sources = loadSources()) {
     publicoPrioritario: 'prova pública (busca de emprego) > open-source',
     publicado: false,
     idioma: 'pt-BR',
-    geradoDe: 'fontes reais do repositório (tokens JSON, verbetes, registro, CSS) via tools/generate-manifest.mjs — não editar à mão',
+    geradoDe: 'fontes reais do repositório (tokens JSON, páginas de componente, registro, CSS) via tools/generate-manifest.mjs — não editar à mão',
     hashDasFontes: sourcesHash(),
     principios: [
       'Decisões explícitas: resolvida, delegável, julgamento e exceção são categorias visíveis.',
@@ -250,7 +250,7 @@ export function buildManifest(sources = loadSources()) {
       { nome: 'Confirmação destrutiva', pagina: '/padroes/', resumo: 'Card + Dialog com foco inicial na ação segura, confirmação em Button danger + Toast de resultado.' },
       { nome: 'Lista de dados com trilha e detalhes', pagina: '/padroes/', resumo: 'Breadcrumb, Avatar, Badge, Table ordenável e Accordion compostos com dados reais do Cerne.' },
       { nome: 'Hero com busca', pagina: '/padroes/', resumo: 'Eyebrow, título display, manifesto, SearchField gatilho da CommandPalette e Tags de exploração.' },
-      { nome: 'Cabeçalho de verbete e de case', pagina: '/padroes/', resumo: 'Breadcrumb, eyebrow, título, resumo em essência, Avatar, Badge, Tag, Stat e DescriptionList.' },
+      { nome: 'Cabeçalho de artigo e de case', pagina: '/padroes/', resumo: 'Breadcrumb, eyebrow, título, resumo em essência, Avatar, Badge, Tag, Stat e DescriptionList.' },
       { nome: 'Página 404', pagina: '/padroes/', resumo: 'Erro nomeado com busca, links de saída e Callout — nunca beco sem saída.' },
       { nome: 'Índice editorial', pagina: '/padroes/', resumo: 'ListRow para domínios e índice A–Z, com seção vazia explicada.' },
     ],

@@ -29,7 +29,7 @@ const HELP = `Cerne — CLI local (leitura e validação; nada é publicado)
 
   npm run cerne -- audit                     auditoria de drift do projeto
   npm run cerne -- components                lista os componentes
-  npm run cerne -- component <slug>          verbete estruturado de um componente
+  npm run cerne -- component <slug>          contrato estruturado de um componente
   npm run cerne -- tokens [camada]           tokens (primitive|semantic|component|all)
   npm run cerne -- token <caminho>           um token, com valores por marca
   npm run cerne -- context [--component s]   pacote de contexto markdown p/ agente

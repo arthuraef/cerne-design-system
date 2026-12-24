@@ -55,7 +55,7 @@ test('Menu: botão ds-* com aria-haspopup; abre com itens e aria-checked no sele
   );
   const button = container.querySelector('button');
   assert.match(button.className, /ds-button--secondary/);
-  // React Aria usa aria-haspopup="true" (válido; o verbete diz "menu").
+  // React Aria usa aria-haspopup="true" (válido; o contrato diz "menu").
   assert.equal(button.getAttribute('aria-haspopup'), 'true');
   assert.equal(button.getAttribute('aria-expanded'), 'false');
 

@@ -1,7 +1,7 @@
 ---
 titulo: "Button"
 resumo: "Executa uma ação. Navegação usa link — mesmo quando o link recebe aparência semelhante."
-status: "proposta"
+status: "experimental"
 anatomia:
   - "root — o elemento interativo nativo (button)"
   - "leadingIcon — ícone opcional antes do rótulo, decorativo"

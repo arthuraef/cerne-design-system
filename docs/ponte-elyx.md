@@ -23,7 +23,7 @@ ficar desatualizado):
 
 1. Importar `exports/elyx/tokens.css` e `packages/components/src/cerne.css`
    no projeto/canvas e marcar a raiz com `data-brand="cerne"` (ou `demo-terracota`/`demo-floresta`; `data-mode="dark"` para o escuro).
-2. Compor com as classes `ds-*` documentadas nos verbetes — ou importar os
+2. Compor com as classes `ds-*` documentadas na documentação — ou importar os
    componentes React quando essa camada existir (decisão tomada: React depois do núcleo CSS/HTML).
 3. Dar ao agente do canvas o contexto (`npm run cerne -- context`) e exigir
    `npm run cerne -- verify <arquivo>` antes de aceitar uma composição.

@@ -42,7 +42,7 @@ Requires Node ≥ 22.11.
 npm ci && npm --prefix apps/docs ci
 npm run ci
 npm run cerne -- components
-npm run cerne -- verify examples/verbete-card/index.html
+npm run cerne -- verify examples/cabecalho-de-artigo/index.html
 npm run mcp
 ```
 

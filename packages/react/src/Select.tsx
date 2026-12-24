@@ -2,7 +2,7 @@ import { useId } from 'react';
 
 /**
  * Select do Cerne (contrato: componentes/select.md).
- * O verbete manda o select NATIVO da plataforma e proíbe recriar dropdown
+ * O pagina manda o select NATIVO da plataforma e proíbe recriar dropdown
  * customizado sem necessidade comprovada — por isso não usa o Select do
  * Aria. Rótulo visível, ajuda e erro em texto associados.
  */

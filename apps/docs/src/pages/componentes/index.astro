@@ -1,28 +1,73 @@
 ---
 import Base from '../../layouts/Base.astro';
+import CardSpecimen from '../../components/CardSpecimen.astro';
 import { getCollection } from 'astro:content';
-const componentes = await getCollection('componentes');
+const componentes = (await getCollection('componentes')).sort((a, b) =>
+  a.data.titulo.localeCompare(b.data.titulo, 'pt-BR'));
 ---
-<Base title="Componentes" current="/componentes/">
+<Base title="Componentes" current="/componentes/" description="Os 48 componentes do Cerne, com preview vivo. Abra um componente para anatomia, estados, acessibilidade e tokens.">
   <p class="kicker">Componentes</p>
-  <h1 class="page">Cada componente é um verbete.</h1>
+  <h1 class="page">48 componentes.<br />Um contrato cada.</h1>
   <p class="lede">
-    Markdown canônico com schema rígido: sem anatomia, variantes, estados,
-    acessibilidade, tokens e do/don't, o build não passa.
+    O preview é o componente real. A profundidade — anatomia, estados,
+    acessibilidade, tokens — fica na página de cada um, a um clique.
   </p>
-  <div class="grid">
+  <div class="component-grid">
     {componentes.map((c) => (
-      <a class="ds-media-card" href={`/componentes/${c.id}/`}>
-        <span class="ds-media-card__body">
-          <h3 class="ds-media-card__title">{c.data.titulo}</h3>
-          <span class="ds-media-card__text">{c.data.resumo}</span>
-          <span class="ds-media-card__tags"><span class="ds-badge ds-badge--neutral">{c.data.status}</span></span>
-        </span>
-      </a>
+      <article class="component-card">
+        <div class="component-card__stage">
+          <CardSpecimen slug={c.id} />
+        </div>
+        <div class="component-card__body">
+          <h2 class="component-card__title">
+            <a href={`/componentes/${c.id}/`}>{c.data.titulo}</a>
+          </h2>
+          <p class="component-card__text">{c.data.resumo}</p>
+        </div>
+      </article>
     ))}
   </div>
-  <p class="muted">Trinta e nove componentes (18/12/2026), cobrindo os elementos de interface
-  do portfólio e do Design Grimoar — matriz em <code>docs/cobertura-portfolio-grimoar.md</code>.
-  Mesmo schema, mesmo auditor, previews vivos nas três marcas, claro e escuro.
-  Status experimental: contratos ainda aguardam aprovação do mantenedor.</p>
+  <p class="muted component-note">
+    Versão 0.1.0 experimental: os contratos evoluem com o uso, e cada mudança
+    entra no changelog. Previews nas três marcas, claro e escuro, na página
+    de cada componente.
+  </p>
 </Base>
+<style>
+  .component-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px; margin: 40px 0 32px;
+  }
+  .component-card {
+    position: relative; display: grid; grid-template-rows: 224px 1fr;
+    border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+    background: var(--surface);
+    transition: border-color var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
+      transform var(--ds-motion-duration-base) var(--ds-motion-easing-standard);
+  }
+  .component-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .component-card:focus-within { border-color: var(--accent); }
+  .component-card__stage {
+    display: grid; place-items: center; padding: 24px; overflow: hidden;
+    background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .component-card__body { padding: 20px 24px 24px; display: grid; gap: 6px; align-content: start; }
+  .component-card__title { margin: 0; font-family: var(--sans); font-size: 1.08rem; font-weight: 700; letter-spacing: -.01em; }
+  .component-card__title a { text-decoration: none; }
+  .component-card__title a::after { content: ''; position: absolute; inset: 0; }
+  .component-card__title a:focus-visible { outline: none; }
+  .component-card:focus-within { outline: var(--ds-border-width-emphasis) solid var(--ds-color-focus-ring); outline-offset: 3px; }
+  .component-card__text {
+    margin: 0; color: var(--muted); font-size: .94rem; line-height: 1.55;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .component-note { font-size: .92rem; max-width: 42rem; }
+  @media (max-width: 760px) {
+    .component-grid { grid-template-columns: 1fr; gap: 16px; }
+    .component-card { grid-template-rows: 208px 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .component-card { transition: none; }
+    .component-card:hover { transform: none; }
+  }
+</style>

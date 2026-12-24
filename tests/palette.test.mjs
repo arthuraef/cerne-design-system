@@ -73,10 +73,10 @@ test('playground: página gerada com 4 componentes, preview e código', () => {
   assert.ok(html.includes('/playground/'), 'nav sem link para o playground');
 });
 
-test('faça/não-faça visual em todos os verbetes, gerado dos dados', () => {
+test('faça/não-faça visual em todas as páginas, gerado dos dados', () => {
   const slugs = readdirSync(path.join(root, 'apps/docs/src/content/componentes'))
     .filter((f) => f.endsWith('.md')).map((f) => f.replace(/\.md$/, ''));
-  assert.ok(slugs.length >= 39, `esperava ao menos 39 verbetes, há ${slugs.length}`);
+  assert.ok(slugs.length >= 39, `esperava ao menos 39 páginas, há ${slugs.length}`);
   for (const slug of slugs) {
     const html = read(`apps/docs/dist/componentes/${slug}/index.html`);
     assert.ok(html.includes('do-dont__side--do'), `${slug}: lado Faça ausente`);

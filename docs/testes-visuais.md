@@ -18,7 +18,7 @@ Sem a variável, o teste procura em `~/.cache/ms-playwright`.
 ## Cobertura
 
 - Screenshots 1280×800, marca-mãe Cerne, claro e escuro: home, tokens e os
-  verbetes Button, Dialog, Menu e Tabs (12 imagens).
+  páginas Button, Dialog, Menu e Tabs (12 imagens).
 - Teclado real: Tabs com setas, Menu abre/navega/Escape devolve foco, Dialog
   abre com foco dentro/Escape fecha, foco visível no primeiro Tab.
 - Diff com pixelmatch (threshold 0,1) e tolerância de 0,1% dos pixels;

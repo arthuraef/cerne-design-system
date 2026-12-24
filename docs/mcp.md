@@ -30,7 +30,7 @@ ponto de partida, não como garantia.
 | Tool | Para quê |
 |---|---|
 | `cerne_list_components` | slugs, status, resumo e classes `ds-*` |
-| `cerne_get_component` | verbete estruturado de um componente |
+| `cerne_get_component` | contrato estruturado de um componente |
 | `cerne_list_tokens` | tokens por camada (`primitive`/`semantic`/`component`/`all`) |
 | `cerne_get_token` | um token, variável CSS e valores por marca |
 | `cerne_manifest` | manifesto completo legível por máquina |

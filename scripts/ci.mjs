@@ -26,7 +26,7 @@ const steps = [
   ['Axe + teclado (jsdom sobre o HTML gerado)', 'node', ['--test', 'tests/axe.test.mjs']],
   ['MCP com cliente real (SDK oficial, stdio)', 'node', ['--test', 'tests/mcp-client.test.mjs']],
   ['Evals determinísticas (verificador × fixtures)', 'node', ['tools/run-evals.mjs']],
-  ['CLI verifica o exemplo consumidor', 'node', ['tools/cerne.mjs', 'verify', 'examples/verbete-card/index.html']],
+  ['CLI verifica o exemplo consumidor', 'node', ['tools/cerne.mjs', 'verify', 'examples/cabecalho-de-artigo/index.html']],
   ['Consumo fora do monorepo (só artefatos copiados)', 'node', ['scripts/test-external-consumer.mjs']],
   ['Auditor de drift (doc ↔ registro ↔ tokens ↔ manifesto/llms/Elyx)', 'node', ['apps/docs/scripts/audit.mjs']],
   ['Gate de limites (CDN/Pages/npm/workflows — docs/resiliencia.md)', 'node', ['scripts/verificar-limites.mjs']],

@@ -26,9 +26,9 @@ Pré-requisito: `npm run build:tokens` na raiz já executado (gera
   primitivos, semânticos por marca (valor resolvido + alias) e os pares de
   contraste validados. Nenhum valor é escrito à mão.
 - **Governança** (`/governanca/`): lista de ADRs gerada de `docs/decisions/`.
-- **Componentes**: cada um é um verbete em `src/content/componentes/<slug>.md`.
+- **Componentes**: cada um tem uma página em `src/content/componentes/<slug>.md`.
 
-## Como adicionar um componente (formato verbete)
+## Como adicionar um componente (formato da página)
 
 1. Registre o componente em `src/lib/registry.json` (`slug`, `nome`, `origem`).
 2. Crie `src/content/componentes/<slug>.md` com frontmatter completo —
@@ -56,7 +56,7 @@ Determinístico, sem LLM, pronto para CI:
 - componente registrado sem preview vivo;
 - cor bruta no CSS dos componentes;
 - campo obrigatório ausente/vazio no frontmatter;
-- seção obrigatória ausente no corpo do verbete;
+- seção obrigatória ausente no corpo da página;
 - (aviso, não bloqueia) token primitivo não referenciado por nenhuma marca.
 
 ## Limites honestos

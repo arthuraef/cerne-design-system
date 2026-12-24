@@ -28,15 +28,15 @@ fica registrada como evidência futura, sem código.
 
 1. Abra issue com o template **Proposta de componente** (evidência, telas,
    alternativas descartadas).
-2. Com o aval do mantenedor, crie o verbete em
-   `apps/docs/src/content/componentes/<slug>.md` seguindo um verbete existente:
+2. Com o aval do mantenedor, crie a página do componente em
+   `apps/docs/src/content/componentes/<slug>.md` seguindo uma página existente:
    anatomia, variantes, tamanhos, estados, acessibilidade, tokens, faça/não faça.
 3. Tokens de componente em `packages/tokens/src/component.tokens.json`, cada um
    referenciando token semântico **com justificativa** (`$description`) — o
    build bloqueia token sem justificativa, valor bruto ou ponteiro primitivo.
 4. CSS/JS em `packages/components/src/` consumindo só tokens `--ds-*`;
    classes `ds-<slug>`, variantes `ds-<slug>--<variante>`.
-5. Registre em `apps/docs/src/lib/registry.json`, adicione preview no verbete
+5. Registre em `apps/docs/src/lib/registry.json`, adicione preview na página
    e testes determinísticos (contrato + fixture inválida que o verificador pega).
 6. Rode `npm run manifest && npm run export:elyx && npm run ci` até verde.
 

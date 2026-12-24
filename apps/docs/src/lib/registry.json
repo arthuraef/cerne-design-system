@@ -2,7 +2,7 @@
   {
     "slug": "button",
     "nome": "Button",
-    "origem": "packages/components + ADR-0005 (proposta)"
+    "origem": "packages/components + ADR-0005"
   },
   {
     "slug": "input",

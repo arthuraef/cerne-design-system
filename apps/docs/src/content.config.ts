@@ -1,7 +1,7 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-// Formato "verbete" de componente: markdown canônico com frontmatter validado.
+// Formato da página de componente: markdown canônico com frontmatter validado.
 // O build FALHA se faltar qualquer campo obrigatório — é o portão de qualidade
 // herdado do Design Grimoar (schema rígido antes da publicação).
 const componentes = defineCollection({

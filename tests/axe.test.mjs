@@ -20,18 +20,18 @@ const dist = path.join(root, 'apps/docs/dist');
 const PAGES = [
   ['home', 'index.html'],
   ['tokens', 'tokens/index.html'],
-  ['verbete Button', 'componentes/button/index.html'],
-  ['verbete Tabs', 'componentes/tabs/index.html'],
-  ['verbete Menu', 'componentes/menu/index.html'],
+  ['página Button', 'componentes/button/index.html'],
+  ['página Tabs', 'componentes/tabs/index.html'],
+  ['página Menu', 'componentes/menu/index.html'],
   ['padrões', 'padroes/index.html'],
   ['escrita', 'escrita/index.html'],
   ['playground', 'playground/index.html'],
-  ['verbete Autocomplete', 'componentes/autocomplete/index.html'],
-  ['verbete DataGrid', 'componentes/data-grid/index.html'],
-  ['verbete DatePicker', 'componentes/date-picker/index.html'],
-  ['verbete TreeView', 'componentes/tree-view/index.html'],
-  ['verbete Rating', 'componentes/rating/index.html'],
-  ['verbete Drawer', 'componentes/drawer/index.html'],
+  ['página Autocomplete', 'componentes/autocomplete/index.html'],
+  ['página DataGrid', 'componentes/data-grid/index.html'],
+  ['página DatePicker', 'componentes/date-picker/index.html'],
+  ['página TreeView', 'componentes/tree-view/index.html'],
+  ['página Rating', 'componentes/rating/index.html'],
+  ['página Drawer', 'componentes/drawer/index.html'],
 ];
 
 function loadPage(rel, { runCerneJs = false } = {}) {

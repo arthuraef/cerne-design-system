@@ -8,7 +8,7 @@ anatomia:
   - "termo curto em dt"
   - "valor em dd, podendo conter link ou Badge"
 variantes:
-  - "grade — pares lado a lado no cabeçalho de case ou verbete"
+  - "grade — pares lado a lado no cabeçalho de case ou artigo"
   - "superfície — grade sobre superfície elevada"
   - "empilhada — uma coluna em largura estreita"
 tamanhos:
@@ -40,7 +40,7 @@ nas três marcas, claro e escuro.
 
 ## Variantes
 
-grade — pares lado a lado no cabeçalho de case ou verbete; superfície — grade
+grade — pares lado a lado no cabeçalho de case ou artigo; superfície — grade
 sobre superfície elevada; empilhada — uma coluna em largura estreita.
 
 ## Estados

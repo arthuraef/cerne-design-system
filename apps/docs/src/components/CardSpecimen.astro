@@ -1,0 +1,393 @@
+---
+// Espécime compacto para o card do índice de componentes: render real das
+// classes ds-* (não imagem), inerte — quem age é o link do card. O preview
+// completo, com seletor de marca e modo, vive na página do componente.
+import Icon from './Icon.astro';
+import { symbolSvg } from '../lib/tokens';
+interface Props { slug: string }
+const { slug } = Astro.props;
+---
+<div class="specimen" aria-hidden="true" inert>
+  {slug === 'accordion' && (
+    <div class="ds-accordion w">
+      <details class="ds-accordion__item" open>
+        <summary class="ds-accordion__summary"><span>Preciso de React?</span><span class="ds-accordion__icon"><Icon name="chevron-down" size="sm" /></span></summary>
+        <div class="ds-accordion__panel"><p>Não. O núcleo é HTML/CSS + JS.</p></div>
+      </details>
+      <details class="ds-accordion__item">
+        <summary class="ds-accordion__summary"><span>É multimarcas?</span><span class="ds-accordion__icon"><Icon name="chevron-down" size="sm" /></span></summary>
+      </details>
+    </div>
+  )}
+  {slug === 'autocomplete' && (
+    <div class="ds-autocomplete w">
+      <span class="ds-autocomplete__label">Cidade</span>
+      <input class="ds-autocomplete__input" type="text" value="Rec" tabindex="-1" />
+      <ul class="ds-autocomplete__listbox">
+        <li class="ds-autocomplete__option" aria-selected="true">Recife</li>
+      </ul>
+    </div>
+  )}
+  {slug === 'avatar' && (
+    <div class="row">
+      <span class="ds-avatar ds-avatar--lg"><img src="/avatar-exemplo.svg" alt="" width="56" height="56" /></span>
+      <span class="ds-avatar-group">
+        <span class="ds-avatar">AE</span><span class="ds-avatar">MC</span><span class="ds-avatar ds-avatar--overflow">+3</span>
+      </span>
+    </div>
+  )}
+  {slug === 'badge' && (
+    <div class="row">
+      <span class="ds-badge ds-badge--success"><span class="ds-badge__dot"></span>Publicado</span>
+      <span class="ds-badge ds-badge--warning"><span class="ds-badge__dot"></span>Expira em breve</span>
+      <span class="ds-badge ds-badge--neutral">Arquivado</span>
+    </div>
+  )}
+  {slug === 'breadcrumb' && (
+    <ol class="ds-breadcrumb__list">
+      <li class="ds-breadcrumb__item"><span class="ds-breadcrumb__link">Início</span><span class="ds-breadcrumb__separator"><Icon name="chevron-right" size="sm" /></span></li>
+      <li class="ds-breadcrumb__item"><span class="ds-breadcrumb__link">Componentes</span><span class="ds-breadcrumb__separator"><Icon name="chevron-right" size="sm" /></span></li>
+      <li class="ds-breadcrumb__item"><span class="ds-breadcrumb__current">Breadcrumb</span></li>
+    </ol>
+  )}
+  {slug === 'button' && (
+    <div class="col">
+      <div class="row">
+        <button class="ds-button ds-button--primary" type="button" tabindex="-1">Continuar</button>
+        <button class="ds-button ds-button--secondary" type="button" tabindex="-1">Voltar</button>
+        <button class="ds-button ds-button--ghost" type="button" tabindex="-1">Cancelar</button>
+      </div>
+      <div class="row">
+        <button class="ds-button ds-button--danger" type="button" tabindex="-1">Excluir projeto</button>
+        <button class="ds-button" type="button" disabled tabindex="-1">Indisponível</button>
+      </div>
+    </div>
+  )}
+  {slug === 'callout' && (
+    <aside class="ds-callout w">
+      <p class="ds-callout__title">Contraste fora do AA não compila</p>
+      <p>Marca que quebra um par declarado falha no build.</p>
+    </aside>
+  )}
+  {slug === 'card' && (
+    <article class="ds-card w">
+      <h3 class="ds-card__title">Relatório de acessibilidade</h3>
+      <p class="ds-card__text">Contraste, foco e teclado verificados nas três marcas.</p>
+      <div class="ds-card__actions"><button class="ds-button ds-button--primary" type="button" tabindex="-1">Abrir relatório</button></div>
+    </article>
+  )}
+  {slug === 'checkbox' && (
+    <div class="col">
+      <label class="ds-checkbox"><input class="ds-checkbox__box" type="checkbox" checked tabindex="-1" /><span><span class="ds-checkbox__label">Receber novidades</span></span></label>
+      <label class="ds-checkbox"><input class="ds-checkbox__box" type="checkbox" tabindex="-1" /><span><span class="ds-checkbox__label">Aceito os termos</span></span></label>
+    </div>
+  )}
+  {slug === 'code-block' && (
+    <div class="ds-code-block w">
+      <div class="ds-code-block__bar"><span>terminal</span><span class="ds-icon-button ds-icon-button--sm"><Icon name="copy" size="sm" /></span></div>
+      <pre><code>npm run ci</code></pre>
+    </div>
+  )}
+  {slug === 'command-palette' && (
+    <div class="ds-command-palette specimen-panel w">
+      <div class="ds-search-field" style="max-width:none">
+        <div class="ds-search-field__control">
+          <span class="ds-search-field__icon"><Icon name="search" size="sm" /></span>
+          <input class="ds-search-field__input" type="search" placeholder="Buscar componentes…" tabindex="-1" />
+          <kbd class="ds-kbd">Esc</kbd>
+        </div>
+      </div>
+      <ul class="ds-command-palette__results">
+        <li><span class="ds-command-palette__result" aria-selected="true"><span class="ds-command-palette__result-title">Button</span><span class="ds-command-palette__result-excerpt">Executa uma ação.</span></span></li>
+        <li><span class="ds-command-palette__result" aria-selected="false"><span class="ds-command-palette__result-title">Table</span><span class="ds-command-palette__result-excerpt">Dados tabulares.</span></span></li>
+      </ul>
+    </div>
+  )}
+  {slug === 'data-grid' && (
+    <table class="ds-table w">
+      <thead><tr><th scope="col">Componente</th><th scope="col" class="ds-table__numeric">Tokens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Autocomplete</th><td class="ds-table__numeric">16</td></tr>
+        <tr><th scope="row">DatePicker</th><td class="ds-table__numeric">18</td></tr>
+      </tbody>
+    </table>
+  )}
+  {slug === 'date-picker' && (
+    <div class="ds-date-picker w">
+      <span class="ds-date-picker__label">Data da entrevista</span>
+      <div class="ds-date-picker__control">
+        <input class="ds-date-picker__input" type="text" value="24/12/2026" tabindex="-1" />
+        <button class="ds-button ds-button--secondary" type="button" tabindex="-1"><Icon name="calendar" size="sm" /></button>
+      </div>
+    </div>
+  )}
+  {slug === 'description-list' && (
+    <dl class="ds-description-list w">
+      <div class="ds-description-list__item"><dt class="ds-description-list__term">Empresa</dt><dd class="ds-description-list__value">Track&amp;Field</dd></div>
+      <div class="ds-description-list__item"><dt class="ds-description-list__term">Ano</dt><dd class="ds-description-list__value">2026</dd></div>
+    </dl>
+  )}
+  {slug === 'dialog' && (
+    <div class="specimen-panel w">
+      <p class="ds-dialog__title">Excluir este projeto?</p>
+      <p class="ds-dialog__text">Esta ação não pode ser desfeita.</p>
+      <div class="ds-dialog__actions">
+        <button class="ds-button ds-button--secondary" type="button" tabindex="-1">Manter</button>
+        <button class="ds-button ds-button--danger" type="button" tabindex="-1">Excluir</button>
+      </div>
+    </div>
+  )}
+  {slug === 'divider' && (
+    <div class="w">
+      <p class="specimen-text">Grupo anterior</p>
+      <hr class="ds-divider" />
+      <p class="specimen-text">Grupo seguinte</p>
+      <hr class="ds-divider ds-divider--strong" />
+      <p class="specimen-text">Fecho da seção</p>
+    </div>
+  )}
+  {slug === 'drawer' && (
+    <div class="specimen-drawer">
+      <div class="ds-drawer__head"><span class="ds-drawer__title">Filtros</span><span class="ds-icon-button"><Icon name="x" size="sm" /></span></div>
+      <p class="ds-drawer__text">Painel lateral para detalhe e filtros.</p>
+      <button class="ds-button ds-button--primary" type="button" tabindex="-1">Aplicar</button>
+    </div>
+  )}
+  {slug === 'empty-state' && (
+    <div class="ds-empty-state w">
+      <span class="ds-empty-state__icon"><Icon name="inbox" size="lg" /></span>
+      <p class="ds-empty-state__title">Nada por aqui ainda</p>
+      <p class="ds-empty-state__text">Quando houver itens, eles aparecem nesta lista.</p>
+    </div>
+  )}
+  {slug === 'figure' && (
+    <figure class="ds-figure w">
+      <div class="specimen-figure"><span set:html={symbolSvg}></span></div>
+      <figcaption class="ds-figure__caption">Anéis em volta do núcleo.</figcaption>
+    </figure>
+  )}
+  {slug === 'footer' && (
+    <footer class="ds-footer w">
+      <span>Cerne — núcleo vivo da madeira.</span>
+      <nav class="ds-footer__nav"><span>Componentes</span><span>Governança</span></nav>
+    </footer>
+  )}
+  {slug === 'header' && (
+    <header class="ds-header w">
+      <span class="ds-header__brand"><span class="specimen-symbol" set:html={symbolSvg}></span>Cerne</span>
+      <nav class="ds-header__nav">
+        <span class="ds-header__link" aria-current="page">Componentes</span>
+        <span class="ds-header__link">Tokens</span>
+        <span class="ds-icon-button"><Icon name="search" size="sm" /></span>
+      </nav>
+    </header>
+  )}
+  {slug === 'icon-button' && (
+    <div class="row">
+      <button class="ds-icon-button" type="button" tabindex="-1"><Icon name="search" /></button>
+      <button class="ds-icon-button ds-icon-button--bordered" type="button" tabindex="-1"><Icon name="moon" /></button>
+      <button class="ds-icon-button" type="button" tabindex="-1"><Icon name="x" /></button>
+    </div>
+  )}
+  {slug === 'input' && (
+    <div class="ds-field ds-field--input w">
+      <span class="ds-field__label">Nome completo</span>
+      <input class="ds-input" type="text" value="Arthur Elias" tabindex="-1" />
+      <p class="ds-field__help">Como aparece no seu documento.</p>
+    </div>
+  )}
+  {slug === 'kbd' && (
+    <div class="row specimen-text"><span>Buscar</span><kbd class="ds-kbd">⌘K</kbd><span>Fechar</span><kbd class="ds-kbd">Esc</kbd></div>
+  )}
+  {slug === 'link' && (
+    <p class="specimen-text">Leia a <span class="ds-link">página da Table</span> e o <span class="ds-link">guia de escrita</span>.</p>
+  )}
+  {slug === 'list-row' && (
+    <div class="w">
+      <div class="ds-list-row"><span><span class="ds-list-row__title">Psicologia Cognitiva</span><p class="ds-list-row__description">Como a mente decide.</p></span><span class="ds-list-row__meta">7 artigos <span class="ds-list-row__arrow"><Icon name="arrow-right" size="sm" /></span></span></div>
+    </div>
+  )}
+  {slug === 'media-card' && (
+    <article class="ds-media-card w">
+      <span class="ds-media-card__body">
+        <span class="ds-media-card__eyebrow">Artigo em destaque</span>
+        <span class="ds-media-card__title">Lei de Hick</span>
+        <span class="ds-media-card__text">O tempo de decisão cresce com as opções.</span>
+      </span>
+    </article>
+  )}
+  {slug === 'menu' && (
+    <div class="ds-menu w">
+      <button class="ds-button ds-button--secondary" type="button" tabindex="-1">PT-BR <Icon name="chevron-down" size="sm" /></button>
+      <ul class="ds-menu__list specimen-menu">
+        <li><span class="ds-menu__item" aria-checked="true"><span><strong>PT</strong> Português</span><span class="ds-menu__check"><Icon name="check" size="sm" /></span></span></li>
+        <li><span class="ds-menu__item" aria-checked="false"><span><strong>EN</strong> English</span></span></li>
+      </ul>
+    </div>
+  )}
+  {slug === 'pagination' && (
+    <nav class="ds-pagination w">
+      <span class="ds-pagination__link"><span class="ds-pagination__direction"><Icon name="arrow-left" size="sm" /> Anterior</span><span class="ds-pagination__title">Table</span></span>
+      <span class="ds-pagination__link ds-pagination__link--next"><span class="ds-pagination__direction">Próximo <Icon name="arrow-right" size="sm" /></span><span class="ds-pagination__title">Accordion</span></span>
+    </nav>
+  )}
+  {slug === 'progress' && (
+    <div class="ds-progress w">
+      <div class="ds-progress__head"><span class="ds-progress__label">Enviando fotos</span><span class="ds-progress__value">65%</span></div>
+      <progress class="ds-progress__bar" value="65" max="100">65%</progress>
+    </div>
+  )}
+  {slug === 'radio' && (
+    <fieldset class="ds-radio-group w">
+      <legend class="ds-radio-group__legend">Como quer receber?</legend>
+      <label class="ds-radio"><input class="ds-radio__circle" type="radio" name="specimen-entrega" checked tabindex="-1" /><span><span class="ds-radio__label">Por e-mail</span></span></label>
+      <label class="ds-radio"><input class="ds-radio__circle" type="radio" name="specimen-entrega" tabindex="-1" /><span><span class="ds-radio__label">Pelo correio</span></span></label>
+    </fieldset>
+  )}
+  {slug === 'rating' && (
+    <div class="ds-rating ds-rating--readonly">
+      <span class="ds-rating__legend">Como foi o atendimento?</span>
+      <span class="ds-rating__stars">
+        {[1,2,3,4].map(() => <span class="ds-rating__star ds-rating__star--filled"><Icon name="star" /></span>)}
+        <span class="ds-rating__star"><Icon name="star" /></span>
+      </span>
+      <span class="ds-rating__value">4 de 5</span>
+    </div>
+  )}
+  {slug === 'search-field' && (
+    <div class="ds-search-field w" style="max-width:none">
+      <span class="ds-search-field__label">Buscar artigos</span>
+      <div class="ds-search-field__control">
+        <span class="ds-search-field__icon"><Icon name="search" size="sm" /></span>
+        <input class="ds-search-field__input" type="search" value="carga cognitiva" tabindex="-1" />
+        <span class="ds-icon-button ds-icon-button--sm"><Icon name="x" size="sm" /></span>
+      </div>
+    </div>
+  )}
+  {slug === 'select' && (
+    <div class="ds-field ds-field--select w">
+      <span class="ds-field__label">Plano</span>
+      <select class="ds-select" tabindex="-1"><option>Essencial</option><option selected>Profissional</option><option>Equipe</option></select>
+    </div>
+  )}
+  {slug === 'sidebar' && (
+    <nav class="ds-sidebar w">
+      <span class="ds-sidebar__section-title">Psicologia Cognitiva</span>
+      <span class="ds-sidebar__item">Cognitive Load</span>
+      <span class="ds-sidebar__item" aria-current="page">Hick's Law</span>
+      <span class="ds-sidebar__section-title">Inteligência Artificial</span>
+      <span class="ds-sidebar__empty">Em curadoria…</span>
+    </nav>
+  )}
+  {slug === 'skeleton' && (
+    <div class="ds-skeleton-group w">
+      <span class="ds-skeleton ds-skeleton--circle"></span>
+      <span class="ds-skeleton ds-skeleton--title"></span>
+      <span class="ds-skeleton ds-skeleton--text"></span>
+      <span class="ds-skeleton ds-skeleton--text" style="max-width:80%"></span>
+    </div>
+  )}
+  {slug === 'skip-link' && (
+    <span class="specimen-skip">Pular para o conteúdo</span>
+  )}
+  {slug === 'slider' && (
+    <div class="ds-slider w">
+      <span class="ds-slider__label">Opções no menu</span>
+      <input class="ds-slider__input" type="range" min="1" max="64" value="8" tabindex="-1" />
+      <p class="ds-slider__readout">8 opções</p>
+    </div>
+  )}
+  {slug === 'stat' && (
+    <div class="ds-stat-row">
+      <div class="ds-stat"><span class="ds-stat__value">48</span><span class="ds-stat__label">componentes</span></div>
+      <div class="ds-stat"><span class="ds-stat__value">3</span><span class="ds-stat__label">marcas</span></div>
+    </div>
+  )}
+  {slug === 'stepper' && (
+    <ol class="ds-stepper w">
+      <li class="ds-stepper__step ds-stepper__step--completed"><span class="ds-stepper__marker"><Icon name="check" size="sm" /></span><span class="ds-stepper__body"><span class="ds-stepper__label">Dados</span></span></li>
+      <li class="ds-stepper__step ds-stepper__step--current"><span class="ds-stepper__marker">2</span><span class="ds-stepper__body"><span class="ds-stepper__label">Portfólio</span></span></li>
+      <li class="ds-stepper__step"><span class="ds-stepper__marker">3</span><span class="ds-stepper__body"><span class="ds-stepper__label">Revisão</span></span></li>
+    </ol>
+  )}
+  {slug === 'switch' && (
+    <div class="col">
+      <label class="ds-switch"><input class="ds-switch__track" type="checkbox" role="switch" checked tabindex="-1" /><span><span class="ds-switch__label">Notificações por e-mail</span></span></label>
+      <label class="ds-switch"><input class="ds-switch__track" type="checkbox" role="switch" tabindex="-1" /><span><span class="ds-switch__label">Resumo semanal</span></span></label>
+    </div>
+  )}
+  {slug === 'table' && (
+    <table class="ds-table w">
+      <thead><tr><th scope="col">Marca</th><th scope="col">Modo</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Cerne</th><td>Claro e escuro</td></tr>
+        <tr><th scope="row">Terracota</th><td>Claro e escuro</td></tr>
+      </tbody>
+    </table>
+  )}
+  {slug === 'tabs' && (
+    <div class="w">
+      <div class="ds-tabs__list">
+        <button class="ds-tabs__tab" type="button" aria-selected="true" tabindex="-1">Uso</button>
+        <button class="ds-tabs__tab" type="button" aria-selected="false" tabindex="-1">Estilo</button>
+        <button class="ds-tabs__tab" type="button" aria-selected="false" tabindex="-1">Código</button>
+      </div>
+      <div class="ds-tabs__panel">Quando usar, quando não usar e cada estado.</div>
+    </div>
+  )}
+  {slug === 'tag' && (
+    <div class="row">
+      <span class="ds-tag" aria-pressed="true">Formulário</span>
+      <span class="ds-tag" aria-pressed="false">Dados</span>
+      <span class="ds-tag" aria-pressed="false">Navegação</span>
+    </div>
+  )}
+  {slug === 'textarea' && (
+    <div class="ds-field ds-field--textarea w">
+      <span class="ds-field__label">Descrição do projeto</span>
+      <textarea class="ds-textarea" rows="3" tabindex="-1">Um design system que humanos e agentes conseguem verificar.</textarea>
+    </div>
+  )}
+  {slug === 'timeline' && (
+    <ol class="ds-timeline w">
+      <li class="ds-timeline__item"><span class="ds-timeline__period">2020–2026</span><span><span class="ds-timeline__title">Product Design e IA</span></span></li>
+      <li class="ds-timeline__item"><span class="ds-timeline__period">2013–2017</span><span><span class="ds-timeline__title">UX e plataformas educacionais</span></span></li>
+    </ol>
+  )}
+  {slug === 'toast' && (
+    <div class="ds-toast ds-toast--success w">
+      <span class="ds-toast__icon"><Icon name="check" /></span>
+      <p class="ds-toast__text"><strong>Salvo.</strong> Suas alterações já estão no projeto.</p>
+    </div>
+  )}
+  {slug === 'tree-view' && (
+    <ul class="ds-tree-view w">
+      <li class="ds-tree-view__item" aria-expanded="true">
+        <span class="ds-tree-view__row"><span class="ds-tree-view__toggle"><Icon name="chevron-down" size="sm" /></span>Formulário</span>
+        <ul class="ds-tree-view__group">
+          <li class="ds-tree-view__item"><span class="ds-tree-view__row"><span class="ds-tree-view__toggle ds-tree-view__toggle--leaf"><Icon name="chevron-right" size="sm" /></span>Input</span></li>
+          <li class="ds-tree-view__item"><span class="ds-tree-view__row"><span class="ds-tree-view__toggle ds-tree-view__toggle--leaf"><Icon name="chevron-right" size="sm" /></span>Select</span></li>
+        </ul>
+      </li>
+      <li class="ds-tree-view__item" aria-expanded="false"><span class="ds-tree-view__row"><span class="ds-tree-view__toggle"><Icon name="chevron-right" size="sm" /></span>Dados</span></li>
+    </ul>
+  )}
+</div>
+<style>
+  .specimen { width: 100%; max-width: 340px; display: grid; justify-items: center; pointer-events: none; font-family: var(--ds-font-family-ui); color: var(--ds-color-text-primary); }
+  .specimen .w { width: 100%; }
+  .specimen .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+  .specimen .col { display: grid; gap: 14px; justify-items: start; }
+  .specimen-text { margin: 0; font-size: .95rem; }
+  .specimen-panel { border: 1px solid var(--ds-color-border-default); border-radius: 14px; padding: 20px; background: var(--ds-color-surface-raised); display: grid; gap: 10px; box-shadow: 0 12px 32px rgb(0 0 0 / .12); }
+  .specimen-panel .ds-dialog__title, .specimen-panel .ds-dialog__text { margin: 0; }
+  .specimen-drawer { width: min(240px, 100%); margin-left: auto; border: 1px solid var(--ds-color-border-default); border-radius: 14px; padding: 18px; background: var(--ds-color-surface-raised); display: grid; gap: 10px; }
+  .specimen-menu { position: static; margin-top: 8px; }
+  .specimen-figure { display: grid; place-items: center; padding: 8px; }
+  .specimen-figure span { width: 72px; height: 72px; display: block; }
+  .specimen-symbol { width: 24px; height: 24px; display: inline-block; vertical-align: -6px; margin-right: 8px; }
+  .specimen-skip { padding: 12px 18px; border-radius: 10px; background: var(--ds-component-button-primary-background); color: var(--ds-component-button-primary-text); font-weight: 700; outline: var(--ds-border-width-emphasis) solid var(--ds-color-focus-ring); outline-offset: 3px; }
+  .specimen :global(.ds-media-card) { max-width: none; }
+  .specimen :global(.ds-card) { max-width: none; }
+  .specimen :global(h3) { margin: 0; }
+</style>

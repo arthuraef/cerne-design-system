@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "cerne/component-contract.schema.json",
-  "title": "Contrato de componente do Cerne (verbete)",
-  "description": "Campos obrigatórios do frontmatter de cada verbete em apps/docs/src/content/componentes/. A validação executável vive no schema Zod do site e no auditor de drift.",
+  "title": "Contrato de componente do Cerne",
+  "description": "Campos obrigatórios do frontmatter de cada página em apps/docs/src/content/componentes/. A validação executável vive no schema Zod do site e no auditor de drift.",
   "type": "object",
   "required": ["titulo", "resumo", "status", "anatomia", "variantes", "tamanhos", "estados", "acessibilidade", "tokens", "faca", "naoFaca"]
 }

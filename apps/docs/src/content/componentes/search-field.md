@@ -31,7 +31,7 @@ tokens:
   - "component.searchField.radius"
   - "component.searchField.minHeight"
 faca:
-  - "Diga o escopo: Buscar verbetes, Buscar cases"
+  - "Diga o escopo: Buscar artigos, Buscar cases"
   - "Mantenha o termo visível ao voltar dos resultados"
 naoFaca:
   - "Não use placeholder como único rótulo"
@@ -63,4 +63,4 @@ contraste validado no build nas três marcas, claro e escuro.
 
 ## Faça / Não faça
 
-Diga o escopo: Buscar verbetes, Buscar cases Mantenha o termo visível ao voltar dos resultados. Não use placeholder como único rótulo Não finja campo que não aceita digitação sem ser botão Quando não usar: Busca global com resultados é CommandPalette; filtro de lista é Tag.
+Diga o escopo: Buscar artigos, Buscar cases Mantenha o termo visível ao voltar dos resultados. Não use placeholder como único rótulo Não finja campo que não aceita digitação sem ser botão Quando não usar: Busca global com resultados é CommandPalette; filtro de lista é Tag.

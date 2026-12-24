@@ -5,7 +5,7 @@
 <!-- Issue relacionada, uso real, alternativa descartada. -->
 
 ## Contrato
-- [ ] Verbete criado/atualizado (anatomia, variantes, estados, acessibilidade)
+- [ ] Página do componente criada/atualizada (anatomia, variantes, estados, acessibilidade)
 - [ ] Tokens com justificativa, sem valor bruto
 - [ ] Nenhuma quebra silenciosa: remoção/renomeação passou por deprecação registrada
 

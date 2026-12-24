@@ -204,7 +204,7 @@ test('Input, Textarea com contador e Select nativo com erro associado', async ()
 test('SearchField com limpar e Slider com readout formatado', async () => {
   const { container, root } = await render(
     el('div', null,
-      el(C.CerneSearchField, { label: 'Buscar verbetes', defaultValue: 'fitts' }),
+      el(C.CerneSearchField, { label: 'Buscar artigos', defaultValue: 'fitts' }),
       el(C.CerneSlider, {
         label: 'Opacidade',
         defaultValue: 40,

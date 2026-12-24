@@ -15,7 +15,7 @@
 
 ## Componentes
 
-- [Button](/componentes/button/) (proposta): Executa uma ação. Navegação usa link — mesmo quando o link recebe aparência semelhante. Classes: ds-button, ds-button--danger, ds-button--ghost, ds-button--lg, ds-button--primary, ds-button--secondary, ds-button--sm, ds-button__spinner.
+- [Button](/componentes/button/) (experimental): Executa uma ação. Navegação usa link — mesmo quando o link recebe aparência semelhante. Classes: ds-button, ds-button--danger, ds-button--ghost, ds-button--lg, ds-button--primary, ds-button--secondary, ds-button--sm, ds-button__spinner.
 - [Input](/componentes/input/) (experimental): Campo de texto de uma linha com rótulo visível, ajuda e erro em texto — nunca só cor. Classes: ds-field, ds-field--input, ds-field--select, ds-field--textarea, ds-field__counter, ds-field__error, ds-field__help, ds-field__label, ds-input.
 - [Select](/componentes/select/) (experimental): Escolha de uma opção em lista fechada, com o select nativo da plataforma. Classes: ds-field, ds-field--input, ds-field--select, ds-field--textarea, ds-field__counter, ds-field__error, ds-field__help, ds-field__label, ds-select.
 - [Checkbox](/componentes/checkbox/) (experimental): Escolha binária independente, com rótulo inteiro clicável e ajuda opcional. Classes: ds-checkbox, ds-checkbox__box, ds-checkbox__help, ds-checkbox__label.
@@ -70,7 +70,7 @@
 - [Confirmação destrutiva](/padroes/): Card + Dialog com foco inicial na ação segura, confirmação em Button danger + Toast de resultado.
 - [Lista de dados com trilha e detalhes](/padroes/): Breadcrumb, Avatar, Badge, Table ordenável e Accordion compostos com dados reais do Cerne.
 - [Hero com busca](/padroes/): Eyebrow, título display, manifesto, SearchField gatilho da CommandPalette e Tags de exploração.
-- [Cabeçalho de verbete e de case](/padroes/): Breadcrumb, eyebrow, título, resumo em essência, Avatar, Badge, Tag, Stat e DescriptionList.
+- [Cabeçalho de artigo e de case](/padroes/): Breadcrumb, eyebrow, título, resumo em essência, Avatar, Badge, Tag, Stat e DescriptionList.
 - [Página 404](/padroes/): Erro nomeado com busca, links de saída e Callout — nunca beco sem saída.
 - [Índice editorial](/padroes/): ListRow para domínios e índice A–Z, com seção vazia explicada.
 

@@ -21,7 +21,7 @@ qualidade de desenho do sistema, não escala de operação.
 - **Cerne:** o modelo de contrato verificável. 39 componentes, 266 tokens de
   componente com justificativa obrigatória, DTCG 2025.10 + Style Dictionary,
   marca-mãe + 2 demos em claro/escuro com contraste AA validado no build,
-  verbete com schema, CLI verificadora, MCP local sem login, evals e auditor
+  página com schema, CLI verificadora, MCP local sem login, evals e auditor
   de drift.
 
 ## Por dimensão (0–5, julgamento do benchmark)
@@ -30,7 +30,7 @@ qualidade de desenho do sistema, não escala de operação.
 |---|---:|---:|---:|---|
 | Arquitetura de tokens | 5 | 5 | 4 | Cerne está no mesmo desenho (3 camadas, papel, justificativa); falta modelo de camadas de superfície do Carbon e densidade do Spectrum |
 | Componentes | 5 | 5 | 3 | 39 cobrem portfólio+Grimoar, mas sem primitivas de comportamento testadas em produção nem React |
-| Documentação | 5 | 4 | 4 | Verbete gerado da fonte é forte; falta guia de escrita e exemplos vivos por estado |
+| Documentação | 5 | 4 | 4 | Página gerada da fonte é forte; falta guia de escrita e exemplos vivos por estado |
 | Acessibilidade | 5 | 5 | 3 | Contraste AA por construção é real; falta axe, tecnologia assistiva manual e evidência com usuários |
 | Temas/marcas | 4 | 5 | 4 | 3 marcas × claro/escuro validados; sem alto contraste nem densidade |
 | Governança | 5 | 4 | 3 | ADRs e exceções com expiração existem; sem usuários externos, deprecação nunca foi exercitada |

@@ -92,7 +92,7 @@ test('CLI: comandos válidos exit 0, inválidos exit != 0', () => {
   assert.equal(run(['component', 'button']).status, 0);
   assert.equal(run(['component', 'inexistente']).status, 1);
   assert.equal(run(['token', 'color.action.primary.background']).status, 0);
-  assert.equal(run(['verify', 'examples/verbete-card/index.html']).status, 0);
+  assert.equal(run(['verify', 'examples/cabecalho-de-artigo/index.html']).status, 0);
   assert.equal(run(['verify', 'evals/fixtures/invalido-cor-bruta.html']).status, 1);
   assert.equal(run(['comando-que-nao-existe']).status, 2);
   const json = JSON.parse(run(['components', '--json']).stdout);

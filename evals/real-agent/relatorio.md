@@ -20,7 +20,7 @@ consequência (idem), sem-cor-bruta, usa-classes-ds. B acertou o que é
 conhecimento genérico de boa interface: h1, campos rotulados, select,
 checkbox, link de navegação, cancelamento.
 
-A condição A consultou `cerne context`, `components` e verbetes de
+A condição A consultou `cerne context`, `components` e páginas de componente de
 button/input/select/checkbox/link/dialog/card/skip-link/divider, compôs sem
 copiar fixtures e fez 2 iterações de verify até o OK — iterar com a
 ferramenta é parte do tratamento (contexto + verificador), como o protocolo
@@ -34,7 +34,7 @@ declarou antes da execução.
   falha que o Cerne existe para impedir.
 - **n=1 por condição, mesmo modelo**: isto não prova confiabilidade nem
   generaliza para outros modelos/tarefas. Para virar evidência publicável,
-  repetir com mais tarefas (ex.: lista de dados, verbete), mais modelos e
+  repetir com mais tarefas (ex.: lista de dados, página de componente), mais modelos e
   registrar variância.
 - Contraste não foi medido nos arquivos: na condição A ele vem dos tokens da
   marca (validados no build); na B, as cores inventadas não têm garantia.
