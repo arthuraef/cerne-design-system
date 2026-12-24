@@ -7,7 +7,7 @@ import Icon from '../Icon.astro';
     <label class="ds-search-field__label" for="busca-verbetes">Buscar verbetes</label>
     <div class="ds-search-field__control">
       <span class="ds-search-field__icon"><Icon name="search" size="sm" /></span>
-      <input class="ds-search-field__input" id="busca-verbetes" type="search" placeholder="Ex.: carga cognitiva" autocomplete="off" />
+      <input class="ds-search-field__input" id="busca-verbetes" type="search" placeholder="Ex.: carga cognitiva" autocomplete="off" value="carga cognitiva" />
       <button class="ds-icon-button ds-icon-button--sm" type="button" aria-label="Limpar busca" data-ds-search-clear="busca-verbetes"><Icon name="x" size="sm" /></button>
     </div>
   </form>
@@ -18,5 +18,5 @@ import Icon from '../Icon.astro';
       <span class="ds-search-field__hint"><kbd class="ds-kbd">⌘K</kbd></span>
     </span>
   </button>
-  <p class="preview-hint">Campo digita; gatilho parece campo mas é botão e abre a CommandPalette.</p>
+  <p class="preview-hint">Campo digita; o limpar (um só) aparece com termo e some ao apagar. Gatilho parece campo mas é botão e abre a CommandPalette.</p>
 </Preview>

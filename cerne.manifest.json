@@ -9,7 +9,7 @@
   "publicado": false,
   "idioma": "pt-BR",
   "geradoDe": "fontes reais do repositório (tokens JSON, verbetes, registro, CSS) via tools/generate-manifest.mjs — não editar à mão",
-  "hashDasFontes": "e6afc012c5429667ced6f2f552ad8a153e778c51d4878bdfcc5c99d90b92e648",
+  "hashDasFontes": "2f99d3e157485a421832664fbd03fefea2873bc680c727534638b4c1cebce7db",
   "principios": [
     "Decisões explícitas: resolvida, delegável, julgamento e exceção são categorias visíveis.",
     "Marca escolhe valores dentro da superfície configurável; não redefine semântica, comportamento ou acessibilidade.",
@@ -212,7 +212,8 @@
       ],
       "estados": [
         "default",
-        "hover — fundo primário escurece via token dedicado",
+        "hover — fundo escurece/clareia um degrau via token dedicado, em todas as variantes",
+        "pressed — clique/toque segurando (:active, data-pressed no React), um degrau além do hover, em todas as variantes; disabled/loading não respondem",
         "focus-visible — anel de foco de 3px com token validado em contraste",
         "disabled — não executa ação, cursor not-allowed",
         "loading — aria-busy=true, spinner com motion token, foco preservado, clique bloqueado sem disabled",
@@ -228,13 +229,19 @@
       "tokens": [
         "component.button.primary.background",
         "component.button.primary.backgroundHover",
+        "component.button.primary.backgroundPressed",
         "component.button.primary.text",
         "component.button.secondary.background",
+        "component.button.secondary.backgroundHover",
+        "component.button.secondary.backgroundPressed",
         "component.button.secondary.text",
         "component.button.secondary.border",
         "component.button.ghost.text",
+        "component.button.ghost.backgroundHover",
+        "component.button.ghost.backgroundPressed",
         "component.button.danger.background",
         "component.button.danger.backgroundHover",
+        "component.button.danger.backgroundPressed",
         "component.button.danger.text",
         "component.button.disabled.background",
         "component.button.disabled.text",
@@ -1885,8 +1892,8 @@
       ],
       "estados": [
         "default",
-        "focus-within — anel no contêiner",
-        "com termo — limpar visível"
+        "foco — um anel só: no contêiner quando o input tem foco, no botão limpar quando ele tem foco, no contêiner do gatilho quando o gatilho tem foco",
+        "com termo — um único limpar visível (o X nativo do type=search é suprimido); sem termo, nenhum limpar"
       ],
       "acessibilidade": [
         "Rótulo nomeia o que se busca",
@@ -2266,7 +2273,7 @@
         "horizontal — lista de artigos"
       ],
       "estados": [
-        "hover",
+        "hover — fundo suave e borda de seleção; destaque invertido tem hover próprio com texto legível; overlay não troca o fundo",
         "focus-visible no cartão inteiro"
       ],
       "acessibilidade": [
@@ -2276,11 +2283,14 @@
       ],
       "tokens": [
         "component.mediaCard.background",
+        "component.mediaCard.backgroundHover",
+        "component.mediaCard.borderHover",
         "component.mediaCard.border",
         "component.mediaCard.eyebrow",
         "component.mediaCard.title",
         "component.mediaCard.text",
         "component.mediaCard.featuredBackground",
+        "component.mediaCard.featuredBackgroundHover",
         "component.mediaCard.featuredText",
         "component.mediaCard.radius"
       ],
@@ -3286,6 +3296,12 @@
         "descricao": "Primitivo — Feedback no modo escuro (fundo/texto/borda por intenção). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
+        "caminho": "color.feedbackDark.errorPressed",
+        "tipo": "color",
+        "valor": "#FBD9D2",
+        "descricao": ""
+      },
+      {
         "caminho": "color.feedbackDark.errorText",
         "tipo": "color",
         "valor": "#F5B8AE",
@@ -3346,6 +3362,12 @@
         "descricao": "Primitivo — Feedback no modo escuro (fundo/texto/borda por intenção). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
+        "caminho": "color.floresta.100",
+        "tipo": "color",
+        "valor": "#DCEFDC",
+        "descricao": ""
+      },
+      {
         "caminho": "color.floresta.200",
         "tipo": "color",
         "valor": "#BFE0BE",
@@ -3388,6 +3410,12 @@
         "descricao": "Primitivo — Verde de sucesso no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
+        "caminho": "color.green.200",
+        "tipo": "color",
+        "valor": "#BBF7D0",
+        "descricao": ""
+      },
+      {
         "caminho": "color.green.300",
         "tipo": "color",
         "valor": "#86EFAC",
@@ -3422,6 +3450,12 @@
         "tipo": "color",
         "valor": "#14532D",
         "descricao": "Primitivo — Verde de sucesso no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
+      },
+      {
+        "caminho": "color.green.950",
+        "tipo": "color",
+        "valor": "#052E16",
+        "descricao": ""
       },
       {
         "caminho": "color.neutral.0",
@@ -3502,6 +3536,12 @@
         "descricao": "Primitivo — Laranja da demo Terracota. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
+        "caminho": "color.orange.200",
+        "tipo": "color",
+        "valor": "#FED7AA",
+        "descricao": ""
+      },
+      {
         "caminho": "color.orange.300",
         "tipo": "color",
         "valor": "#FDBA74",
@@ -3530,6 +3570,12 @@
         "tipo": "color",
         "valor": "#7C2D12",
         "descricao": "Primitivo — Laranja da demo Terracota. Não consumir direto em componente/página: use o token semântico que aponta para ele."
+      },
+      {
+        "caminho": "color.orange.950",
+        "tipo": "color",
+        "valor": "#431407",
+        "descricao": ""
       },
       {
         "caminho": "color.paper.100",
@@ -3572,6 +3618,18 @@
         "tipo": "color",
         "valor": "#7F1D1D",
         "descricao": "Primitivo — Vermelho de erro/perigo no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
+      },
+      {
+        "caminho": "color.red.950",
+        "tipo": "color",
+        "valor": "#450A0A",
+        "descricao": ""
+      },
+      {
+        "caminho": "color.terracota.100",
+        "tipo": "color",
+        "valor": "#F7DCC8",
+        "descricao": ""
       },
       {
         "caminho": "color.terracota.200",
@@ -3668,6 +3726,12 @@
         "tipo": "color",
         "valor": "#211D16",
         "descricao": "Primitivo — Paleta quente da marca-mãe (papel/madeira). Não consumir direto em componente/página: use o token semântico que aponta para ele."
+      },
+      {
+        "caminho": "color.wood.100",
+        "tipo": "color",
+        "valor": "#F0E2C8",
+        "descricao": ""
       },
       {
         "caminho": "color.wood.200",
@@ -4038,6 +4102,31 @@
         }
       },
       {
+        "caminho": "color.action.primary.backgroundPressed",
+        "variavelCss": "--ds-color-action-primary-background-pressed",
+        "descricao": "Pressed da ação principal (clique/toque segurando, :active/data-pressed), um degrau além do hover, par validado com action.primary.text. Só no estado pressionado; hover é action.primary.backgroundHover.",
+        "valoresPorMarca": {
+          "cerne": "#211D16",
+          "demo-terracota": "#431407",
+          "demo-floresta": "#052E16"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#211D16",
+            "dark": "#F0E2C8",
+            "contrast": "#4B5563"
+          },
+          "demo-terracota": {
+            "light": "#431407",
+            "dark": "#F7DCC8"
+          },
+          "demo-floresta": {
+            "light": "#052E16",
+            "dark": "#DCEFDC"
+          }
+        }
+      },
+      {
         "caminho": "color.action.primary.text",
         "variavelCss": "--ds-color-action-primary-text",
         "descricao": "Texto/ícone sobre action.primary.background e seu hover. Não usar como cor de texto sobre superfície — para isso, text.primary ou action.ghost.text.",
@@ -4084,6 +4173,56 @@
           "demo-floresta": {
             "light": "#DCFCE7",
             "dark": "#2E2820"
+          }
+        }
+      },
+      {
+        "caminho": "color.action.secondary.backgroundHover",
+        "variavelCss": "--ds-color-action-secondary-background-hover",
+        "descricao": "Hover da ação secundária, um degrau além de action.secondary.background, par validado com action.secondary.text. Só no hover.",
+        "valoresPorMarca": {
+          "cerne": "#E3D8C4",
+          "demo-terracota": "#FED7AA",
+          "demo-floresta": "#BBF7D0"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#E3D8C4",
+            "dark": "#3D362C",
+            "contrast": "#F3F4F6"
+          },
+          "demo-terracota": {
+            "light": "#FED7AA",
+            "dark": "#3D362C"
+          },
+          "demo-floresta": {
+            "light": "#BBF7D0",
+            "dark": "#3D362C"
+          }
+        }
+      },
+      {
+        "caminho": "color.action.secondary.backgroundPressed",
+        "variavelCss": "--ds-color-action-secondary-background-pressed",
+        "descricao": "Pressed da ação secundária (:active/data-pressed), um degrau além do hover, par validado com action.secondary.text. Só no estado pressionado.",
+        "valoresPorMarca": {
+          "cerne": "#DDD3C2",
+          "demo-terracota": "#FDBA74",
+          "demo-floresta": "#86EFAC"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#DDD3C2",
+            "dark": "#2A251F",
+            "contrast": "#D1D5DB"
+          },
+          "demo-terracota": {
+            "light": "#FDBA74",
+            "dark": "#2A251F"
+          },
+          "demo-floresta": {
+            "light": "#86EFAC",
+            "dark": "#2A251F"
           }
         }
       },
@@ -4163,6 +4302,56 @@
         }
       },
       {
+        "caminho": "color.action.ghost.backgroundHover",
+        "variavelCss": "--ds-color-action-ghost-background-hover",
+        "descricao": "Fundo do hover da ação ghost (em repouso é transparente), par validado com action.ghost.text. Só no hover.",
+        "valoresPorMarca": {
+          "cerne": "#F0E8DA",
+          "demo-terracota": "#FFEDD5",
+          "demo-floresta": "#DCFCE7"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#F0E8DA",
+            "dark": "#2E2820",
+            "contrast": "#F3F4F6"
+          },
+          "demo-terracota": {
+            "light": "#FFEDD5",
+            "dark": "#2E2820"
+          },
+          "demo-floresta": {
+            "light": "#DCFCE7",
+            "dark": "#2E2820"
+          }
+        }
+      },
+      {
+        "caminho": "color.action.ghost.backgroundPressed",
+        "variavelCss": "--ds-color-action-ghost-background-pressed",
+        "descricao": "Fundo do pressed da ação ghost (:active/data-pressed), um degrau além do hover, par validado com action.ghost.text. Só no estado pressionado.",
+        "valoresPorMarca": {
+          "cerne": "#E3D8C4",
+          "demo-terracota": "#FED7AA",
+          "demo-floresta": "#BBF7D0"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#E3D8C4",
+            "dark": "#3D362C",
+            "contrast": "#D1D5DB"
+          },
+          "demo-terracota": {
+            "light": "#FED7AA",
+            "dark": "#3D362C"
+          },
+          "demo-floresta": {
+            "light": "#BBF7D0",
+            "dark": "#3D362C"
+          }
+        }
+      },
+      {
         "caminho": "color.action.danger.background",
         "variavelCss": "--ds-color-action-danger-background",
         "descricao": "Fundo da ação destrutiva/irreversível (excluir, revogar). Não usar para erro de validação (feedback.error) nem como ênfase genérica.",
@@ -4209,6 +4398,31 @@
           "demo-floresta": {
             "light": "#7F1D1D",
             "dark": "#F5B8AE"
+          }
+        }
+      },
+      {
+        "caminho": "color.action.danger.backgroundPressed",
+        "variavelCss": "--ds-color-action-danger-background-pressed",
+        "descricao": "Pressed da ação destrutiva (:active/data-pressed), um degrau além do hover, par validado com action.danger.text. Só no estado pressionado.",
+        "valoresPorMarca": {
+          "cerne": "#450A0A",
+          "demo-terracota": "#450A0A",
+          "demo-floresta": "#450A0A"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#450A0A",
+            "dark": "#FBD9D2",
+            "contrast": "#450A0A"
+          },
+          "demo-terracota": {
+            "light": "#450A0A",
+            "dark": "#FBD9D2"
+          },
+          "demo-floresta": {
+            "light": "#450A0A",
+            "dark": "#FBD9D2"
           }
         }
       },
@@ -8098,6 +8312,33 @@
         }
       },
       {
+        "caminho": "component.button.danger.backgroundPressed",
+        "variavelCss": "--ds-component-button-danger-background-pressed",
+        "alias": "{color.action.danger.backgroundPressed}",
+        "tipo": "color",
+        "justificativa": "Pressed destrutivo, um degrau além do hover, par validado com o texto danger.",
+        "valoresPorMarca": {
+          "cerne": "#450A0A",
+          "demo-terracota": "#450A0A",
+          "demo-floresta": "#450A0A"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#450A0A",
+            "dark": "#FBD9D2",
+            "contrast": "#450A0A"
+          },
+          "demo-terracota": {
+            "light": "#450A0A",
+            "dark": "#FBD9D2"
+          },
+          "demo-floresta": {
+            "light": "#450A0A",
+            "dark": "#FBD9D2"
+          }
+        }
+      },
+      {
         "caminho": "component.button.danger.text",
         "variavelCss": "--ds-component-button-danger-text",
         "alias": "{color.action.danger.text}",
@@ -8175,6 +8416,60 @@
           "demo-floresta": {
             "light": "#4B5563",
             "dark": "#A79C8C"
+          }
+        }
+      },
+      {
+        "caminho": "component.button.ghost.backgroundHover",
+        "variavelCss": "--ds-component-button-ghost-background-hover",
+        "alias": "{color.action.ghost.backgroundHover}",
+        "tipo": "color",
+        "justificativa": "Hover da ação ghost: fundo suave aparece, texto mantém o papel ghost.",
+        "valoresPorMarca": {
+          "cerne": "#F0E8DA",
+          "demo-terracota": "#FFEDD5",
+          "demo-floresta": "#DCFCE7"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#F0E8DA",
+            "dark": "#2E2820",
+            "contrast": "#F3F4F6"
+          },
+          "demo-terracota": {
+            "light": "#FFEDD5",
+            "dark": "#2E2820"
+          },
+          "demo-floresta": {
+            "light": "#DCFCE7",
+            "dark": "#2E2820"
+          }
+        }
+      },
+      {
+        "caminho": "component.button.ghost.backgroundPressed",
+        "variavelCss": "--ds-component-button-ghost-background-pressed",
+        "alias": "{color.action.ghost.backgroundPressed}",
+        "tipo": "color",
+        "justificativa": "Pressed da ação ghost, um degrau além do hover.",
+        "valoresPorMarca": {
+          "cerne": "#E3D8C4",
+          "demo-terracota": "#FED7AA",
+          "demo-floresta": "#BBF7D0"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#E3D8C4",
+            "dark": "#3D362C",
+            "contrast": "#D1D5DB"
+          },
+          "demo-terracota": {
+            "light": "#FED7AA",
+            "dark": "#3D362C"
+          },
+          "demo-floresta": {
+            "light": "#BBF7D0",
+            "dark": "#3D362C"
           }
         }
       },
@@ -8314,6 +8609,33 @@
         }
       },
       {
+        "caminho": "component.button.primary.backgroundPressed",
+        "variavelCss": "--ds-component-button-primary-background-pressed",
+        "alias": "{color.action.primary.backgroundPressed}",
+        "tipo": "color",
+        "justificativa": "Pressed da ação principal; feedback imediato do clique/toque, um degrau além do hover.",
+        "valoresPorMarca": {
+          "cerne": "#211D16",
+          "demo-terracota": "#431407",
+          "demo-floresta": "#052E16"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#211D16",
+            "dark": "#F0E2C8",
+            "contrast": "#4B5563"
+          },
+          "demo-terracota": {
+            "light": "#431407",
+            "dark": "#F7DCC8"
+          },
+          "demo-floresta": {
+            "light": "#052E16",
+            "dark": "#DCEFDC"
+          }
+        }
+      },
+      {
         "caminho": "component.button.primary.text",
         "variavelCss": "--ds-component-button-primary-text",
         "alias": "{color.action.primary.text}",
@@ -8391,6 +8713,60 @@
           "demo-floresta": {
             "light": "#DCFCE7",
             "dark": "#2E2820"
+          }
+        }
+      },
+      {
+        "caminho": "component.button.secondary.backgroundHover",
+        "variavelCss": "--ds-component-button-secondary-background-hover",
+        "alias": "{color.action.secondary.backgroundHover}",
+        "tipo": "color",
+        "justificativa": "Hover da ação secundária; antes ela não respondia ao cursor.",
+        "valoresPorMarca": {
+          "cerne": "#E3D8C4",
+          "demo-terracota": "#FED7AA",
+          "demo-floresta": "#BBF7D0"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#E3D8C4",
+            "dark": "#3D362C",
+            "contrast": "#F3F4F6"
+          },
+          "demo-terracota": {
+            "light": "#FED7AA",
+            "dark": "#3D362C"
+          },
+          "demo-floresta": {
+            "light": "#BBF7D0",
+            "dark": "#3D362C"
+          }
+        }
+      },
+      {
+        "caminho": "component.button.secondary.backgroundPressed",
+        "variavelCss": "--ds-component-button-secondary-background-pressed",
+        "alias": "{color.action.secondary.backgroundPressed}",
+        "tipo": "color",
+        "justificativa": "Pressed da ação secundária, um degrau além do hover.",
+        "valoresPorMarca": {
+          "cerne": "#DDD3C2",
+          "demo-terracota": "#FDBA74",
+          "demo-floresta": "#86EFAC"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#DDD3C2",
+            "dark": "#2A251F",
+            "contrast": "#D1D5DB"
+          },
+          "demo-terracota": {
+            "light": "#FDBA74",
+            "dark": "#2A251F"
+          },
+          "demo-floresta": {
+            "light": "#86EFAC",
+            "dark": "#2A251F"
           }
         }
       },
@@ -12148,6 +12524,33 @@
         }
       },
       {
+        "caminho": "component.mediaCard.backgroundHover",
+        "variavelCss": "--ds-component-media-card-background-hover",
+        "alias": "{color.action.secondary.background}",
+        "tipo": "color",
+        "justificativa": "Hover do cartão clicável: fundo suave secundário, texto principal/secundário já validado sobre ele. Nunca superfície invertida — texto claro do destaque sumia no hover.",
+        "valoresPorMarca": {
+          "cerne": "#F0E8DA",
+          "demo-terracota": "#FFEDD5",
+          "demo-floresta": "#DCFCE7"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#F0E8DA",
+            "dark": "#2E2820",
+            "contrast": "#FFFFFF"
+          },
+          "demo-terracota": {
+            "light": "#FFEDD5",
+            "dark": "#2E2820"
+          },
+          "demo-floresta": {
+            "light": "#DCFCE7",
+            "dark": "#2E2820"
+          }
+        }
+      },
+      {
         "caminho": "component.mediaCard.border",
         "variavelCss": "--ds-component-media-card-border",
         "alias": "{color.border.default}",
@@ -12171,6 +12574,33 @@
           "demo-floresta": {
             "light": "#86EFAC",
             "dark": "#3D362C"
+          }
+        }
+      },
+      {
+        "caminho": "component.mediaCard.borderHover",
+        "variavelCss": "--ds-component-media-card-border-hover",
+        "alias": "{color.border.selected}",
+        "tipo": "color",
+        "justificativa": "Borda do hover do cartão clicável: papel de seleção, mínimo 3:1 sobre superfície e elevada.",
+        "valoresPorMarca": {
+          "cerne": "#5B4632",
+          "demo-terracota": "#9A3412",
+          "demo-floresta": "#166534"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#5B4632",
+            "dark": "#D8BE96",
+            "contrast": "#000000"
+          },
+          "demo-terracota": {
+            "light": "#9A3412",
+            "dark": "#E8A37C"
+          },
+          "demo-floresta": {
+            "light": "#166534",
+            "dark": "#9CCB9B"
           }
         }
       },
@@ -12225,6 +12655,33 @@
           "demo-floresta": {
             "light": "#14532D",
             "dark": "#F3EEE6"
+          }
+        }
+      },
+      {
+        "caminho": "component.mediaCard.featuredBackgroundHover",
+        "variavelCss": "--ds-component-media-card-featured-background-hover",
+        "alias": "{color.action.primary.backgroundHover}",
+        "tipo": "color",
+        "justificativa": "Hover do destaque invertido: um degrau da ação primária, texto invertido legível sobre ele em claro, escuro e contraste.",
+        "valoresPorMarca": {
+          "cerne": "#463625",
+          "demo-terracota": "#7C2D12",
+          "demo-floresta": "#14532D"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#463625",
+            "dark": "#E6D2AE",
+            "contrast": "#111827"
+          },
+          "demo-terracota": {
+            "light": "#7C2D12",
+            "dark": "#F2BE9E"
+          },
+          "demo-floresta": {
+            "light": "#14532D",
+            "dark": "#BFE0BE"
           }
         }
       },
@@ -16601,6 +17058,48 @@
       "fundo": "color.action.secondary.background",
       "minimo": 4.5,
       "rotulo": "texto do Button secundário"
+    },
+    {
+      "texto": "color.action.primary.text",
+      "fundo": "color.action.primary.backgroundPressed",
+      "minimo": 4.5,
+      "rotulo": "texto do Button primário pressionado"
+    },
+    {
+      "texto": "color.action.secondary.text",
+      "fundo": "color.action.secondary.backgroundHover",
+      "minimo": 4.5,
+      "rotulo": "texto do Button secundário em hover"
+    },
+    {
+      "texto": "color.action.secondary.text",
+      "fundo": "color.action.secondary.backgroundPressed",
+      "minimo": 4.5,
+      "rotulo": "texto do Button secundário pressionado"
+    },
+    {
+      "texto": "color.action.ghost.text",
+      "fundo": "color.action.ghost.backgroundHover",
+      "minimo": 4.5,
+      "rotulo": "texto do Button ghost em hover"
+    },
+    {
+      "texto": "color.action.ghost.text",
+      "fundo": "color.action.ghost.backgroundPressed",
+      "minimo": 4.5,
+      "rotulo": "texto do Button ghost pressionado"
+    },
+    {
+      "texto": "color.action.danger.text",
+      "fundo": "color.action.danger.backgroundPressed",
+      "minimo": 4.5,
+      "rotulo": "texto do Button danger pressionado"
+    },
+    {
+      "texto": "color.text.inverse",
+      "fundo": "color.action.primary.backgroundHover",
+      "minimo": 4.5,
+      "rotulo": "texto invertido sobre hover do MediaCard destaque"
     },
     {
       "texto": "color.action.ghost.text",

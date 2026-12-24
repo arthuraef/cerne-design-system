@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 /** Avatar (avatar.md): foto ou iniciais, nome acessível, presença em texto. */
 export type CernePresence='online'|'away'|'busy'|'offline';
 const presenceLabel:Record<CernePresence,string>={online:'online',away:'ausente',busy:'ocupado',offline:'offline'};
@@ -6,7 +6,10 @@ export interface CerneAvatarProps { name:string; src?:string; initials?:string; 
 function deriveInitials(name:string){return name.trim().split(/\s+/).slice(0,2).map(p=>p[0]?.toUpperCase()).join('');}
 export function CerneAvatar({name,src,initials,size='md',presence,decorative=false}:CerneAvatarProps){
   const cls=`ds-avatar${size!=='md'?` ds-avatar--${size}`:''}`;
-  const inner=src?<img src={src} alt="" style={{width:'100%',height:'100%',objectFit:'cover',borderRadius:'inherit'}}/>:(initials??deriveInitials(name));
+  // Foto que falha cai para iniciais (contrato do Avatar), sem quebrar o círculo.
+  const [failedSrc,setFailedSrc]=useState<string|undefined>(undefined);
+  const showPhoto=src!==undefined&&failedSrc!==src;
+  const inner=showPhoto?<img src={src} alt="" onError={()=>setFailedSrc(src)} style={{width:'100%',height:'100%',objectFit:'cover',borderRadius:'inherit'}}/>:(initials??deriveInitials(name));
   const avatar=decorative?<span className={cls} aria-hidden="true">{inner}</span>:<span className={cls} role="img" aria-label={name}>{inner}</span>;
   if(!presence) return avatar;
   return <span className="ds-avatar-wrap">{decorative?avatar:<span className={cls} aria-hidden="true">{inner}</span>}<span className={`ds-avatar__presence ds-avatar__presence--${presence}`} aria-hidden="true"/><span className="ds-visually-hidden">{name}, {presenceLabel[presence]}</span></span>;

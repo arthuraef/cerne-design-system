@@ -17,7 +17,7 @@ tamanhos:
   - "grade — cartão vertical"
   - "horizontal — lista de artigos"
 estados:
-  - "hover"
+  - "hover — fundo suave e borda de seleção; destaque invertido tem hover próprio com texto legível; overlay não troca o fundo"
   - "focus-visible no cartão inteiro"
 acessibilidade:
   - "Um link só por cartão, nomeado pelo título"
@@ -25,11 +25,14 @@ acessibilidade:
   - "Tags dentro não são links separados"
 tokens:
   - "component.mediaCard.background"
+  - "component.mediaCard.backgroundHover"
+  - "component.mediaCard.borderHover"
   - "component.mediaCard.border"
   - "component.mediaCard.eyebrow"
   - "component.mediaCard.title"
   - "component.mediaCard.text"
   - "component.mediaCard.featuredBackground"
+  - "component.mediaCard.featuredBackgroundHover"
   - "component.mediaCard.featuredText"
   - "component.mediaCard.radius"
 faca:
@@ -52,7 +55,7 @@ case — mídia, eyebrow, título e tags; artigo — horizontal, mídia ao lado;
 
 ## Estados
 
-hover; focus-visible no cartão inteiro.
+hover com texto legível em todas as variantes (o destaque invertido não apaga no hover); focus-visible no cartão inteiro.
 
 ## Acessibilidade
 

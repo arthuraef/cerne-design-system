@@ -20,7 +20,8 @@ tamanhos:
   - "lg — altura mínima de 48px"
 estados:
   - "default"
-  - "hover — fundo primário escurece via token dedicado"
+  - "hover — fundo escurece/clareia um degrau via token dedicado, em todas as variantes"
+  - "pressed — clique/toque segurando (:active, data-pressed no React), um degrau além do hover, em todas as variantes; disabled/loading não respondem"
   - "focus-visible — anel de foco de 3px com token validado em contraste"
   - "disabled — não executa ação, cursor not-allowed"
   - "loading — aria-busy=true, spinner com motion token, foco preservado, clique bloqueado sem disabled"
@@ -34,13 +35,19 @@ acessibilidade:
 tokens:
   - "component.button.primary.background"
   - "component.button.primary.backgroundHover"
+  - "component.button.primary.backgroundPressed"
   - "component.button.primary.text"
   - "component.button.secondary.background"
+  - "component.button.secondary.backgroundHover"
+  - "component.button.secondary.backgroundPressed"
   - "component.button.secondary.text"
   - "component.button.secondary.border"
   - "component.button.ghost.text"
+  - "component.button.ghost.backgroundHover"
+  - "component.button.ghost.backgroundPressed"
   - "component.button.danger.background"
   - "component.button.danger.backgroundHover"
+  - "component.button.danger.backgroundPressed"
   - "component.button.danger.text"
   - "component.button.disabled.background"
   - "component.button.disabled.text"
@@ -83,7 +90,7 @@ são propostos e precisam ser validados com conteúdo real, zoom e as três marc
 
 ## Estados
 
-Default, hover, focus-visible, disabled, danger e loading estão
+Default, hover, pressed, focus-visible, disabled, danger e loading estão
 implementados. Loading usa `aria-busy="true"` e spinner decorativo, mantém
 o rótulo e a largura, bloqueia ativação duplicada sem `disabled` — o foco
 não desaparece. Em movimento reduzido o spinner para de girar e o texto

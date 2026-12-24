@@ -23,7 +23,7 @@ test('manifesto gerado das fontes, em dia e conforme o schema', () => {
   assert.equal(manifest.publicado, false);
   assert.equal(manifest.componentes.length, 48);
   assert.equal(manifest.padroes.length, 7);
-  assert.equal(manifest.tokens.componente.length, 368);
+  assert.equal(manifest.tokens.componente.length, 377);
   assert.equal(manifest.decisoesTomadasEm20261218.length, 15);
   assert.deepEqual(manifest.decisoesPendentesDoMantenedor, []);
   assert.equal(manifest.licenca, 'MIT');

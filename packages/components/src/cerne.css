@@ -68,15 +68,25 @@
   border-color: var(--ds-component-button-secondary-border);
   color: var(--ds-component-button-secondary-text);
 }
+.ds-button--secondary:hover { background: var(--ds-component-button-secondary-background-hover); }
 .ds-button--ghost {
   background: transparent;
   color: var(--ds-component-button-ghost-text);
 }
+.ds-button--ghost:hover { background: var(--ds-component-button-ghost-background-hover); }
 .ds-button--danger {
   background: var(--ds-component-button-danger-background);
   color: var(--ds-component-button-danger-text);
 }
 .ds-button--danger:hover { background: var(--ds-component-button-danger-background-hover); }
+/* Pressed (24/12/2026): feedback imediato do clique/toque em todas as
+   variantes, um degrau além do hover. :active nativo aqui; a camada React
+   espelha com [data-pressed] do Aria (react.css). Disabled/loading não
+   fingem resposta: sem pressed. */
+.ds-button--primary:active:not(:disabled):not([aria-busy='true']) { background: var(--ds-component-button-primary-background-pressed); }
+.ds-button--secondary:active:not(:disabled):not([aria-busy='true']) { background: var(--ds-component-button-secondary-background-pressed); }
+.ds-button--ghost:active:not(:disabled):not([aria-busy='true']) { background: var(--ds-component-button-ghost-background-pressed); }
+.ds-button--danger:active:not(:disabled):not([aria-busy='true']) { background: var(--ds-component-button-danger-background-pressed); }
 .ds-button__spinner {
   width: 16px;
   height: 16px;
@@ -939,7 +949,11 @@ pre.ds-code-block { margin: 0; padding: 16px; overflow-x: auto; }
   border: var(--ds-border-width-standard) solid var(--ds-component-search-field-border);
   border-radius: var(--ds-component-search-field-radius);
 }
-.ds-search-field__control:focus-within { outline: var(--ds-border-width-emphasis) solid var(--ds-color-focus-ring); outline-offset: 2px; }
+/* Um anel só (24/12/2026): o anel do contêiner aparece quando o INPUT tem
+   foco; com foco no botão limpar, quem desenha é o próprio botão — antes
+   os dois anéis somavam. O gatilho (button) idem: outline dele desligado,
+   anel no contêiner interno. */
+.ds-search-field__control:has(.ds-search-field__input:focus-visible) { outline: var(--ds-border-width-emphasis) solid var(--ds-color-focus-ring); outline-offset: 2px; }
 .ds-search-field__icon { color: var(--ds-component-search-field-icon); display: inline-flex; flex: none; }
 .ds-search-field__input {
   appearance: none;
@@ -956,7 +970,13 @@ pre.ds-code-block { margin: 0; padding: 16px; overflow-x: auto; }
    em volta do controle; e o X nativo do type=search duplicava o limpar */
 .ds-search-field__input::-webkit-search-cancel-button,
 .ds-search-field__input::-webkit-search-decoration { display: none; }
-.ds-search-field--trigger { cursor: pointer; text-align: left; font: inherit; width: 100%; border: 0; padding: 0; background: transparent; color: inherit; }
+.ds-search-field__input::-ms-clear { display: none; }
+/* Limpar só existe com termo (o cerne.js sincroniza [hidden]; sem JS, o
+   :placeholder-shown esconde). Campo vazio com X era o "segundo limpar". */
+.ds-search-field__control:has(.ds-search-field__input:placeholder-shown) [data-ds-search-clear] { display: none; }
+.ds-search-field--trigger { cursor: pointer; text-align: left; font: inherit; width: 100%; border: 0; padding: 0; background: transparent; color: inherit; outline: none; }
+.ds-search-field--trigger:focus-visible .ds-search-field__control { outline: var(--ds-border-width-emphasis) solid var(--ds-color-focus-ring); outline-offset: 2px; }
+.ds-search-field--trigger:hover .ds-search-field__control { border-color: var(--ds-component-search-field-border); background: var(--ds-component-button-ghost-background-hover); }
 .ds-search-field--trigger .ds-search-field__placeholder { flex: 1; color: var(--ds-component-search-field-hint); }
 
 /* ---------- CommandPalette ---------- */
@@ -1122,8 +1142,14 @@ a.ds-list-row:focus-visible { outline: var(--ds-border-width-emphasis) solid var
 .ds-media-card__title { margin: 0; color: var(--ds-component-media-card-title); font-family: var(--ds-font-family-display); font-size: 1.45rem; line-height: 1.25; text-wrap: balance; }
 .ds-media-card__text { margin: 0; color: var(--ds-component-media-card-text); }
 .ds-media-card__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-a.ds-media-card { transition: background-color var(--ds-motion-duration-fast) var(--ds-motion-easing-standard); }
-a.ds-media-card:hover { background: var(--ds-color-action-secondary-background); }
+a.ds-media-card { transition: background-color var(--ds-motion-duration-fast) var(--ds-motion-easing-standard), border-color var(--ds-motion-duration-fast) var(--ds-motion-easing-standard); }
+/* Hover (24/12/2026): fundo suave + borda de seleção, texto sempre legível.
+   Destaque invertido tem hover próprio — antes o hover claro apagava o
+   texto claro do featured (e o overlay não muda de fundo: a caption vive
+   sobre a mídia). */
+a.ds-media-card:hover { background: var(--ds-component-media-card-background-hover); border-color: var(--ds-component-media-card-border-hover); }
+a.ds-media-card--featured:hover { background: var(--ds-component-media-card-featured-background-hover); border-color: var(--ds-component-media-card-featured-background-hover); }
+a.ds-media-card--overlay:hover { background: var(--ds-component-media-card-background); }
 a.ds-media-card:focus-visible { outline: var(--ds-border-width-emphasis) solid var(--ds-color-focus-ring); outline-offset: 3px; }
 .ds-media-card--featured { background: var(--ds-component-media-card-featured-background); border-color: var(--ds-component-media-card-featured-background); }
 .ds-media-card--featured .ds-media-card__title,

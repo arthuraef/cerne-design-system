@@ -22,7 +22,7 @@ const readJson = (p) => JSON.parse(read(p));
 // ---------- tokens de componente (MVP-104) ----------
 test('tokens de componente: justificativa e referência semântica obrigatórias', () => {
   const componentTokens = flattenTokens(readJson('packages/tokens/src/component.tokens.json'));
-  assert.equal(componentTokens.size, 368, `esperava 368 tokens de componente, há ${componentTokens.size}`);
+  assert.equal(componentTokens.size, 377, `esperava 377 tokens de componente, há ${componentTokens.size}`);
   assert.deepEqual(validateComponentTokens(componentTokens), []);
   // caminho de falha: sem justificativa e apontando para primitivo
   const broken = new Map(componentTokens);
@@ -92,6 +92,33 @@ test('CSS dos componentes não usa cor bruta (MVP-208)', () => {
   }
   assert.ok(css.includes(':focus-visible'), 'foco visível ausente');
   assert.ok(css.includes('prefers-reduced-motion'), 'movimento reduzido não tratado');
+});
+
+test('estados de interação 24/12/2026: pressed, hover legível, limpar único', () => {
+  const css = read('packages/components/src/cerne.css');
+  // Button pressed em todas as variantes, sem fingir em disabled/loading
+  for (const v of ['primary', 'secondary', 'ghost', 'danger']) {
+    assert.ok(css.includes(`.ds-button--${v}:active:not(:disabled):not([aria-busy='true']) { background: var(--ds-component-button-${v}-background-pressed); }`), `pressed ${v} ausente`);
+    assert.ok(REQUIRED_TOKENS.includes(`color.action.${v}.backgroundPressed`), `token pressed ${v} fora dos obrigatórios`);
+  }
+  for (const v of ['secondary', 'ghost']) {
+    assert.ok(css.includes(`.ds-button--${v}:hover { background: var(--ds-component-button-${v}-background-hover); }`), `hover ${v} ausente`);
+  }
+  // MediaCard: featured/overlay têm hover próprio (texto não apaga)
+  assert.ok(css.includes('a.ds-media-card--featured:hover { background: var(--ds-component-media-card-featured-background-hover);'));
+  assert.ok(css.includes('a.ds-media-card--overlay:hover'));
+  assert.ok(CONTRAST_PAIRS.some(([fg, bg]) => fg === 'color.text.inverse' && bg === 'color.action.primary.backgroundHover'), 'par do hover featured ausente');
+  // SearchField: X nativo suprimido, limpar só com termo, um anel só
+  assert.ok(css.includes('::-webkit-search-cancel-button'));
+  assert.ok(css.includes(':placeholder-shown) [data-ds-search-clear]'));
+  assert.ok(css.includes('.ds-search-field__control:has(.ds-search-field__input:focus-visible)'));
+  assert.ok(!css.includes('.ds-search-field__control:focus-within'), 'anel duplo voltou');
+  const js = read('packages/components/src/cerne.js');
+  assert.ok(js.includes('button.hidden = input.value'), 'limpar não sincroniza com o termo');
+  // Avatar com foto no preview + fallback
+  const preview = read('apps/docs/src/components/previews/AvatarPreview.astro');
+  assert.ok(preview.includes('/avatar-exemplo.svg') && preview.includes('data-ds-avatar-fallback'));
+  assert.ok(existsSync(path.join(root, 'apps/docs/public/avatar-exemplo.svg')));
 });
 
 test('JS de comportamento: tabs, dialog, toast, contador, accordion, tabela, avatar e loading', () => {

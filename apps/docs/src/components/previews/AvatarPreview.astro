@@ -5,6 +5,14 @@ import { symbolSvg } from '../../lib/tokens';
 <Preview label="Avatar">
   <div class="row">
     <span class="ds-avatar-wrap">
+      <span class="ds-avatar ds-avatar--lg" role="img" aria-label="Retrato de exemplo">
+        <img src="/avatar-exemplo.svg" alt="" width="56" height="56" data-ds-avatar-img />
+        <span data-ds-avatar-fallback hidden aria-hidden="true">RE</span>
+      </span>
+      <span class="ds-avatar__presence ds-avatar__presence--online" aria-hidden="true"></span>
+      <span class="ds-visually-hidden">Retrato de exemplo, online</span>
+    </span>
+    <span class="ds-avatar-wrap">
       <span class="ds-avatar ds-avatar--lg" role="img" aria-label="Arthur Elias">AE</span>
       <span class="ds-avatar__presence ds-avatar__presence--online" aria-hidden="true"></span>
       <span class="ds-visually-hidden">Arthur Elias, online</span>
@@ -14,7 +22,8 @@ import { symbolSvg } from '../../lib/tokens';
     <span class="ds-avatar" role="img" aria-label="Símbolo do Cerne"><span aria-hidden="true" style="display:grid;place-items:center;width:24px;height:24px" set:html={symbolSvg}></span></span>
   </div>
   <div class="row">
-    <span class="ds-avatar-group" role="img" aria-label="Arthur Elias, M. Curador e mais 3 pessoas">
+    <span class="ds-avatar-group" role="img" aria-label="Retrato de exemplo, Arthur Elias, M. Curador e mais 3 pessoas">
+      <span class="ds-avatar" aria-hidden="true"><img src="/avatar-exemplo.svg" alt="" width="40" height="40" /></span>
       <span class="ds-avatar" aria-hidden="true">AE</span>
       <span class="ds-avatar" aria-hidden="true">MC</span>
       <span class="ds-avatar ds-avatar--overflow" aria-hidden="true">+3</span>
@@ -30,5 +39,5 @@ import { symbolSvg } from '../../lib/tokens';
       <span class="ds-visually-hidden">Arthur Elias, offline</span>
     </span>
   </div>
-  <p class="preview-hint">Sem foto inventada: iniciais e o símbolo do Cerne. Presença sempre tem texto para leitor de tela.</p>
+  <p class="preview-hint">Com foto (retrato ilustrado de exemplo — nenhuma pessoa real), iniciais e o símbolo do Cerne. Se a imagem falhar, caem as iniciais. Presença sempre tem texto para leitor de tela.</p>
 </Preview>

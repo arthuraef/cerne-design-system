@@ -19,6 +19,11 @@
           "$type": "color",
           "$description": "Hover dedicado já validado em contraste com o texto primário."
         },
+        "backgroundPressed": {
+          "$value": "{color.action.primary.backgroundPressed}",
+          "$type": "color",
+          "$description": "Pressed da ação principal; feedback imediato do clique/toque, um degrau além do hover."
+        },
         "text": {
           "$value": "{color.action.primary.text}",
           "$type": "color",
@@ -30,6 +35,16 @@
           "$value": "{color.action.secondary.background}",
           "$type": "color",
           "$description": "Fundo suave da ação alternativa, sem competir com a primária."
+        },
+        "backgroundHover": {
+          "$value": "{color.action.secondary.backgroundHover}",
+          "$type": "color",
+          "$description": "Hover da ação secundária; antes ela não respondia ao cursor."
+        },
+        "backgroundPressed": {
+          "$value": "{color.action.secondary.backgroundPressed}",
+          "$type": "color",
+          "$description": "Pressed da ação secundária, um degrau além do hover."
         },
         "text": {
           "$value": "{color.action.secondary.text}",
@@ -47,6 +62,16 @@
           "$value": "{color.action.ghost.text}",
           "$type": "color",
           "$description": "Ação de baixa ênfase só com texto sobre a superfície."
+        },
+        "backgroundHover": {
+          "$value": "{color.action.ghost.backgroundHover}",
+          "$type": "color",
+          "$description": "Hover da ação ghost: fundo suave aparece, texto mantém o papel ghost."
+        },
+        "backgroundPressed": {
+          "$value": "{color.action.ghost.backgroundPressed}",
+          "$type": "color",
+          "$description": "Pressed da ação ghost, um degrau além do hover."
         }
       },
       "danger": {
@@ -59,6 +84,11 @@
           "$value": "{color.action.danger.backgroundHover}",
           "$type": "color",
           "$description": "Hover destrutivo dedicado, par validado com o texto danger."
+        },
+        "backgroundPressed": {
+          "$value": "{color.action.danger.backgroundPressed}",
+          "$type": "color",
+          "$description": "Pressed destrutivo, um degrau além do hover, par validado com o texto danger."
         },
         "text": {
           "$value": "{color.action.danger.text}",
@@ -1433,10 +1463,20 @@
         "$type": "color",
         "$description": "Cartão com mídia elevado."
       },
+      "backgroundHover": {
+        "$value": "{color.action.secondary.background}",
+        "$type": "color",
+        "$description": "Hover do cartão clicável: fundo suave secundário, texto principal/secundário já validado sobre ele. Nunca superfície invertida — texto claro do destaque sumia no hover."
+      },
       "border": {
         "$value": "{color.border.default}",
         "$type": "color",
         "$description": "Delimitação discreta do cartão."
+      },
+      "borderHover": {
+        "$value": "{color.border.selected}",
+        "$type": "color",
+        "$description": "Borda do hover do cartão clicável: papel de seleção, mínimo 3:1 sobre superfície e elevada."
       },
       "eyebrow": {
         "$value": "{color.text.secondary}",
@@ -1457,6 +1497,11 @@
         "$value": "{color.surface.inverse}",
         "$type": "color",
         "$description": "Destaque invertido que interrompe a lista."
+      },
+      "featuredBackgroundHover": {
+        "$value": "{color.action.primary.backgroundHover}",
+        "$type": "color",
+        "$description": "Hover do destaque invertido: um degrau da ação primária, texto invertido legível sobre ele em claro, escuro e contraste."
       },
       "featuredText": {
         "$value": "{color.text.inverse}",

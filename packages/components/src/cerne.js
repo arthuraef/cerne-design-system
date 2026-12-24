@@ -332,11 +332,16 @@ function initSliders(scope) {
 
 function initSearchClear(scope) {
   scope.querySelectorAll('[data-ds-search-clear]').forEach((button) => {
+    const input = document.getElementById(button.getAttribute('data-ds-search-clear') ?? '');
+    if (!input) return;
+    // Limpar só com termo: campo vazio não mostra X (24/12/2026).
+    const sync = () => { button.hidden = input.value === ''; };
+    input.addEventListener('input', sync);
+    sync();
     button.addEventListener('click', () => {
-      const input = document.getElementById(button.getAttribute('data-ds-search-clear') ?? '');
-      if (!input) return;
       input.value = '';
       input.dispatchEvent(new Event('input', { bubbles: true }));
+      sync();
       input.focus();
     });
   });

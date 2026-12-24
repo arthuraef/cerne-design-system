@@ -271,6 +271,18 @@
         },
         "$type": "color",
         "$description": "Primitivo — Feedback no modo escuro (fundo/texto/borda por intenção). Não consumir direto em componente/página: use o token semântico que aponta para ele."
+      },
+      "errorPressed": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.984314,
+            0.85098,
+            0.823529
+          ],
+          "hex": "#FBD9D2"
+        },
+        "$type": "color"
       }
     },
     "floresta": {
@@ -351,6 +363,18 @@
         },
         "$type": "color",
         "$description": "Primitivo — Verde da demo Floresta. Não consumir direto em componente/página: use o token semântico que aponta para ele."
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.862745,
+            0.937255,
+            0.862745
+          ],
+          "hex": "#DCEFDC"
+        },
+        "$type": "color"
       }
     },
     "green": {
@@ -444,6 +468,30 @@
         },
         "$type": "color",
         "$description": "Primitivo — Verde de sucesso no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.733333,
+            0.968627,
+            0.815686
+          ],
+          "hex": "#BBF7D0"
+        },
+        "$type": "color"
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.019608,
+            0.180392,
+            0.086275
+          ],
+          "hex": "#052E16"
+        },
+        "$type": "color"
       }
     },
     "neutral": {
@@ -684,6 +732,30 @@
         },
         "$type": "color",
         "$description": "Primitivo — Laranja da demo Terracota. Não consumir direto em componente/página: use o token semântico que aponta para ele."
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.996078,
+            0.843137,
+            0.666667
+          ],
+          "hex": "#FED7AA"
+        },
+        "$type": "color"
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.262745,
+            0.078431,
+            0.027451
+          ],
+          "hex": "#431407"
+        },
+        "$type": "color"
       }
     },
     "paper": {
@@ -779,6 +851,18 @@
         },
         "$type": "color",
         "$description": "Primitivo — Vermelho de erro/perigo no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.270588,
+            0.039216,
+            0.039216
+          ],
+          "hex": "#450A0A"
+        },
+        "$type": "color"
       }
     },
     "terracota": {
@@ -859,6 +943,18 @@
         },
         "$type": "color",
         "$description": "Primitivo — Terracota da demo homônima. Não consumir direto em componente/página: use o token semântico que aponta para ele."
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.968627,
+            0.862745,
+            0.784314
+          ],
+          "hex": "#F7DCC8"
+        },
+        "$type": "color"
       }
     },
     "warm": {
@@ -1032,6 +1128,18 @@
         },
         "$type": "color",
         "$description": "Primitivo — Madeira clara da marca-mãe no escuro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.941176,
+            0.886275,
+            0.784314
+          ],
+          "hex": "#F0E2C8"
+        },
+        "$type": "color"
       }
     },
     "chartLight": {

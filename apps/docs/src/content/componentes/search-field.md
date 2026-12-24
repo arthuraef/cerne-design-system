@@ -16,8 +16,8 @@ tamanhos:
   - "único — altura confortável de toque"
 estados:
   - "default"
-  - "focus-within — anel no contêiner"
-  - "com termo — limpar visível"
+  - "foco — um anel só: no contêiner quando o input tem foco, no botão limpar quando ele tem foco, no contêiner do gatilho quando o gatilho tem foco"
+  - "com termo — um único limpar visível (o X nativo do type=search é suprimido); sem termo, nenhum limpar"
 acessibilidade:
   - "Rótulo nomeia o que se busca"
   - "Limpar devolve o foco ao campo"

@@ -51,8 +51,8 @@ naoFaca:
 ## Anatomia
 
 Círculo com foto ou iniciais, ponto de presença opcional e, em grupo,
-contagem excedente. O preview usa iniciais e o símbolo do Cerne — nenhuma
-foto de pessoa inventada.
+contagem excedente. O preview mostra foto (retrato ilustrado de exemplo — nenhuma pessoa
+real), iniciais e o símbolo do Cerne.
 
 ## Variantes
 

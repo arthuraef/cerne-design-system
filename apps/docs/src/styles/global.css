@@ -68,7 +68,7 @@ p { max-width: 44rem; }
 .grid .ds-media-card__body { padding: 24px; }
 .grid .ds-media-card__title { font-size: 1.25rem; font-weight: 600; letter-spacing: -.01em; }
 .grid .ds-media-card__text { color: var(--muted); font-size: .94rem; }
-a.ds-media-card:hover { background: var(--surface); border-color: var(--accent); }
+/* hover do MediaCard vem do núcleo (featured/overlay inclusos); o site não sobrescreve */
 .docs-card { max-width: none; }
 
 /* Tabelas: ds-table + layout fixo e breakout largo, sem scroll lateral */

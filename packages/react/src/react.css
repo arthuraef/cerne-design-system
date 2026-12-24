@@ -235,3 +235,12 @@ a.ds-icon-button {
   outline: none;
 }
 .ds-command-palette__empty { padding: 16px; margin: 0; }
+
+/* Button: o Aria marca pressed/hovered com data-* (o núcleo usa
+   :active/:hover nativos). Mesmo token, mesmo degrau. */
+.ds-button--primary[data-pressed] { background: var(--ds-component-button-primary-background-pressed); }
+.ds-button--secondary[data-pressed] { background: var(--ds-component-button-secondary-background-pressed); }
+.ds-button--ghost[data-pressed] { background: var(--ds-component-button-ghost-background-pressed); }
+.ds-button--danger[data-pressed] { background: var(--ds-component-button-danger-background-pressed); }
+.ds-button--secondary[data-hovered] { background: var(--ds-component-button-secondary-background-hover); }
+.ds-button--ghost[data-hovered] { background: var(--ds-component-button-ghost-background-hover); }

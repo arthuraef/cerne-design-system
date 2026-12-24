@@ -146,6 +146,9 @@ export function generatePalette(seedHex, { mode = 'light', target = 'AA' } = {})
   c['color.action.primary.backgroundHover'] = primaryBg(
     seed.h, brandSat, hexToHsl(c['color.action.primary.background']).l + (dark ? 7 : -7),
   );
+  c['color.action.primary.backgroundPressed'] = primaryBg(
+    seed.h, brandSat, hexToHsl(c['color.action.primary.background']).l + (dark ? 14 : -14),
+  );
   c['color.action.primary.text'] = onPrimary;
   // onColor/foco invertido/seleção: mesmo papel do texto sobre ação —
   // branco no claro, tinta escura no escuro (nunca presumir branco).
@@ -155,9 +158,16 @@ export function generatePalette(seedHex, { mode = 'light', target = 'AA' } = {})
 
   // secundário/ghost/bordas/foco/desabilitado
   c['color.action.secondary.background'] = hslToHex(seed.h, tintSat, dark ? 16 : 92);
+  c['color.action.secondary.backgroundHover'] = hslToHex(seed.h, tintSat, dark ? 20 : 88);
+  c['color.action.secondary.backgroundPressed'] = hslToHex(seed.h, tintSat, dark ? 24 : 84);
+  c['color.action.ghost.backgroundHover'] = c['color.action.secondary.background'];
+  c['color.action.ghost.backgroundPressed'] = c['color.action.secondary.backgroundHover'];
   c['color.action.secondary.text'] = solveLightness({
     h: seed.h, s: textSat, preferred: dark ? 90 : 16, direction: dir,
-    against: [{ hex: c['color.action.secondary.background'], minimum: textMin }],
+    against: [
+      { hex: c['color.action.secondary.background'], minimum: textMin },
+      { hex: c['color.action.secondary.backgroundPressed'], minimum: textMin },
+    ],
   });
   c['color.action.secondary.border'] = solveLightness({
     h: seed.h, s: Math.min(seed.s, 45), preferred: dark ? 62 : 44, direction: dir,
@@ -165,7 +175,10 @@ export function generatePalette(seedHex, { mode = 'light', target = 'AA' } = {})
   });
   c['color.action.ghost.text'] = solveLightness({
     h: seed.h, s: brandSat, preferred: seed.l, direction: dir,
-    against: [{ hex: c['color.surface.default'], minimum: textMin }],
+    against: [
+      { hex: c['color.surface.default'], minimum: textMin },
+      { hex: c['color.action.ghost.backgroundPressed'], minimum: textMin },
+    ],
   });
   c['color.focus.ring'] = solveLightness({
     h: seed.h, s: brandSat, preferred: seed.l, direction: dir,
@@ -189,6 +202,9 @@ export function generatePalette(seedHex, { mode = 'light', target = 'AA' } = {})
   c['color.action.danger.background'] = primaryBg(FEEDBACK_HUES.error, 72, dark ? 62 : 42);
   c['color.action.danger.backgroundHover'] = primaryBg(
     FEEDBACK_HUES.error, 72, hexToHsl(c['color.action.danger.background']).l + (dark ? 7 : -7),
+  );
+  c['color.action.danger.backgroundPressed'] = primaryBg(
+    FEEDBACK_HUES.error, 72, hexToHsl(c['color.action.danger.background']).l + (dark ? 14 : -14),
   );
   c['color.action.danger.text'] = onPrimary;
   for (const [role, hue] of Object.entries(FEEDBACK_HUES)) {

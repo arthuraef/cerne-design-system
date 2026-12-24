@@ -80,6 +80,11 @@
           "$type": "color",
           "$description": "Hover da ação principal, par validado com action.primary.text. Só no estado hover; repouso é action.primary.background."
         },
+        "backgroundPressed": {
+          "$value": "{color.green.950}",
+          "$type": "color",
+          "$description": "Pressed da ação principal (clique/toque segurando, :active/data-pressed), um degrau além do hover, par validado com action.primary.text. Só no estado pressionado; hover é action.primary.backgroundHover."
+        },
         "text": {
           "$value": "{color.neutral.0}",
           "$type": "color",
@@ -91,6 +96,16 @@
           "$value": "{color.green.100}",
           "$type": "color",
           "$description": "Fundo suave da ação alternativa e de áreas neutras de apoio (cabeçalho de tabela, avatar). Não compete com a primária; não usar para destacar a ação principal."
+        },
+        "backgroundHover": {
+          "$value": "{color.green.200}",
+          "$type": "color",
+          "$description": "Hover da ação secundária, um degrau além de action.secondary.background, par validado com action.secondary.text. Só no hover."
+        },
+        "backgroundPressed": {
+          "$value": "{color.green.300}",
+          "$type": "color",
+          "$description": "Pressed da ação secundária (:active/data-pressed), um degrau além do hover, par validado com action.secondary.text. Só no estado pressionado."
         },
         "text": {
           "$value": "{color.green.900}",
@@ -108,6 +123,16 @@
           "$value": "{color.green.800}",
           "$type": "color",
           "$description": "Ação de baixa ênfase só com texto (cancelar, ver mais) sobre a superfície. Não usar quando a ação precisa de presença de botão — secundária ou primária."
+        },
+        "backgroundHover": {
+          "$value": "{color.green.100}",
+          "$type": "color",
+          "$description": "Fundo do hover da ação ghost (em repouso é transparente), par validado com action.ghost.text. Só no hover."
+        },
+        "backgroundPressed": {
+          "$value": "{color.green.200}",
+          "$type": "color",
+          "$description": "Fundo do pressed da ação ghost (:active/data-pressed), um degrau além do hover, par validado com action.ghost.text. Só no estado pressionado."
         }
       },
       "danger": {
@@ -120,6 +145,11 @@
           "$value": "{color.red.900}",
           "$type": "color",
           "$description": "Hover da ação destrutiva, par validado com action.danger.text. Só no hover; repouso é action.danger.background."
+        },
+        "backgroundPressed": {
+          "$value": "{color.red.950}",
+          "$type": "color",
+          "$description": "Pressed da ação destrutiva (:active/data-pressed), um degrau além do hover, par validado com action.danger.text. Só no estado pressionado."
         },
         "text": {
           "$value": "{color.neutral.0}",

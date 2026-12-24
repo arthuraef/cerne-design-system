@@ -15,13 +15,19 @@
   --ds-color-text-on-color: #FFFFFF; /** Texto e ícone sobre preenchimento forte (ação primária/perigo, feedback sólido). Branco no claro, tinta escura no escuro — nunca presumir branco. Não usar sobre superfície comum. */
   --ds-color-action-primary-background: #5B4632; /** Fundo da ação principal da tela (uma por contexto) e de controles marcados (checkbox/radio/switch). Não usar para ação secundária nem como cor decorativa de fundo. */
   --ds-color-action-primary-background-hover: #463625; /** Hover da ação principal, par validado com action.primary.text. Só no estado hover; repouso é action.primary.background. */
+  --ds-color-action-primary-background-pressed: #211D16; /** Pressed da ação principal (clique/toque segurando, :active/data-pressed), um degrau além do hover, par validado com action.primary.text. Só no estado pressionado; hover é action.primary.backgroundHover. */
   --ds-color-action-primary-text: #FFFFFF; /** Texto/ícone sobre action.primary.background e seu hover. Não usar como cor de texto sobre superfície — para isso, text.primary ou action.ghost.text. */
   --ds-color-action-secondary-background: #F0E8DA; /** Fundo suave da ação alternativa e de áreas neutras de apoio (cabeçalho de tabela, avatar). Não compete com a primária; não usar para destacar a ação principal. */
+  --ds-color-action-secondary-background-hover: #E3D8C4; /** Hover da ação secundária, um degrau além de action.secondary.background, par validado com action.secondary.text. Só no hover. */
+  --ds-color-action-secondary-background-pressed: #DDD3C2; /** Pressed da ação secundária (:active/data-pressed), um degrau além do hover, par validado com action.secondary.text. Só no estado pressionado. */
   --ds-color-action-secondary-text: #463625; /** Texto da ação secundária sobre seu fundo suave. Sobre superfície comum, prefira text.primary; ação só-texto é action.ghost.text. */
   --ds-color-action-secondary-border: #8A6D4B; /** Borda essencial que delimita a ação secundária e badges neutros (mínimo 3:1 sobre a superfície). Não é divisória decorativa — essa é border.default. */
   --ds-color-action-ghost-text: #5B4632; /** Ação de baixa ênfase só com texto (cancelar, ver mais) sobre a superfície. Não usar quando a ação precisa de presença de botão — secundária ou primária. */
+  --ds-color-action-ghost-background-hover: #F0E8DA; /** Fundo do hover da ação ghost (em repouso é transparente), par validado com action.ghost.text. Só no hover. */
+  --ds-color-action-ghost-background-pressed: #E3D8C4; /** Fundo do pressed da ação ghost (:active/data-pressed), um degrau além do hover, par validado com action.ghost.text. Só no estado pressionado. */
   --ds-color-action-danger-background: #991B1B; /** Fundo da ação destrutiva/irreversível (excluir, revogar). Não usar para erro de validação (feedback.error) nem como ênfase genérica. */
   --ds-color-action-danger-background-hover: #7F1D1D; /** Hover da ação destrutiva, par validado com action.danger.text. Só no hover; repouso é action.danger.background. */
+  --ds-color-action-danger-background-pressed: #450A0A; /** Pressed da ação destrutiva (:active/data-pressed), um degrau além do hover, par validado com action.danger.text. Só no estado pressionado. */
   --ds-color-action-danger-text: #FFFFFF; /** Texto/ícone sobre action.danger.background e seu hover. Não usar como texto de erro sobre superfície — esse é feedback.error.text. */
   --ds-color-focus-ring: #8A6D4B; /** Anel de foco visível sobre superfície clara/comum (mínimo 3:1). Sobre fundo invertido ou ação primária, use focus.inverse; nunca remover o anel sem substituto. */
   --ds-color-focus-inverse: #FFFFFF; /** Anel de foco sobre surface.inverse e sobre action.primary.background, onde focus.ring some. Não usar sobre superfície comum — lá o par validado é focus.ring. */
@@ -121,13 +127,19 @@
   --ds-border-width-emphasis: 3px; /** Ênfase máxima de borda (3px): indicador ativo e destaque raro. Uso frequente achata a hierarquia — padrão é standard. */
   --ds-component-button-primary-background: #5B4632; /** Fundo da ação principal; hierarquia máxima vem do papel action.primary. */
   --ds-component-button-primary-background-hover: #463625; /** Hover dedicado já validado em contraste com o texto primário. */
+  --ds-component-button-primary-background-pressed: #211D16; /** Pressed da ação principal; feedback imediato do clique/toque, um degrau além do hover. */
   --ds-component-button-primary-text: #FFFFFF; /** Texto sobre o fundo primário; par de contraste validado no build. */
   --ds-component-button-secondary-background: #F0E8DA; /** Fundo suave da ação alternativa, sem competir com a primária. */
+  --ds-component-button-secondary-background-hover: #E3D8C4; /** Hover da ação secundária; antes ela não respondia ao cursor. */
+  --ds-component-button-secondary-background-pressed: #DDD3C2; /** Pressed da ação secundária, um degrau além do hover. */
   --ds-component-button-secondary-text: #463625; /** Texto da ação alternativa sobre seu fundo suave. */
   --ds-component-button-secondary-border: #8A6D4B; /** Borda essencial que delimita a ação secundária (mínimo 3:1). */
   --ds-component-button-ghost-text: #5B4632; /** Ação de baixa ênfase só com texto sobre a superfície. */
+  --ds-component-button-ghost-background-hover: #F0E8DA; /** Hover da ação ghost: fundo suave aparece, texto mantém o papel ghost. */
+  --ds-component-button-ghost-background-pressed: #E3D8C4; /** Pressed da ação ghost, um degrau além do hover. */
   --ds-component-button-danger-background: #991B1B; /** Ação destrutiva com papel próprio; risco não é hierarquia nem cor improvisada. */
   --ds-component-button-danger-background-hover: #7F1D1D; /** Hover destrutivo dedicado, par validado com o texto danger. */
+  --ds-component-button-danger-background-pressed: #450A0A; /** Pressed destrutivo, um degrau além do hover, par validado com o texto danger. */
   --ds-component-button-danger-text: #FFFFFF; /** Texto sobre o fundo destrutivo; contraste AA validado claro e escuro. */
   --ds-component-button-disabled-background: #F0E8DA; /** Estado indisponível compartilhado, sem prometer interação. */
   --ds-component-button-disabled-text: #5C554A; /** Texto indisponível; disabled não é canal de informação essencial. */
@@ -378,11 +390,14 @@
   --ds-component-skip-link-text: #FFFFFF; /** Texto do atalho legível sobre o fundo. */
   --ds-component-skip-link-radius: 10px; /** Raio de controle da marca. */
   --ds-component-media-card-background: #FFFFFF; /** Cartão com mídia elevado. */
+  --ds-component-media-card-background-hover: #F0E8DA; /** Hover do cartão clicável: fundo suave secundário, texto principal/secundário já validado sobre ele. Nunca superfície invertida — texto claro do destaque sumia no hover. */
   --ds-component-media-card-border: #DDD3C2; /** Delimitação discreta do cartão. */
+  --ds-component-media-card-border-hover: #5B4632; /** Borda do hover do cartão clicável: papel de seleção, mínimo 3:1 sobre superfície e elevada. */
   --ds-component-media-card-eyebrow: #5C554A; /** Contexto empresa/ano subordinado. */
   --ds-component-media-card-title: #211D16; /** Título do case/artigo com contraste principal. */
   --ds-component-media-card-text: #5C554A; /** Resumo subordinado e legível. */
   --ds-component-media-card-featured-background: #211D16; /** Destaque invertido que interrompe a lista. */
+  --ds-component-media-card-featured-background-hover: #463625; /** Hover do destaque invertido: um degrau da ação primária, texto invertido legível sobre ele em claro, escuro e contraste. */
   --ds-component-media-card-featured-text: #FAF8F3; /** Texto do destaque legível, par validado. */
   --ds-component-media-card-radius: 16px; /** Raio de superfície da marca. */
   --ds-component-stat-value: #211D16; /** Número com contraste principal e algarismos tabulares. */

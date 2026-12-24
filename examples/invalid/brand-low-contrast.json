@@ -50,6 +50,11 @@
           "$value": "{color.warm.900}",
           "$type": "color"
         },
+        "backgroundPressed": {
+          "$value": "{color.warm.900}",
+          "$type": "color",
+          "$description": "Exemplo inválido: contraste insuficiente de propósito."
+        },
         "text": {
           "$value": "{color.neutral.0}",
           "$type": "color"
@@ -59,6 +64,16 @@
         "background": {
           "$value": "{color.warm.100}",
           "$type": "color"
+        },
+        "backgroundHover": {
+          "$value": "{color.warm.100}",
+          "$type": "color",
+          "$description": "Exemplo inválido: contraste insuficiente de propósito."
+        },
+        "backgroundPressed": {
+          "$value": "{color.warm.100}",
+          "$type": "color",
+          "$description": "Exemplo inválido: contraste insuficiente de propósito."
         },
         "text": {
           "$value": "{color.warm.900}",
@@ -73,6 +88,16 @@
         "text": {
           "$value": "{color.warm.800}",
           "$type": "color"
+        },
+        "backgroundHover": {
+          "$value": "{color.warm.100}",
+          "$type": "color",
+          "$description": "Exemplo inválido: contraste insuficiente de propósito."
+        },
+        "backgroundPressed": {
+          "$value": "{color.warm.100}",
+          "$type": "color",
+          "$description": "Exemplo inválido: contraste insuficiente de propósito."
         }
       },
       "danger": {
@@ -83,6 +108,11 @@
         "backgroundHover": {
           "$value": "{color.red.900}",
           "$type": "color"
+        },
+        "backgroundPressed": {
+          "$value": "{color.red.900}",
+          "$type": "color",
+          "$description": "Exemplo inválido: contraste insuficiente de propósito."
         },
         "text": {
           "$value": "{color.neutral.0}",
