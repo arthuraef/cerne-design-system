@@ -47,20 +47,26 @@ export const FOUNDATION_TOKENS = [
   'layout.surface.drawer', 'layout.surface.sidebar', 'layout.surface.menu',
   'layout.surface.field', 'layout.surface.controlWide', 'layout.surface.reading',
   'layout.surface.headerHeight',
+  'border.width.hairline', 'border.width.subtle', 'border.width.standard',
+  'border.width.strong', 'border.width.emphasis',
 ];
 
 export const BRAND_TOKENS = [
   'color.surface.default', 'color.surface.raised', 'color.surface.inverse',
   'color.layer.01', 'color.layer.02', 'color.layer.03',
-  'color.text.primary', 'color.text.secondary', 'color.text.inverse',
+  'color.text.primary', 'color.text.secondary', 'color.text.inverse', 'color.text.onColor',
   'color.action.primary.background', 'color.action.primary.backgroundHover',
   'color.action.primary.text',
   'color.action.secondary.background', 'color.action.secondary.text',
   'color.action.secondary.border', 'color.action.ghost.text',
   'color.action.danger.background', 'color.action.danger.backgroundHover',
   'color.action.danger.text',
-  'color.focus.ring', 'color.disabled.background', 'color.disabled.text',
-  'color.border.default', 'color.border.strong',
+  'color.focus.ring', 'color.focus.inverse',
+  'color.disabled.background', 'color.disabled.text',
+  'color.border.default', 'color.border.strong', 'color.border.selected',
+  'color.chart.category.01', 'color.chart.category.02', 'color.chart.category.03',
+  'color.chart.category.04', 'color.chart.category.05', 'color.chart.category.06',
+  'color.chart.category.07', 'color.chart.category.08',
   'color.feedback.error.background', 'color.feedback.error.text', 'color.feedback.error.border',
   'color.feedback.success.background', 'color.feedback.success.text', 'color.feedback.success.border',
   'color.feedback.warning.background', 'color.feedback.warning.text', 'color.feedback.warning.border',
@@ -111,6 +117,22 @@ export const CONTRAST_PAIRS = [
   ['color.text.secondary', 'color.layer.01', 4.5, 'texto secundário sobre camada 01'],
   ['color.text.secondary', 'color.layer.02', 4.5, 'texto secundário sobre camada 02'],
   ['color.text.secondary', 'color.layer.03', 4.5, 'texto secundário sobre camada 03'],
+  // Auditoria externa (designsystems.surf, 24/12/2026): pares que faltavam.
+  // onColor é o texto/ícone sobre preenchimento forte (feedback, primário,
+  // perigo): branco no claro, tinta escura no escuro — nunca presumir branco.
+  ['color.text.onColor', 'color.feedback.info.border', 4.5, 'texto/ícone on-color sobre info forte'],
+  ['color.text.onColor', 'color.feedback.error.border', 4.5, 'texto/ícone on-color sobre erro forte'],
+  ['color.text.onColor', 'color.feedback.success.border', 4.5, 'texto/ícone on-color sobre sucesso forte'],
+  ['color.text.onColor', 'color.feedback.warning.border', 4.5, 'texto/ícone on-color sobre aviso forte'],
+  ['color.text.onColor', 'color.action.primary.background', 4.5, 'texto/ícone on-color sobre ação primária'],
+  ['color.text.onColor', 'color.action.danger.background', 4.5, 'texto/ícone on-color sobre perigo'],
+  ['color.focus.inverse', 'color.surface.inverse', 3, 'anel de foco invertido sobre superfície invertida'],
+  ['color.focus.inverse', 'color.action.primary.background', 3, 'anel de foco invertido sobre ação primária'],
+  ['color.border.selected', 'color.surface.default', 3, 'borda de seleção sobre superfície'],
+  ['color.border.selected', 'color.surface.raised', 3, 'borda de seleção sobre superfície elevada'],
+  ...['01', '02', '03', '04', '05', '06', '07', '08'].map((n) => [
+    `color.chart.category.${n}`, 'color.surface.default', 3, `categoria ${n} de gráfico sobre superfície`,
+  ]),
 ];
 
 /** No modo contrast o mínimo sobe: texto AAA (7:1), não-texto 4,5:1. */
@@ -240,6 +262,26 @@ function relativeLuminance(hex) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
+/** ΔE em OKLab entre dois hex (distinguibilidade de categorias de gráfico). */
+export function deltaEOkLab(a, b) {
+  const lab = (hex) => {
+    const [r, g, bl] = hexToRgb(hex).map((channel) => {
+      const n = channel / 255;
+      return n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4;
+    });
+    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * bl);
+    const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * bl);
+    const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * bl);
+    return [
+      0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+      1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+      0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s,
+    ];
+  };
+  const [x, y] = [lab(a), lab(b)];
+  return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]);
+}
+
 export function contrastRatio(foreground, background) {
   const lighter = Math.max(relativeLuminance(foreground), relativeLuminance(background));
   const darker = Math.min(relativeLuminance(foreground), relativeLuminance(background));
@@ -304,6 +346,32 @@ export function validateBrand(brand, primitiveTokens, componentTokens = new Map(
         errors.push(
           `[THEME_CONTRAST] ${brandId} (${mode}): ${label}. Par: ${foregroundPath} (${foreground}) sobre ${backgroundPath} (${background}). Esperado: >= ${required}:1 (${mode === 'contrast' ? 'alto contraste' : 'WCAG 2.2 AA'}). Obtido: ${ratio.toFixed(2)}:1. Correção: ajuste fundo/texto ou escolha um par semântico aprovado.`,
         );
+      }
+    }
+  }
+
+  if (errors.length === 0) {
+    // Camadas no escuro clareiam ao subir (superfície < 01 < 02 < 03).
+    if (mode === 'dark') {
+      const steps = ['color.surface.default', 'color.layer.01', 'color.layer.02', 'color.layer.03'];
+      for (let i = 1; i < steps.length; i += 1) {
+        if (relativeLuminance(resolved.get(steps[i])) <= relativeLuminance(resolved.get(steps[i - 1]))) {
+          errors.push(`[LAYER_STEP] ${brandId} (${mode}): ${steps[i]} (${resolved.get(steps[i])}) não é mais clara que ${steps[i - 1]} (${resolved.get(steps[i - 1])}); no escuro cada camada clareia ao subir.`);
+        }
+      }
+    }
+    // Categorias 05 e 08 de gráfico precisam se distinguir (ΔE OKLab).
+    const chartDelta = deltaEOkLab(resolved.get('color.chart.category.05'), resolved.get('color.chart.category.08'));
+    if (chartDelta < 0.1) {
+      errors.push(`[CHART_DELTA] ${brandId} (${mode}): categorias 05 e 08 de gráfico quase iguais (ΔE ${chartDelta.toFixed(3)} < 0.100); legenda não distingue.`);
+    }
+    // Pesos de borda sobem em degrau: hairline < subtle < standard < strong < emphasis.
+    const widths = ['hairline', 'subtle', 'standard', 'strong', 'emphasis']
+      .map((n) => Number.parseFloat(resolved.get(`border.width.${n}`)));
+    for (let i = 1; i < widths.length; i += 1) {
+      if (!(widths[i] > widths[i - 1])) {
+        errors.push(`[BORDER_WEIGHT] pesos de borda sem degrau: ${widths.join('/')}px; cada nível deve ser mais pesado que o anterior.`);
+        break;
       }
     }
   }

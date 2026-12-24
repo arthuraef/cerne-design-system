@@ -34,6 +34,10 @@
       "inverse": {
         "$value": "{color.warm.50}",
         "$type": "color"
+      },
+      "onColor": {
+        "$value": "{color.neutral.0}",
+        "$type": "color"
       }
     },
     "action": {
@@ -90,6 +94,10 @@
       "ring": {
         "$value": "{color.warm.500}",
         "$type": "color"
+      },
+      "inverse": {
+        "$value": "{color.neutral.0}",
+        "$type": "color"
       }
     },
     "disabled": {
@@ -109,6 +117,10 @@
       },
       "strong": {
         "$value": "{color.warm.600}",
+        "$type": "color"
+      },
+      "selected": {
+        "$value": "{color.warm.800}",
         "$type": "color"
       }
     },
@@ -188,6 +200,42 @@
       "03": {
         "$value": "{color.neutral.0}",
         "$type": "color"
+      }
+    },
+    "chart": {
+      "category": {
+        "01": {
+          "$value": "{color.chartLight.01}",
+          "$type": "color"
+        },
+        "02": {
+          "$value": "{color.chartLight.02}",
+          "$type": "color"
+        },
+        "03": {
+          "$value": "{color.chartLight.03}",
+          "$type": "color"
+        },
+        "04": {
+          "$value": "{color.chartLight.04}",
+          "$type": "color"
+        },
+        "05": {
+          "$value": "{color.chartLight.05}",
+          "$type": "color"
+        },
+        "06": {
+          "$value": "{color.chartLight.06}",
+          "$type": "color"
+        },
+        "07": {
+          "$value": "{color.chartLight.07}",
+          "$type": "color"
+        },
+        "08": {
+          "$value": "{color.chartLight.08}",
+          "$type": "color"
+        }
       }
     }
   },

@@ -49,6 +49,10 @@
       "inverse": {
         "$value": "{color.neutral.0}",
         "$type": "color"
+      },
+      "onColor": {
+        "$value": "{color.neutral.0}",
+        "$type": "color"
       }
     },
     "action": {
@@ -105,6 +109,10 @@
       "ring": {
         "$value": "{color.blue.800}",
         "$type": "color"
+      },
+      "inverse": {
+        "$value": "{color.neutral.0}",
+        "$type": "color"
       }
     },
     "disabled": {
@@ -123,6 +131,10 @@
         "$type": "color"
       },
       "strong": {
+        "$value": "{color.neutral.1000}",
+        "$type": "color"
+      },
+      "selected": {
         "$value": "{color.neutral.1000}",
         "$type": "color"
       }
@@ -187,6 +199,42 @@
         },
         "border": {
           "$value": "{color.blue.800}",
+          "$type": "color"
+        }
+      }
+    },
+    "chart": {
+      "category": {
+        "01": {
+          "$value": "{color.chartContrast.01}",
+          "$type": "color"
+        },
+        "02": {
+          "$value": "{color.chartContrast.02}",
+          "$type": "color"
+        },
+        "03": {
+          "$value": "{color.chartContrast.03}",
+          "$type": "color"
+        },
+        "04": {
+          "$value": "{color.chartContrast.04}",
+          "$type": "color"
+        },
+        "05": {
+          "$value": "{color.chartContrast.05}",
+          "$type": "color"
+        },
+        "06": {
+          "$value": "{color.chartContrast.06}",
+          "$type": "color"
+        },
+        "07": {
+          "$value": "{color.chartContrast.07}",
+          "$type": "color"
+        },
+        "08": {
+          "$value": "{color.chartContrast.08}",
           "$type": "color"
         }
       }

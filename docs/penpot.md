@@ -41,11 +41,11 @@ Sets importados, nesta ordem:
 
 | Set | Conteúdo | Tokens |
 | --- | --- | ---: |
-| `primitivo` | valores brutos (cor, fonte, raio) | 81 |
-| `fundacao` | tipografia, ícone, densidade confortável, layout | 55 |
-| `cerne-claro` / `cerne-escuro` / `cerne-contraste` | semânticos da marca-mãe por modo | 40 / 37 / 37 |
-| `demo-terracota-claro/escuro` | semânticos da demo Terracota | 40 / 37 |
-| `demo-floresta-claro/escuro` | semânticos da demo Floresta | 40 / 37 |
+| `primitivo` | valores brutos (cor, fonte, raio) | 109 |
+| `fundacao` | tipografia, ícone, densidade confortável, layout, pesos de borda | 60 |
+| `cerne-claro` / `cerne-escuro` / `cerne-contraste` | semânticos da marca-mãe por modo | 51 / 48 / 48 |
+| `demo-terracota-claro/escuro` | semânticos da demo Terracota | 51 / 48 |
+| `demo-floresta-claro/escuro` | semânticos da demo Floresta | 51 / 48 |
 | `componente` | tokens de componente (referenciam semânticos) | 368 |
 | `densidade-compacta` | override de densidade | 9 |
 
@@ -61,7 +61,7 @@ principal (Sora/Gabarito/Chivo Mono — fallback é assunto do CSS). Aliases
 (`duration`/`cubicBezier`) são omitidos porque o Penpot não tem esses tipos;
 motion continua existindo só no código.
 
-Total: 781 tokens exportados de 786 nas fontes (786 − 5 de motion).
+Total: 891 tokens exportados de 896 nas fontes (896 − 5 de motion).
 
 > Reimportar depois de mudar token no código: rode `npm run export:penpot`
 > e importe de novo (Tools → Import substitui os sets). Ajuste visual feito

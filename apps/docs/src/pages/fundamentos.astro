@@ -80,6 +80,29 @@ import { lucideIcons } from '../lib/icons';
     ))}
   </div>
 
+  <h2>Cor sobre preenchimento, foco invertido e seleção</h2>
+  <p>Texto e ícone sobre preenchimento forte (feedback, ação primária, perigo)
+  usam <code>color.text.onColor</code>: branco no claro, tinta escura no escuro —
+  onde os preenchimentos fortes são claros. Nunca presuma branco. Foco sobre
+  superfície invertida ou ação primária usa <code>color.focus.inverse</code>
+  (utilitário <code>ds-focus-inverse</code>); o indicador de seleção usa
+  <code>color.border.selected</code>. Os três papéis são validados no build
+  (onColor ≥4,5:1; foco e seleção ≥3:1) em todas as marcas e modos.</p>
+  <p>Pesos de borda são tokens em degrau — <code>border.width.hairline</code> 0,5px
+  (divisor padrão, sub-pixel intencional para retina), <code>subtle</code> 1px,
+  <code>standard</code> 1,5px (controles), <code>strong</code> 2px e
+  <code>emphasis</code> 3px (foco, indicador). O build confere a ordem.</p>
+
+  <h2>Gráficos — categorias</h2>
+  <p>Oito categorias (<code>color.chart.category.01–08</code>) por modo, validadas
+  ≥3:1 sobre a superfície e com separação perceptual entre 05 e 08. Cor nunca é
+  o único canal: legenda e rótulo direto acompanham a série.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap" aria-hidden="true">
+    {['01','02','03','04','05','06','07','08'].map((n) => (
+      <div style={`width:56px;height:40px;border-radius:var(--ds-radius-control);background:var(--ds-color-chart-category-${n})`}></div>
+    ))}
+  </div>
+
   <h2>Tipografia própria</h2>
   <p>Aprovadas pelo mantenedor em 19/12/2026, todas com licença livre (SIL OFL 1.1),
   self-hosted em subsets latin/latin-ext:</p>

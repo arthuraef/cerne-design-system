@@ -147,6 +147,11 @@ export function generatePalette(seedHex, { mode = 'light', target = 'AA' } = {})
     seed.h, brandSat, hexToHsl(c['color.action.primary.background']).l + (dark ? 7 : -7),
   );
   c['color.action.primary.text'] = onPrimary;
+  // onColor/foco invertido/seleção: mesmo papel do texto sobre ação —
+  // branco no claro, tinta escura no escuro (nunca presumir branco).
+  c['color.text.onColor'] = onPrimary;
+  c['color.focus.inverse'] = onPrimary;
+  c['color.border.selected'] = c['color.action.primary.background'];
 
   // secundário/ghost/bordas/foco/desabilitado
   c['color.action.secondary.background'] = hslToHex(seed.h, tintSat, dark ? 16 : 92);
@@ -200,9 +205,19 @@ export function generatePalette(seedHex, { mode = 'light', target = 'AA' } = {})
       against: [
         { hex: c['color.surface.default'], minimum: uiMin },
         { hex: c['color.surface.raised'], minimum: uiMin },
+        // borda de feedback também é preenchimento forte: onColor legível nela
+        { hex: onPrimary, minimum: textMin },
       ],
     });
   }
+  // categorias de gráfico: matizes fixos espaçados, solver contra a superfície
+  const CHART_HUES = [217, 24, 174, 300, 145, 262, 38, 4];
+  CHART_HUES.forEach((hue, i) => {
+    c[`color.chart.category.0${i + 1}`] = solveLightness({
+      h: hue, s: 70, preferred: dark ? 68 : 42, direction: dir,
+      against: [{ hex: c['color.surface.default'], minimum: uiMin }],
+    });
+  });
   return c;
 }
 

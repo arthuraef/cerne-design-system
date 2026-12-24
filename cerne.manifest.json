@@ -9,7 +9,7 @@
   "publicado": false,
   "idioma": "pt-BR",
   "geradoDe": "fontes reais do repositório (tokens JSON, verbetes, registro, CSS) via tools/generate-manifest.mjs — não editar à mão",
-  "hashDasFontes": "3bde3fb6fd0ede027a52573279a29e392acb00d9b6fdaca23c028386bdae44d9",
+  "hashDasFontes": "28d34ce57425b3c07260dfea1a4cfe6c04b6c4d828a80f0dbf5407fdce64c778",
   "principios": [
     "Decisões explícitas: resolvida, delegável, julgamento e exceção são categorias visíveis.",
     "Marca escolhe valores dentro da superfície configurável; não redefine semântica, comportamento ou acessibilidade.",
@@ -240,6 +240,8 @@
         "component.button.disabled.text",
         "component.button.radius",
         "color.focus.ring",
+        "color.focus.inverse",
+        "color.text.onColor",
         "component.button.minHeight",
         "component.button.paddingInline",
         "font.family.base"
@@ -1610,13 +1612,22 @@
       "acessibilidade": [
         "Alt descreve a informação, não repete a legenda",
         "Gráfico interativo anuncia valor por texto, não só pelo desenho",
-        "Legenda é figcaption ligada à figura"
+        "Legenda é figcaption ligada à figura",
+        "Séries de gráfico usam color.chart.category.01–08; cor nunca é o único canal — legenda e rótulo direto acompanham"
       ],
       "tokens": [
         "component.figure.background",
         "component.figure.border",
         "component.figure.caption",
-        "component.figure.radius"
+        "component.figure.radius",
+        "color.chart.category.01",
+        "color.chart.category.02",
+        "color.chart.category.03",
+        "color.chart.category.04",
+        "color.chart.category.05",
+        "color.chart.category.06",
+        "color.chart.category.07",
+        "color.chart.category.08"
       ],
       "faca": [
         "Legende com a conclusão, não com o nome do arquivo",
@@ -3111,6 +3122,126 @@
         "valor": "#1E40AF"
       },
       {
+        "caminho": "color.chartContrast.01",
+        "tipo": "color",
+        "valor": "#1E40AF"
+      },
+      {
+        "caminho": "color.chartContrast.02",
+        "tipo": "color",
+        "valor": "#9A3412"
+      },
+      {
+        "caminho": "color.chartContrast.03",
+        "tipo": "color",
+        "valor": "#115E59"
+      },
+      {
+        "caminho": "color.chartContrast.04",
+        "tipo": "color",
+        "valor": "#86198F"
+      },
+      {
+        "caminho": "color.chartContrast.05",
+        "tipo": "color",
+        "valor": "#166534"
+      },
+      {
+        "caminho": "color.chartContrast.06",
+        "tipo": "color",
+        "valor": "#5B21B6"
+      },
+      {
+        "caminho": "color.chartContrast.07",
+        "tipo": "color",
+        "valor": "#854D0E"
+      },
+      {
+        "caminho": "color.chartContrast.08",
+        "tipo": "color",
+        "valor": "#991B1B"
+      },
+      {
+        "caminho": "color.chartDark.01",
+        "tipo": "color",
+        "valor": "#60A5FA"
+      },
+      {
+        "caminho": "color.chartDark.02",
+        "tipo": "color",
+        "valor": "#FB923C"
+      },
+      {
+        "caminho": "color.chartDark.03",
+        "tipo": "color",
+        "valor": "#2DD4BF"
+      },
+      {
+        "caminho": "color.chartDark.04",
+        "tipo": "color",
+        "valor": "#E879F9"
+      },
+      {
+        "caminho": "color.chartDark.05",
+        "tipo": "color",
+        "valor": "#4ADE80"
+      },
+      {
+        "caminho": "color.chartDark.06",
+        "tipo": "color",
+        "valor": "#A78BFA"
+      },
+      {
+        "caminho": "color.chartDark.07",
+        "tipo": "color",
+        "valor": "#FBBF24"
+      },
+      {
+        "caminho": "color.chartDark.08",
+        "tipo": "color",
+        "valor": "#F87171"
+      },
+      {
+        "caminho": "color.chartLight.01",
+        "tipo": "color",
+        "valor": "#1D4ED8"
+      },
+      {
+        "caminho": "color.chartLight.02",
+        "tipo": "color",
+        "valor": "#EA580C"
+      },
+      {
+        "caminho": "color.chartLight.03",
+        "tipo": "color",
+        "valor": "#0F766E"
+      },
+      {
+        "caminho": "color.chartLight.04",
+        "tipo": "color",
+        "valor": "#C026D3"
+      },
+      {
+        "caminho": "color.chartLight.05",
+        "tipo": "color",
+        "valor": "#15803D"
+      },
+      {
+        "caminho": "color.chartLight.06",
+        "tipo": "color",
+        "valor": "#7C3AED"
+      },
+      {
+        "caminho": "color.chartLight.07",
+        "tipo": "color",
+        "valor": "#B45309"
+      },
+      {
+        "caminho": "color.chartLight.08",
+        "tipo": "color",
+        "valor": "#DC2626"
+      },
+      {
         "caminho": "color.feedbackDark.errorBg",
         "tipo": "color",
         "valor": "#3A1714"
@@ -3179,6 +3310,16 @@
         "caminho": "color.floresta.300",
         "tipo": "color",
         "valor": "#9CCB9B"
+      },
+      {
+        "caminho": "color.floresta.600",
+        "tipo": "color",
+        "valor": "#2E4F38"
+      },
+      {
+        "caminho": "color.floresta.700",
+        "tipo": "color",
+        "valor": "#24402E"
       },
       {
         "caminho": "color.floresta.800",
@@ -3359,6 +3500,16 @@
         "caminho": "color.terracota.300",
         "tipo": "color",
         "valor": "#E8A37C"
+      },
+      {
+        "caminho": "color.terracota.600",
+        "tipo": "color",
+        "valor": "#5C3A24"
+      },
+      {
+        "caminho": "color.terracota.700",
+        "tipo": "color",
+        "valor": "#4A2E1D"
       },
       {
         "caminho": "color.terracota.800",
@@ -3589,11 +3740,11 @@
           },
           "demo-terracota": {
             "light": "#FFEDD5",
-            "dark": "#2A251F"
+            "dark": "#4A2E1D"
           },
           "demo-floresta": {
             "light": "#DCFCE7",
-            "dark": "#2A251F"
+            "dark": "#24402E"
           }
         }
       },
@@ -3613,11 +3764,11 @@
           },
           "demo-terracota": {
             "light": "#F2BE9E",
-            "dark": "#3D362C"
+            "dark": "#5C3A24"
           },
           "demo-floresta": {
             "light": "#BFE0BE",
-            "dark": "#3D362C"
+            "dark": "#2E4F38"
           }
         }
       },
@@ -3689,6 +3840,30 @@
           },
           "demo-floresta": {
             "light": "#F0FDF4",
+            "dark": "#171410"
+          }
+        }
+      },
+      {
+        "caminho": "color.text.onColor",
+        "variavelCss": "--ds-color-text-on-color",
+        "valoresPorMarca": {
+          "cerne": "#FFFFFF",
+          "demo-terracota": "#FFFFFF",
+          "demo-floresta": "#FFFFFF"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#FFFFFF",
+            "dark": "#171410",
+            "contrast": "#FFFFFF"
+          },
+          "demo-terracota": {
+            "light": "#FFFFFF",
+            "dark": "#171410"
+          },
+          "demo-floresta": {
+            "light": "#FFFFFF",
             "dark": "#171410"
           }
         }
@@ -3958,6 +4133,30 @@
         }
       },
       {
+        "caminho": "color.focus.inverse",
+        "variavelCss": "--ds-color-focus-inverse",
+        "valoresPorMarca": {
+          "cerne": "#FFFFFF",
+          "demo-terracota": "#FFFFFF",
+          "demo-floresta": "#FFFFFF"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#FFFFFF",
+            "dark": "#211D16",
+            "contrast": "#FFFFFF"
+          },
+          "demo-terracota": {
+            "light": "#FFFFFF",
+            "dark": "#211D16"
+          },
+          "demo-floresta": {
+            "light": "#FFFFFF",
+            "dark": "#211D16"
+          }
+        }
+      },
+      {
         "caminho": "color.disabled.background",
         "variavelCss": "--ds-color-disabled-background",
         "valoresPorMarca": {
@@ -4050,6 +4249,222 @@
           "demo-floresta": {
             "light": "#15803D",
             "dark": "#A79C8C"
+          }
+        }
+      },
+      {
+        "caminho": "color.border.selected",
+        "variavelCss": "--ds-color-border-selected",
+        "valoresPorMarca": {
+          "cerne": "#5B4632",
+          "demo-terracota": "#9A3412",
+          "demo-floresta": "#166534"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#5B4632",
+            "dark": "#D8BE96",
+            "contrast": "#000000"
+          },
+          "demo-terracota": {
+            "light": "#9A3412",
+            "dark": "#E8A37C"
+          },
+          "demo-floresta": {
+            "light": "#166534",
+            "dark": "#9CCB9B"
+          }
+        }
+      },
+      {
+        "caminho": "color.chart.category.01",
+        "variavelCss": "--ds-color-chart-category-01",
+        "valoresPorMarca": {
+          "cerne": "#1D4ED8",
+          "demo-terracota": "#1D4ED8",
+          "demo-floresta": "#1D4ED8"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#1D4ED8",
+            "dark": "#60A5FA",
+            "contrast": "#1E40AF"
+          },
+          "demo-terracota": {
+            "light": "#1D4ED8",
+            "dark": "#60A5FA"
+          },
+          "demo-floresta": {
+            "light": "#1D4ED8",
+            "dark": "#60A5FA"
+          }
+        }
+      },
+      {
+        "caminho": "color.chart.category.02",
+        "variavelCss": "--ds-color-chart-category-02",
+        "valoresPorMarca": {
+          "cerne": "#EA580C",
+          "demo-terracota": "#EA580C",
+          "demo-floresta": "#EA580C"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#EA580C",
+            "dark": "#FB923C",
+            "contrast": "#9A3412"
+          },
+          "demo-terracota": {
+            "light": "#EA580C",
+            "dark": "#FB923C"
+          },
+          "demo-floresta": {
+            "light": "#EA580C",
+            "dark": "#FB923C"
+          }
+        }
+      },
+      {
+        "caminho": "color.chart.category.03",
+        "variavelCss": "--ds-color-chart-category-03",
+        "valoresPorMarca": {
+          "cerne": "#0F766E",
+          "demo-terracota": "#0F766E",
+          "demo-floresta": "#0F766E"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#0F766E",
+            "dark": "#2DD4BF",
+            "contrast": "#115E59"
+          },
+          "demo-terracota": {
+            "light": "#0F766E",
+            "dark": "#2DD4BF"
+          },
+          "demo-floresta": {
+            "light": "#0F766E",
+            "dark": "#2DD4BF"
+          }
+        }
+      },
+      {
+        "caminho": "color.chart.category.04",
+        "variavelCss": "--ds-color-chart-category-04",
+        "valoresPorMarca": {
+          "cerne": "#C026D3",
+          "demo-terracota": "#C026D3",
+          "demo-floresta": "#C026D3"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#C026D3",
+            "dark": "#E879F9",
+            "contrast": "#86198F"
+          },
+          "demo-terracota": {
+            "light": "#C026D3",
+            "dark": "#E879F9"
+          },
+          "demo-floresta": {
+            "light": "#C026D3",
+            "dark": "#E879F9"
+          }
+        }
+      },
+      {
+        "caminho": "color.chart.category.05",
+        "variavelCss": "--ds-color-chart-category-05",
+        "valoresPorMarca": {
+          "cerne": "#15803D",
+          "demo-terracota": "#15803D",
+          "demo-floresta": "#15803D"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#15803D",
+            "dark": "#4ADE80",
+            "contrast": "#166534"
+          },
+          "demo-terracota": {
+            "light": "#15803D",
+            "dark": "#4ADE80"
+          },
+          "demo-floresta": {
+            "light": "#15803D",
+            "dark": "#4ADE80"
+          }
+        }
+      },
+      {
+        "caminho": "color.chart.category.06",
+        "variavelCss": "--ds-color-chart-category-06",
+        "valoresPorMarca": {
+          "cerne": "#7C3AED",
+          "demo-terracota": "#7C3AED",
+          "demo-floresta": "#7C3AED"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#7C3AED",
+            "dark": "#A78BFA",
+            "contrast": "#5B21B6"
+          },
+          "demo-terracota": {
+            "light": "#7C3AED",
+            "dark": "#A78BFA"
+          },
+          "demo-floresta": {
+            "light": "#7C3AED",
+            "dark": "#A78BFA"
+          }
+        }
+      },
+      {
+        "caminho": "color.chart.category.07",
+        "variavelCss": "--ds-color-chart-category-07",
+        "valoresPorMarca": {
+          "cerne": "#B45309",
+          "demo-terracota": "#B45309",
+          "demo-floresta": "#B45309"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#B45309",
+            "dark": "#FBBF24",
+            "contrast": "#854D0E"
+          },
+          "demo-terracota": {
+            "light": "#B45309",
+            "dark": "#FBBF24"
+          },
+          "demo-floresta": {
+            "light": "#B45309",
+            "dark": "#FBBF24"
+          }
+        }
+      },
+      {
+        "caminho": "color.chart.category.08",
+        "variavelCss": "--ds-color-chart-category-08",
+        "valoresPorMarca": {
+          "cerne": "#DC2626",
+          "demo-terracota": "#DC2626",
+          "demo-floresta": "#DC2626"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#DC2626",
+            "dark": "#F87171",
+            "contrast": "#991B1B"
+          },
+          "demo-terracota": {
+            "light": "#DC2626",
+            "dark": "#F87171"
+          },
+          "demo-floresta": {
+            "light": "#DC2626",
+            "dark": "#F87171"
           }
         }
       },
@@ -5874,6 +6289,126 @@
           "demo-floresta": {
             "light": "64px",
             "dark": "64px"
+          }
+        }
+      },
+      {
+        "caminho": "border.width.hairline",
+        "variavelCss": "--ds-border-width-hairline",
+        "valoresPorMarca": {
+          "cerne": "0.5px",
+          "demo-terracota": "0.5px",
+          "demo-floresta": "0.5px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "0.5px",
+            "dark": "0.5px",
+            "contrast": "0.5px"
+          },
+          "demo-terracota": {
+            "light": "0.5px",
+            "dark": "0.5px"
+          },
+          "demo-floresta": {
+            "light": "0.5px",
+            "dark": "0.5px"
+          }
+        }
+      },
+      {
+        "caminho": "border.width.subtle",
+        "variavelCss": "--ds-border-width-subtle",
+        "valoresPorMarca": {
+          "cerne": "1px",
+          "demo-terracota": "1px",
+          "demo-floresta": "1px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "1px",
+            "dark": "1px",
+            "contrast": "1px"
+          },
+          "demo-terracota": {
+            "light": "1px",
+            "dark": "1px"
+          },
+          "demo-floresta": {
+            "light": "1px",
+            "dark": "1px"
+          }
+        }
+      },
+      {
+        "caminho": "border.width.standard",
+        "variavelCss": "--ds-border-width-standard",
+        "valoresPorMarca": {
+          "cerne": "1.5px",
+          "demo-terracota": "1.5px",
+          "demo-floresta": "1.5px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "1.5px",
+            "dark": "1.5px",
+            "contrast": "1.5px"
+          },
+          "demo-terracota": {
+            "light": "1.5px",
+            "dark": "1.5px"
+          },
+          "demo-floresta": {
+            "light": "1.5px",
+            "dark": "1.5px"
+          }
+        }
+      },
+      {
+        "caminho": "border.width.strong",
+        "variavelCss": "--ds-border-width-strong",
+        "valoresPorMarca": {
+          "cerne": "2px",
+          "demo-terracota": "2px",
+          "demo-floresta": "2px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "2px",
+            "dark": "2px",
+            "contrast": "2px"
+          },
+          "demo-terracota": {
+            "light": "2px",
+            "dark": "2px"
+          },
+          "demo-floresta": {
+            "light": "2px",
+            "dark": "2px"
+          }
+        }
+      },
+      {
+        "caminho": "border.width.emphasis",
+        "variavelCss": "--ds-border-width-emphasis",
+        "valoresPorMarca": {
+          "cerne": "3px",
+          "demo-terracota": "3px",
+          "demo-floresta": "3px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "3px",
+            "dark": "3px",
+            "contrast": "3px"
+          },
+          "demo-terracota": {
+            "light": "3px",
+            "dark": "3px"
+          },
+          "demo-floresta": {
+            "light": "3px",
+            "dark": "3px"
           }
         }
       }
@@ -8841,11 +9376,11 @@
           },
           "demo-terracota": {
             "light": "#FFEDD5",
-            "dark": "#2A251F"
+            "dark": "#4A2E1D"
           },
           "demo-floresta": {
             "light": "#DCFCE7",
-            "dark": "#2A251F"
+            "dark": "#24402E"
           }
         }
       },
@@ -13161,11 +13696,11 @@
           },
           "demo-terracota": {
             "light": "#FFEDD5",
-            "dark": "#2A251F"
+            "dark": "#4A2E1D"
           },
           "demo-floresta": {
             "light": "#DCFCE7",
-            "dark": "#2A251F"
+            "dark": "#24402E"
           }
         }
       },
@@ -13188,11 +13723,11 @@
           },
           "demo-terracota": {
             "light": "#F2BE9E",
-            "dark": "#3D362C"
+            "dark": "#5C3A24"
           },
           "demo-floresta": {
             "light": "#BFE0BE",
-            "dark": "#3D362C"
+            "dark": "#2E4F38"
           }
         }
       },
@@ -14495,9 +15030,9 @@
       {
         "caminho": "component.tabs.indicator",
         "variavelCss": "--ds-component-tabs-indicator",
-        "alias": "{color.action.primary.background}",
+        "alias": "{color.border.selected}",
         "tipo": "color",
-        "justificativa": "Indicador da aba ativa no papel de ação da marca.",
+        "justificativa": "Indicador da aba ativa: borda de seleção validada sobre a superfície.",
         "valoresPorMarca": {
           "cerne": "#5B4632",
           "demo-terracota": "#9A3412",
@@ -15645,11 +16180,11 @@
           },
           "demo-terracota": {
             "light": "#FFEDD5",
-            "dark": "#2A251F"
+            "dark": "#4A2E1D"
           },
           "demo-floresta": {
             "light": "#DCFCE7",
-            "dark": "#2A251F"
+            "dark": "#24402E"
           }
         }
       },
@@ -16039,6 +16574,114 @@
       "fundo": "color.layer.03",
       "minimo": 4.5,
       "rotulo": "texto secundário sobre camada 03"
+    },
+    {
+      "texto": "color.text.onColor",
+      "fundo": "color.feedback.info.border",
+      "minimo": 4.5,
+      "rotulo": "texto/ícone on-color sobre info forte"
+    },
+    {
+      "texto": "color.text.onColor",
+      "fundo": "color.feedback.error.border",
+      "minimo": 4.5,
+      "rotulo": "texto/ícone on-color sobre erro forte"
+    },
+    {
+      "texto": "color.text.onColor",
+      "fundo": "color.feedback.success.border",
+      "minimo": 4.5,
+      "rotulo": "texto/ícone on-color sobre sucesso forte"
+    },
+    {
+      "texto": "color.text.onColor",
+      "fundo": "color.feedback.warning.border",
+      "minimo": 4.5,
+      "rotulo": "texto/ícone on-color sobre aviso forte"
+    },
+    {
+      "texto": "color.text.onColor",
+      "fundo": "color.action.primary.background",
+      "minimo": 4.5,
+      "rotulo": "texto/ícone on-color sobre ação primária"
+    },
+    {
+      "texto": "color.text.onColor",
+      "fundo": "color.action.danger.background",
+      "minimo": 4.5,
+      "rotulo": "texto/ícone on-color sobre perigo"
+    },
+    {
+      "texto": "color.focus.inverse",
+      "fundo": "color.surface.inverse",
+      "minimo": 3,
+      "rotulo": "anel de foco invertido sobre superfície invertida"
+    },
+    {
+      "texto": "color.focus.inverse",
+      "fundo": "color.action.primary.background",
+      "minimo": 3,
+      "rotulo": "anel de foco invertido sobre ação primária"
+    },
+    {
+      "texto": "color.border.selected",
+      "fundo": "color.surface.default",
+      "minimo": 3,
+      "rotulo": "borda de seleção sobre superfície"
+    },
+    {
+      "texto": "color.border.selected",
+      "fundo": "color.surface.raised",
+      "minimo": 3,
+      "rotulo": "borda de seleção sobre superfície elevada"
+    },
+    {
+      "texto": "color.chart.category.01",
+      "fundo": "color.surface.default",
+      "minimo": 3,
+      "rotulo": "categoria 01 de gráfico sobre superfície"
+    },
+    {
+      "texto": "color.chart.category.02",
+      "fundo": "color.surface.default",
+      "minimo": 3,
+      "rotulo": "categoria 02 de gráfico sobre superfície"
+    },
+    {
+      "texto": "color.chart.category.03",
+      "fundo": "color.surface.default",
+      "minimo": 3,
+      "rotulo": "categoria 03 de gráfico sobre superfície"
+    },
+    {
+      "texto": "color.chart.category.04",
+      "fundo": "color.surface.default",
+      "minimo": 3,
+      "rotulo": "categoria 04 de gráfico sobre superfície"
+    },
+    {
+      "texto": "color.chart.category.05",
+      "fundo": "color.surface.default",
+      "minimo": 3,
+      "rotulo": "categoria 05 de gráfico sobre superfície"
+    },
+    {
+      "texto": "color.chart.category.06",
+      "fundo": "color.surface.default",
+      "minimo": 3,
+      "rotulo": "categoria 06 de gráfico sobre superfície"
+    },
+    {
+      "texto": "color.chart.category.07",
+      "fundo": "color.surface.default",
+      "minimo": 3,
+      "rotulo": "categoria 07 de gráfico sobre superfície"
+    },
+    {
+      "texto": "color.chart.category.08",
+      "fundo": "color.surface.default",
+      "minimo": 3,
+      "rotulo": "categoria 08 de gráfico sobre superfície"
     }
   ],
   "comandos": {

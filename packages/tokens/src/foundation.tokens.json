@@ -472,5 +472,44 @@
         "$description": "Altura mínima do header dos docs."
       }
     }
+  },
+  "border": {
+    "width": {
+      "hairline": {
+        "$value": {
+          "value": 0.5,
+          "unit": "px"
+        },
+        "$type": "dimension"
+      },
+      "subtle": {
+        "$value": {
+          "value": 1,
+          "unit": "px"
+        },
+        "$type": "dimension"
+      },
+      "standard": {
+        "$value": {
+          "value": 1.5,
+          "unit": "px"
+        },
+        "$type": "dimension"
+      },
+      "strong": {
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$type": "dimension"
+      },
+      "emphasis": {
+        "$value": {
+          "value": 3,
+          "unit": "px"
+        },
+        "$type": "dimension"
+      }
+    }
   }
 }

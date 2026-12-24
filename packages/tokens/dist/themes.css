@@ -15,6 +15,7 @@
   --ds-color-text-primary: #211D16;
   --ds-color-text-secondary: #5C554A;
   --ds-color-text-inverse: #FAF8F3;
+  --ds-color-text-on-color: #FFFFFF;
   --ds-color-action-primary-background: #5B4632;
   --ds-color-action-primary-background-hover: #463625;
   --ds-color-action-primary-text: #FFFFFF;
@@ -26,10 +27,12 @@
   --ds-color-action-danger-background-hover: #7F1D1D;
   --ds-color-action-danger-text: #FFFFFF;
   --ds-color-focus-ring: #8A6D4B;
+  --ds-color-focus-inverse: #FFFFFF;
   --ds-color-disabled-background: #F0E8DA;
   --ds-color-disabled-text: #5C554A;
   --ds-color-border-default: #DDD3C2;
   --ds-color-border-strong: #7A6A55;
+  --ds-color-border-selected: #5B4632;
   --ds-color-overlay-background: #211D16;
   --ds-color-feedback-error-background: #FEF2F2;
   --ds-color-feedback-error-text: #991B1B;
@@ -43,6 +46,14 @@
   --ds-color-feedback-info-background: #F0E8DA;
   --ds-color-feedback-info-text: #463625;
   --ds-color-feedback-info-border: #8A6D4B;
+  --ds-color-chart-category-01: #1D4ED8;
+  --ds-color-chart-category-02: #EA580C;
+  --ds-color-chart-category-03: #0F766E;
+  --ds-color-chart-category-04: #C026D3;
+  --ds-color-chart-category-05: #15803D;
+  --ds-color-chart-category-06: #7C3AED;
+  --ds-color-chart-category-07: #B45309;
+  --ds-color-chart-category-08: #DC2626;
   --ds-font-family-display: Sora, system-ui, sans-serif; /** Títulos e display (Sora). */
   --ds-font-family-ui: Gabarito, system-ui, sans-serif; /** Interface e texto corrido (Gabarito). */
   --ds-font-family-mono: 'Chivo Mono', ui-monospace, monospace; /** Código e dados (Chivo Mono). */
@@ -106,6 +117,11 @@
   --ds-layout-surface-control-wide: 32rem; /** Busca, slider e progress atuais. */
   --ds-layout-surface-reading: 42rem; /** Coluna de leitura (lede dos docs); ~65–75 caracteres por linha. */
   --ds-layout-surface-header-height: 64px; /** Altura mínima do header dos docs. */
+  --ds-border-width-hairline: 0.5px;
+  --ds-border-width-subtle: 1px;
+  --ds-border-width-standard: 1.5px;
+  --ds-border-width-strong: 2px;
+  --ds-border-width-emphasis: 3px;
   --ds-component-button-primary-background: #5B4632; /** Fundo da ação principal; hierarquia máxima vem do papel action.primary. */
   --ds-component-button-primary-background-hover: #463625; /** Hover dedicado já validado em contraste com o texto primário. */
   --ds-component-button-primary-text: #FFFFFF; /** Texto sobre o fundo primário; par de contraste validado no build. */
@@ -165,7 +181,7 @@
   --ds-component-dialog-radius: 16px; /** Raio de superfície da marca. */
   --ds-component-tabs-tab-text: #5C554A; /** Aba não selecionada subordinada, ainda legível. */
   --ds-component-tabs-tab-selected-text: #211D16; /** Aba ativa com contraste principal. */
-  --ds-component-tabs-indicator: #5B4632; /** Indicador da aba ativa no papel de ação da marca. */
+  --ds-component-tabs-indicator: #5B4632; /** Indicador da aba ativa: borda de seleção validada sobre a superfície. */
   --ds-component-tabs-border: #DDD3C2; /** Linha base que organiza o conjunto de abas. */
   --ds-component-tabs-panel-background: #FAF8F3; /** Painel na superfície padrão, sem elevação falsa. */
   --ds-component-tabs-panel-text: #211D16; /** Conteúdo do painel com contraste principal. */
@@ -490,6 +506,7 @@
   --ds-color-text-primary: #F3EEE6;
   --ds-color-text-secondary: #C9BFAE;
   --ds-color-text-inverse: #171410;
+  --ds-color-text-on-color: #171410;
   --ds-color-action-primary-background: #D8BE96;
   --ds-color-action-primary-background-hover: #E6D2AE;
   --ds-color-action-primary-text: #211D16;
@@ -501,10 +518,12 @@
   --ds-color-action-danger-background-hover: #F5B8AE;
   --ds-color-action-danger-text: #000000;
   --ds-color-focus-ring: #D8BE96;
+  --ds-color-focus-inverse: #211D16;
   --ds-color-disabled-background: #2A251F;
   --ds-color-disabled-text: #A79C8C;
   --ds-color-border-default: #3D362C;
   --ds-color-border-strong: #A79C8C;
+  --ds-color-border-selected: #D8BE96;
   --ds-color-overlay-background: #000000;
   --ds-color-feedback-error-background: #3A1714;
   --ds-color-feedback-error-text: #F5B8AE;
@@ -518,6 +537,14 @@
   --ds-color-feedback-info-background: #17293D;
   --ds-color-feedback-info-text: #AECDF0;
   --ds-color-feedback-info-border: #6E9BC4;
+  --ds-color-chart-category-01: #60A5FA;
+  --ds-color-chart-category-02: #FB923C;
+  --ds-color-chart-category-03: #2DD4BF;
+  --ds-color-chart-category-04: #E879F9;
+  --ds-color-chart-category-05: #4ADE80;
+  --ds-color-chart-category-06: #A78BFA;
+  --ds-color-chart-category-07: #FBBF24;
+  --ds-color-chart-category-08: #F87171;
   --ds-font-family-display: Sora, system-ui, sans-serif; /** Títulos e display (Sora). */
   --ds-font-family-ui: Gabarito, system-ui, sans-serif; /** Interface e texto corrido (Gabarito). */
   --ds-font-family-mono: 'Chivo Mono', ui-monospace, monospace; /** Código e dados (Chivo Mono). */
@@ -581,6 +608,11 @@
   --ds-layout-surface-control-wide: 32rem; /** Busca, slider e progress atuais. */
   --ds-layout-surface-reading: 42rem; /** Coluna de leitura (lede dos docs); ~65–75 caracteres por linha. */
   --ds-layout-surface-header-height: 64px; /** Altura mínima do header dos docs. */
+  --ds-border-width-hairline: 0.5px;
+  --ds-border-width-subtle: 1px;
+  --ds-border-width-standard: 1.5px;
+  --ds-border-width-strong: 2px;
+  --ds-border-width-emphasis: 3px;
   --ds-component-button-primary-background: #D8BE96; /** Fundo da ação principal; hierarquia máxima vem do papel action.primary. */
   --ds-component-button-primary-background-hover: #E6D2AE; /** Hover dedicado já validado em contraste com o texto primário. */
   --ds-component-button-primary-text: #211D16; /** Texto sobre o fundo primário; par de contraste validado no build. */
@@ -640,7 +672,7 @@
   --ds-component-dialog-radius: 16px; /** Raio de superfície da marca. */
   --ds-component-tabs-tab-text: #C9BFAE; /** Aba não selecionada subordinada, ainda legível. */
   --ds-component-tabs-tab-selected-text: #F3EEE6; /** Aba ativa com contraste principal. */
-  --ds-component-tabs-indicator: #D8BE96; /** Indicador da aba ativa no papel de ação da marca. */
+  --ds-component-tabs-indicator: #D8BE96; /** Indicador da aba ativa: borda de seleção validada sobre a superfície. */
   --ds-component-tabs-border: #3D362C; /** Linha base que organiza o conjunto de abas. */
   --ds-component-tabs-panel-background: #171410; /** Painel na superfície padrão, sem elevação falsa. */
   --ds-component-tabs-panel-text: #F3EEE6; /** Conteúdo do painel com contraste principal. */
@@ -966,6 +998,7 @@
   --ds-color-text-primary: #F3EEE6;
   --ds-color-text-secondary: #C9BFAE;
   --ds-color-text-inverse: #171410;
+  --ds-color-text-on-color: #171410;
   --ds-color-action-primary-background: #D8BE96;
   --ds-color-action-primary-background-hover: #E6D2AE;
   --ds-color-action-primary-text: #211D16;
@@ -977,10 +1010,12 @@
   --ds-color-action-danger-background-hover: #F5B8AE;
   --ds-color-action-danger-text: #000000;
   --ds-color-focus-ring: #D8BE96;
+  --ds-color-focus-inverse: #211D16;
   --ds-color-disabled-background: #2A251F;
   --ds-color-disabled-text: #A79C8C;
   --ds-color-border-default: #3D362C;
   --ds-color-border-strong: #A79C8C;
+  --ds-color-border-selected: #D8BE96;
   --ds-color-overlay-background: #000000;
   --ds-color-feedback-error-background: #3A1714;
   --ds-color-feedback-error-text: #F5B8AE;
@@ -994,6 +1029,14 @@
   --ds-color-feedback-info-background: #17293D;
   --ds-color-feedback-info-text: #AECDF0;
   --ds-color-feedback-info-border: #6E9BC4;
+  --ds-color-chart-category-01: #60A5FA;
+  --ds-color-chart-category-02: #FB923C;
+  --ds-color-chart-category-03: #2DD4BF;
+  --ds-color-chart-category-04: #E879F9;
+  --ds-color-chart-category-05: #4ADE80;
+  --ds-color-chart-category-06: #A78BFA;
+  --ds-color-chart-category-07: #FBBF24;
+  --ds-color-chart-category-08: #F87171;
   --ds-font-family-display: Sora, system-ui, sans-serif; /** Títulos e display (Sora). */
   --ds-font-family-ui: Gabarito, system-ui, sans-serif; /** Interface e texto corrido (Gabarito). */
   --ds-font-family-mono: 'Chivo Mono', ui-monospace, monospace; /** Código e dados (Chivo Mono). */
@@ -1057,6 +1100,11 @@
   --ds-layout-surface-control-wide: 32rem; /** Busca, slider e progress atuais. */
   --ds-layout-surface-reading: 42rem; /** Coluna de leitura (lede dos docs); ~65–75 caracteres por linha. */
   --ds-layout-surface-header-height: 64px; /** Altura mínima do header dos docs. */
+  --ds-border-width-hairline: 0.5px;
+  --ds-border-width-subtle: 1px;
+  --ds-border-width-standard: 1.5px;
+  --ds-border-width-strong: 2px;
+  --ds-border-width-emphasis: 3px;
   --ds-component-button-primary-background: #D8BE96; /** Fundo da ação principal; hierarquia máxima vem do papel action.primary. */
   --ds-component-button-primary-background-hover: #E6D2AE; /** Hover dedicado já validado em contraste com o texto primário. */
   --ds-component-button-primary-text: #211D16; /** Texto sobre o fundo primário; par de contraste validado no build. */
@@ -1116,7 +1164,7 @@
   --ds-component-dialog-radius: 16px; /** Raio de superfície da marca. */
   --ds-component-tabs-tab-text: #C9BFAE; /** Aba não selecionada subordinada, ainda legível. */
   --ds-component-tabs-tab-selected-text: #F3EEE6; /** Aba ativa com contraste principal. */
-  --ds-component-tabs-indicator: #D8BE96; /** Indicador da aba ativa no papel de ação da marca. */
+  --ds-component-tabs-indicator: #D8BE96; /** Indicador da aba ativa: borda de seleção validada sobre a superfície. */
   --ds-component-tabs-border: #3D362C; /** Linha base que organiza o conjunto de abas. */
   --ds-component-tabs-panel-background: #171410; /** Painel na superfície padrão, sem elevação falsa. */
   --ds-component-tabs-panel-text: #F3EEE6; /** Conteúdo do painel com contraste principal. */
@@ -1442,6 +1490,7 @@
   --ds-color-text-primary: #000000;
   --ds-color-text-secondary: #111827;
   --ds-color-text-inverse: #FFFFFF;
+  --ds-color-text-on-color: #FFFFFF;
   --ds-color-action-primary-background: #000000;
   --ds-color-action-primary-background-hover: #111827;
   --ds-color-action-primary-text: #FFFFFF;
@@ -1453,10 +1502,12 @@
   --ds-color-action-danger-background-hover: #991B1B;
   --ds-color-action-danger-text: #FFFFFF;
   --ds-color-focus-ring: #1E40AF;
+  --ds-color-focus-inverse: #FFFFFF;
   --ds-color-disabled-background: #F3F4F6;
   --ds-color-disabled-text: #111827;
   --ds-color-border-default: #4B5563;
   --ds-color-border-strong: #000000;
+  --ds-color-border-selected: #000000;
   --ds-color-overlay-background: #000000;
   --ds-color-feedback-error-background: #FFFFFF;
   --ds-color-feedback-error-text: #7F1D1D;
@@ -1470,6 +1521,14 @@
   --ds-color-feedback-info-background: #FFFFFF;
   --ds-color-feedback-info-text: #1E40AF;
   --ds-color-feedback-info-border: #1E40AF;
+  --ds-color-chart-category-01: #1E40AF;
+  --ds-color-chart-category-02: #9A3412;
+  --ds-color-chart-category-03: #115E59;
+  --ds-color-chart-category-04: #86198F;
+  --ds-color-chart-category-05: #166534;
+  --ds-color-chart-category-06: #5B21B6;
+  --ds-color-chart-category-07: #854D0E;
+  --ds-color-chart-category-08: #991B1B;
   --ds-font-family-display: Sora, system-ui, sans-serif; /** Títulos e display (Sora). */
   --ds-font-family-ui: Gabarito, system-ui, sans-serif; /** Interface e texto corrido (Gabarito). */
   --ds-font-family-mono: 'Chivo Mono', ui-monospace, monospace; /** Código e dados (Chivo Mono). */
@@ -1533,6 +1592,11 @@
   --ds-layout-surface-control-wide: 32rem; /** Busca, slider e progress atuais. */
   --ds-layout-surface-reading: 42rem; /** Coluna de leitura (lede dos docs); ~65–75 caracteres por linha. */
   --ds-layout-surface-header-height: 64px; /** Altura mínima do header dos docs. */
+  --ds-border-width-hairline: 0.5px;
+  --ds-border-width-subtle: 1px;
+  --ds-border-width-standard: 1.5px;
+  --ds-border-width-strong: 2px;
+  --ds-border-width-emphasis: 3px;
   --ds-component-button-primary-background: #000000; /** Fundo da ação principal; hierarquia máxima vem do papel action.primary. */
   --ds-component-button-primary-background-hover: #111827; /** Hover dedicado já validado em contraste com o texto primário. */
   --ds-component-button-primary-text: #FFFFFF; /** Texto sobre o fundo primário; par de contraste validado no build. */
@@ -1592,7 +1656,7 @@
   --ds-component-dialog-radius: 16px; /** Raio de superfície da marca. */
   --ds-component-tabs-tab-text: #111827; /** Aba não selecionada subordinada, ainda legível. */
   --ds-component-tabs-tab-selected-text: #000000; /** Aba ativa com contraste principal. */
-  --ds-component-tabs-indicator: #000000; /** Indicador da aba ativa no papel de ação da marca. */
+  --ds-component-tabs-indicator: #000000; /** Indicador da aba ativa: borda de seleção validada sobre a superfície. */
   --ds-component-tabs-border: #4B5563; /** Linha base que organiza o conjunto de abas. */
   --ds-component-tabs-panel-background: #FFFFFF; /** Painel na superfície padrão, sem elevação falsa. */
   --ds-component-tabs-panel-text: #000000; /** Conteúdo do painel com contraste principal. */
@@ -1917,6 +1981,7 @@
   --ds-color-text-primary: #1C1917;
   --ds-color-text-secondary: #4B5563;
   --ds-color-text-inverse: #FFF7ED;
+  --ds-color-text-on-color: #FFFFFF;
   --ds-color-action-primary-background: #9A3412;
   --ds-color-action-primary-background-hover: #7C2D12;
   --ds-color-action-primary-text: #FFFFFF;
@@ -1928,10 +1993,12 @@
   --ds-color-action-danger-background-hover: #7F1D1D;
   --ds-color-action-danger-text: #FFFFFF;
   --ds-color-focus-ring: #C2410C;
+  --ds-color-focus-inverse: #FFFFFF;
   --ds-color-disabled-background: #F3F4F6;
   --ds-color-disabled-text: #4B5563;
   --ds-color-border-default: #D1D5DB;
   --ds-color-border-strong: #C2410C;
+  --ds-color-border-selected: #9A3412;
   --ds-color-overlay-background: #1C1917;
   --ds-color-feedback-error-background: #FEF2F2;
   --ds-color-feedback-error-text: #991B1B;
@@ -1945,6 +2012,14 @@
   --ds-color-feedback-info-background: #FFEDD5;
   --ds-color-feedback-info-text: #7C2D12;
   --ds-color-feedback-info-border: #C2410C;
+  --ds-color-chart-category-01: #1D4ED8;
+  --ds-color-chart-category-02: #EA580C;
+  --ds-color-chart-category-03: #0F766E;
+  --ds-color-chart-category-04: #C026D3;
+  --ds-color-chart-category-05: #15803D;
+  --ds-color-chart-category-06: #7C3AED;
+  --ds-color-chart-category-07: #B45309;
+  --ds-color-chart-category-08: #DC2626;
   --ds-font-family-display: Sora, system-ui, sans-serif; /** Títulos e display (Sora). */
   --ds-font-family-ui: Gabarito, system-ui, sans-serif; /** Interface e texto corrido (Gabarito). */
   --ds-font-family-mono: 'Chivo Mono', ui-monospace, monospace; /** Código e dados (Chivo Mono). */
@@ -2008,6 +2083,11 @@
   --ds-layout-surface-control-wide: 32rem; /** Busca, slider e progress atuais. */
   --ds-layout-surface-reading: 42rem; /** Coluna de leitura (lede dos docs); ~65–75 caracteres por linha. */
   --ds-layout-surface-header-height: 64px; /** Altura mínima do header dos docs. */
+  --ds-border-width-hairline: 0.5px;
+  --ds-border-width-subtle: 1px;
+  --ds-border-width-standard: 1.5px;
+  --ds-border-width-strong: 2px;
+  --ds-border-width-emphasis: 3px;
   --ds-component-button-primary-background: #9A3412; /** Fundo da ação principal; hierarquia máxima vem do papel action.primary. */
   --ds-component-button-primary-background-hover: #7C2D12; /** Hover dedicado já validado em contraste com o texto primário. */
   --ds-component-button-primary-text: #FFFFFF; /** Texto sobre o fundo primário; par de contraste validado no build. */
@@ -2067,7 +2147,7 @@
   --ds-component-dialog-radius: 4px; /** Raio de superfície da marca. */
   --ds-component-tabs-tab-text: #4B5563; /** Aba não selecionada subordinada, ainda legível. */
   --ds-component-tabs-tab-selected-text: #1C1917; /** Aba ativa com contraste principal. */
-  --ds-component-tabs-indicator: #9A3412; /** Indicador da aba ativa no papel de ação da marca. */
+  --ds-component-tabs-indicator: #9A3412; /** Indicador da aba ativa: borda de seleção validada sobre a superfície. */
   --ds-component-tabs-border: #D1D5DB; /** Linha base que organiza o conjunto de abas. */
   --ds-component-tabs-panel-background: #FFF7ED; /** Painel na superfície padrão, sem elevação falsa. */
   --ds-component-tabs-panel-text: #1C1917; /** Conteúdo do painel com contraste principal. */
@@ -2387,11 +2467,12 @@
   --ds-color-surface-raised: #3A2417;
   --ds-color-surface-inverse: #F3EEE6;
   --ds-color-layer-01: #3A2417;
-  --ds-color-layer-02: #2A251F;
-  --ds-color-layer-03: #3D362C;
+  --ds-color-layer-02: #4A2E1D;
+  --ds-color-layer-03: #5C3A24;
   --ds-color-text-primary: #F3EEE6;
   --ds-color-text-secondary: #C9BFAE;
   --ds-color-text-inverse: #171410;
+  --ds-color-text-on-color: #171410;
   --ds-color-action-primary-background: #E8A37C;
   --ds-color-action-primary-background-hover: #F2BE9E;
   --ds-color-action-primary-text: #2A1B12;
@@ -2403,10 +2484,12 @@
   --ds-color-action-danger-background-hover: #F5B8AE;
   --ds-color-action-danger-text: #000000;
   --ds-color-focus-ring: #E8A37C;
+  --ds-color-focus-inverse: #211D16;
   --ds-color-disabled-background: #2A251F;
   --ds-color-disabled-text: #A79C8C;
   --ds-color-border-default: #3D362C;
   --ds-color-border-strong: #A79C8C;
+  --ds-color-border-selected: #E8A37C;
   --ds-color-overlay-background: #000000;
   --ds-color-feedback-error-background: #3A1714;
   --ds-color-feedback-error-text: #F5B8AE;
@@ -2420,6 +2503,14 @@
   --ds-color-feedback-info-background: #17293D;
   --ds-color-feedback-info-text: #AECDF0;
   --ds-color-feedback-info-border: #6E9BC4;
+  --ds-color-chart-category-01: #60A5FA;
+  --ds-color-chart-category-02: #FB923C;
+  --ds-color-chart-category-03: #2DD4BF;
+  --ds-color-chart-category-04: #E879F9;
+  --ds-color-chart-category-05: #4ADE80;
+  --ds-color-chart-category-06: #A78BFA;
+  --ds-color-chart-category-07: #FBBF24;
+  --ds-color-chart-category-08: #F87171;
   --ds-font-family-display: Sora, system-ui, sans-serif; /** Títulos e display (Sora). */
   --ds-font-family-ui: Gabarito, system-ui, sans-serif; /** Interface e texto corrido (Gabarito). */
   --ds-font-family-mono: 'Chivo Mono', ui-monospace, monospace; /** Código e dados (Chivo Mono). */
@@ -2483,6 +2574,11 @@
   --ds-layout-surface-control-wide: 32rem; /** Busca, slider e progress atuais. */
   --ds-layout-surface-reading: 42rem; /** Coluna de leitura (lede dos docs); ~65–75 caracteres por linha. */
   --ds-layout-surface-header-height: 64px; /** Altura mínima do header dos docs. */
+  --ds-border-width-hairline: 0.5px;
+  --ds-border-width-subtle: 1px;
+  --ds-border-width-standard: 1.5px;
+  --ds-border-width-strong: 2px;
+  --ds-border-width-emphasis: 3px;
   --ds-component-button-primary-background: #E8A37C; /** Fundo da ação principal; hierarquia máxima vem do papel action.primary. */
   --ds-component-button-primary-background-hover: #F2BE9E; /** Hover dedicado já validado em contraste com o texto primário. */
   --ds-component-button-primary-text: #2A1B12; /** Texto sobre o fundo primário; par de contraste validado no build. */
@@ -2542,7 +2638,7 @@
   --ds-component-dialog-radius: 4px; /** Raio de superfície da marca. */
   --ds-component-tabs-tab-text: #C9BFAE; /** Aba não selecionada subordinada, ainda legível. */
   --ds-component-tabs-tab-selected-text: #F3EEE6; /** Aba ativa com contraste principal. */
-  --ds-component-tabs-indicator: #E8A37C; /** Indicador da aba ativa no papel de ação da marca. */
+  --ds-component-tabs-indicator: #E8A37C; /** Indicador da aba ativa: borda de seleção validada sobre a superfície. */
   --ds-component-tabs-border: #3D362C; /** Linha base que organiza o conjunto de abas. */
   --ds-component-tabs-panel-background: #2A1B12; /** Painel na superfície padrão, sem elevação falsa. */
   --ds-component-tabs-panel-text: #F3EEE6; /** Conteúdo do painel com contraste principal. */
@@ -2777,8 +2873,8 @@
   --ds-component-autocomplete-radius: 4px; /** Raio de controle da marca, família dos campos. */
   --ds-component-autocomplete-min-height: 44px; /** Altura mínima segue a densidade do campo. */
   --ds-component-autocomplete-padding-inline: 14px; /** Respiro horizontal segue a densidade do campo. */
-  --ds-component-skeleton-background: #2A251F; /** Bloco de espera sobre a página, camada intermediária. */
-  --ds-component-skeleton-highlight: #3D362C; /** Brilho do shimmer um nível acima do bloco. */
+  --ds-component-skeleton-background: #4A2E1D; /** Bloco de espera sobre a página, camada intermediária. */
+  --ds-component-skeleton-highlight: #5C3A24; /** Brilho do shimmer um nível acima do bloco. */
   --ds-component-skeleton-radius: 4px; /** Raio de controle para linhas e blocos de texto. */
   --ds-component-skeleton-radius-circle: 999px; /** Círculo para avatar e marcadores redondos. */
   --ds-component-progress-track: #3D362C; /** Trilho discreto que delimita o total. */
@@ -2804,7 +2900,7 @@
   --ds-component-data-grid-text: #F3EEE6; /** Célula com contraste principal. */
   --ds-component-data-grid-border: #3D362C; /** Grade discreta entre linhas e colunas. */
   --ds-component-data-grid-row-selected-background: #17293D; /** Linha selecionada marcada também pelo checkbox, não só cor. */
-  --ds-component-data-grid-row-hover-background: #2A251F; /** Hover de linha um nível acima da grade. */
+  --ds-component-data-grid-row-hover-background: #4A2E1D; /** Hover de linha um nível acima da grade. */
   --ds-component-data-grid-toolbar-text: #C9BFAE; /** Resumo de seleção subordinado e legível. */
   --ds-component-data-grid-pagination-text: #E8A37C; /** Controles de página como ação de baixa ênfase. */
   --ds-component-data-grid-radius: 4px; /** Raio de superfície do contêiner da grade. */
@@ -2837,7 +2933,7 @@
   --ds-component-rating-radius: 999px; /** Anel de foco acompanha a forma redonda da estrela. */
   --ds-component-tree-view-background: #3A2417; /** Árvore sobre superfície elevada quando em painel. */
   --ds-component-tree-view-text: #F3EEE6; /** Nó com contraste principal. */
-  --ds-component-tree-view-hover-background: #2A251F; /** Nó sob cursor um nível acima do fundo. */
+  --ds-component-tree-view-hover-background: #4A2E1D; /** Nó sob cursor um nível acima do fundo. */
   --ds-component-tree-view-selected-background: #17293D; /** Nó selecionado marcado também por aria-selected. */
   --ds-component-tree-view-selected-text: #AECDF0; /** Texto do nó selecionado legível sobre o fundo. */
   --ds-component-tree-view-toggle-icon: #C9BFAE; /** Chevron de expandir subordinado ao nome do nó. */
@@ -2863,11 +2959,12 @@
   --ds-color-surface-raised: #3A2417;
   --ds-color-surface-inverse: #F3EEE6;
   --ds-color-layer-01: #3A2417;
-  --ds-color-layer-02: #2A251F;
-  --ds-color-layer-03: #3D362C;
+  --ds-color-layer-02: #4A2E1D;
+  --ds-color-layer-03: #5C3A24;
   --ds-color-text-primary: #F3EEE6;
   --ds-color-text-secondary: #C9BFAE;
   --ds-color-text-inverse: #171410;
+  --ds-color-text-on-color: #171410;
   --ds-color-action-primary-background: #E8A37C;
   --ds-color-action-primary-background-hover: #F2BE9E;
   --ds-color-action-primary-text: #2A1B12;
@@ -2879,10 +2976,12 @@
   --ds-color-action-danger-background-hover: #F5B8AE;
   --ds-color-action-danger-text: #000000;
   --ds-color-focus-ring: #E8A37C;
+  --ds-color-focus-inverse: #211D16;
   --ds-color-disabled-background: #2A251F;
   --ds-color-disabled-text: #A79C8C;
   --ds-color-border-default: #3D362C;
   --ds-color-border-strong: #A79C8C;
+  --ds-color-border-selected: #E8A37C;
   --ds-color-overlay-background: #000000;
   --ds-color-feedback-error-background: #3A1714;
   --ds-color-feedback-error-text: #F5B8AE;
@@ -2896,6 +2995,14 @@
   --ds-color-feedback-info-background: #17293D;
   --ds-color-feedback-info-text: #AECDF0;
   --ds-color-feedback-info-border: #6E9BC4;
+  --ds-color-chart-category-01: #60A5FA;
+  --ds-color-chart-category-02: #FB923C;
+  --ds-color-chart-category-03: #2DD4BF;
+  --ds-color-chart-category-04: #E879F9;
+  --ds-color-chart-category-05: #4ADE80;
+  --ds-color-chart-category-06: #A78BFA;
+  --ds-color-chart-category-07: #FBBF24;
+  --ds-color-chart-category-08: #F87171;
   --ds-font-family-display: Sora, system-ui, sans-serif; /** Títulos e display (Sora). */
   --ds-font-family-ui: Gabarito, system-ui, sans-serif; /** Interface e texto corrido (Gabarito). */
   --ds-font-family-mono: 'Chivo Mono', ui-monospace, monospace; /** Código e dados (Chivo Mono). */
@@ -2959,6 +3066,11 @@
   --ds-layout-surface-control-wide: 32rem; /** Busca, slider e progress atuais. */
   --ds-layout-surface-reading: 42rem; /** Coluna de leitura (lede dos docs); ~65–75 caracteres por linha. */
   --ds-layout-surface-header-height: 64px; /** Altura mínima do header dos docs. */
+  --ds-border-width-hairline: 0.5px;
+  --ds-border-width-subtle: 1px;
+  --ds-border-width-standard: 1.5px;
+  --ds-border-width-strong: 2px;
+  --ds-border-width-emphasis: 3px;
   --ds-component-button-primary-background: #E8A37C; /** Fundo da ação principal; hierarquia máxima vem do papel action.primary. */
   --ds-component-button-primary-background-hover: #F2BE9E; /** Hover dedicado já validado em contraste com o texto primário. */
   --ds-component-button-primary-text: #2A1B12; /** Texto sobre o fundo primário; par de contraste validado no build. */
@@ -3018,7 +3130,7 @@
   --ds-component-dialog-radius: 4px; /** Raio de superfície da marca. */
   --ds-component-tabs-tab-text: #C9BFAE; /** Aba não selecionada subordinada, ainda legível. */
   --ds-component-tabs-tab-selected-text: #F3EEE6; /** Aba ativa com contraste principal. */
-  --ds-component-tabs-indicator: #E8A37C; /** Indicador da aba ativa no papel de ação da marca. */
+  --ds-component-tabs-indicator: #E8A37C; /** Indicador da aba ativa: borda de seleção validada sobre a superfície. */
   --ds-component-tabs-border: #3D362C; /** Linha base que organiza o conjunto de abas. */
   --ds-component-tabs-panel-background: #2A1B12; /** Painel na superfície padrão, sem elevação falsa. */
   --ds-component-tabs-panel-text: #F3EEE6; /** Conteúdo do painel com contraste principal. */
@@ -3253,8 +3365,8 @@
   --ds-component-autocomplete-radius: 4px; /** Raio de controle da marca, família dos campos. */
   --ds-component-autocomplete-min-height: 44px; /** Altura mínima segue a densidade do campo. */
   --ds-component-autocomplete-padding-inline: 14px; /** Respiro horizontal segue a densidade do campo. */
-  --ds-component-skeleton-background: #2A251F; /** Bloco de espera sobre a página, camada intermediária. */
-  --ds-component-skeleton-highlight: #3D362C; /** Brilho do shimmer um nível acima do bloco. */
+  --ds-component-skeleton-background: #4A2E1D; /** Bloco de espera sobre a página, camada intermediária. */
+  --ds-component-skeleton-highlight: #5C3A24; /** Brilho do shimmer um nível acima do bloco. */
   --ds-component-skeleton-radius: 4px; /** Raio de controle para linhas e blocos de texto. */
   --ds-component-skeleton-radius-circle: 999px; /** Círculo para avatar e marcadores redondos. */
   --ds-component-progress-track: #3D362C; /** Trilho discreto que delimita o total. */
@@ -3280,7 +3392,7 @@
   --ds-component-data-grid-text: #F3EEE6; /** Célula com contraste principal. */
   --ds-component-data-grid-border: #3D362C; /** Grade discreta entre linhas e colunas. */
   --ds-component-data-grid-row-selected-background: #17293D; /** Linha selecionada marcada também pelo checkbox, não só cor. */
-  --ds-component-data-grid-row-hover-background: #2A251F; /** Hover de linha um nível acima da grade. */
+  --ds-component-data-grid-row-hover-background: #4A2E1D; /** Hover de linha um nível acima da grade. */
   --ds-component-data-grid-toolbar-text: #C9BFAE; /** Resumo de seleção subordinado e legível. */
   --ds-component-data-grid-pagination-text: #E8A37C; /** Controles de página como ação de baixa ênfase. */
   --ds-component-data-grid-radius: 4px; /** Raio de superfície do contêiner da grade. */
@@ -3313,7 +3425,7 @@
   --ds-component-rating-radius: 999px; /** Anel de foco acompanha a forma redonda da estrela. */
   --ds-component-tree-view-background: #3A2417; /** Árvore sobre superfície elevada quando em painel. */
   --ds-component-tree-view-text: #F3EEE6; /** Nó com contraste principal. */
-  --ds-component-tree-view-hover-background: #2A251F; /** Nó sob cursor um nível acima do fundo. */
+  --ds-component-tree-view-hover-background: #4A2E1D; /** Nó sob cursor um nível acima do fundo. */
   --ds-component-tree-view-selected-background: #17293D; /** Nó selecionado marcado também por aria-selected. */
   --ds-component-tree-view-selected-text: #AECDF0; /** Texto do nó selecionado legível sobre o fundo. */
   --ds-component-tree-view-toggle-icon: #C9BFAE; /** Chevron de expandir subordinado ao nome do nó. */
@@ -3344,6 +3456,7 @@
   --ds-color-text-primary: #14532D;
   --ds-color-text-secondary: #166534;
   --ds-color-text-inverse: #F0FDF4;
+  --ds-color-text-on-color: #FFFFFF;
   --ds-color-action-primary-background: #166534;
   --ds-color-action-primary-background-hover: #14532D;
   --ds-color-action-primary-text: #FFFFFF;
@@ -3355,10 +3468,12 @@
   --ds-color-action-danger-background-hover: #7F1D1D;
   --ds-color-action-danger-text: #FFFFFF;
   --ds-color-focus-ring: #15803D;
+  --ds-color-focus-inverse: #FFFFFF;
   --ds-color-disabled-background: #F3F4F6;
   --ds-color-disabled-text: #4B5563;
   --ds-color-border-default: #86EFAC;
   --ds-color-border-strong: #15803D;
+  --ds-color-border-selected: #166534;
   --ds-color-overlay-background: #14532D;
   --ds-color-feedback-error-background: #FEF2F2;
   --ds-color-feedback-error-text: #991B1B;
@@ -3372,6 +3487,14 @@
   --ds-color-feedback-info-background: #EFF6FF;
   --ds-color-feedback-info-text: #1E40AF;
   --ds-color-feedback-info-border: #2563EB;
+  --ds-color-chart-category-01: #1D4ED8;
+  --ds-color-chart-category-02: #EA580C;
+  --ds-color-chart-category-03: #0F766E;
+  --ds-color-chart-category-04: #C026D3;
+  --ds-color-chart-category-05: #15803D;
+  --ds-color-chart-category-06: #7C3AED;
+  --ds-color-chart-category-07: #B45309;
+  --ds-color-chart-category-08: #DC2626;
   --ds-font-family-display: Sora, system-ui, sans-serif; /** Títulos e display (Sora). */
   --ds-font-family-ui: Gabarito, system-ui, sans-serif; /** Interface e texto corrido (Gabarito). */
   --ds-font-family-mono: 'Chivo Mono', ui-monospace, monospace; /** Código e dados (Chivo Mono). */
@@ -3435,6 +3558,11 @@
   --ds-layout-surface-control-wide: 32rem; /** Busca, slider e progress atuais. */
   --ds-layout-surface-reading: 42rem; /** Coluna de leitura (lede dos docs); ~65–75 caracteres por linha. */
   --ds-layout-surface-header-height: 64px; /** Altura mínima do header dos docs. */
+  --ds-border-width-hairline: 0.5px;
+  --ds-border-width-subtle: 1px;
+  --ds-border-width-standard: 1.5px;
+  --ds-border-width-strong: 2px;
+  --ds-border-width-emphasis: 3px;
   --ds-component-button-primary-background: #166534; /** Fundo da ação principal; hierarquia máxima vem do papel action.primary. */
   --ds-component-button-primary-background-hover: #14532D; /** Hover dedicado já validado em contraste com o texto primário. */
   --ds-component-button-primary-text: #FFFFFF; /** Texto sobre o fundo primário; par de contraste validado no build. */
@@ -3494,7 +3622,7 @@
   --ds-component-dialog-radius: 16px; /** Raio de superfície da marca. */
   --ds-component-tabs-tab-text: #166534; /** Aba não selecionada subordinada, ainda legível. */
   --ds-component-tabs-tab-selected-text: #14532D; /** Aba ativa com contraste principal. */
-  --ds-component-tabs-indicator: #166534; /** Indicador da aba ativa no papel de ação da marca. */
+  --ds-component-tabs-indicator: #166534; /** Indicador da aba ativa: borda de seleção validada sobre a superfície. */
   --ds-component-tabs-border: #86EFAC; /** Linha base que organiza o conjunto de abas. */
   --ds-component-tabs-panel-background: #F0FDF4; /** Painel na superfície padrão, sem elevação falsa. */
   --ds-component-tabs-panel-text: #14532D; /** Conteúdo do painel com contraste principal. */
@@ -3814,11 +3942,12 @@
   --ds-color-surface-raised: #1B3324;
   --ds-color-surface-inverse: #F3EEE6;
   --ds-color-layer-01: #1B3324;
-  --ds-color-layer-02: #2A251F;
-  --ds-color-layer-03: #3D362C;
+  --ds-color-layer-02: #24402E;
+  --ds-color-layer-03: #2E4F38;
   --ds-color-text-primary: #F3EEE6;
   --ds-color-text-secondary: #C9BFAE;
   --ds-color-text-inverse: #171410;
+  --ds-color-text-on-color: #171410;
   --ds-color-action-primary-background: #9CCB9B;
   --ds-color-action-primary-background-hover: #BFE0BE;
   --ds-color-action-primary-text: #12241A;
@@ -3830,10 +3959,12 @@
   --ds-color-action-danger-background-hover: #F5B8AE;
   --ds-color-action-danger-text: #000000;
   --ds-color-focus-ring: #9CCB9B;
+  --ds-color-focus-inverse: #211D16;
   --ds-color-disabled-background: #2A251F;
   --ds-color-disabled-text: #A79C8C;
   --ds-color-border-default: #3D362C;
   --ds-color-border-strong: #A79C8C;
+  --ds-color-border-selected: #9CCB9B;
   --ds-color-overlay-background: #000000;
   --ds-color-feedback-error-background: #3A1714;
   --ds-color-feedback-error-text: #F5B8AE;
@@ -3847,6 +3978,14 @@
   --ds-color-feedback-info-background: #17293D;
   --ds-color-feedback-info-text: #AECDF0;
   --ds-color-feedback-info-border: #6E9BC4;
+  --ds-color-chart-category-01: #60A5FA;
+  --ds-color-chart-category-02: #FB923C;
+  --ds-color-chart-category-03: #2DD4BF;
+  --ds-color-chart-category-04: #E879F9;
+  --ds-color-chart-category-05: #4ADE80;
+  --ds-color-chart-category-06: #A78BFA;
+  --ds-color-chart-category-07: #FBBF24;
+  --ds-color-chart-category-08: #F87171;
   --ds-font-family-display: Sora, system-ui, sans-serif; /** Títulos e display (Sora). */
   --ds-font-family-ui: Gabarito, system-ui, sans-serif; /** Interface e texto corrido (Gabarito). */
   --ds-font-family-mono: 'Chivo Mono', ui-monospace, monospace; /** Código e dados (Chivo Mono). */
@@ -3910,6 +4049,11 @@
   --ds-layout-surface-control-wide: 32rem; /** Busca, slider e progress atuais. */
   --ds-layout-surface-reading: 42rem; /** Coluna de leitura (lede dos docs); ~65–75 caracteres por linha. */
   --ds-layout-surface-header-height: 64px; /** Altura mínima do header dos docs. */
+  --ds-border-width-hairline: 0.5px;
+  --ds-border-width-subtle: 1px;
+  --ds-border-width-standard: 1.5px;
+  --ds-border-width-strong: 2px;
+  --ds-border-width-emphasis: 3px;
   --ds-component-button-primary-background: #9CCB9B; /** Fundo da ação principal; hierarquia máxima vem do papel action.primary. */
   --ds-component-button-primary-background-hover: #BFE0BE; /** Hover dedicado já validado em contraste com o texto primário. */
   --ds-component-button-primary-text: #12241A; /** Texto sobre o fundo primário; par de contraste validado no build. */
@@ -3969,7 +4113,7 @@
   --ds-component-dialog-radius: 16px; /** Raio de superfície da marca. */
   --ds-component-tabs-tab-text: #C9BFAE; /** Aba não selecionada subordinada, ainda legível. */
   --ds-component-tabs-tab-selected-text: #F3EEE6; /** Aba ativa com contraste principal. */
-  --ds-component-tabs-indicator: #9CCB9B; /** Indicador da aba ativa no papel de ação da marca. */
+  --ds-component-tabs-indicator: #9CCB9B; /** Indicador da aba ativa: borda de seleção validada sobre a superfície. */
   --ds-component-tabs-border: #3D362C; /** Linha base que organiza o conjunto de abas. */
   --ds-component-tabs-panel-background: #12241A; /** Painel na superfície padrão, sem elevação falsa. */
   --ds-component-tabs-panel-text: #F3EEE6; /** Conteúdo do painel com contraste principal. */
@@ -4204,8 +4348,8 @@
   --ds-component-autocomplete-radius: 999px; /** Raio de controle da marca, família dos campos. */
   --ds-component-autocomplete-min-height: 44px; /** Altura mínima segue a densidade do campo. */
   --ds-component-autocomplete-padding-inline: 14px; /** Respiro horizontal segue a densidade do campo. */
-  --ds-component-skeleton-background: #2A251F; /** Bloco de espera sobre a página, camada intermediária. */
-  --ds-component-skeleton-highlight: #3D362C; /** Brilho do shimmer um nível acima do bloco. */
+  --ds-component-skeleton-background: #24402E; /** Bloco de espera sobre a página, camada intermediária. */
+  --ds-component-skeleton-highlight: #2E4F38; /** Brilho do shimmer um nível acima do bloco. */
   --ds-component-skeleton-radius: 999px; /** Raio de controle para linhas e blocos de texto. */
   --ds-component-skeleton-radius-circle: 999px; /** Círculo para avatar e marcadores redondos. */
   --ds-component-progress-track: #3D362C; /** Trilho discreto que delimita o total. */
@@ -4231,7 +4375,7 @@
   --ds-component-data-grid-text: #F3EEE6; /** Célula com contraste principal. */
   --ds-component-data-grid-border: #3D362C; /** Grade discreta entre linhas e colunas. */
   --ds-component-data-grid-row-selected-background: #17293D; /** Linha selecionada marcada também pelo checkbox, não só cor. */
-  --ds-component-data-grid-row-hover-background: #2A251F; /** Hover de linha um nível acima da grade. */
+  --ds-component-data-grid-row-hover-background: #24402E; /** Hover de linha um nível acima da grade. */
   --ds-component-data-grid-toolbar-text: #C9BFAE; /** Resumo de seleção subordinado e legível. */
   --ds-component-data-grid-pagination-text: #9CCB9B; /** Controles de página como ação de baixa ênfase. */
   --ds-component-data-grid-radius: 16px; /** Raio de superfície do contêiner da grade. */
@@ -4264,7 +4408,7 @@
   --ds-component-rating-radius: 999px; /** Anel de foco acompanha a forma redonda da estrela. */
   --ds-component-tree-view-background: #1B3324; /** Árvore sobre superfície elevada quando em painel. */
   --ds-component-tree-view-text: #F3EEE6; /** Nó com contraste principal. */
-  --ds-component-tree-view-hover-background: #2A251F; /** Nó sob cursor um nível acima do fundo. */
+  --ds-component-tree-view-hover-background: #24402E; /** Nó sob cursor um nível acima do fundo. */
   --ds-component-tree-view-selected-background: #17293D; /** Nó selecionado marcado também por aria-selected. */
   --ds-component-tree-view-selected-text: #AECDF0; /** Texto do nó selecionado legível sobre o fundo. */
   --ds-component-tree-view-toggle-icon: #C9BFAE; /** Chevron de expandir subordinado ao nome do nó. */
@@ -4290,11 +4434,12 @@
   --ds-color-surface-raised: #1B3324;
   --ds-color-surface-inverse: #F3EEE6;
   --ds-color-layer-01: #1B3324;
-  --ds-color-layer-02: #2A251F;
-  --ds-color-layer-03: #3D362C;
+  --ds-color-layer-02: #24402E;
+  --ds-color-layer-03: #2E4F38;
   --ds-color-text-primary: #F3EEE6;
   --ds-color-text-secondary: #C9BFAE;
   --ds-color-text-inverse: #171410;
+  --ds-color-text-on-color: #171410;
   --ds-color-action-primary-background: #9CCB9B;
   --ds-color-action-primary-background-hover: #BFE0BE;
   --ds-color-action-primary-text: #12241A;
@@ -4306,10 +4451,12 @@
   --ds-color-action-danger-background-hover: #F5B8AE;
   --ds-color-action-danger-text: #000000;
   --ds-color-focus-ring: #9CCB9B;
+  --ds-color-focus-inverse: #211D16;
   --ds-color-disabled-background: #2A251F;
   --ds-color-disabled-text: #A79C8C;
   --ds-color-border-default: #3D362C;
   --ds-color-border-strong: #A79C8C;
+  --ds-color-border-selected: #9CCB9B;
   --ds-color-overlay-background: #000000;
   --ds-color-feedback-error-background: #3A1714;
   --ds-color-feedback-error-text: #F5B8AE;
@@ -4323,6 +4470,14 @@
   --ds-color-feedback-info-background: #17293D;
   --ds-color-feedback-info-text: #AECDF0;
   --ds-color-feedback-info-border: #6E9BC4;
+  --ds-color-chart-category-01: #60A5FA;
+  --ds-color-chart-category-02: #FB923C;
+  --ds-color-chart-category-03: #2DD4BF;
+  --ds-color-chart-category-04: #E879F9;
+  --ds-color-chart-category-05: #4ADE80;
+  --ds-color-chart-category-06: #A78BFA;
+  --ds-color-chart-category-07: #FBBF24;
+  --ds-color-chart-category-08: #F87171;
   --ds-font-family-display: Sora, system-ui, sans-serif; /** Títulos e display (Sora). */
   --ds-font-family-ui: Gabarito, system-ui, sans-serif; /** Interface e texto corrido (Gabarito). */
   --ds-font-family-mono: 'Chivo Mono', ui-monospace, monospace; /** Código e dados (Chivo Mono). */
@@ -4386,6 +4541,11 @@
   --ds-layout-surface-control-wide: 32rem; /** Busca, slider e progress atuais. */
   --ds-layout-surface-reading: 42rem; /** Coluna de leitura (lede dos docs); ~65–75 caracteres por linha. */
   --ds-layout-surface-header-height: 64px; /** Altura mínima do header dos docs. */
+  --ds-border-width-hairline: 0.5px;
+  --ds-border-width-subtle: 1px;
+  --ds-border-width-standard: 1.5px;
+  --ds-border-width-strong: 2px;
+  --ds-border-width-emphasis: 3px;
   --ds-component-button-primary-background: #9CCB9B; /** Fundo da ação principal; hierarquia máxima vem do papel action.primary. */
   --ds-component-button-primary-background-hover: #BFE0BE; /** Hover dedicado já validado em contraste com o texto primário. */
   --ds-component-button-primary-text: #12241A; /** Texto sobre o fundo primário; par de contraste validado no build. */
@@ -4445,7 +4605,7 @@
   --ds-component-dialog-radius: 16px; /** Raio de superfície da marca. */
   --ds-component-tabs-tab-text: #C9BFAE; /** Aba não selecionada subordinada, ainda legível. */
   --ds-component-tabs-tab-selected-text: #F3EEE6; /** Aba ativa com contraste principal. */
-  --ds-component-tabs-indicator: #9CCB9B; /** Indicador da aba ativa no papel de ação da marca. */
+  --ds-component-tabs-indicator: #9CCB9B; /** Indicador da aba ativa: borda de seleção validada sobre a superfície. */
   --ds-component-tabs-border: #3D362C; /** Linha base que organiza o conjunto de abas. */
   --ds-component-tabs-panel-background: #12241A; /** Painel na superfície padrão, sem elevação falsa. */
   --ds-component-tabs-panel-text: #F3EEE6; /** Conteúdo do painel com contraste principal. */
@@ -4680,8 +4840,8 @@
   --ds-component-autocomplete-radius: 999px; /** Raio de controle da marca, família dos campos. */
   --ds-component-autocomplete-min-height: 44px; /** Altura mínima segue a densidade do campo. */
   --ds-component-autocomplete-padding-inline: 14px; /** Respiro horizontal segue a densidade do campo. */
-  --ds-component-skeleton-background: #2A251F; /** Bloco de espera sobre a página, camada intermediária. */
-  --ds-component-skeleton-highlight: #3D362C; /** Brilho do shimmer um nível acima do bloco. */
+  --ds-component-skeleton-background: #24402E; /** Bloco de espera sobre a página, camada intermediária. */
+  --ds-component-skeleton-highlight: #2E4F38; /** Brilho do shimmer um nível acima do bloco. */
   --ds-component-skeleton-radius: 999px; /** Raio de controle para linhas e blocos de texto. */
   --ds-component-skeleton-radius-circle: 999px; /** Círculo para avatar e marcadores redondos. */
   --ds-component-progress-track: #3D362C; /** Trilho discreto que delimita o total. */
@@ -4707,7 +4867,7 @@
   --ds-component-data-grid-text: #F3EEE6; /** Célula com contraste principal. */
   --ds-component-data-grid-border: #3D362C; /** Grade discreta entre linhas e colunas. */
   --ds-component-data-grid-row-selected-background: #17293D; /** Linha selecionada marcada também pelo checkbox, não só cor. */
-  --ds-component-data-grid-row-hover-background: #2A251F; /** Hover de linha um nível acima da grade. */
+  --ds-component-data-grid-row-hover-background: #24402E; /** Hover de linha um nível acima da grade. */
   --ds-component-data-grid-toolbar-text: #C9BFAE; /** Resumo de seleção subordinado e legível. */
   --ds-component-data-grid-pagination-text: #9CCB9B; /** Controles de página como ação de baixa ênfase. */
   --ds-component-data-grid-radius: 16px; /** Raio de superfície do contêiner da grade. */
@@ -4740,7 +4900,7 @@
   --ds-component-rating-radius: 999px; /** Anel de foco acompanha a forma redonda da estrela. */
   --ds-component-tree-view-background: #1B3324; /** Árvore sobre superfície elevada quando em painel. */
   --ds-component-tree-view-text: #F3EEE6; /** Nó com contraste principal. */
-  --ds-component-tree-view-hover-background: #2A251F; /** Nó sob cursor um nível acima do fundo. */
+  --ds-component-tree-view-hover-background: #24402E; /** Nó sob cursor um nível acima do fundo. */
   --ds-component-tree-view-selected-background: #17293D; /** Nó selecionado marcado também por aria-selected. */
   --ds-component-tree-view-selected-text: #AECDF0; /** Texto do nó selecionado legível sobre o fundo. */
   --ds-component-tree-view-toggle-icon: #C9BFAE; /** Chevron de expandir subordinado ao nome do nó. */

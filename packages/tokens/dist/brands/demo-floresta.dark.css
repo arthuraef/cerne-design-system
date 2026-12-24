@@ -7,11 +7,12 @@
   --ds-color-surface-raised: #1B3324;
   --ds-color-surface-inverse: #F3EEE6;
   --ds-color-layer-01: #1B3324;
-  --ds-color-layer-02: #2A251F;
-  --ds-color-layer-03: #3D362C;
+  --ds-color-layer-02: #24402E;
+  --ds-color-layer-03: #2E4F38;
   --ds-color-text-primary: #F3EEE6;
   --ds-color-text-secondary: #C9BFAE;
   --ds-color-text-inverse: #171410;
+  --ds-color-text-on-color: #171410;
   --ds-color-action-primary-background: #9CCB9B;
   --ds-color-action-primary-background-hover: #BFE0BE;
   --ds-color-action-primary-text: #12241A;
@@ -23,10 +24,12 @@
   --ds-color-action-danger-background-hover: #F5B8AE;
   --ds-color-action-danger-text: #000000;
   --ds-color-focus-ring: #9CCB9B;
+  --ds-color-focus-inverse: #211D16;
   --ds-color-disabled-background: #2A251F;
   --ds-color-disabled-text: #A79C8C;
   --ds-color-border-default: #3D362C;
   --ds-color-border-strong: #A79C8C;
+  --ds-color-border-selected: #9CCB9B;
   --ds-color-overlay-background: #000000;
   --ds-color-feedback-error-background: #3A1714;
   --ds-color-feedback-error-text: #F5B8AE;
@@ -40,6 +43,14 @@
   --ds-color-feedback-info-background: #17293D;
   --ds-color-feedback-info-text: #AECDF0;
   --ds-color-feedback-info-border: #6E9BC4;
+  --ds-color-chart-category-01: #60A5FA;
+  --ds-color-chart-category-02: #FB923C;
+  --ds-color-chart-category-03: #2DD4BF;
+  --ds-color-chart-category-04: #E879F9;
+  --ds-color-chart-category-05: #4ADE80;
+  --ds-color-chart-category-06: #A78BFA;
+  --ds-color-chart-category-07: #FBBF24;
+  --ds-color-chart-category-08: #F87171;
   --ds-font-family-display: Sora, system-ui, sans-serif; /** Títulos e display (Sora). */
   --ds-font-family-ui: Gabarito, system-ui, sans-serif; /** Interface e texto corrido (Gabarito). */
   --ds-font-family-mono: 'Chivo Mono', ui-monospace, monospace; /** Código e dados (Chivo Mono). */
@@ -103,6 +114,11 @@
   --ds-layout-surface-control-wide: 32rem; /** Busca, slider e progress atuais. */
   --ds-layout-surface-reading: 42rem; /** Coluna de leitura (lede dos docs); ~65–75 caracteres por linha. */
   --ds-layout-surface-header-height: 64px; /** Altura mínima do header dos docs. */
+  --ds-border-width-hairline: 0.5px;
+  --ds-border-width-subtle: 1px;
+  --ds-border-width-standard: 1.5px;
+  --ds-border-width-strong: 2px;
+  --ds-border-width-emphasis: 3px;
   --ds-component-button-primary-background: #9CCB9B; /** Fundo da ação principal; hierarquia máxima vem do papel action.primary. */
   --ds-component-button-primary-background-hover: #BFE0BE; /** Hover dedicado já validado em contraste com o texto primário. */
   --ds-component-button-primary-text: #12241A; /** Texto sobre o fundo primário; par de contraste validado no build. */
@@ -162,7 +178,7 @@
   --ds-component-dialog-radius: 16px; /** Raio de superfície da marca. */
   --ds-component-tabs-tab-text: #C9BFAE; /** Aba não selecionada subordinada, ainda legível. */
   --ds-component-tabs-tab-selected-text: #F3EEE6; /** Aba ativa com contraste principal. */
-  --ds-component-tabs-indicator: #9CCB9B; /** Indicador da aba ativa no papel de ação da marca. */
+  --ds-component-tabs-indicator: #9CCB9B; /** Indicador da aba ativa: borda de seleção validada sobre a superfície. */
   --ds-component-tabs-border: #3D362C; /** Linha base que organiza o conjunto de abas. */
   --ds-component-tabs-panel-background: #12241A; /** Painel na superfície padrão, sem elevação falsa. */
   --ds-component-tabs-panel-text: #F3EEE6; /** Conteúdo do painel com contraste principal. */
@@ -397,8 +413,8 @@
   --ds-component-autocomplete-radius: 999px; /** Raio de controle da marca, família dos campos. */
   --ds-component-autocomplete-min-height: 44px; /** Altura mínima segue a densidade do campo. */
   --ds-component-autocomplete-padding-inline: 14px; /** Respiro horizontal segue a densidade do campo. */
-  --ds-component-skeleton-background: #2A251F; /** Bloco de espera sobre a página, camada intermediária. */
-  --ds-component-skeleton-highlight: #3D362C; /** Brilho do shimmer um nível acima do bloco. */
+  --ds-component-skeleton-background: #24402E; /** Bloco de espera sobre a página, camada intermediária. */
+  --ds-component-skeleton-highlight: #2E4F38; /** Brilho do shimmer um nível acima do bloco. */
   --ds-component-skeleton-radius: 999px; /** Raio de controle para linhas e blocos de texto. */
   --ds-component-skeleton-radius-circle: 999px; /** Círculo para avatar e marcadores redondos. */
   --ds-component-progress-track: #3D362C; /** Trilho discreto que delimita o total. */
@@ -424,7 +440,7 @@
   --ds-component-data-grid-text: #F3EEE6; /** Célula com contraste principal. */
   --ds-component-data-grid-border: #3D362C; /** Grade discreta entre linhas e colunas. */
   --ds-component-data-grid-row-selected-background: #17293D; /** Linha selecionada marcada também pelo checkbox, não só cor. */
-  --ds-component-data-grid-row-hover-background: #2A251F; /** Hover de linha um nível acima da grade. */
+  --ds-component-data-grid-row-hover-background: #24402E; /** Hover de linha um nível acima da grade. */
   --ds-component-data-grid-toolbar-text: #C9BFAE; /** Resumo de seleção subordinado e legível. */
   --ds-component-data-grid-pagination-text: #9CCB9B; /** Controles de página como ação de baixa ênfase. */
   --ds-component-data-grid-radius: 16px; /** Raio de superfície do contêiner da grade. */
@@ -457,7 +473,7 @@
   --ds-component-rating-radius: 999px; /** Anel de foco acompanha a forma redonda da estrela. */
   --ds-component-tree-view-background: #1B3324; /** Árvore sobre superfície elevada quando em painel. */
   --ds-component-tree-view-text: #F3EEE6; /** Nó com contraste principal. */
-  --ds-component-tree-view-hover-background: #2A251F; /** Nó sob cursor um nível acima do fundo. */
+  --ds-component-tree-view-hover-background: #24402E; /** Nó sob cursor um nível acima do fundo. */
   --ds-component-tree-view-selected-background: #17293D; /** Nó selecionado marcado também por aria-selected. */
   --ds-component-tree-view-selected-text: #AECDF0; /** Texto do nó selecionado legível sobre o fundo. */
   --ds-component-tree-view-toggle-icon: #C9BFAE; /** Chevron de expandir subordinado ao nome do nó. */

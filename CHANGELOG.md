@@ -6,6 +6,14 @@ mudanças incompatíveis podem ocorrer entre minors — sempre registradas aqui.
 ## [Não lançado]
 
 ### Adicionado
+- Auditoria externa (designsystems.surf, 24/12/2026): papéis
+  `color.text.onColor`, `color.focus.inverse` e `color.border.selected`
+  com pares no gate de contraste; pesos de borda `border.width.*`
+  (hairline 0,5px a emphasis 3px) consumidos pelo núcleo; categorias de
+  gráfico `color.chart.category.01–08` por modo com gate de contraste e
+  ΔE; camadas escuras das demos corrigidas para clarear ao subir, com
+  gate estrutural. Decisões mantidas registradas em
+  `docs/decisoes-auditoria-externa.md`.
 - Fundação de layout (24/12/2026): 26 tokens `layout.*` — breakpoints
   640/768/1024/1280/1536, container 1180 (narrow 1080, wide 1440) com
   gutters 16/24/32, grade 4/8/12, larguras de superfície (dialog

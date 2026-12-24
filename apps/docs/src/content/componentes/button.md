@@ -46,6 +46,8 @@ tokens:
   - "component.button.disabled.text"
   - "component.button.radius"
   - "color.focus.ring"
+  - "color.focus.inverse"
+  - "color.text.onColor"
   - "component.button.minHeight"
   - "component.button.paddingInline"
   - "font.family.base"

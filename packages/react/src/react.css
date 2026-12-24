@@ -177,7 +177,7 @@ a.ds-icon-button {
 .ds-autocomplete__control, .ds-date-picker__control { display: flex; gap: 8px; align-items: stretch; }
 .ds-autocomplete__input, .ds-date-picker__input { flex: 1; }
 .ds-autocomplete__toggle, .ds-date-picker__toggle, .ds-date-picker__nav {
-  border: 1px solid var(--ds-component-autocomplete-border);
+  border: var(--ds-border-width-subtle) solid var(--ds-component-autocomplete-border);
   background: var(--ds-component-autocomplete-background);
   color: var(--ds-component-autocomplete-text);
   border-radius: var(--ds-component-autocomplete-radius);
