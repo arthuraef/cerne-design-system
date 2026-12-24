@@ -49,8 +49,6 @@
 .ds-checkbox .ds-checkbox__box,
 .ds-radio .ds-radio__circle,
 .ds-switch .ds-switch__track {
-  display: grid;
-  place-content: center;
   flex: none;
 }
 .ds-checkbox[data-selected] .ds-checkbox__box,
@@ -59,24 +57,26 @@
   border-color: var(--ds-component-checkbox-checked-background);
 }
 .ds-checkbox[data-selected] .ds-checkbox__box::before {
-  transform: scale(1);
+  transform: translate(-50%, -50%) scale(1);
 }
 .ds-checkbox[data-indeterminate] .ds-checkbox__box::before {
-  transform: scale(1);
+  transform: translate(-50%, -50%) scale(1);
   height: 3px;
+  clip-path: none;
+  border-radius: var(--ds-radius-pill);
 }
 .ds-radio[data-selected] .ds-radio__circle {
   border-color: var(--ds-component-radio-checked-border);
 }
 .ds-radio[data-selected] .ds-radio__circle::before {
-  transform: scale(1);
+  transform: translate(-50%, -50%) scale(1);
 }
 .ds-switch[data-selected] .ds-switch__track {
   background: var(--ds-component-switch-checked-background);
   border-color: var(--ds-component-switch-checked-background);
 }
 .ds-switch[data-selected] .ds-switch__track::before {
-  transform: translateX(20px);
+  transform: translate(19px, -50%);
   background: var(--ds-component-switch-checked-thumb);
 }
 .ds-checkbox[data-focus-visible] .ds-checkbox__box,

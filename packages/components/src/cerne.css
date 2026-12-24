@@ -789,7 +789,9 @@ button.ds-tag:hover, a.ds-tag:hover { background: var(--ds-color-action-secondar
   font-size: .82rem;
 }
 .ds-code-block pre { margin: 0; padding: 4px 16px 16px; overflow-x: auto; }
-.ds-code-block code { font-family: var(--ds-font-family-mono); font-size: .9rem; line-height: 1.6; }
+/* variante enxuta: o próprio pre é o bloco (playground, exemplos) */
+pre.ds-code-block { margin: 0; padding: 16px; overflow-x: auto; }
+.ds-code-block code { font-family: var(--ds-font-family-mono); font-size: .9rem; line-height: 1.6; background: transparent; padding: 0; border-radius: 0; }
 .ds-code-block .ds-icon-button { color: inherit; }
 .ds-code-block .ds-icon-button:hover { background: var(--ds-color-action-secondary-background); color: var(--ds-color-action-secondary-text); }
 
