@@ -1,0 +1,759 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/marca.css';
+
+// Definidor de marca: a marca escolhe dentro do espaço validado do
+// schema (schemas/brand.schema.json). As escolhas vivem só nesta
+// página e no arquivo exportado; o preview aplica CSS vars inline no
+// próprio container, sem tocar no tema do site.
+const grupos = [
+  {
+    nome: 'campo', legenda: 'Estilo de campo',
+    ajuda: 'Como o campo de formulário se delimita. Rótulo, ajuda, erro e foco são do núcleo nos três estilos.',
+    opcoes: [
+      ['outline', 'Outline', 'Contorno completo ao redor do campo.'],
+      ['filled', 'Filled', 'Fundo preenchido, sem contorno.'],
+      ['underlined', 'Underlined', 'Só a linha inferior.'],
+    ],
+  },
+  {
+    nome: 'raio', legenda: 'Raio de canto',
+    ajuda: 'O caráter do canto em controles e superfícies. Os valores em px vivem nos tokens da marca.',
+    opcoes: [
+      ['pequeno', 'Pequeno', 'Canto discreto, quase reto.'],
+      ['medio', 'Médio', 'O equilíbrio padrão do Cerne.'],
+      ['amplo', 'Amplo', 'Canto generoso e acolhedor.'],
+      ['pilula', 'Pílula', 'Controles totalmente arredondados.'],
+    ],
+  },
+  {
+    nome: 'densidade', legenda: 'Densidade',
+    ajuda: 'Compacta é para ponteiro denso e nunca reduz o alvo de toque abaixo do mínimo do núcleo.',
+    opcoes: [
+      ['confortavel', 'Confortável', 'Respiro generoso, alvo de toque amplo.'],
+      ['compacta', 'Compacta', 'Mais conteúdo por tela, sem apertar o toque.'],
+    ],
+  },
+  {
+    nome: 'motion', legenda: 'Motion',
+    ajuda: 'A preferência por movimento reduzido da pessoa sempre vence, nos dois caracteres.',
+    opcoes: [
+      ['discreto', 'Discreto', 'Transições mínimas, só mudança de estado.'],
+      ['expressivo', 'Expressivo', 'Entradas e saídas perceptíveis.'],
+    ],
+  },
+  {
+    nome: 'decisaoModal', legenda: 'Decisão modal',
+    ajuda: 'Como uma decisão que interrompe o fluxo se apresenta. Foco preso, Esc e retorno de foco valem nos dois.',
+    opcoes: [
+      ['dialog', 'Dialog', 'Janela modal centrada.'],
+      ['bottom-sheet', 'Bottom sheet', 'Folha ancorada na base da tela.'],
+    ],
+  },
+  {
+    nome: 'navegacaoSecundaria', legenda: 'Navegação secundária',
+    ajuda: 'Como se navega entre seções dentro de um contexto. Papéis e teclado são do núcleo.',
+    opcoes: [
+      ['abas', 'Abas', 'Tabs com indicador da seção ativa.'],
+      ['chips', 'Chips selecionáveis', 'Filtros em cápsula, um ativo por vez.'],
+    ],
+  },
+] as const;
+
+const cores = [
+  ['primaria', 'Primária', 'Fundo da ação principal.'],
+  ['superficie', 'Superfície', 'Fundo de página no modo claro.'],
+  ['texto', 'Texto', 'Texto principal sobre a superfície — também é a tinta sobre a primária.'],
+] as const;
+---
+<Base title="Definidor de marca" current="/marca/" description="Defina a sua marca dentro do espaço validado do Cerne: estilo, interação, realizações e cores-base com contraste revalidado a cada escolha. Exporta e importa o arquivo da marca.">
+  <p class="kicker">Começar</p>
+  <h1 class="page">Definidor de marca</h1>
+  <p class="lede">A marca escolhe valores dentro de um espaço validado — não redefine semântica, comportamento nem acessibilidade. Faça as escolhas, veja o preview com componentes reais do Cerne e exporte o arquivo da marca.</p>
+
+  <div class="ds-callout" role="note">
+    <p class="ds-callout__title">Limite inviolável</p>
+    <p>Contraste mínimo de <strong>4,5:1</strong> (WCAG 2.2 AA, texto normal) em dois pares: texto sobre superfície e texto sobre primária. Toda cor é revalidada a cada escolha; a que quebra o limite é <strong>recusada</strong> e o valor anterior é mantido. Não há exceção configurável — acessibilidade é do núcleo, não da marca.</p>
+  </div>
+
+  <div class="marca-layout">
+    <form class="marca-form" id="marca-form" aria-label="Escolhas da marca">
+      <fieldset>
+        <legend>Identidade</legend>
+        <div class="ds-field ds-field--input">
+          <label class="ds-field__label" for="marca-nome">Nome da marca</label>
+          <input class="ds-input" id="marca-nome" name="nome" type="text" value="Minha marca" maxlength="80" autocomplete="off" />
+        </div>
+        <div class="ds-field ds-field--input">
+          <label class="ds-field__label" for="marca-id">Identificador (id)</label>
+          <p class="ds-field__help" id="marca-id-ajuda">Kebab-case, sem acentos. É o nome do arquivo: <code id="marca-id-arquivo">minha-marca.brand.json</code>.</p>
+          <input class="ds-input" id="marca-id" name="id" type="text" value="minha-marca" pattern="[a-z0-9]+(-[a-z0-9]+)*" aria-describedby="marca-id-ajuda" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="ds-field ds-field--textarea">
+          <label class="ds-field__label" for="marca-descricao">Descrição (opcional)</label>
+          <p class="ds-field__help" id="marca-descricao-ajuda">A intenção da identidade em uma frase: o porquê destas escolhas.</p>
+          <textarea class="ds-textarea" id="marca-descricao" name="descricao" rows="2" maxlength="280" aria-describedby="marca-descricao-ajuda"></textarea>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Estilo e interação</legend>
+        {grupos.slice(0, 4).map((grupo) => (
+          <fieldset class="ds-radio-group" aria-describedby={`ajuda-${grupo.nome}`}>
+            <legend class="ds-radio-group__legend">{grupo.legenda}</legend>
+            <p class="ds-radio-group__help" id={`ajuda-${grupo.nome}`}>{grupo.ajuda}</p>
+            {grupo.opcoes.map(([valor, rotulo, ajuda], i) => (
+              <label class="ds-radio">
+                <input class="ds-radio__circle" type="radio" name={grupo.nome} value={valor} checked={i === (grupo.nome === 'raio' ? 1 : 0)} />
+                <span><span class="ds-radio__label">{rotulo}</span><br /><span class="ds-radio__help">{ajuda}</span></span>
+              </label>
+            ))}
+          </fieldset>
+        ))}
+      </fieldset>
+
+      <fieldset>
+        <legend>Realizações</legend>
+        <p class="marca-ajuda">Como os padrões do núcleo se realizam nesta marca. Valem para web e mobile, salvo divergência declarada abaixo.</p>
+        {grupos.slice(4).map((grupo) => (
+          <fieldset class="ds-radio-group" aria-describedby={`ajuda-${grupo.nome}`}>
+            <legend class="ds-radio-group__legend">{grupo.legenda}</legend>
+            <p class="ds-radio-group__help" id={`ajuda-${grupo.nome}`}>{grupo.ajuda}</p>
+            {grupo.opcoes.map(([valor, rotulo, ajuda], i) => (
+              <label class="ds-radio">
+                <input class="ds-radio__circle" type="radio" name={grupo.nome} value={valor} checked={i === 0} />
+                <span><span class="ds-radio__label">{rotulo}</span><br /><span class="ds-radio__help">{ajuda}</span></span>
+              </label>
+            ))}
+          </fieldset>
+        ))}
+      </fieldset>
+
+      <fieldset>
+        <legend>Comportamento por plataforma</legend>
+        <p class="marca-ajuda">Web e mobile podem divergir nas realizações. “Herdar” mantém a escolha-base; só a divergência declarada entra no arquivo.</p>
+        {(['web', 'mobile'] as const).map((plataforma) => (
+          <div class="ds-field ds-field--select">
+            <label class="ds-field__label" for={`marca-${plataforma}-decisao`}>Decisão modal no {plataforma === 'web' ? 'web' : 'mobile'}</label>
+            <select class="ds-select" id={`marca-${plataforma}-decisao`} name={`${plataforma}-decisaoModal`}>
+              <option value="">Herdar a escolha-base</option>
+              <option value="dialog">Dialog</option>
+              <option value="bottom-sheet">Bottom sheet</option>
+            </select>
+          </div>
+        ))}
+        {(['web', 'mobile'] as const).map((plataforma) => (
+          <div class="ds-field ds-field--select">
+            <label class="ds-field__label" for={`marca-${plataforma}-nav`}>Navegação secundária no {plataforma === 'web' ? 'web' : 'mobile'}</label>
+            <select class="ds-select" id={`marca-${plataforma}-nav`} name={`${plataforma}-navegacaoSecundaria`}>
+              <option value="">Herdar a escolha-base</option>
+              <option value="abas">Abas</option>
+              <option value="chips">Chips selecionáveis</option>
+            </select>
+          </div>
+        ))}
+      </fieldset>
+
+      <fieldset>
+        <legend>Cores-base</legend>
+        <p class="marca-ajuda">A semente declarada da paleta. O texto sobre a primária é branco ou a tinta, o que passar no contraste — ele é derivado, não escolhido livremente.</p>
+        {cores.map(([chave, rotulo, ajuda]) => (
+          <div class="marca-cor">
+            <label class="ds-field__label" for={`marca-cor-${chave}`}>{rotulo}</label>
+            <p class="ds-field__help" id={`ajuda-cor-${chave}`}>{ajuda}</p>
+            <div class="marca-cor__linha">
+              <input type="color" id={`marca-cor-${chave}`} data-cor={chave} aria-label={`Seletor de cor: ${rotulo.toLowerCase()}`} aria-describedby={`ajuda-cor-${chave}`} />
+              <input class="ds-input" type="text" id={`marca-hex-${chave}`} data-hex={chave} aria-label={`Valor hexadecimal: ${rotulo.toLowerCase()}`} aria-describedby={`ajuda-cor-${chave}`} spellcheck="false" autocomplete="off" />
+            </div>
+          </div>
+        ))}
+        <p class="marca-razoes" id="marca-razoes"></p>
+        <p class="marca-recusa" id="marca-recusa" role="alert" aria-live="assertive" hidden></p>
+      </fieldset>
+
+      <fieldset class="marca-arquivo">
+        <legend>Arquivo da marca</legend>
+        <p class="marca-ajuda">Exporte <code id="marca-arquivo-nome">minha-marca.brand.json</code> e guarde junto aos tokens da marca. Importar um arquivo válido restaura todas as escolhas; um inválido é recusado sem alterar nada.</p>
+        <div class="marca-arquivo__acoes">
+          <button class="ds-button ds-button--primary" type="button" id="marca-exportar">Exportar arquivo da marca</button>
+        </div>
+        <div class="ds-field">
+          <label class="ds-field__label" for="marca-importar">Importar arquivo da marca</label>
+          <input type="file" id="marca-importar" accept=".json,application/json" />
+        </div>
+        <p class="marca-status" id="marca-status" role="status" aria-live="polite" hidden></p>
+        <details class="marca-json">
+          <summary>Ver o conteúdo do arquivo</summary>
+          <pre id="marca-json" tabindex="0"></pre>
+        </details>
+      </fieldset>
+    </form>
+
+    <section class="marca-preview-col" aria-labelledby="marca-preview-titulo">
+      <h2 id="marca-preview-titulo">Preview</h2>
+      <fieldset class="marca-plataforma">
+        <legend>Plataforma do preview</legend>
+        <label class="ds-radio">
+          <input class="ds-radio__circle" type="radio" name="plataforma-preview" value="web" checked />
+          <span><span class="ds-radio__label">Web</span></span>
+        </label>
+        <label class="ds-radio">
+          <input class="ds-radio__circle" type="radio" name="plataforma-preview" value="mobile" />
+          <span><span class="ds-radio__label">Mobile</span></span>
+        </label>
+      </fieldset>
+      <p class="marca-preview-dica" id="marca-preview-dica"></p>
+
+      <div class="marca-preview" id="marca-preview" data-plataforma="web" data-campo="outline">
+        <div class="marca-preview__topo">
+          <p class="marca-preview__nome" id="preview-nome">Minha marca</p>
+          <span class="ds-badge ds-badge--neutral"><span class="ds-badge__dot" aria-hidden="true"></span>Novo</span>
+        </div>
+
+        <div data-preview-nav="abas">
+          <div class="ds-tabs__list" role="tablist" aria-label="Seções (preview)">
+            <button class="ds-tabs__tab" type="button" role="tab" id="preview-tab-uso" aria-controls="preview-painel-uso" aria-selected="true">Uso</button>
+            <button class="ds-tabs__tab" type="button" role="tab" id="preview-tab-estilo" aria-controls="preview-painel-estilo" aria-selected="false" tabindex="-1">Estilo</button>
+            <button class="ds-tabs__tab" type="button" role="tab" id="preview-tab-codigo" aria-controls="preview-painel-codigo" aria-selected="false" tabindex="-1">Código</button>
+          </div>
+          <div class="ds-tabs__panel" role="tabpanel" id="preview-painel-uso" aria-labelledby="preview-tab-uso" tabindex="0">Quando usar, quando não usar e o que acontece em cada estado.</div>
+          <div class="ds-tabs__panel" role="tabpanel" id="preview-painel-estilo" aria-labelledby="preview-tab-estilo" tabindex="0" hidden>Tokens, anatomia e decisões visuais da marca.</div>
+          <div class="ds-tabs__panel" role="tabpanel" id="preview-painel-codigo" aria-labelledby="preview-tab-codigo" tabindex="0" hidden>Marcação, comportamento de teclado e contrato verificável.</div>
+        </div>
+
+        <div class="marca-preview__chips" data-preview-nav="chips" role="group" aria-label="Seções (preview)" hidden>
+          <button class="ds-tag" type="button" aria-pressed="true">Uso</button>
+          <button class="ds-tag" type="button" aria-pressed="false">Estilo</button>
+          <button class="ds-tag" type="button" aria-pressed="false">Código</button>
+        </div>
+
+        <article class="ds-media-card">
+          <div class="ds-media-card__body">
+            <p class="ds-media-card__eyebrow" id="preview-eyebrow">Minha marca</p>
+            <h3 class="ds-media-card__title">Relatório de acessibilidade</h3>
+            <p class="ds-media-card__text">Contraste, foco e teclado verificados nos pares declarados, em toda marca.</p>
+            <div class="ds-media-card__tags">
+              <span class="ds-tag">Contraste</span>
+              <span class="ds-tag">Teclado</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="ds-card">
+          <h3 class="ds-card__title">Suas preferências</h3>
+          <p class="ds-card__text">Ajuste como a marca se apresenta para você.</p>
+          <div class="ds-field ds-field--input">
+            <label class="ds-field__label" for="preview-email">E-mail</label>
+            <p class="ds-field__help" id="preview-email-ajuda">Usamos só para avisos da conta.</p>
+            <input class="ds-input" id="preview-email" type="email" placeholder="voce@exemplo.com" aria-describedby="preview-email-ajuda" />
+          </div>
+          <div class="ds-card__actions marca-preview__acoes">
+            <button class="ds-button ds-button--primary" type="button">Continuar</button>
+            <button class="ds-button ds-button--secondary" type="button">Agora não</button>
+            <button class="ds-button ds-button--ghost" type="button" id="preview-abrir-decisao">Excluir projeto</button>
+          </div>
+        </article>
+
+        <dialog class="ds-dialog" id="preview-decisao" aria-labelledby="preview-decisao-titulo" aria-describedby="preview-decisao-texto">
+          <h3 class="ds-dialog__title" id="preview-decisao-titulo">Excluir este projeto?</h3>
+          <p class="ds-dialog__text" id="preview-decisao-texto">Os arquivos e o histórico serão removidos. Esta ação não pode ser desfeita.</p>
+          <div class="ds-dialog__actions">
+            <button class="ds-button ds-button--secondary" type="button" data-fechar-decisao>Manter projeto</button>
+            <button class="ds-button ds-button--primary" type="button" data-fechar-decisao>Excluir</button>
+          </div>
+        </dialog>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const MINIMO = 4.5;
+      const ENUMS = {
+        campo: ['outline', 'filled', 'underlined'],
+        raio: ['pequeno', 'medio', 'amplo', 'pilula'],
+        densidade: ['confortavel', 'compacta'],
+        motion: ['discreto', 'expressivo'],
+        decisaoModal: ['dialog', 'bottom-sheet'],
+        navegacaoSecundaria: ['abas', 'chips'],
+      };
+      const estado = {
+        id: 'minha-marca', nome: 'Minha marca', descricao: '',
+        estilo: { campo: 'outline', raio: 'medio', densidade: 'confortavel' },
+        interacao: { motion: 'discreto' },
+        realizacoes: { decisaoModal: 'dialog', navegacaoSecundaria: 'abas' },
+        plataformas: { web: {}, mobile: {} }, // só divergências declaradas
+        coresBase: { primaria: '#5b4632', superficie: '#faf8f3', texto: '#211d16' },
+        plataformaPreview: 'web',
+      };
+
+      const $ = (sel) => document.querySelector(sel);
+      const preview = $('#marca-preview');
+      const recusa = $('#marca-recusa');
+      const status = $('#marca-status');
+
+      // ---------- contraste (WCAG 2.2) ----------
+      const canal = (v) => { const c = v / 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+      const luminancia = (hex) => {
+        const n = parseInt(hex.slice(1), 16);
+        return 0.2126 * canal(n >> 16 & 255) + 0.7152 * canal(n >> 8 & 255) + 0.0722 * canal(n & 255);
+      };
+      const contraste = (a, b) => {
+        const [maior, menor] = [luminancia(a), luminancia(b)].sort((x, y) => y - x);
+        return (maior + 0.05) / (menor + 0.05);
+      };
+      const razao = (r) => r.toFixed(2).replace('.', ',') + ':1';
+      // Branco ou tinta sobre a primária: o que passar, com a maior razão.
+      const textoSobrePrimaria = (cores) => {
+        const candidatos = ['#ffffff', cores.texto]
+          .map((cor) => ({ cor, r: contraste(cor, cores.primaria) }))
+          .filter((c) => c.r >= MINIMO)
+          .sort((a, b) => b.r - a.r);
+        return candidatos[0] ?? null;
+      };
+      const validarCores = (cores) => {
+        const problemas = [];
+        const rSuperficie = contraste(cores.texto, cores.superficie);
+        if (rSuperficie < MINIMO) problemas.push(`texto sobre superfície ficaria em ${razao(rSuperficie)}`);
+        const sobre = textoSobrePrimaria(cores);
+        if (!sobre) {
+          problemas.push(
+            `nem branco (${razao(contraste('#ffffff', cores.primaria))}) nem a tinta (${razao(contraste(cores.texto, cores.primaria))}) ` +
+            `passariam sobre a primária`);
+        }
+        return { problemas, rSuperficie, sobre };
+      };
+
+      // ---------- arquivo da marca ----------
+      const arquivo = () => {
+        const plataformas = {};
+        for (const p of ['web', 'mobile']) {
+          const divergencias = {};
+          for (const grupo of ['estilo', 'interacao', 'realizacoes']) {
+            const chaves = estado.plataformas[p][grupo];
+            if (chaves && Object.keys(chaves).length) divergencias[grupo] = { ...chaves };
+          }
+          if (Object.keys(divergencias).length) plataformas[p] = divergencias;
+        }
+        const identidade = { id: estado.id, nome: estado.nome, kind: 'marca' };
+        if (estado.descricao.trim()) identidade.descricao = estado.descricao.trim();
+        return {
+          $schema: '../schemas/brand.schema.json',
+          schemaVersion: 1,
+          identidade,
+          estilo: { ...estado.estilo },
+          interacao: { ...estado.interacao },
+          realizacoes: { ...estado.realizacoes },
+          ...(Object.keys(plataformas).length ? { plataformas } : {}),
+          coresBase: { ...estado.coresBase, textoSobrePrimaria: textoSobrePrimaria(estado.coresBase).cor },
+          tokens: { claro: null, escuro: null },
+        };
+      };
+
+      // ---------- preview ----------
+      const RAIOS = { pequeno: [4, 8], medio: [10, 16], amplo: [18, 24], pilula: [999, 24] };
+      const mistura = (a, pct, b) => `color-mix(in srgb, ${a} ${pct}%, ${b})`;
+      const efetivo = (plataforma) => {
+        const div = estado.plataformas[plataforma];
+        return {
+          estilo: { ...estado.estilo, ...(div.estilo ?? {}) },
+          interacao: { ...estado.interacao, ...(div.interacao ?? {}) },
+          realizacoes: { ...estado.realizacoes, ...(div.realizacoes ?? {}) },
+        };
+      };
+
+      function render() {
+        const { estilo, interacao, realizacoes } = efetivo(estado.plataformaPreview);
+        const { primaria, superficie, texto } = estado.coresBase;
+        const sobre = textoSobrePrimaria(estado.coresBase).cor;
+        const [raioControle, raioSuperficie] = RAIOS[estilo.raio];
+        const compacta = estilo.densidade === 'compacta';
+        const expressivo = interacao.motion === 'expressivo';
+        const elevada = mistura(superficie, 94, texto);
+        const suave = mistura(superficie, 90, texto);
+        const borda = mistura(texto, 22, superficie);
+        const bordaForte = mistura(texto, 55, superficie);
+        const vars = {
+          '--marca-primaria': primaria, '--marca-superficie': superficie, '--marca-texto': texto,
+          '--marca-gap': compacta ? '14px' : '20px',
+          '--marca-card-padding': compacta ? '16px' : '24px',
+          '--marca-campo-fundo': mistura(superficie, 90, texto),
+          '--ds-color-surface-default': superficie,
+          '--ds-color-surface-raised': elevada,
+          '--ds-color-layer-01': elevada,
+          '--ds-color-layer-02': suave,
+          '--ds-color-layer-03': mistura(superficie, 82, texto),
+          '--ds-color-text-primary': texto,
+          '--ds-color-text-secondary': mistura(texto, 82, superficie),
+          '--ds-color-text-on-color': sobre,
+          '--ds-color-action-primary-background': primaria,
+          '--ds-color-action-primary-background-hover': mistura(primaria, 88, superficie),
+          '--ds-color-action-primary-background-pressed': mistura(primaria, 78, superficie),
+          '--ds-color-action-primary-text': sobre,
+          '--ds-color-action-secondary-background': suave,
+          '--ds-color-action-secondary-background-hover': mistura(superficie, 84, texto),
+          '--ds-color-action-secondary-background-pressed': mistura(superficie, 78, texto),
+          '--ds-color-action-secondary-text': texto,
+          '--ds-color-action-secondary-border': bordaForte,
+          '--ds-color-action-ghost-text': texto,
+          '--ds-color-action-ghost-background-hover': suave,
+          '--ds-color-action-ghost-background-pressed': mistura(superficie, 84, texto),
+          '--ds-color-border-default': borda,
+          '--ds-color-border-strong': bordaForte,
+          '--ds-color-border-selected': texto,
+          '--ds-color-focus-ring': texto,
+          '--ds-color-focus-inverse': superficie,
+          '--ds-radius-control': raioControle + 'px',
+          '--ds-radius-surface': raioSuperficie + 'px',
+          '--ds-motion-duration-fast': expressivo ? '200ms' : '80ms',
+          '--ds-motion-duration-base': expressivo ? '320ms' : '120ms',
+          '--ds-motion-duration-slow': expressivo ? '480ms' : '160ms',
+          '--ds-component-button-primary-background': primaria,
+          '--ds-component-button-primary-background-hover': mistura(primaria, 88, superficie),
+          '--ds-component-button-primary-background-pressed': mistura(primaria, 78, superficie),
+          '--ds-component-button-primary-text': sobre,
+          '--ds-component-button-secondary-background': suave,
+          '--ds-component-button-secondary-background-hover': mistura(superficie, 84, texto),
+          '--ds-component-button-secondary-background-pressed': mistura(superficie, 78, texto),
+          '--ds-component-button-secondary-text': texto,
+          '--ds-component-button-secondary-border': bordaForte,
+          '--ds-component-button-ghost-text': texto,
+          '--ds-component-button-ghost-background-hover': suave,
+          '--ds-component-button-ghost-background-pressed': mistura(superficie, 84, texto),
+          '--ds-component-button-radius': raioControle + 'px',
+          '--ds-component-button-min-height': compacta ? '36px' : '40px',
+          '--ds-component-button-padding-inline': compacta ? '14px' : '18px',
+          '--ds-component-input-background': elevada,
+          '--ds-component-input-text': texto,
+          '--ds-component-input-label': texto,
+          '--ds-component-input-help': mistura(texto, 82, superficie),
+          '--ds-component-input-border': bordaForte,
+          '--ds-component-input-radius': raioControle + 'px',
+          '--ds-component-input-min-height': compacta ? '40px' : '44px',
+          '--ds-component-input-padding-block': compacta ? '8px' : '10px',
+          '--ds-component-input-padding-inline': compacta ? '12px' : '14px',
+          '--ds-component-card-background': elevada,
+          '--ds-component-card-border': borda,
+          '--ds-component-card-title': texto,
+          '--ds-component-card-text': mistura(texto, 82, superficie),
+          '--ds-component-card-radius': raioSuperficie + 'px',
+          '--ds-component-media-card-background': elevada,
+          '--ds-component-media-card-background-hover': suave,
+          '--ds-component-media-card-border': borda,
+          '--ds-component-media-card-border-hover': texto,
+          '--ds-component-media-card-eyebrow': mistura(texto, 82, superficie),
+          '--ds-component-media-card-title': texto,
+          '--ds-component-media-card-text': mistura(texto, 82, superficie),
+          '--ds-component-media-card-radius': raioSuperficie + 'px',
+          '--ds-component-badge-neutral-background': suave,
+          '--ds-component-badge-neutral-text': texto,
+          '--ds-component-badge-neutral-border': bordaForte,
+          '--ds-component-tag-background': elevada,
+          '--ds-component-tag-text': texto,
+          '--ds-component-tag-border': bordaForte,
+          '--ds-component-tag-selected-background': primaria,
+          '--ds-component-tag-selected-text': sobre,
+          '--ds-component-tabs-tab-text': mistura(texto, 82, superficie),
+          '--ds-component-tabs-tab-selected-text': texto,
+          '--ds-component-tabs-indicator': primaria,
+          '--ds-component-tabs-border': borda,
+          '--ds-component-tabs-panel-background': superficie,
+          '--ds-component-tabs-panel-text': texto,
+          '--ds-component-dialog-background': elevada,
+          '--ds-component-dialog-title': texto,
+          '--ds-component-dialog-text': mistura(texto, 82, superficie),
+          '--ds-component-dialog-border': borda,
+          '--ds-component-dialog-overlay': texto,
+          '--ds-component-dialog-radius': raioSuperficie + 'px',
+        };
+        for (const [nome, valor] of Object.entries(vars)) preview.style.setProperty(nome, valor);
+        preview.dataset.plataforma = estado.plataformaPreview;
+        preview.dataset.campo = estilo.campo;
+        $('#preview-nome').textContent = estado.nome || 'Minha marca';
+        $('#preview-eyebrow').textContent = estado.nome || 'Minha marca';
+        document.querySelectorAll('[data-preview-nav]').forEach((el) => {
+          el.hidden = el.dataset.previewNav !== realizacoes.navegacaoSecundaria;
+        });
+        const dialogo = $('#preview-decisao');
+        dialogo.classList.toggle('marca-sheet', realizacoes.decisaoModal === 'bottom-sheet');
+        const rotuloModal = realizacoes.decisaoModal === 'dialog' ? 'dialog centrado' : 'bottom sheet';
+        const rotuloNav = realizacoes.navegacaoSecundaria === 'abas' ? 'abas' : 'chips selecionáveis';
+        $('#marca-preview-dica').textContent =
+          `No ${estado.plataformaPreview === 'web' ? 'web' : 'mobile'}: decisão modal como ${rotuloModal}, ` +
+          `navegação secundária em ${rotuloNav}. Toque em “Excluir projeto” para ver a decisão.`;
+
+        const { rSuperficie, sobre: sobreInfo } = validarCores(estado.coresBase);
+        $('#marca-razoes').innerHTML =
+          `<span>Texto sobre superfície: <strong>${razao(rSuperficie)}</strong> (mínimo 4,5:1)</span>` +
+          `<span>Texto sobre primária (${sobreInfo.cor === '#ffffff' ? 'branco' : 'tinta'} ${sobreInfo.cor}): ` +
+          `<strong>${razao(sobreInfo.r)}</strong> (mínimo 4,5:1)</span>`;
+        $('#marca-json').textContent = JSON.stringify(arquivo(), null, 2);
+        $('#marca-id-arquivo').textContent = `${estado.id || 'minha-marca'}.brand.json`;
+        $('#marca-arquivo-nome').textContent = `${estado.id || 'minha-marca'}.brand.json`;
+      }
+
+      function mostrarStatus(texto) {
+        status.textContent = texto;
+        status.hidden = !texto;
+      }
+
+      // ---------- identidade ----------
+      const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      let idEditado = false;
+      $('#marca-nome').addEventListener('input', (e) => {
+        estado.nome = e.target.value;
+        if (!idEditado) {
+          estado.id = slug(estado.nome) || 'minha-marca';
+          $('#marca-id').value = estado.id;
+        }
+        render();
+      });
+      $('#marca-id').addEventListener('input', (e) => {
+        idEditado = true;
+        estado.id = e.target.value.trim();
+        render();
+      });
+      $('#marca-descricao').addEventListener('input', (e) => { estado.descricao = e.target.value; render(); });
+
+      // ---------- escolhas (radios e divergências) ----------
+      const destinoRadio = {
+        campo: ['estilo', 'campo'], raio: ['estilo', 'raio'], densidade: ['estilo', 'densidade'],
+        motion: ['interacao', 'motion'],
+        decisaoModal: ['realizacoes', 'decisaoModal'],
+        navegacaoSecundaria: ['realizacoes', 'navegacaoSecundaria'],
+      };
+      document.querySelectorAll('#marca-form input[type="radio"]').forEach((radio) => {
+        radio.addEventListener('change', () => {
+          const [grupo, chave] = destinoRadio[radio.name];
+          estado[grupo][chave] = radio.value;
+          render();
+        });
+      });
+      for (const plataforma of ['web', 'mobile']) {
+        for (const [sufixo, chave] of [['decisao', 'decisaoModal'], ['nav', 'navegacaoSecundaria']]) {
+          $(`#marca-${plataforma}-${sufixo}`).addEventListener('change', (e) => {
+            const realizacoes = { ...(estado.plataformas[plataforma].realizacoes ?? {}) };
+            if (e.target.value) realizacoes[chave] = e.target.value;
+            else delete realizacoes[chave];
+            if (Object.keys(realizacoes).length) estado.plataformas[plataforma].realizacoes = realizacoes;
+            else delete estado.plataformas[plataforma].realizacoes;
+            render();
+          });
+        }
+      }
+      document.querySelectorAll('input[name="plataforma-preview"]').forEach((radio) => {
+        radio.addEventListener('change', () => { estado.plataformaPreview = radio.value; render(); });
+      });
+
+      // ---------- cores com recusa por contraste ----------
+      const normalizarHex = (valor) => {
+        const m = String(valor).trim().toLowerCase().match(/^#?([0-9a-f]{6}|[0-9a-f]{3})$/);
+        if (!m) return null;
+        const h = m[1].length === 3 ? m[1].split('').map((c) => c + c).join('') : m[1];
+        return '#' + h;
+      };
+      function sincronizarCores() {
+        for (const chave of Object.keys(estado.coresBase)) {
+          $(`#marca-cor-${chave}`).value = estado.coresBase[chave];
+          $(`#marca-hex-${chave}`).value = estado.coresBase[chave];
+        }
+      }
+      // Tenta aplicar a cor candidata; se quebrar o limite, recusa e
+      // mantém a anterior, explicando com a razão medida.
+      function tentarCor(chave, candidata, { reverterInputs = false } = {}) {
+        const anterior = estado.coresBase[chave];
+        const { problemas } = validarCores({ ...estado.coresBase, [chave]: candidata });
+        if (problemas.length) {
+          recusa.textContent =
+            `Cor recusada: ${problemas.join('; e ')} — abaixo do mínimo inviolável de 4,5:1. ` +
+            `Mantivemos o valor anterior (${anterior}).`;
+          recusa.hidden = false;
+          if (reverterInputs) sincronizarCores();
+          return false;
+        }
+        estado.coresBase[chave] = candidata;
+        recusa.hidden = true;
+        sincronizarCores();
+        render();
+        return true;
+      }
+      document.querySelectorAll('[data-cor]').forEach((input) => {
+        // Durante a escolha no seletor nativo, só recusa no preview;
+        // o valor do seletor volta ao anterior quando ele fecha.
+        input.addEventListener('input', () => tentarCor(input.dataset.cor, input.value));
+        input.addEventListener('change', () => {
+          if (!tentarCor(input.dataset.cor, input.value, { reverterInputs: true })) sincronizarCores();
+        });
+      });
+      document.querySelectorAll('[data-hex]').forEach((input) => {
+        input.addEventListener('change', () => {
+          const hex = normalizarHex(input.value);
+          if (!hex) {
+            recusa.textContent = `Valor recusado: “${input.value}” não é um hex válido (use o formato #RRGGBB). Mantivemos o valor anterior (${estado.coresBase[input.dataset.hex]}).`;
+            recusa.hidden = false;
+            sincronizarCores();
+            return;
+          }
+          tentarCor(input.dataset.hex, hex, { reverterInputs: true });
+        });
+      });
+
+      // ---------- preview: abas, chips e decisão modal ----------
+      const abas = [...document.querySelectorAll('.ds-tabs__tab')];
+      function selecionarAba(aba, focar = false) {
+        for (const outra of abas) {
+          const ativa = outra === aba;
+          outra.setAttribute('aria-selected', String(ativa));
+          outra.tabIndex = ativa ? 0 : -1;
+          document.getElementById(outra.getAttribute('aria-controls')).hidden = !ativa;
+        }
+        if (focar) aba.focus();
+      }
+      abas.forEach((aba, i) => {
+        aba.addEventListener('click', () => selecionarAba(aba));
+        aba.addEventListener('keydown', (e) => {
+          const destino = { ArrowRight: (i + 1) % abas.length, ArrowLeft: (i - 1 + abas.length) % abas.length, Home: 0, End: abas.length - 1 }[e.key];
+          if (destino !== undefined) { e.preventDefault(); selecionarAba(abas[destino], true); }
+        });
+      });
+      const chips = [...document.querySelectorAll('[data-preview-nav="chips"] .ds-tag')];
+      chips.forEach((chip) => chip.addEventListener('click', () => {
+        chips.forEach((outro) => outro.setAttribute('aria-pressed', String(outro === chip)));
+      }));
+      const dialogo = $('#preview-decisao');
+      $('#preview-abrir-decisao').addEventListener('click', () => dialogo.showModal());
+      dialogo.querySelectorAll('[data-fechar-decisao]').forEach((botao) =>
+        botao.addEventListener('click', () => dialogo.close()));
+
+      // ---------- exportar ----------
+      $('#marca-exportar').addEventListener('click', () => {
+        if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(estado.id) || !estado.nome.trim()) {
+          mostrarStatus('Não foi possível exportar: confira o nome da marca e o id (kebab-case, sem acentos).');
+          $(estado.nome.trim() ? '#marca-id' : '#marca-nome').focus();
+          return;
+        }
+        const blob = new Blob([JSON.stringify(arquivo(), null, 2) + '\n'], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `${estado.id}.brand.json`;
+        link.click();
+        URL.revokeObjectURL(url);
+        mostrarStatus(`Arquivo ${estado.id}.brand.json exportado.`);
+      });
+
+      // ---------- importar ----------
+      const ehObjeto = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+      function validarArquivo(dados) {
+        const erros = [];
+        if (!ehObjeto(dados)) return ['o conteúdo não é um objeto JSON'];
+        if (dados.schemaVersion !== 1) erros.push('schemaVersion precisa ser 1');
+        const id = dados.identidade;
+        if (!ehObjeto(id)) erros.push('falta o grupo identidade');
+        else {
+          if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id.id ?? '')) erros.push('identidade.id precisa ser kebab-case');
+          if (!String(id.nome ?? '').trim()) erros.push('identidade.nome está vazio');
+          if (id.kind !== 'marca') erros.push('identidade.kind precisa ser "marca" neste definidor');
+        }
+        const checarGrupo = (grupo, chaves, rotulo, parcial = false) => {
+          if (!ehObjeto(grupo)) { if (!parcial) erros.push(`falta o grupo ${rotulo}`); return; }
+          for (const chave of chaves) {
+            if (grupo[chave] === undefined) { if (!parcial) erros.push(`falta ${rotulo}.${chave}`); }
+            else if (!ENUMS[chave].includes(grupo[chave])) erros.push(`${rotulo}.${chave} tem valor fora do espaço validado: ${JSON.stringify(grupo[chave])}`);
+          }
+        };
+        checarGrupo(dados.estilo, ['campo', 'raio', 'densidade'], 'estilo');
+        checarGrupo(dados.interacao, ['motion'], 'interacao');
+        checarGrupo(dados.realizacoes, ['decisaoModal', 'navegacaoSecundaria'], 'realizacoes');
+        if (dados.plataformas !== undefined) {
+          if (!ehObjeto(dados.plataformas)) erros.push('plataformas precisa ser um objeto');
+          else for (const p of ['web', 'mobile']) {
+            if (dados.plataformas[p] === undefined) continue;
+            checarGrupo(dados.plataformas[p].estilo, ['campo', 'raio', 'densidade'], `plataformas.${p}.estilo`, true);
+            checarGrupo(dados.plataformas[p].interacao, ['motion'], `plataformas.${p}.interacao`, true);
+            checarGrupo(dados.plataformas[p].realizacoes, ['decisaoModal', 'navegacaoSecundaria'], `plataformas.${p}.realizacoes`, true);
+          }
+        }
+        const cores = dados.coresBase;
+        if (!ehObjeto(cores)) erros.push('falta o grupo coresBase');
+        else {
+          for (const chave of ['primaria', 'superficie', 'texto', 'textoSobrePrimaria']) {
+            if (!/^#[0-9a-fA-F]{6}$/.test(cores[chave] ?? '')) erros.push(`coresBase.${chave} precisa ser hex #RRGGBB`);
+          }
+          if (!erros.length) {
+            const normalizadas = Object.fromEntries(
+              Object.entries(cores).map(([k, v]) => [k, v.toLowerCase()]));
+            if (normalizadas.textoSobrePrimaria !== '#ffffff' && normalizadas.textoSobrePrimaria !== normalizadas.texto) {
+              erros.push('coresBase.textoSobrePrimaria precisa ser #FFFFFF ou igual a coresBase.texto');
+            }
+            const { problemas } = validarCores(normalizadas);
+            if (problemas.length) erros.push(`contraste abaixo do mínimo inviolável de 4,5:1 (${problemas.join('; ')})`);
+          }
+        }
+        return erros;
+      }
+      function aplicarArquivo(dados) {
+        estado.id = dados.identidade.id;
+        estado.nome = dados.identidade.nome;
+        estado.descricao = dados.identidade.descricao ?? '';
+        estado.estilo = { ...dados.estilo };
+        estado.interacao = { ...dados.interacao };
+        estado.realizacoes = { ...dados.realizacoes };
+        estado.plataformas = { web: {}, mobile: {} };
+        for (const p of ['web', 'mobile']) {
+          for (const grupo of ['estilo', 'interacao', 'realizacoes']) {
+            const chaves = dados.plataformas?.[p]?.[grupo];
+            if (ehObjeto(chaves) && Object.keys(chaves).length) estado.plataformas[p][grupo] = { ...chaves };
+          }
+        }
+        estado.coresBase = {
+          primaria: dados.coresBase.primaria.toLowerCase(),
+          superficie: dados.coresBase.superficie.toLowerCase(),
+          texto: dados.coresBase.texto.toLowerCase(),
+        };
+        // Reflete no formulário.
+        idEditado = true;
+        $('#marca-nome').value = estado.nome;
+        $('#marca-id').value = estado.id;
+        $('#marca-descricao').value = estado.descricao;
+        const valores = { ...estado.estilo, ...estado.interacao, ...estado.realizacoes };
+        for (const [nome, valor] of Object.entries(valores)) {
+          document.querySelector(`input[name="${nome}"][value="${valor}"]`).checked = true;
+        }
+        for (const p of ['web', 'mobile']) {
+          $(`#marca-${p}-decisao`).value = estado.plataformas[p].realizacoes?.decisaoModal ?? '';
+          $(`#marca-${p}-nav`).value = estado.plataformas[p].realizacoes?.navegacaoSecundaria ?? '';
+        }
+        recusa.hidden = true;
+        sincronizarCores();
+        render();
+        const extras = ['web', 'mobile'].some((p) => estado.plataformas[p].estilo || estado.plataformas[p].interacao);
+        mostrarStatus(`Arquivo importado: escolhas de “${estado.nome}” restauradas.` +
+          (extras ? ' Divergências de estilo/interação por plataforma foram preservadas e valem no preview.' : ''));
+      }
+      $('#marca-importar').addEventListener('change', async (e) => {
+        const arquivoImportado = e.target.files[0];
+        e.target.value = '';
+        if (!arquivoImportado) return;
+        let dados;
+        try {
+          dados = JSON.parse(await arquivoImportado.text());
+        } catch {
+          mostrarStatus('Não foi possível importar: o arquivo não é um JSON válido. Nada foi alterado.');
+          return;
+        }
+        const erros = validarArquivo(dados);
+        if (erros.length) {
+          mostrarStatus(`Não foi possível importar: ${erros.join('; ')}. Nada foi alterado.`);
+          return;
+        }
+        aplicarArquivo(dados);
+      });
+
+      $('#marca-form').addEventListener('submit', (e) => e.preventDefault());
+      sincronizarCores();
+      render();
+    })();
+  </script>
+</Base>

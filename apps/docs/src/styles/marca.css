@@ -1,0 +1,161 @@
+/* Definidor de marca (/marca/) — estilos só desta página.
+   As escolhas da marca chegam como CSS vars inline no container do
+   preview (#marca-preview), incluindo as --ds-component-* que os
+   componentes reais consomem. Nada aqui altera o tema do site:
+   todo seletor é escopado em .marca-* e o preview é o único lugar
+   onde as vars da marca existem. */
+
+.marca-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 40px;
+  align-items: start;
+  margin: 32px 0 0;
+}
+.marca-form { display: grid; gap: 36px; min-width: 0; }
+.marca-form fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 20px; min-width: 0; }
+.marca-form legend {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: -.01em;
+  padding: 0;
+  margin-bottom: 4px;
+}
+.marca-form .ds-field, .marca-form .ds-radio-group { max-width: none; }
+.marca-form .ds-input { width: 100%; min-width: 0; }
+.marca-ajuda { color: var(--muted); font-size: .92rem; margin: 0; max-width: 44rem; }
+
+/* Cores-base: seletor nativo + hex editável lado a lado */
+.marca-cor { display: grid; gap: 8px; }
+.marca-cor__linha { display: flex; gap: 10px; align-items: stretch; }
+.marca-cor input[type='color'] {
+  flex: none;
+  width: 52px;
+  min-height: 44px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  cursor: pointer;
+}
+.marca-cor input[type='color']:focus-visible,
+.marca-arquivo input[type='file']:focus-visible,
+.marca-json summary:focus-visible {
+  outline: var(--ds-border-width-emphasis) solid var(--ds-color-focus-ring);
+  outline-offset: 2px;
+}
+.marca-cor .ds-input { font-family: var(--mono); text-transform: lowercase; }
+.marca-razoes { display: grid; gap: 4px; font-size: .92rem; color: var(--muted); margin: 0; }
+.marca-razoes strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.marca-recusa {
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--ds-color-feedback-error-border, currentColor);
+  border-radius: 12px;
+  background: var(--ds-color-feedback-error-background, transparent);
+  color: var(--ds-color-feedback-error-text, inherit);
+  font-size: .94rem;
+}
+.marca-recusa[hidden] { display: none; }
+
+/* Arquivo da marca */
+.marca-arquivo { display: grid; gap: 16px; }
+.marca-arquivo__acoes { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.marca-arquivo input[type='file'] { font: inherit; font-size: .94rem; max-width: 100%; }
+.marca-status { margin: 0; font-size: .94rem; color: var(--muted); }
+.marca-status[hidden] { display: none; }
+.marca-json summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
+.marca-json pre {
+  margin: 8px 0 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  font-family: var(--mono);
+  font-size: .82rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Preview vivo ---------- */
+.marca-preview-col { position: sticky; top: 32px; display: grid; gap: 16px; min-width: 0; }
+.marca-preview-col h2 { margin: 0; }
+.marca-plataforma { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+.marca-plataforma legend { float: left; font-weight: 700; margin-right: 8px; padding: 0; }
+.marca-preview-dica { margin: 0; font-size: .92rem; color: var(--muted); }
+
+.marca-preview {
+  background: var(--marca-superficie);
+  color: var(--marca-texto);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+  display: grid;
+  gap: var(--marca-gap, 20px);
+  align-content: start;
+  transition:
+    background-color var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
+    color var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
+    max-width var(--ds-motion-duration-base) var(--ds-motion-easing-standard);
+}
+.marca-preview[data-plataforma='mobile'] { max-width: 380px; margin-inline: auto; width: 100%; }
+.marca-preview .ds-field, .marca-preview .ds-card, .marca-preview .ds-media-card { max-width: none; }
+.marca-preview .ds-card { padding: var(--marca-card-padding, 24px); }
+.marca-preview__topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.marca-preview__nome { font-family: var(--serif); font-weight: 600; font-size: 1.3rem; letter-spacing: -.01em; margin: 0; overflow-wrap: anywhere; }
+.marca-preview__acoes { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.marca-preview__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.marca-preview [hidden] { display: none !important; }
+
+/* Estilo de campo escolhido pela marca (só dentro do preview) */
+.marca-preview[data-campo='filled'] .ds-input {
+  background: var(--marca-campo-fundo);
+  border-color: transparent;
+}
+.marca-preview[data-campo='underlined'] .ds-input {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid var(--ds-component-input-border);
+  border-radius: 0;
+  padding-inline: 2px;
+}
+
+/* Decisão modal: dialog centrado ou bottom sheet ancorado embaixo.
+   Ambos são <dialog> nativo com as classes/tokens do Cerne; a folha
+   só muda a ancoragem, o raio superior e a entrada. */
+.marca-preview dialog.marca-sheet {
+  position: fixed;
+  inset: auto 0 0 0;
+  margin: 0 auto;
+  width: min(560px, 100%);
+  max-width: 560px;
+  border-radius: var(--ds-component-dialog-radius) var(--ds-component-dialog-radius) 0 0;
+  padding-top: 36px;
+}
+.marca-preview dialog.marca-sheet::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--ds-component-dialog-border);
+}
+.marca-preview dialog[open] { animation: marca-entra var(--ds-motion-duration-slow) var(--ds-motion-easing-standard); }
+.marca-preview dialog.marca-sheet[open] { animation-name: marca-sobe; }
+@keyframes marca-entra { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+@keyframes marca-sobe { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .marca-preview dialog[open] { animation: none; }
+}
+
+@media (max-width: 900px) {
+  .marca-layout { grid-template-columns: 1fr; gap: 32px; }
+  /* No celular o preview acompanha o topo enquanto a marca escolhe. */
+  .marca-preview-col { order: -1; top: 76px; z-index: 5; }
+  .marca-preview { padding: 18px; max-height: 54vh; overflow-y: auto; }
+}

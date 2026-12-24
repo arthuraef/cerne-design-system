@@ -1,0 +1,314 @@
+{
+  "$defs": {
+    "caminhoTokens": {
+      "description": "Caminho relativo à raiz do repositório, sempre dentro de packages/tokens/src/brands/.",
+      "pattern": "^packages/tokens/src/brands/[a-z0-9]+(-[a-z0-9]+)*(\\.dark)?\\.tokens\\.json$",
+      "type": "string"
+    },
+    "corHex": {
+      "description": "Cor hex sRGB de 6 dígitos, ex.: #9A3412. Sem alfa, sem nome de cor, sem função CSS.",
+      "pattern": "^#[0-9A-Fa-f]{6}$",
+      "type": "string"
+    },
+    "estilo": {
+      "additionalProperties": false,
+      "properties": {
+        "campo": {
+          "description": "Estilo de campo de formulário: outline (contorno completo), filled (fundo preenchido) ou underlined (só a linha inferior). Rótulo, ajuda, erro e foco continuam obrigatórios do núcleo nos três.",
+          "enum": [
+            "outline",
+            "filled",
+            "underlined"
+          ]
+        },
+        "densidade": {
+          "description": "Densidade padrão da marca. compacta é para ponteiro denso (tabelas, painéis) e nunca reduz alvo de toque abaixo do mínimo do núcleo.",
+          "enum": [
+            "confortavel",
+            "compacta"
+          ]
+        },
+        "raio": {
+          "description": "Caráter do raio de canto: pequeno, medio, amplo ou pilula. Os valores em px vivem nos tokens radius.* da marca; aqui fica a intenção.",
+          "enum": [
+            "pequeno",
+            "medio",
+            "amplo",
+            "pilula"
+          ]
+        }
+      },
+      "required": [
+        "campo",
+        "raio",
+        "densidade"
+      ],
+      "type": "object"
+    },
+    "estiloParcial": {
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "campo": {
+          "enum": [
+            "outline",
+            "filled",
+            "underlined"
+          ]
+        },
+        "densidade": {
+          "enum": [
+            "confortavel",
+            "compacta"
+          ]
+        },
+        "raio": {
+          "enum": [
+            "pequeno",
+            "medio",
+            "amplo",
+            "pilula"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "interacao": {
+      "additionalProperties": false,
+      "properties": {
+        "motion": {
+          "description": "Caráter do motion: discreto (transições mínimas, só estado) ou expressivo (transições perceptíveis de entrada/saída). Durações e curvas são tokens de fundação do núcleo; prefers-reduced-motion sempre vence.",
+          "enum": [
+            "discreto",
+            "expressivo"
+          ]
+        }
+      },
+      "required": [
+        "motion"
+      ],
+      "type": "object"
+    },
+    "interacaoParcial": {
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "motion": {
+          "enum": [
+            "discreto",
+            "expressivo"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "plataforma": {
+      "additionalProperties": false,
+      "description": "Sobrescritas parciais de uma plataforma. Grupo presente sobrescreve só as chaves declaradas; chave ausente herda da raiz.",
+      "minProperties": 1,
+      "properties": {
+        "estilo": {
+          "$ref": "#/$defs/estiloParcial"
+        },
+        "interacao": {
+          "$ref": "#/$defs/interacaoParcial"
+        },
+        "realizacoes": {
+          "$ref": "#/$defs/realizacoesParcial"
+        }
+      },
+      "type": "object"
+    },
+    "realizacoes": {
+      "additionalProperties": false,
+      "properties": {
+        "decisaoModal": {
+          "description": "Realização da decisão modal: dialog (janela modal centrada) ou bottom-sheet (folha inferior). Foco preso, Esc e retorno de foco valem nos dois.",
+          "enum": [
+            "dialog",
+            "bottom-sheet"
+          ]
+        },
+        "navegacaoSecundaria": {
+          "description": "Realização da navegação secundária dentro de um contexto: abas (tabs) ou chips selecionáveis. Papéis e teclado são do núcleo.",
+          "enum": [
+            "abas",
+            "chips"
+          ]
+        }
+      },
+      "required": [
+        "decisaoModal",
+        "navegacaoSecundaria"
+      ],
+      "type": "object"
+    },
+    "realizacoesParcial": {
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "decisaoModal": {
+          "enum": [
+            "dialog",
+            "bottom-sheet"
+          ]
+        },
+        "navegacaoSecundaria": {
+          "enum": [
+            "abas",
+            "chips"
+          ]
+        }
+      },
+      "type": "object"
+    }
+  },
+  "$id": "cerne/brand.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "O que a marca controla, separado do núcleo: identidade, escolhas de estilo, interação/motion, realizações, comportamento por plataforma, cores-base e referência aos tokens DTCG da marca. Enums são fechados e chaves fora do espaço validado são proibidas (additionalProperties: false): a marca escolhe valores dentro da superfície configurável e não redefine semântica, comportamento ou acessibilidade. A validação executável (estrutura, existência dos tokens, contraste das cores-base) vive em tools/validate-brand.mjs; o contrato humano está em docs/arquivo-da-marca.md.",
+  "properties": {
+    "$schema": {
+      "description": "Referência opcional a este schema, para editores e para o definidor. Não carrega decisão da marca.",
+      "type": "string"
+    },
+    "coresBase": {
+      "additionalProperties": false,
+      "description": "Cores-base da marca em hex sRGB. São a semente declarada da paleta; os valores finais vivem nos tokens DTCG referenciados. Pares validados pelo validador: texto sobre superficie e textoSobrePrimaria sobre primaria, ambos ≥ 4.5:1 (WCAG 2.2 AA, texto normal).",
+      "properties": {
+        "primaria": {
+          "$ref": "#/$defs/corHex",
+          "description": "Cor primária da marca: fundo da ação principal (action.primary.background nos tokens)."
+        },
+        "superficie": {
+          "$ref": "#/$defs/corHex",
+          "description": "Superfície-base da marca: fundo de página (color.surface.default nos tokens, modo claro)."
+        },
+        "texto": {
+          "$ref": "#/$defs/corHex",
+          "description": "Texto principal sobre a superfície (color.text.primary nos tokens, modo claro). Também é a 'tinta' do par sobre a primária."
+        },
+        "textoSobrePrimaria": {
+          "$ref": "#/$defs/corHex",
+          "description": "Par documentado sobre a primária: branco (#FFFFFF) ou a tinta (coresBase.texto), o que a marca usa como texto/ícone sobre o fundo primário (color.text.onColor / action.primary.text nos tokens). O validador exige ≥ 4.5:1 contra primaria e recusa um terceiro valor."
+        }
+      },
+      "required": [
+        "primaria",
+        "superficie",
+        "texto",
+        "textoSobrePrimaria"
+      ],
+      "type": "object"
+    },
+    "estilo": {
+      "$ref": "#/$defs/estilo",
+      "description": "Escolhas de estilo válidas para todas as plataformas, salvo divergência declarada em plataformas."
+    },
+    "identidade": {
+      "additionalProperties": false,
+      "properties": {
+        "descricao": {
+          "description": "Intenção da identidade em uma frase: o porquê das escolhas deste arquivo.",
+          "maxLength": 280,
+          "type": "string"
+        },
+        "id": {
+          "description": "Identificador estável da marca, em kebab-case. É o nome do arquivo (brands/<id>.brand.json) e o id declarado nos arquivos de tokens referenciados.",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "kind": {
+          "description": "marca-mae: a marca do próprio Cerne. marca: marca real consumidora. demo: tema de demonstração declarado, nunca marca real.",
+          "enum": [
+            "marca-mae",
+            "marca",
+            "demo"
+          ]
+        },
+        "nome": {
+          "description": "Nome de exibição da marca.",
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "nome",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "interacao": {
+      "$ref": "#/$defs/interacao",
+      "description": "Caráter da interação/motion. O núcleo continua dono de prefers-reduced-motion: expressivo nunca anima contra a preferência da pessoa."
+    },
+    "plataformas": {
+      "additionalProperties": false,
+      "description": "Divergências por plataforma: web e mobile podem divergir das escolhas-base. Cada plataforma sobrescreve só o que declara; o resto herda do nível raiz. Identidade, cores-base e tokens não divergem por plataforma.",
+      "minProperties": 1,
+      "properties": {
+        "mobile": {
+          "$ref": "#/$defs/plataforma"
+        },
+        "web": {
+          "$ref": "#/$defs/plataforma"
+        }
+      },
+      "type": "object"
+    },
+    "realizacoes": {
+      "$ref": "#/$defs/realizacoes",
+      "description": "Como padrões do núcleo se realizam nesta marca. A semântica do padrão (foco, Esc, retorno de foco, papéis ARIA) é do núcleo e não muda com a realização."
+    },
+    "schemaVersion": {
+      "const": 1,
+      "description": "Versão do formato do arquivo da marca. Mudança incompatível sobe a versão; o validador recusa versão desconhecida em vez de adivinhar."
+    },
+    "tokens": {
+      "additionalProperties": false,
+      "description": "Arquivos de tokens DTCG da marca, relativos à raiz do repositório. O arquivo da marca referencia; não embute tokens.",
+      "properties": {
+        "claro": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/caminhoTokens"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Tokens semânticos da marca no modo claro. null = semente do definidor, tokens ainda não gerados."
+        },
+        "escuro": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/caminhoTokens"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Tokens da marca no modo escuro oficial (sobrescreve cores; raio e fundação vêm do claro). null = semente do definidor, tokens ainda não gerados."
+        }
+      },
+      "required": [
+        "claro",
+        "escuro"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "identidade",
+    "estilo",
+    "interacao",
+    "realizacoes",
+    "coresBase",
+    "tokens"
+  ],
+  "title": "Arquivo da marca do Cerne (brands/<id>.brand.json)",
+  "type": "object"
+}

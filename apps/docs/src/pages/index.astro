@@ -1,31 +1,43 @@
 ---
 import Base from '../layouts/Base.astro';
-import { brands, primitives, semanticTokenPaths, componentTokenPaths } from '../lib/tokens';
+import { primitives, semanticTokenPaths, componentTokenPaths } from '../lib/tokens';
 const areas = [
   ['/fundamentos/', 'Fundamentos', 'Princípios, modelo de decisões e as três camadas do sistema.'],
+  ['/marca/', 'Definidor de marca', 'A marca escolhe estilo, interação e realizações dentro de um espaço validado — e exporta o arquivo dela.'],
   ['/tokens/', 'Tokens', 'DTCG 2025.10 + Style Dictionary: primitivos, semânticos e tokens de componente por marca e modo, com contraste AA validado.'],
   ['/componentes/', 'Componentes', 'Cada componente é um verbete: anatomia, variantes, estados, acessibilidade, tokens.'],
   ['/padroes/', 'Padrões', 'Composições reais: formulário, confirmação destrutiva, lista de dados, hero, cabeçalho, 404 e índice.'],
-  ['/escrita/', 'Escrita', 'Voz, gramática, linguagem inclusiva e microcopy: como o Cerne escreve para pessoas e agentes.'],
-  ['/governanca/', 'Governança', 'ADRs, exceções com expiração e o auditor que detecta drift entre doc e código.'],
   ['/agentes/', 'Para agentes', 'Manifesto, llms.txt, CLI, MCP local e evals: contexto sem login e verificação por comando.'],
 ];
 ---
-<Base title="Início" description="Cerne — infraestrutura de decisões de design para humanos e agentes.">
+<Base title="Início" current="/" description="Cerne — infraestrutura de decisões de design para humanos e agentes.">
   <p class="kicker">Cerne · Infraestrutura de decisão</p>
-  <h1 class="display">Cerne: um Design System que humanos e agentes conseguem verificar.</h1>
+  <h1 class="display">O contrato é o núcleo. O resto é entrega.</h1>
   <p class="lede">
-    Não apenas uma biblioteca de componentes: decisões codificadas, contratos
-    verificáveis e limites explícitos — para que a IA construa com consistência
-    e o julgamento humano continue responsável pelo que exige contexto.
+    Contratos de comportamento profundos e tokens com papel e descrição,
+    para qualquer IA reproduzir o sistema em qualquer linguagem e plataforma.
+    Cada marca define estilo, interação, motion e realizações — dentro de
+    limites invioláveis de semântica e acessibilidade.
   </p>
-  <p>
-    <span class="ds-badge ds-badge--info">0.1.0 experimental · MIT</span>
-    <span class="ds-badge ds-badge--neutral">Cerne + 2 temas demo · claro/escuro</span>
-    <span class="ds-badge ds-badge--neutral">{primitives.length} tokens primitivos</span>
-    <span class="ds-badge ds-badge--neutral">{semanticTokenPaths.length} tokens semânticos obrigatórios</span>
-    <span class="ds-badge ds-badge--neutral">{componentTokenPaths.length} tokens de componente</span>
+  <div class="hero-preview" aria-label="Prévia viva de componentes do Cerne">
+    <div class="hero-preview__row">
+      <button type="button" class="ds-button ds-button--primary">Salvar alterações</button>
+      <button type="button" class="ds-button ds-button--secondary">Cancelar</button>
+      <span class="ds-badge ds-badge--info">Contrato verificado</span>
+    </div>
+    <div class="ds-field ds-field--input">
+      <label class="ds-field__label" for="hero-nome">Nome do produto</label>
+      <input class="ds-input" id="hero-nome" type="text" placeholder="Ex.: Conta digital" />
+      <p class="ds-field__help">Mesmo contrato em toda marca; o estilo do campo é da marca.</p>
+    </div>
+  </div>
+  <p class="hero-stats">
+    <span class="ds-badge ds-badge--neutral">0.1.0 experimental · MIT</span>
     <span class="ds-badge ds-badge--neutral">48 componentes</span>
+    <span class="ds-badge ds-badge--neutral">{primitives.length} tokens primitivos</span>
+    <span class="ds-badge ds-badge--neutral">{semanticTokenPaths.length} semânticos obrigatórios</span>
+    <span class="ds-badge ds-badge--neutral">{componentTokenPaths.length} de componente</span>
+    <span class="ds-badge ds-badge--neutral">3 marcas · claro/escuro/alto contraste</span>
   </p>
 
   <div class="grid">
@@ -36,15 +48,9 @@ const areas = [
 
   <h2>Princípios</h2>
   <ul class="clean">
-    <li><strong>Decisões explícitas.</strong> O que está resolvido, o que é delegável, o que exige julgamento e o que é exceção — visível, não implícito.</li>
-    <li><strong>AI-native por contrato.</strong> Arquivos estruturados e schemas que agentes leem e validam, sem depender de um modelo específico.</li>
-    <li><strong>Marca escolhe valores, não semântica.</strong> White-label dentro de uma superfície configurável e validada; comportamento e acessibilidade são do núcleo fixo.</li>
+    <li><strong>Contrato antes da implementação.</strong> Anatomia, estados, interação e acessibilidade definidos uma vez; CSS, React, Flutter ou Swift são reproduções verificáveis.</li>
+    <li><strong>Marca com liberdade de realização.</strong> Estilo, motion e comportamento são da marca — dialog ou bottom sheet, abas ou chips, web ou mobile. Semântica e acessibilidade, nunca.</li>
+    <li><strong>Arquivo da marca separado do núcleo.</strong> O que a marca controla vive no arquivo dela; o núcleo define o espaço validado e os limites.</li>
     <li><strong>Divergência é defeito.</strong> Se contrato, código e documentação discordam, o auditor aponta — ninguém escolhe silenciosamente.</li>
   </ul>
-
-  <div class="ds-callout">
-    <p>Esta documentação é gerada dos arquivos reais do projeto: tokens vêm dos DTCG de
-    <code>packages/tokens</code> e cada componente é um markdown validado por schema.
-    Licença MIT; ainda não publicado — publicação exige ordem explícita do mantenedor.</p>
-  </div>
 </Base>

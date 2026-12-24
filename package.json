@@ -31,7 +31,8 @@
     "sri": "node scripts/sri.mjs",
     "palette:generate": "node packages/tokens/scripts/generate-palette.mjs",
     "export:penpot": "node tools/export-penpot.mjs",
-    "limites": "node scripts/verificar-limites.mjs"
+    "limites": "node scripts/verificar-limites.mjs",
+    "validate:brand": "node tools/validate-brand.mjs"
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
@@ -64,6 +65,7 @@
     "assets/brand",
     "assets/fonts",
     "assets/icons",
+    "brands",
     "cerne.manifest.json",
     "exports/elyx",
     "governance/deprecations.json",

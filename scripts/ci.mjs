@@ -19,6 +19,7 @@ const DICAS = {
 };
 const steps = [
   ['Tokens (build + contraste + camada de componente)', 'node', ['packages/tokens/scripts/build.mjs']],
+  ['Arquivo da marca (brands/*.brand.json: schema, tokens, contraste)', 'node', ['tools/validate-brand.mjs']],
   ['Site de documentação (Astro + Pagefind)', 'npm', ['--prefix', 'apps/docs', 'run', 'build']],
   ['Testes de tokens', 'node', ['packages/tokens/scripts/test.mjs']],
   ['Testes determinísticos (contrato, CSS/JS, HTML acessível, CLI/MCP/evals)', 'node', ['--test', 'tests/cerne.test.mjs', 'tests/agent.test.mjs', 'tests/decisions.test.mjs', 'tests/governance.test.mjs', 'tests/palette.test.mjs', 'tests/resiliencia.test.mjs']],
