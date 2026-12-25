@@ -155,6 +155,96 @@
   cursor: not-allowed;
 }
 
+/* Variantes de layout do Input (25/12/2026, fila diária). Mesmo DOM e
+   mesmo contrato (rótulo visível, ajuda/erro associados); só muda onde o
+   rótulo mora. Uma variante por formulário — misturar quebra a varredura.
+   Valem para ds-field--input; Select/Textarea seguem o layout padrão. */
+
+/* filled — rótulo dentro do box (estilo Material filled): rótulo pequeno
+   no topo da caixa, valor logo abaixo, ajuda/erro fora da caixa. */
+/* especificidade reforçada: gap herdado do consumidor não pode abrir a caixa */
+.ds-field.ds-field--input.ds-field--filled { display: flex; flex-direction: column; gap: 0; }
+.ds-field--filled .ds-field__label {
+  order: 0;
+  background: var(--ds-component-input-background);
+  border: var(--ds-border-width-standard) solid var(--ds-component-input-border);
+  border-bottom: none;
+  border-radius: var(--ds-component-input-radius) var(--ds-component-input-radius) 0 0;
+  padding: 8px var(--ds-component-input-padding-inline, 14px) 0;
+  font-size: .8rem;
+}
+.ds-field--filled .ds-input {
+  order: 1;
+  border-top: none;
+  border-radius: 0 0 var(--ds-component-input-radius) var(--ds-component-input-radius);
+  min-height: calc(var(--ds-component-input-min-height, 44px) - 16px);
+  padding-top: 2px;
+  padding-bottom: 10px;
+}
+.ds-field--filled .ds-field__help { order: 2; margin-top: 6px; }
+.ds-field--filled .ds-field__error { order: 3; margin-top: 6px; }
+/* Foco engrossa a borda da caixa inteira (rótulo + valor) na cor do anel,
+   compensando o padding para nada pular; ajuda/erro ficam fora do sinal. */
+.ds-field--filled .ds-field__label,
+.ds-field--filled .ds-input { box-sizing: border-box; }
+.ds-field--filled:has(.ds-input:focus-visible) .ds-field__label {
+  border: var(--ds-border-width-emphasis) solid var(--ds-color-focus-ring);
+  border-bottom: none;
+  padding: calc(8px - (var(--ds-border-width-emphasis) - var(--ds-border-width-standard)))
+    calc(var(--ds-component-input-padding-inline, 14px) - (var(--ds-border-width-emphasis) - var(--ds-border-width-standard))) 0;
+}
+.ds-field--filled:has(.ds-input:focus-visible) .ds-input {
+  border: var(--ds-border-width-emphasis) solid var(--ds-color-focus-ring);
+  border-top: none;
+  padding-inline: calc(var(--ds-component-input-padding-inline, 14px) - (var(--ds-border-width-emphasis) - var(--ds-border-width-standard)));
+  padding-bottom: calc(10px - (var(--ds-border-width-emphasis) - var(--ds-border-width-standard)));
+}
+.ds-field--filled .ds-input:focus-visible { outline: none; }
+.ds-field--filled:has(.ds-input[aria-invalid='true']) .ds-field__label {
+  border-color: var(--ds-component-input-border-error);
+}
+.ds-field--filled:has(.ds-input:disabled) .ds-field__label {
+  background: var(--ds-component-input-disabled-background);
+  color: var(--ds-component-input-disabled-text);
+  border-color: var(--ds-component-input-disabled-background);
+}
+
+/* underlined — linha apenas embaixo (estilo Material underlined): sem
+   caixa, rótulo acima; foco engrossa a linha na cor do anel de foco. */
+.ds-field--underlined .ds-input {
+  background: transparent;
+  border: none;
+  border-bottom: var(--ds-border-width-standard) solid var(--ds-component-input-border);
+  border-radius: 0;
+  padding-inline: 0;
+}
+.ds-field--underlined .ds-input[aria-invalid='true'] {
+  border-bottom-color: var(--ds-component-input-border-error);
+}
+.ds-field--underlined .ds-input:focus-visible {
+  outline: none;
+  border-bottom: var(--ds-border-width-emphasis) solid var(--ds-color-focus-ring);
+}
+.ds-field--underlined .ds-input:disabled {
+  background: transparent;
+  border-bottom-style: dashed;
+}
+
+/* label-left — rótulo à esquerda (estilo HIG): rótulo e campo na mesma
+   linha, ajuda/erro alinhados sob o campo; em tela estreita empilha. */
+.ds-field--label-left {
+  grid-template-columns: minmax(96px, 35%) 1fr;
+  align-items: center;
+  column-gap: 16px;
+}
+.ds-field--label-left .ds-field__help,
+.ds-field--label-left .ds-field__error { grid-column: 2; }
+@media (max-width: 480px) {
+  .ds-field--label-left { grid-template-columns: 1fr; }
+  .ds-field--label-left .ds-field__help,
+  .ds-field--label-left .ds-field__error { grid-column: 1; }
+}
+
 /* ---------- Checkbox ---------- */
 .ds-checkbox {
   display: grid;

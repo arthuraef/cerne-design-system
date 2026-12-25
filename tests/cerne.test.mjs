@@ -140,6 +140,26 @@ test('estados de interação 24/12/2026: pressed, hover legível, limpar único'
   assert.ok(reactAvatar.includes('max=4'), 'pilha React não corta em quatro rostos');
 });
 
+test('variantes de layout do Input 25/12/2026: filled, underlined, label-left', () => {
+  const css = read('packages/components/src/cerne.css');
+  // filled: rótulo dentro do box, anel de foco na caixa inteira, erro na borda do rótulo
+  assert.ok(css.includes('.ds-field--filled .ds-field__label {'), 'filled sem rótulo no box');
+  assert.ok(css.includes(".ds-field--filled:has(.ds-input:focus-visible) .ds-field__label {"), 'foco do filled não engrossa a caixa');
+  assert.ok(css.includes(".ds-field--filled:has(.ds-input[aria-invalid='true']) .ds-field__label {"), 'erro do filled não pinta a borda do rótulo');
+  // underlined: só a linha de baixo; foco engrossa a linha na cor do anel
+  assert.ok(css.includes('.ds-field--underlined .ds-input {'), 'underlined ausente');
+  assert.ok(css.includes('border-bottom: var(--ds-border-width-emphasis) solid var(--ds-color-focus-ring);'), 'foco do underlined ausente');
+  // label-left: grade rótulo|campo, ajuda/erro sob o campo, empilha estreito
+  assert.ok(css.includes('.ds-field--label-left {'), 'label-left ausente');
+  assert.ok(css.includes('@media (max-width: 480px)'), 'label-left não empilha em tela estreita');
+  const preview = read('apps/docs/src/components/previews/InputPreview.astro');
+  for (const cls of ['ds-field--filled', 'ds-field--underlined', 'ds-field--label-left']) {
+    assert.ok(preview.includes(cls), `preview sem ${cls}`);
+  }
+  const react = read('packages/react/src/Input.tsx');
+  assert.ok(react.includes("variant?: 'default' | 'filled' | 'underlined' | 'label-left'"), 'variant ausente no React');
+});
+
 test('JS de comportamento: tabs, dialog, toast, contador, accordion, tabela, avatar e loading', () => {
   const js = read('packages/components/src/cerne.js');
   for (const term of ['ArrowRight', 'ArrowLeft', 'Home', 'End', 'aria-selected',

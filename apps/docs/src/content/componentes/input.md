@@ -11,6 +11,9 @@ variantes:
   - "texto — type=text para valores livres"
   - "e-mail — type=email com autocomplete=email"
   - "outros types nativos (tel, url, search) quando o dado pede"
+  - "filled — rótulo pequeno dentro do box, valor abaixo dele, ajuda e erro fora da caixa (ds-field--filled)"
+  - "underlined — sem caixa, linha apenas embaixo do valor (ds-field--underlined)"
+  - "label-left — rótulo à esquerda do campo, empilha em tela estreita (ds-field--label-left)"
 tamanhos:
   - "único — altura mínima de 44px, alvo confortável para toque"
 estados:
@@ -23,6 +26,8 @@ acessibilidade:
   - "Erro descrito em texto e associado por aria-describedby"
   - "autocomplete correto para o dado pedido"
   - "Contraste de texto, borda essencial e foco validado no build de tokens"
+  - "No filled o foco engrossa a borda da caixa inteira na cor do anel; no underlined o foco engrossa a linha na cor do anel"
+  - "Uma variante de layout por formulário — misturar quebra a varredura visual"
 tokens:
   - "component.input.background"
   - "component.input.text"
@@ -56,8 +61,17 @@ perto de onde a correção acontece.
 ## Variantes
 
 O `type` segue o dado: `email` ganha teclado e validação da plataforma,
-`tel` ganha teclado numérico. Variante visual nova para o mesmo dado não existe —
-quem muda é a marca, pelos tokens.
+`tel` ganha teclado numérico.
+
+Layout é escolha do formulário, não do dado — três variantes sobre o mesmo
+DOM e o mesmo contrato, somando a classe ao `ds-field--input` (no React,
+`variant`): `filled` põe o rótulo pequeno dentro do box, com o valor logo
+abaixo e ajuda/erro fora da caixa; `underlined` tira a caixa e deixa só a
+linha embaixo do valor; `label-left` põe o rótulo à esquerda do campo, com
+ajuda/erro alinhados sob o campo, empilhando em tela estreita (≤480px).
+Uma variante por formulário: misturar layouts no mesmo formulário quebra a
+varredura. As variantes valem para o Input; Select e Textarea seguem o
+layout padrão.
 
 ## Estados
 

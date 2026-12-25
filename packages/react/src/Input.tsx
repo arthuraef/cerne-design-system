@@ -3,10 +3,13 @@ import { FieldError, Input, Label, Text, TextField } from 'react-aria-components
 /**
  * Input do Cerne (contrato: componentes/input.md).
  * Rótulo visível obrigatório, ajuda e erro em texto associados.
- * Placeholder nunca substitui rótulo.
+ * Placeholder nunca substitui rótulo. variant muda só onde o rótulo
+ * mora (filled = dentro do box, underlined = linha embaixo,
+ * label-left = à esquerda); uma variante por formulário.
  */
 export interface CerneInputProps {
   label: string;
+  variant?: 'default' | 'filled' | 'underlined' | 'label-left';
   type?: 'text' | 'email' | 'tel' | 'url' | 'search' | 'password';
   value?: string;
   defaultValue?: string;
@@ -22,6 +25,7 @@ export interface CerneInputProps {
 
 export function CerneInput({
   label,
+  variant = 'default',
   type = 'text',
   value,
   defaultValue,
@@ -36,7 +40,7 @@ export function CerneInput({
 }: CerneInputProps) {
   return (
     <TextField
-      className="ds-field ds-field--input"
+      className={`ds-field ds-field--input${variant !== 'default' ? ` ds-field--${variant}` : ''}`}
       type={type}
       value={value}
       defaultValue={defaultValue}

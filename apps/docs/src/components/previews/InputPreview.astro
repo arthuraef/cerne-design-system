@@ -16,5 +16,19 @@ import Preview from '../Preview.astro';
     <label class="ds-field__label" for="input-codigo">Código de convite</label>
     <input class="ds-input" id="input-codigo" name="codigo" type="text" value="CERNE-2026" disabled />
   </div>
-  <p class="preview-hint">Rótulo sempre visível; erro descrito em texto e ligado por aria-describedby — nunca só cor.</p>
+  <div class="ds-field ds-field--input ds-field--filled">
+    <label class="ds-field__label" for="input-cidade">Cidade</label>
+    <input class="ds-input" id="input-cidade" name="cidade" type="text" autocomplete="address-level2" value="Recife" aria-describedby="input-cidade-help" />
+    <p class="ds-field__help" id="input-cidade-help">Variante filled: rótulo dentro do box, ajuda fora.</p>
+  </div>
+  <div class="ds-field ds-field--input ds-field--underlined">
+    <label class="ds-field__label" for="input-bairro">Bairro</label>
+    <input class="ds-input" id="input-bairro" name="bairro" type="text" value="Boa Viagem" />
+  </div>
+  <div class="ds-field ds-field--input ds-field--label-left">
+    <label class="ds-field__label" for="input-cep">CEP</label>
+    <input class="ds-input" id="input-cep" name="cep" type="text" autocomplete="postal-code" inputmode="numeric" value="51020-000" aria-describedby="input-cep-help" />
+    <p class="ds-field__help" id="input-cep-help">Variante label-left: empilha em tela estreita.</p>
+  </div>
+  <p class="preview-hint">Rótulo sempre visível; erro descrito em texto e ligado por aria-describedby — nunca só cor. Layouts: padrão, filled (rótulo no box), underlined (linha embaixo) e label-left (rótulo à esquerda) — uma variante por formulário.</p>
 </Preview>

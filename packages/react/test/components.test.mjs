@@ -179,6 +179,9 @@ test('Input, Textarea com contador e Select nativo com erro associado', async ()
   const { container, root } = await render(
     el('div', null,
       el(C.CerneInput, { label: 'E-mail', type: 'email', autoComplete: 'email', error: 'Informe um e-mail válido' }),
+      el(C.CerneInput, { label: 'Cidade', variant: 'filled', defaultValue: 'Recife' }),
+      el(C.CerneInput, { label: 'Bairro', variant: 'underlined', defaultValue: 'Boa Viagem' }),
+      el(C.CerneInput, { label: 'CEP', variant: 'label-left', defaultValue: '51020-000' }),
       el(C.CerneTextarea, { label: 'Resumo', maxLength: 280, defaultValue: 'Oi' }),
       el(C.CerneSelect, {
         label: 'Estado',
@@ -191,6 +194,9 @@ test('Input, Textarea com contador e Select nativo com erro associado', async ()
   const email = container.querySelector('input[type="email"]');
   assert.equal(email.getAttribute('aria-invalid'), 'true');
   assert.match(container.textContent, /Informe um e-mail válido/);
+  for (const v of ['filled', 'underlined', 'label-left']) {
+    assert.ok(container.querySelector(`.ds-field--input.ds-field--${v} input.ds-input`), `variant ${v} sem classe no campo`);
+  }
   const counter = container.querySelector('.ds-field__counter');
   assert.match(counter.textContent, /2 de 280/);
   const select = container.querySelector('select.ds-select');
