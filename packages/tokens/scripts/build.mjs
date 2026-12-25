@@ -70,6 +70,9 @@ export const BRAND_TOKENS = [
   'color.chart.category.01', 'color.chart.category.02', 'color.chart.category.03',
   'color.chart.category.04', 'color.chart.category.05', 'color.chart.category.06',
   'color.chart.category.07', 'color.chart.category.08',
+  'color.identity.01', 'color.identity.02', 'color.identity.03', 'color.identity.04',
+  'color.identity.05', 'color.identity.06', 'color.identity.07', 'color.identity.08',
+  'color.identity.text',
   'color.feedback.error.background', 'color.feedback.error.text', 'color.feedback.error.border',
   'color.feedback.success.background', 'color.feedback.success.text', 'color.feedback.success.border',
   'color.feedback.warning.background', 'color.feedback.warning.text', 'color.feedback.warning.border',
@@ -154,6 +157,11 @@ export const CONTRAST_PAIRS = [
   ]),
   ...['01', '02', '03', '04', '05', '06', '07', '08'].map((n) => [
     `color.chart.category.${n}`, 'color.surface.default', 3, `categoria ${n} de gráfico sobre superfície`,
+  ]),
+  // Identidade do Avatar sem foto (regras de avatar, 25/12/2026): iniciais
+  // sobre cada cor de hash, em toda marca/modo; alto contraste sobe p/ 7:1.
+  ...['01', '02', '03', '04', '05', '06', '07', '08'].map((n) => [
+    'color.identity.text', `color.identity.${n}`, 4.5, `iniciais de Avatar sobre identidade ${n}`,
   ]),
 ];
 

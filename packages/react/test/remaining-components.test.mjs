@@ -58,12 +58,19 @@ test('Card/Callout/EmptyState/Stat/DescriptionList/Timeline: semântica e classe
 test('Avatar: iniciais, presença em texto e grupo com excedente nomeado', async () => {
   const { container, root } = await render(el('div', null,
     el(C.CerneAvatar, { name: 'Arthur Elias', presence: 'online' }),
-    el(C.CerneAvatarGroup, { names: ['A Um', 'B Dois', 'C Três', 'D Quatro'], max: 2 }),
+    el(C.CerneAvatar, { name: 'Time Produto', shape: 'team', size: 'xs' }),
+    el(C.CerneAvatarGroup, { names: ['A Um', 'B Dois', 'C Três', 'D Quatro', 'E Cinco', 'F Seis', 'G Sete'] }),
   ));
   assert.match(container.textContent, /Arthur Elias, online/);
   const group = container.querySelector('.ds-avatar-group');
-  assert.match(group.getAttribute('aria-label'), /mais 2 pessoas/);
-  assert.equal(group.querySelector('.ds-avatar--overflow').textContent, '+2');
+  // pilha: quatro rostos e +N (regra de avatar 25/12/2026)
+  assert.match(group.getAttribute('aria-label'), /mais 3 pessoas/);
+  assert.equal(group.querySelector('.ds-avatar--overflow').textContent, '+3');
+  assert.equal(group.querySelectorAll('.ds-avatar').length, 5);
+  // identidade por hash: mesmo nome, mesma cor; equipe é quadrada
+  assert.equal(C.avatarIdentityIndex('Arthur Elias'), C.avatarIdentityIndex('arthur  elias'));
+  assert.ok(container.querySelector('.ds-avatar--identity-2'));
+  assert.ok(container.querySelector('.ds-avatar--team.ds-avatar--xs'));
   await act(async () => root.unmount());
 });
 

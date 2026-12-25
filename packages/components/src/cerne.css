@@ -489,43 +489,69 @@
 .ds-badge--error { background: var(--ds-component-badge-error-background); color: var(--ds-component-badge-error-text); border-color: var(--ds-component-badge-error-border); }
 .ds-badge--error .ds-badge__dot { background: var(--ds-component-badge-error-border); }
 
-/* ---------- Avatar ---------- */
-.ds-avatar-wrap { position: relative; display: inline-flex; flex: none; }
+/* ---------- Avatar ----------
+   Regras (25/12/2026): sem foto, duas iniciais sobre cor de identidade
+   escolhida por hash do nome (ds-avatar--identity-1..8); círculo para
+   pessoa, quadrado arredondado para equipe (--team); pilha sobrepõe 30%
+   com anel de 2px e +N depois de quatro rostos; ponto de presença com
+   1/4 do diâmetro no canto inferior direito, mesmo anel; tamanhos fixos
+   24/32/40/64px e iniciais a 40% do diâmetro. */
+.ds-avatar-wrap { --ds-avatar-size: 40px; position: relative; display: inline-flex; flex: none; }
+.ds-avatar-wrap:has(> .ds-avatar--xs) { --ds-avatar-size: 24px; }
+.ds-avatar-wrap:has(> .ds-avatar--sm) { --ds-avatar-size: 32px; }
+.ds-avatar-wrap:has(> .ds-avatar--lg) { --ds-avatar-size: 64px; }
 .ds-avatar {
+  --ds-avatar-size: 40px;
   display: inline-grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: var(--ds-avatar-size);
+  height: var(--ds-avatar-size);
   border: var(--ds-border-width-strong) solid var(--ds-component-avatar-border);
   border-radius: var(--ds-component-avatar-radius);
   background: var(--ds-component-avatar-background);
   color: var(--ds-component-avatar-text);
   font-weight: var(--ds-font-weight-bold);
-  font-size: .9rem;
+  font-size: calc(var(--ds-avatar-size) * 0.4);
+  line-height: 1;
+  letter-spacing: -0.02em;
   overflow: hidden;
   flex: none;
+  user-select: none;
 }
-.ds-avatar--sm { width: 32px; height: 32px; font-size: .8rem; }
-.ds-avatar--lg { width: 56px; height: 56px; font-size: 1.1rem; }
+.ds-avatar--xs { --ds-avatar-size: 24px; }
+.ds-avatar--sm { --ds-avatar-size: 32px; }
+.ds-avatar--lg { --ds-avatar-size: 64px; }
+/* Equipe: quadrado arredondado (raio da marca, teto de 25% p/ nunca virar círculo). */
+.ds-avatar--team { border-radius: min(var(--ds-component-avatar-radius-team), 25%); }
 .ds-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Identidade sem foto: cor pelo hash do nome (ver cerne.js / React). */
+.ds-avatar--identity-1 { background: var(--ds-component-avatar-identity-01); color: var(--ds-component-avatar-identity-text); }
+.ds-avatar--identity-2 { background: var(--ds-component-avatar-identity-02); color: var(--ds-component-avatar-identity-text); }
+.ds-avatar--identity-3 { background: var(--ds-component-avatar-identity-03); color: var(--ds-component-avatar-identity-text); }
+.ds-avatar--identity-4 { background: var(--ds-component-avatar-identity-04); color: var(--ds-component-avatar-identity-text); }
+.ds-avatar--identity-5 { background: var(--ds-component-avatar-identity-05); color: var(--ds-component-avatar-identity-text); }
+.ds-avatar--identity-6 { background: var(--ds-component-avatar-identity-06); color: var(--ds-component-avatar-identity-text); }
+.ds-avatar--identity-7 { background: var(--ds-component-avatar-identity-07); color: var(--ds-component-avatar-identity-text); }
+.ds-avatar--identity-8 { background: var(--ds-component-avatar-identity-08); color: var(--ds-component-avatar-identity-text); }
 .ds-avatar__presence {
   position: absolute;
   right: 0;
   bottom: 0;
-  width: 12px;
-  height: 12px;
+  width: calc(var(--ds-avatar-size) / 4);
+  height: calc(var(--ds-avatar-size) / 4);
   border: var(--ds-border-width-strong) solid var(--ds-component-avatar-presence-ring);
   border-radius: var(--ds-component-avatar-radius);
+  box-sizing: border-box;
 }
 .ds-avatar__presence--online { background: var(--ds-component-avatar-presence-online); }
 .ds-avatar__presence--away { background: var(--ds-component-avatar-presence-away); }
 .ds-avatar__presence--busy { background: var(--ds-component-avatar-presence-busy); }
 .ds-avatar__presence--offline { background: var(--ds-component-avatar-presence-offline); }
 .ds-avatar-group { display: inline-flex; align-items: center; }
-.ds-avatar-group .ds-avatar-wrap + .ds-avatar-wrap,
-.ds-avatar-group .ds-avatar + .ds-avatar,
-.ds-avatar-group .ds-avatar-wrap + .ds-avatar,
-.ds-avatar-group .ds-avatar + .ds-avatar-wrap { margin-left: -10px; }
+.ds-avatar-group > .ds-avatar-wrap + .ds-avatar-wrap,
+.ds-avatar-group > .ds-avatar + .ds-avatar,
+.ds-avatar-group > .ds-avatar-wrap + .ds-avatar,
+.ds-avatar-group > .ds-avatar + .ds-avatar-wrap { margin-left: calc(var(--ds-avatar-size, 40px) * -0.3); }
 .ds-avatar--overflow {
   background: var(--ds-component-avatar-overflow-background);
   color: var(--ds-component-avatar-overflow-text);

@@ -319,6 +319,53 @@
           "$description": "Categoria 08 de gráfico: oitava série, na ordem fixa 01→08; par 05×08 com ΔE mínimo garantido no build. Mais de 8 categorias: agrupe em \"outros\", não invente cor."
         }
       }
+    },
+    "identity": {
+      "01": {
+        "$value": "{color.chartContrast.01}",
+        "$type": "color",
+        "$description": "Identidade 01 (azul) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text."
+      },
+      "02": {
+        "$value": "{color.chartContrast.02}",
+        "$type": "color",
+        "$description": "Identidade 02 (laranja queimado) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text."
+      },
+      "03": {
+        "$value": "{color.chartContrast.03}",
+        "$type": "color",
+        "$description": "Identidade 03 (verde-azulado) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text."
+      },
+      "04": {
+        "$value": "{color.chartContrast.04}",
+        "$type": "color",
+        "$description": "Identidade 04 (magenta) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text."
+      },
+      "05": {
+        "$value": "{color.chartContrast.05}",
+        "$type": "color",
+        "$description": "Identidade 05 (verde) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text."
+      },
+      "06": {
+        "$value": "{color.chartContrast.06}",
+        "$type": "color",
+        "$description": "Identidade 06 (violeta) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text."
+      },
+      "07": {
+        "$value": "{color.amber.800}",
+        "$type": "color",
+        "$description": "Identidade 07 (âmbar escuro) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text."
+      },
+      "08": {
+        "$value": "{color.chartContrast.08}",
+        "$type": "color",
+        "$description": "Identidade 08 (vermelho) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text."
+      },
+      "text": {
+        "$value": "{color.neutral.0}",
+        "$type": "color",
+        "$description": "Iniciais sobre qualquer cor de identidade do Avatar: branco fixo porque a paleta identity.01–08 é escura o bastante (≥7:1) em claro, escuro e alto contraste. Não usar sobre fundos claros."
+      }
     }
   },
   "radius": {

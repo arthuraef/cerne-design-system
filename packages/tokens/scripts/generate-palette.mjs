@@ -234,6 +234,15 @@ export function generatePalette(seedHex, { mode = 'light', target = 'AA' } = {})
       against: [{ hex: c['color.surface.default'], minimum: uiMin }],
     });
   });
+  // identidade do Avatar sem foto: mesmos matizes, fundo escuro o bastante
+  // para iniciais brancas em qualquer modo (cor da pessoa não muda no tema)
+  c['color.identity.text'] = '#FFFFFF';
+  CHART_HUES.forEach((hue, i) => {
+    c[`color.identity.0${i + 1}`] = solveLightness({
+      h: hue, s: 72, preferred: 32, direction: 'darker',
+      against: [{ hex: '#FFFFFF', minimum: textMin }],
+    });
+  });
   return c;
 }
 

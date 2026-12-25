@@ -22,7 +22,7 @@ const readJson = (p) => JSON.parse(read(p));
 // ---------- tokens de componente (MVP-104) ----------
 test('tokens de componente: justificativa e referência semântica obrigatórias', () => {
   const componentTokens = flattenTokens(readJson('packages/tokens/src/component.tokens.json'));
-  assert.equal(componentTokens.size, 377, `esperava 377 tokens de componente, há ${componentTokens.size}`);
+  assert.equal(componentTokens.size, 387, `esperava 387 tokens de componente, há ${componentTokens.size}`);
   assert.deepEqual(validateComponentTokens(componentTokens), []);
   // caminho de falha: sem justificativa e apontando para primitivo
   const broken = new Map(componentTokens);
@@ -119,6 +119,25 @@ test('estados de interação 24/12/2026: pressed, hover legível, limpar único'
   const preview = read('apps/docs/src/components/previews/AvatarPreview.astro');
   assert.ok(preview.includes('/avatar-exemplo.svg') && preview.includes('data-ds-avatar-fallback'));
   assert.ok(existsSync(path.join(root, 'apps/docs/public/avatar-exemplo.svg')));
+  // Regras de avatar (25/12/2026): tamanhos 24/32/40/64, iniciais a 40%,
+  // presença 1/4, pilha -30%, equipe quadrada, identidade por hash.
+  for (const [cls, px] of [['--xs', '24px'], ['--sm', '32px'], ['--lg', '64px']]) {
+    assert.ok(css.includes(`.ds-avatar${cls} { --ds-avatar-size: ${px}; }`), `tamanho ${cls} fora da escala`);
+  }
+  assert.ok(css.includes('font-size: calc(var(--ds-avatar-size) * 0.4)'), 'iniciais fora dos 40%');
+  assert.ok(css.includes('width: calc(var(--ds-avatar-size) / 4)'), 'presença fora de 1/4 do diâmetro');
+  assert.ok(css.includes('margin-left: calc(var(--ds-avatar-size, 40px) * -0.3)'), 'pilha fora dos 30%');
+  assert.ok(css.includes('.ds-avatar--team { border-radius: min(var(--ds-component-avatar-radius-team), 25%); }'), 'equipe sem quadrado arredondado');
+  for (let i = 1; i <= 8; i += 1) {
+    assert.ok(css.includes(`.ds-avatar--identity-${i} {`), `identidade ${i} ausente no CSS`);
+    assert.ok(REQUIRED_TOKENS.includes(`color.identity.0${i}`), `token identity.0${i} fora dos obrigatórios`);
+    assert.ok(CONTRAST_PAIRS.some(([fg, bg, min]) => fg === 'color.identity.text' && bg === `color.identity.0${i}` && min === 4.5), `par de contraste identity.0${i} ausente`);
+  }
+  const coreJs = read('packages/components/src/cerne.js');
+  assert.ok(coreJs.includes('data-ds-avatar-name') && coreJs.includes('0x811c9dc5'), 'hash de identidade ausente no core');
+  const reactAvatar = read('packages/react/src/Avatar.tsx');
+  assert.ok(reactAvatar.includes('avatarIdentityIndex') && reactAvatar.includes('0x811c9dc5'), 'hash de identidade ausente no React');
+  assert.ok(reactAvatar.includes('max=4'), 'pilha React não corta em quatro rostos');
 });
 
 test('JS de comportamento: tabs, dialog, toast, contador, accordion, tabela, avatar e loading', () => {

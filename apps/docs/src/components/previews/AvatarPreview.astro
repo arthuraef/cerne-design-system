@@ -5,39 +5,48 @@ import { symbolSvg } from '../../lib/tokens';
 <Preview label="Avatar">
   <div class="row">
     <span class="ds-avatar-wrap">
-      <span class="ds-avatar ds-avatar--lg" role="img" aria-label="Retrato de exemplo">
-        <img src="/avatar-exemplo.svg" alt="" width="56" height="56" data-ds-avatar-img />
-        <span data-ds-avatar-fallback hidden aria-hidden="true">RE</span>
+      <span class="ds-avatar ds-avatar--lg ds-avatar--identity-8" role="img" aria-label="Marina Costa" data-ds-avatar-name="Marina Costa">
+        <img src="/avatar-exemplo.svg" alt="" width="64" height="64" data-ds-avatar-img />
+        <span data-ds-avatar-fallback hidden aria-hidden="true">MC</span>
       </span>
       <span class="ds-avatar__presence ds-avatar__presence--online" aria-hidden="true"></span>
-      <span class="ds-visually-hidden">Retrato de exemplo, online</span>
+      <span class="ds-visually-hidden">Marina Costa, online</span>
     </span>
     <span class="ds-avatar-wrap">
-      <span class="ds-avatar ds-avatar--lg" role="img" aria-label="Arthur Elias">AE</span>
+      <span class="ds-avatar ds-avatar--lg ds-avatar--identity-2" role="img" aria-label="Arthur Elias" data-ds-avatar-name="Arthur Elias">AE</span>
       <span class="ds-avatar__presence ds-avatar__presence--online" aria-hidden="true"></span>
       <span class="ds-visually-hidden">Arthur Elias, online</span>
     </span>
-    <span class="ds-avatar" aria-hidden="true">MC</span>
-    <span class="ds-avatar ds-avatar--sm" aria-hidden="true">MC</span>
-    <span class="ds-avatar" role="img" aria-label="Símbolo do Cerne"><span aria-hidden="true" style="display:grid;place-items:center;width:24px;height:24px" set:html={symbolSvg}></span></span>
+    <span class="ds-avatar ds-avatar--lg ds-avatar--team ds-avatar--identity-6" role="img" aria-label="Time Produto" data-ds-avatar-name="Time Produto">TP</span>
+    <span class="ds-avatar ds-avatar--lg" role="img" aria-label="Símbolo do Cerne"><span aria-hidden="true" style="display:grid;place-items:center;width:28px;height:28px" set:html={symbolSvg}></span></span>
+  </div>
+  <div class="row" aria-label="Tamanhos 24, 32, 40 e 64 pixels">
+    <span class="ds-avatar ds-avatar--xs ds-avatar--identity-2" aria-hidden="true">AE</span>
+    <span class="ds-avatar ds-avatar--sm ds-avatar--identity-2" aria-hidden="true">AE</span>
+    <span class="ds-avatar ds-avatar--identity-2" aria-hidden="true">AE</span>
+    <span class="ds-avatar ds-avatar--lg ds-avatar--identity-2" aria-hidden="true">AE</span>
+    <span class="ds-avatar ds-avatar--xs ds-avatar--team ds-avatar--identity-6" aria-hidden="true">TP</span>
+    <span class="ds-avatar ds-avatar--sm ds-avatar--team ds-avatar--identity-6" aria-hidden="true">TP</span>
+    <span class="ds-avatar ds-avatar--team ds-avatar--identity-6" aria-hidden="true">TP</span>
   </div>
   <div class="row">
-    <span class="ds-avatar-group" role="img" aria-label="Retrato de exemplo, Arthur Elias, M. Curador e mais 3 pessoas">
+    <span class="ds-avatar-group" role="img" aria-label="Marina Costa, Arthur Elias, Carla Dias, Elisa Melo e mais 3 pessoas">
       <span class="ds-avatar" aria-hidden="true"><img src="/avatar-exemplo.svg" alt="" width="40" height="40" /></span>
-      <span class="ds-avatar" aria-hidden="true">AE</span>
-      <span class="ds-avatar" aria-hidden="true">MC</span>
+      <span class="ds-avatar ds-avatar--identity-2" aria-hidden="true">AE</span>
+      <span class="ds-avatar ds-avatar--identity-6" aria-hidden="true">CD</span>
+      <span class="ds-avatar ds-avatar--identity-3" aria-hidden="true">EM</span>
       <span class="ds-avatar ds-avatar--overflow" aria-hidden="true">+3</span>
     </span>
     <span class="ds-avatar-wrap">
-      <span class="ds-avatar" aria-hidden="true">MC</span>
+      <span class="ds-avatar ds-avatar--identity-1" aria-hidden="true">MC</span>
       <span class="ds-avatar__presence ds-avatar__presence--away" aria-hidden="true"></span>
       <span class="ds-visually-hidden">M. Curador, ausente</span>
     </span>
     <span class="ds-avatar-wrap">
-      <span class="ds-avatar" aria-hidden="true">AE</span>
+      <span class="ds-avatar ds-avatar--sm ds-avatar--identity-2" aria-hidden="true">AE</span>
       <span class="ds-avatar__presence ds-avatar__presence--offline" aria-hidden="true"></span>
       <span class="ds-visually-hidden">Arthur Elias, offline</span>
     </span>
   </div>
-  <p class="preview-hint">Com foto real (Unsplash, crédito em docs/licencas.md), iniciais e o símbolo do Cerne. Se a imagem falhar, caem as iniciais. Presença sempre tem texto para leitor de tela.</p>
+  <p class="preview-hint">Foto real (Unsplash, crédito em docs/licencas.md) ou duas iniciais sobre a cor de identidade do hash do nome — mesmo nome, mesma cor. Círculo é pessoa; quadrado arredondado é equipe. Tamanhos fixos 24/32/40/64px, iniciais a 40% do diâmetro, presença com 1/4 do diâmetro. Pilha sobrepõe 30% com anel de 2px e mostra +N depois de quatro rostos. Se a imagem falhar, caem as iniciais.</p>
 </Preview>

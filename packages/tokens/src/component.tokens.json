@@ -765,6 +765,58 @@
         "$value": "{radius.pill}",
         "$type": "dimension",
         "$description": "Avatar é círculo por forma; foto e iniciais compartilham a máscara."
+      },
+      "identity": {
+        "01": {
+          "$value": "{color.identity.01}",
+          "$type": "color",
+          "$description": "Fundo das iniciais quando o hash do nome cai na identidade 01. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência."
+        },
+        "02": {
+          "$value": "{color.identity.02}",
+          "$type": "color",
+          "$description": "Fundo das iniciais quando o hash do nome cai na identidade 02. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência."
+        },
+        "03": {
+          "$value": "{color.identity.03}",
+          "$type": "color",
+          "$description": "Fundo das iniciais quando o hash do nome cai na identidade 03. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência."
+        },
+        "04": {
+          "$value": "{color.identity.04}",
+          "$type": "color",
+          "$description": "Fundo das iniciais quando o hash do nome cai na identidade 04. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência."
+        },
+        "05": {
+          "$value": "{color.identity.05}",
+          "$type": "color",
+          "$description": "Fundo das iniciais quando o hash do nome cai na identidade 05. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência."
+        },
+        "06": {
+          "$value": "{color.identity.06}",
+          "$type": "color",
+          "$description": "Fundo das iniciais quando o hash do nome cai na identidade 06. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência."
+        },
+        "07": {
+          "$value": "{color.identity.07}",
+          "$type": "color",
+          "$description": "Fundo das iniciais quando o hash do nome cai na identidade 07. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência."
+        },
+        "08": {
+          "$value": "{color.identity.08}",
+          "$type": "color",
+          "$description": "Fundo das iniciais quando o hash do nome cai na identidade 08. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência."
+        }
+      },
+      "identityText": {
+        "$value": "{color.identity.text}",
+        "$type": "color",
+        "$description": "Iniciais sobre o fundo de identidade; par validado ≥4,5:1 (7:1 em alto contraste) no gate de contraste."
+      },
+      "radiusTeam": {
+        "$value": "{radius.surface}",
+        "$type": "dimension",
+        "$description": "Raio do Avatar de equipe (quadrado arredondado), limitado a 25% do tamanho no CSS para nunca virar círculo. Pessoa é sempre círculo (avatar.radius)."
       }
     },
     "accordion": {

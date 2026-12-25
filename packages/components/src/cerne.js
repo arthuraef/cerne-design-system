@@ -11,6 +11,7 @@
  *   [data-ds-accordion=single] details: abrir um fecha os irmãos
  *   [data-ds-table]           tabela com cabeçalhos ordenáveis
  *   [data-ds-avatar-img]      imagem com fallback de iniciais ao lado
+ *   [data-ds-avatar-name]     Avatar sem foto: iniciais + cor por hash do nome
  *   [data-ds-menu]            menu suspenso (botão + lista)
  *   [data-ds-command-open=id] abre a command palette de id (⌘K/Ctrl+K)
  *   [data-ds-copy]            botão que copia texto (valor ou alvo)
@@ -156,7 +157,35 @@ function initTables(scope) {
   });
 }
 
+/**
+ * Identidade do Avatar sem foto: hash FNV-1a do nome normalizado
+ * (minúsculas, sem acentos, espaços colapsados) módulo 8, +1.
+ * Mesmo nome = mesma cor em qualquer plataforma; o React usa o
+ * algoritmo idêntico (avatarIdentityIndex). Contrato do Avatar.
+ */
+function avatarIdentityIndex(name) {
+  const normalized = String(name ?? '')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .trim().toLowerCase().replace(/\s+/g, ' ');
+  let hash = 0x811c9dc5;
+  for (const ch of normalized) {
+    hash ^= ch.codePointAt(0);
+    hash = Math.imul(hash, 0x01000193) >>> 0;
+  }
+  return (hash % 8) + 1;
+}
+
+function avatarInitials(name) {
+  return String(name ?? '').trim().split(/\s+/).slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? '').join('');
+}
+
 function initAvatars(scope) {
+  scope.querySelectorAll('[data-ds-avatar-name]').forEach((el) => {
+    const name = el.getAttribute('data-ds-avatar-name') ?? '';
+    el.classList.add(`ds-avatar--identity-${avatarIdentityIndex(name)}`);
+    if (!el.textContent.trim()) el.textContent = avatarInitials(name);
+  });
   scope.querySelectorAll('img[data-ds-avatar-img]').forEach((img) => {
     const showFallback = () => {
       img.hidden = true;

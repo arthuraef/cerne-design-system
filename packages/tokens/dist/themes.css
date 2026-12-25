@@ -60,6 +60,15 @@
   --ds-color-chart-category-06: #7C3AED; /** Categoria 06 de gráfico: sexta série, na ordem fixa 01→08. Não usar como cor de marca ou ação. */
   --ds-color-chart-category-07: #B45309; /** Categoria 07 de gráfico: sétima série, na ordem fixa 01→08. Não usar como âmbar de aviso (feedback.warning). */
   --ds-color-chart-category-08: #DC2626; /** Categoria 08 de gráfico: oitava série, na ordem fixa 01→08; par 05×08 com ΔE mínimo garantido no build. Mais de 8 categorias: agrupe em "outros", não invente cor. */
+  --ds-color-identity-01: #1E40AF; /** Identidade 01 (azul) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-02: #9A3412; /** Identidade 02 (laranja queimado) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-03: #115E59; /** Identidade 03 (verde-azulado) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-04: #86198F; /** Identidade 04 (magenta) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-05: #166534; /** Identidade 05 (verde) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-06: #5B21B6; /** Identidade 06 (violeta) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-07: #92400E; /** Identidade 07 (âmbar escuro) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-08: #991B1B; /** Identidade 08 (vermelho) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-text: #FFFFFF; /** Iniciais sobre qualquer cor de identidade do Avatar: branco fixo porque a paleta identity.01–08 é escura o bastante (≥7:1) em claro, escuro e alto contraste. Não usar sobre fundos claros. */
   --ds-font-family-display: Sora, system-ui, sans-serif; /** Títulos e display (Sora). Não usar em corpo de texto nem em rótulo de interface — isso é font.family.ui. */
   --ds-font-family-ui: Gabarito, system-ui, sans-serif; /** Interface e texto corrido (Gabarito): corpo, rótulos, botões, campos. Título de destaque usa font.family.display; código usa font.family.mono. */
   --ds-font-family-mono: 'Chivo Mono', ui-monospace, monospace; /** Código, dados tabulares e valores técnicos (Chivo Mono). Não usar em texto corrido nem título. */
@@ -264,6 +273,16 @@
   --ds-component-avatar-overflow-background: #5B4632; /** Contagem excedente do grupo com presença de ação. */
   --ds-component-avatar-overflow-text: #FFFFFF; /** Número excedente legível; nome acessível descreve o grupo. */
   --ds-component-avatar-radius: 999px; /** Avatar é círculo por forma; foto e iniciais compartilham a máscara. */
+  --ds-component-avatar-identity-01: #1E40AF; /** Fundo das iniciais quando o hash do nome cai na identidade 01. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-02: #9A3412; /** Fundo das iniciais quando o hash do nome cai na identidade 02. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-03: #115E59; /** Fundo das iniciais quando o hash do nome cai na identidade 03. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-04: #86198F; /** Fundo das iniciais quando o hash do nome cai na identidade 04. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-05: #166534; /** Fundo das iniciais quando o hash do nome cai na identidade 05. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-06: #5B21B6; /** Fundo das iniciais quando o hash do nome cai na identidade 06. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-07: #92400E; /** Fundo das iniciais quando o hash do nome cai na identidade 07. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-08: #991B1B; /** Fundo das iniciais quando o hash do nome cai na identidade 08. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-text: #FFFFFF; /** Iniciais sobre o fundo de identidade; par validado ≥4,5:1 (7:1 em alto contraste) no gate de contraste. */
+  --ds-component-avatar-radius-team: 16px; /** Raio do Avatar de equipe (quadrado arredondado), limitado a 25% do tamanho no CSS para nunca virar círculo. Pessoa é sempre círculo (avatar.radius). */
   --ds-component-accordion-background: #FFFFFF; /** Item elevado que agrupa título e painel. */
   --ds-component-accordion-border: #DDD3C2; /** Delimitação discreta entre itens. */
   --ds-component-accordion-title: #211D16; /** Título do disclosure com contraste principal. */
@@ -566,6 +585,15 @@
   --ds-color-chart-category-06: #A78BFA; /** Categoria 06 de gráfico: sexta série, na ordem fixa 01→08. Não usar como cor de marca ou ação. */
   --ds-color-chart-category-07: #FBBF24; /** Categoria 07 de gráfico: sétima série, na ordem fixa 01→08. Não usar como âmbar de aviso (feedback.warning). */
   --ds-color-chart-category-08: #F87171; /** Categoria 08 de gráfico: oitava série, na ordem fixa 01→08; par 05×08 com ΔE mínimo garantido no build. Mais de 8 categorias: agrupe em "outros", não invente cor. */
+  --ds-color-identity-01: #1E40AF; /** Identidade 01 (azul) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-02: #9A3412; /** Identidade 02 (laranja queimado) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-03: #115E59; /** Identidade 03 (verde-azulado) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-04: #86198F; /** Identidade 04 (magenta) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-05: #166534; /** Identidade 05 (verde) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-06: #5B21B6; /** Identidade 06 (violeta) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-07: #92400E; /** Identidade 07 (âmbar escuro) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-08: #991B1B; /** Identidade 08 (vermelho) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-text: #FFFFFF; /** Iniciais sobre qualquer cor de identidade do Avatar: branco fixo porque a paleta identity.01–08 é escura o bastante (≥7:1) em claro, escuro e alto contraste. Não usar sobre fundos claros. */
   --ds-font-family-display: Sora, system-ui, sans-serif; /** Títulos e display (Sora). Não usar em corpo de texto nem em rótulo de interface — isso é font.family.ui. */
   --ds-font-family-ui: Gabarito, system-ui, sans-serif; /** Interface e texto corrido (Gabarito): corpo, rótulos, botões, campos. Título de destaque usa font.family.display; código usa font.family.mono. */
   --ds-font-family-mono: 'Chivo Mono', ui-monospace, monospace; /** Código, dados tabulares e valores técnicos (Chivo Mono). Não usar em texto corrido nem título. */
@@ -770,6 +798,16 @@
   --ds-component-avatar-overflow-background: #D8BE96; /** Contagem excedente do grupo com presença de ação. */
   --ds-component-avatar-overflow-text: #211D16; /** Número excedente legível; nome acessível descreve o grupo. */
   --ds-component-avatar-radius: 999px; /** Avatar é círculo por forma; foto e iniciais compartilham a máscara. */
+  --ds-component-avatar-identity-01: #1E40AF; /** Fundo das iniciais quando o hash do nome cai na identidade 01. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-02: #9A3412; /** Fundo das iniciais quando o hash do nome cai na identidade 02. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-03: #115E59; /** Fundo das iniciais quando o hash do nome cai na identidade 03. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-04: #86198F; /** Fundo das iniciais quando o hash do nome cai na identidade 04. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-05: #166534; /** Fundo das iniciais quando o hash do nome cai na identidade 05. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-06: #5B21B6; /** Fundo das iniciais quando o hash do nome cai na identidade 06. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-07: #92400E; /** Fundo das iniciais quando o hash do nome cai na identidade 07. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-08: #991B1B; /** Fundo das iniciais quando o hash do nome cai na identidade 08. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-text: #FFFFFF; /** Iniciais sobre o fundo de identidade; par validado ≥4,5:1 (7:1 em alto contraste) no gate de contraste. */
+  --ds-component-avatar-radius-team: 16px; /** Raio do Avatar de equipe (quadrado arredondado), limitado a 25% do tamanho no CSS para nunca virar círculo. Pessoa é sempre círculo (avatar.radius). */
   --ds-component-accordion-background: #211D18; /** Item elevado que agrupa título e painel. */
   --ds-component-accordion-border: #3D362C; /** Delimitação discreta entre itens. */
   --ds-component-accordion-title: #F3EEE6; /** Título do disclosure com contraste principal. */
@@ -1073,6 +1111,15 @@
   --ds-color-chart-category-06: #A78BFA; /** Categoria 06 de gráfico: sexta série, na ordem fixa 01→08. Não usar como cor de marca ou ação. */
   --ds-color-chart-category-07: #FBBF24; /** Categoria 07 de gráfico: sétima série, na ordem fixa 01→08. Não usar como âmbar de aviso (feedback.warning). */
   --ds-color-chart-category-08: #F87171; /** Categoria 08 de gráfico: oitava série, na ordem fixa 01→08; par 05×08 com ΔE mínimo garantido no build. Mais de 8 categorias: agrupe em "outros", não invente cor. */
+  --ds-color-identity-01: #1E40AF; /** Identidade 01 (azul) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-02: #9A3412; /** Identidade 02 (laranja queimado) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-03: #115E59; /** Identidade 03 (verde-azulado) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-04: #86198F; /** Identidade 04 (magenta) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-05: #166534; /** Identidade 05 (verde) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-06: #5B21B6; /** Identidade 06 (violeta) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-07: #92400E; /** Identidade 07 (âmbar escuro) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-08: #991B1B; /** Identidade 08 (vermelho) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-text: #FFFFFF; /** Iniciais sobre qualquer cor de identidade do Avatar: branco fixo porque a paleta identity.01–08 é escura o bastante (≥7:1) em claro, escuro e alto contraste. Não usar sobre fundos claros. */
   --ds-font-family-display: Sora, system-ui, sans-serif; /** Títulos e display (Sora). Não usar em corpo de texto nem em rótulo de interface — isso é font.family.ui. */
   --ds-font-family-ui: Gabarito, system-ui, sans-serif; /** Interface e texto corrido (Gabarito): corpo, rótulos, botões, campos. Título de destaque usa font.family.display; código usa font.family.mono. */
   --ds-font-family-mono: 'Chivo Mono', ui-monospace, monospace; /** Código, dados tabulares e valores técnicos (Chivo Mono). Não usar em texto corrido nem título. */
@@ -1277,6 +1324,16 @@
   --ds-component-avatar-overflow-background: #D8BE96; /** Contagem excedente do grupo com presença de ação. */
   --ds-component-avatar-overflow-text: #211D16; /** Número excedente legível; nome acessível descreve o grupo. */
   --ds-component-avatar-radius: 999px; /** Avatar é círculo por forma; foto e iniciais compartilham a máscara. */
+  --ds-component-avatar-identity-01: #1E40AF; /** Fundo das iniciais quando o hash do nome cai na identidade 01. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-02: #9A3412; /** Fundo das iniciais quando o hash do nome cai na identidade 02. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-03: #115E59; /** Fundo das iniciais quando o hash do nome cai na identidade 03. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-04: #86198F; /** Fundo das iniciais quando o hash do nome cai na identidade 04. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-05: #166534; /** Fundo das iniciais quando o hash do nome cai na identidade 05. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-06: #5B21B6; /** Fundo das iniciais quando o hash do nome cai na identidade 06. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-07: #92400E; /** Fundo das iniciais quando o hash do nome cai na identidade 07. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-08: #991B1B; /** Fundo das iniciais quando o hash do nome cai na identidade 08. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-text: #FFFFFF; /** Iniciais sobre o fundo de identidade; par validado ≥4,5:1 (7:1 em alto contraste) no gate de contraste. */
+  --ds-component-avatar-radius-team: 16px; /** Raio do Avatar de equipe (quadrado arredondado), limitado a 25% do tamanho no CSS para nunca virar círculo. Pessoa é sempre círculo (avatar.radius). */
   --ds-component-accordion-background: #211D18; /** Item elevado que agrupa título e painel. */
   --ds-component-accordion-border: #3D362C; /** Delimitação discreta entre itens. */
   --ds-component-accordion-title: #F3EEE6; /** Título do disclosure com contraste principal. */
@@ -1580,6 +1637,15 @@
   --ds-color-chart-category-06: #5B21B6; /** Categoria 06 de gráfico: sexta série, na ordem fixa 01→08. Não usar como cor de marca ou ação. */
   --ds-color-chart-category-07: #854D0E; /** Categoria 07 de gráfico: sétima série, na ordem fixa 01→08. Não usar como âmbar de aviso (feedback.warning). */
   --ds-color-chart-category-08: #991B1B; /** Categoria 08 de gráfico: oitava série, na ordem fixa 01→08; par 05×08 com ΔE mínimo garantido no build. Mais de 8 categorias: agrupe em "outros", não invente cor. */
+  --ds-color-identity-01: #1E40AF; /** Identidade 01 (azul) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-02: #9A3412; /** Identidade 02 (laranja queimado) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-03: #115E59; /** Identidade 03 (verde-azulado) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-04: #86198F; /** Identidade 04 (magenta) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-05: #166534; /** Identidade 05 (verde) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-06: #5B21B6; /** Identidade 06 (violeta) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-07: #92400E; /** Identidade 07 (âmbar escuro) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-08: #991B1B; /** Identidade 08 (vermelho) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-text: #FFFFFF; /** Iniciais sobre qualquer cor de identidade do Avatar: branco fixo porque a paleta identity.01–08 é escura o bastante (≥7:1) em claro, escuro e alto contraste. Não usar sobre fundos claros. */
   --ds-font-family-display: Sora, system-ui, sans-serif; /** Títulos e display (Sora). Não usar em corpo de texto nem em rótulo de interface — isso é font.family.ui. */
   --ds-font-family-ui: Gabarito, system-ui, sans-serif; /** Interface e texto corrido (Gabarito): corpo, rótulos, botões, campos. Título de destaque usa font.family.display; código usa font.family.mono. */
   --ds-font-family-mono: 'Chivo Mono', ui-monospace, monospace; /** Código, dados tabulares e valores técnicos (Chivo Mono). Não usar em texto corrido nem título. */
@@ -1784,6 +1850,16 @@
   --ds-component-avatar-overflow-background: #000000; /** Contagem excedente do grupo com presença de ação. */
   --ds-component-avatar-overflow-text: #FFFFFF; /** Número excedente legível; nome acessível descreve o grupo. */
   --ds-component-avatar-radius: 999px; /** Avatar é círculo por forma; foto e iniciais compartilham a máscara. */
+  --ds-component-avatar-identity-01: #1E40AF; /** Fundo das iniciais quando o hash do nome cai na identidade 01. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-02: #9A3412; /** Fundo das iniciais quando o hash do nome cai na identidade 02. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-03: #115E59; /** Fundo das iniciais quando o hash do nome cai na identidade 03. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-04: #86198F; /** Fundo das iniciais quando o hash do nome cai na identidade 04. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-05: #166534; /** Fundo das iniciais quando o hash do nome cai na identidade 05. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-06: #5B21B6; /** Fundo das iniciais quando o hash do nome cai na identidade 06. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-07: #92400E; /** Fundo das iniciais quando o hash do nome cai na identidade 07. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-08: #991B1B; /** Fundo das iniciais quando o hash do nome cai na identidade 08. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-text: #FFFFFF; /** Iniciais sobre o fundo de identidade; par validado ≥4,5:1 (7:1 em alto contraste) no gate de contraste. */
+  --ds-component-avatar-radius-team: 16px; /** Raio do Avatar de equipe (quadrado arredondado), limitado a 25% do tamanho no CSS para nunca virar círculo. Pessoa é sempre círculo (avatar.radius). */
   --ds-component-accordion-background: #FFFFFF; /** Item elevado que agrupa título e painel. */
   --ds-component-accordion-border: #4B5563; /** Delimitação discreta entre itens. */
   --ds-component-accordion-title: #000000; /** Título do disclosure com contraste principal. */
@@ -2086,6 +2162,15 @@
   --ds-color-chart-category-06: #7C3AED; /** Categoria 06 de gráfico: sexta série, na ordem fixa 01→08. Não usar como cor de marca ou ação. */
   --ds-color-chart-category-07: #B45309; /** Categoria 07 de gráfico: sétima série, na ordem fixa 01→08. Não usar como âmbar de aviso (feedback.warning). */
   --ds-color-chart-category-08: #DC2626; /** Categoria 08 de gráfico: oitava série, na ordem fixa 01→08; par 05×08 com ΔE mínimo garantido no build. Mais de 8 categorias: agrupe em "outros", não invente cor. */
+  --ds-color-identity-01: #1E40AF; /** Identidade 01 (azul) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-02: #9A3412; /** Identidade 02 (laranja queimado) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-03: #115E59; /** Identidade 03 (verde-azulado) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-04: #86198F; /** Identidade 04 (magenta) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-05: #166534; /** Identidade 05 (verde) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-06: #5B21B6; /** Identidade 06 (violeta) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-07: #92400E; /** Identidade 07 (âmbar escuro) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-08: #991B1B; /** Identidade 08 (vermelho) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-text: #FFFFFF; /** Iniciais sobre qualquer cor de identidade do Avatar: branco fixo porque a paleta identity.01–08 é escura o bastante (≥7:1) em claro, escuro e alto contraste. Não usar sobre fundos claros. */
   --ds-font-family-display: Sora, system-ui, sans-serif; /** Títulos e display (Sora). Não usar em corpo de texto nem em rótulo de interface — isso é font.family.ui. */
   --ds-font-family-ui: Gabarito, system-ui, sans-serif; /** Interface e texto corrido (Gabarito): corpo, rótulos, botões, campos. Título de destaque usa font.family.display; código usa font.family.mono. */
   --ds-font-family-mono: 'Chivo Mono', ui-monospace, monospace; /** Código, dados tabulares e valores técnicos (Chivo Mono). Não usar em texto corrido nem título. */
@@ -2290,6 +2375,16 @@
   --ds-component-avatar-overflow-background: #9A3412; /** Contagem excedente do grupo com presença de ação. */
   --ds-component-avatar-overflow-text: #FFFFFF; /** Número excedente legível; nome acessível descreve o grupo. */
   --ds-component-avatar-radius: 999px; /** Avatar é círculo por forma; foto e iniciais compartilham a máscara. */
+  --ds-component-avatar-identity-01: #1E40AF; /** Fundo das iniciais quando o hash do nome cai na identidade 01. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-02: #9A3412; /** Fundo das iniciais quando o hash do nome cai na identidade 02. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-03: #115E59; /** Fundo das iniciais quando o hash do nome cai na identidade 03. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-04: #86198F; /** Fundo das iniciais quando o hash do nome cai na identidade 04. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-05: #166534; /** Fundo das iniciais quando o hash do nome cai na identidade 05. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-06: #5B21B6; /** Fundo das iniciais quando o hash do nome cai na identidade 06. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-07: #92400E; /** Fundo das iniciais quando o hash do nome cai na identidade 07. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-08: #991B1B; /** Fundo das iniciais quando o hash do nome cai na identidade 08. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-text: #FFFFFF; /** Iniciais sobre o fundo de identidade; par validado ≥4,5:1 (7:1 em alto contraste) no gate de contraste. */
+  --ds-component-avatar-radius-team: 4px; /** Raio do Avatar de equipe (quadrado arredondado), limitado a 25% do tamanho no CSS para nunca virar círculo. Pessoa é sempre círculo (avatar.radius). */
   --ds-component-accordion-background: #FFFFFF; /** Item elevado que agrupa título e painel. */
   --ds-component-accordion-border: #D1D5DB; /** Delimitação discreta entre itens. */
   --ds-component-accordion-title: #1C1917; /** Título do disclosure com contraste principal. */
@@ -2592,6 +2687,15 @@
   --ds-color-chart-category-06: #A78BFA; /** Categoria 06 de gráfico: sexta série, na ordem fixa 01→08. Não usar como cor de marca ou ação. */
   --ds-color-chart-category-07: #FBBF24; /** Categoria 07 de gráfico: sétima série, na ordem fixa 01→08. Não usar como âmbar de aviso (feedback.warning). */
   --ds-color-chart-category-08: #F87171; /** Categoria 08 de gráfico: oitava série, na ordem fixa 01→08; par 05×08 com ΔE mínimo garantido no build. Mais de 8 categorias: agrupe em "outros", não invente cor. */
+  --ds-color-identity-01: #1E40AF; /** Identidade 01 (azul) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-02: #9A3412; /** Identidade 02 (laranja queimado) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-03: #115E59; /** Identidade 03 (verde-azulado) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-04: #86198F; /** Identidade 04 (magenta) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-05: #166534; /** Identidade 05 (verde) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-06: #5B21B6; /** Identidade 06 (violeta) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-07: #92400E; /** Identidade 07 (âmbar escuro) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-08: #991B1B; /** Identidade 08 (vermelho) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-text: #FFFFFF; /** Iniciais sobre qualquer cor de identidade do Avatar: branco fixo porque a paleta identity.01–08 é escura o bastante (≥7:1) em claro, escuro e alto contraste. Não usar sobre fundos claros. */
   --ds-font-family-display: Sora, system-ui, sans-serif; /** Títulos e display (Sora). Não usar em corpo de texto nem em rótulo de interface — isso é font.family.ui. */
   --ds-font-family-ui: Gabarito, system-ui, sans-serif; /** Interface e texto corrido (Gabarito): corpo, rótulos, botões, campos. Título de destaque usa font.family.display; código usa font.family.mono. */
   --ds-font-family-mono: 'Chivo Mono', ui-monospace, monospace; /** Código, dados tabulares e valores técnicos (Chivo Mono). Não usar em texto corrido nem título. */
@@ -2796,6 +2900,16 @@
   --ds-component-avatar-overflow-background: #E8A37C; /** Contagem excedente do grupo com presença de ação. */
   --ds-component-avatar-overflow-text: #2A1B12; /** Número excedente legível; nome acessível descreve o grupo. */
   --ds-component-avatar-radius: 999px; /** Avatar é círculo por forma; foto e iniciais compartilham a máscara. */
+  --ds-component-avatar-identity-01: #1E40AF; /** Fundo das iniciais quando o hash do nome cai na identidade 01. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-02: #9A3412; /** Fundo das iniciais quando o hash do nome cai na identidade 02. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-03: #115E59; /** Fundo das iniciais quando o hash do nome cai na identidade 03. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-04: #86198F; /** Fundo das iniciais quando o hash do nome cai na identidade 04. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-05: #166534; /** Fundo das iniciais quando o hash do nome cai na identidade 05. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-06: #5B21B6; /** Fundo das iniciais quando o hash do nome cai na identidade 06. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-07: #92400E; /** Fundo das iniciais quando o hash do nome cai na identidade 07. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-08: #991B1B; /** Fundo das iniciais quando o hash do nome cai na identidade 08. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-text: #FFFFFF; /** Iniciais sobre o fundo de identidade; par validado ≥4,5:1 (7:1 em alto contraste) no gate de contraste. */
+  --ds-component-avatar-radius-team: 4px; /** Raio do Avatar de equipe (quadrado arredondado), limitado a 25% do tamanho no CSS para nunca virar círculo. Pessoa é sempre círculo (avatar.radius). */
   --ds-component-accordion-background: #3A2417; /** Item elevado que agrupa título e painel. */
   --ds-component-accordion-border: #3D362C; /** Delimitação discreta entre itens. */
   --ds-component-accordion-title: #F3EEE6; /** Título do disclosure com contraste principal. */
@@ -3099,6 +3213,15 @@
   --ds-color-chart-category-06: #A78BFA; /** Categoria 06 de gráfico: sexta série, na ordem fixa 01→08. Não usar como cor de marca ou ação. */
   --ds-color-chart-category-07: #FBBF24; /** Categoria 07 de gráfico: sétima série, na ordem fixa 01→08. Não usar como âmbar de aviso (feedback.warning). */
   --ds-color-chart-category-08: #F87171; /** Categoria 08 de gráfico: oitava série, na ordem fixa 01→08; par 05×08 com ΔE mínimo garantido no build. Mais de 8 categorias: agrupe em "outros", não invente cor. */
+  --ds-color-identity-01: #1E40AF; /** Identidade 01 (azul) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-02: #9A3412; /** Identidade 02 (laranja queimado) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-03: #115E59; /** Identidade 03 (verde-azulado) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-04: #86198F; /** Identidade 04 (magenta) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-05: #166534; /** Identidade 05 (verde) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-06: #5B21B6; /** Identidade 06 (violeta) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-07: #92400E; /** Identidade 07 (âmbar escuro) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-08: #991B1B; /** Identidade 08 (vermelho) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-text: #FFFFFF; /** Iniciais sobre qualquer cor de identidade do Avatar: branco fixo porque a paleta identity.01–08 é escura o bastante (≥7:1) em claro, escuro e alto contraste. Não usar sobre fundos claros. */
   --ds-font-family-display: Sora, system-ui, sans-serif; /** Títulos e display (Sora). Não usar em corpo de texto nem em rótulo de interface — isso é font.family.ui. */
   --ds-font-family-ui: Gabarito, system-ui, sans-serif; /** Interface e texto corrido (Gabarito): corpo, rótulos, botões, campos. Título de destaque usa font.family.display; código usa font.family.mono. */
   --ds-font-family-mono: 'Chivo Mono', ui-monospace, monospace; /** Código, dados tabulares e valores técnicos (Chivo Mono). Não usar em texto corrido nem título. */
@@ -3303,6 +3426,16 @@
   --ds-component-avatar-overflow-background: #E8A37C; /** Contagem excedente do grupo com presença de ação. */
   --ds-component-avatar-overflow-text: #2A1B12; /** Número excedente legível; nome acessível descreve o grupo. */
   --ds-component-avatar-radius: 999px; /** Avatar é círculo por forma; foto e iniciais compartilham a máscara. */
+  --ds-component-avatar-identity-01: #1E40AF; /** Fundo das iniciais quando o hash do nome cai na identidade 01. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-02: #9A3412; /** Fundo das iniciais quando o hash do nome cai na identidade 02. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-03: #115E59; /** Fundo das iniciais quando o hash do nome cai na identidade 03. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-04: #86198F; /** Fundo das iniciais quando o hash do nome cai na identidade 04. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-05: #166534; /** Fundo das iniciais quando o hash do nome cai na identidade 05. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-06: #5B21B6; /** Fundo das iniciais quando o hash do nome cai na identidade 06. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-07: #92400E; /** Fundo das iniciais quando o hash do nome cai na identidade 07. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-08: #991B1B; /** Fundo das iniciais quando o hash do nome cai na identidade 08. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-text: #FFFFFF; /** Iniciais sobre o fundo de identidade; par validado ≥4,5:1 (7:1 em alto contraste) no gate de contraste. */
+  --ds-component-avatar-radius-team: 4px; /** Raio do Avatar de equipe (quadrado arredondado), limitado a 25% do tamanho no CSS para nunca virar círculo. Pessoa é sempre círculo (avatar.radius). */
   --ds-component-accordion-background: #3A2417; /** Item elevado que agrupa título e painel. */
   --ds-component-accordion-border: #3D362C; /** Delimitação discreta entre itens. */
   --ds-component-accordion-title: #F3EEE6; /** Título do disclosure com contraste principal. */
@@ -3606,6 +3739,15 @@
   --ds-color-chart-category-06: #7C3AED; /** Categoria 06 de gráfico: sexta série, na ordem fixa 01→08. Não usar como cor de marca ou ação. */
   --ds-color-chart-category-07: #B45309; /** Categoria 07 de gráfico: sétima série, na ordem fixa 01→08. Não usar como âmbar de aviso (feedback.warning). */
   --ds-color-chart-category-08: #DC2626; /** Categoria 08 de gráfico: oitava série, na ordem fixa 01→08; par 05×08 com ΔE mínimo garantido no build. Mais de 8 categorias: agrupe em "outros", não invente cor. */
+  --ds-color-identity-01: #1E40AF; /** Identidade 01 (azul) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-02: #9A3412; /** Identidade 02 (laranja queimado) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-03: #115E59; /** Identidade 03 (verde-azulado) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-04: #86198F; /** Identidade 04 (magenta) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-05: #166534; /** Identidade 05 (verde) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-06: #5B21B6; /** Identidade 06 (violeta) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-07: #92400E; /** Identidade 07 (âmbar escuro) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-08: #991B1B; /** Identidade 08 (vermelho) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-text: #FFFFFF; /** Iniciais sobre qualquer cor de identidade do Avatar: branco fixo porque a paleta identity.01–08 é escura o bastante (≥7:1) em claro, escuro e alto contraste. Não usar sobre fundos claros. */
   --ds-font-family-display: Sora, system-ui, sans-serif; /** Títulos e display (Sora). Não usar em corpo de texto nem em rótulo de interface — isso é font.family.ui. */
   --ds-font-family-ui: Gabarito, system-ui, sans-serif; /** Interface e texto corrido (Gabarito): corpo, rótulos, botões, campos. Título de destaque usa font.family.display; código usa font.family.mono. */
   --ds-font-family-mono: 'Chivo Mono', ui-monospace, monospace; /** Código, dados tabulares e valores técnicos (Chivo Mono). Não usar em texto corrido nem título. */
@@ -3810,6 +3952,16 @@
   --ds-component-avatar-overflow-background: #166534; /** Contagem excedente do grupo com presença de ação. */
   --ds-component-avatar-overflow-text: #FFFFFF; /** Número excedente legível; nome acessível descreve o grupo. */
   --ds-component-avatar-radius: 999px; /** Avatar é círculo por forma; foto e iniciais compartilham a máscara. */
+  --ds-component-avatar-identity-01: #1E40AF; /** Fundo das iniciais quando o hash do nome cai na identidade 01. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-02: #9A3412; /** Fundo das iniciais quando o hash do nome cai na identidade 02. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-03: #115E59; /** Fundo das iniciais quando o hash do nome cai na identidade 03. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-04: #86198F; /** Fundo das iniciais quando o hash do nome cai na identidade 04. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-05: #166534; /** Fundo das iniciais quando o hash do nome cai na identidade 05. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-06: #5B21B6; /** Fundo das iniciais quando o hash do nome cai na identidade 06. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-07: #92400E; /** Fundo das iniciais quando o hash do nome cai na identidade 07. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-08: #991B1B; /** Fundo das iniciais quando o hash do nome cai na identidade 08. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-text: #FFFFFF; /** Iniciais sobre o fundo de identidade; par validado ≥4,5:1 (7:1 em alto contraste) no gate de contraste. */
+  --ds-component-avatar-radius-team: 16px; /** Raio do Avatar de equipe (quadrado arredondado), limitado a 25% do tamanho no CSS para nunca virar círculo. Pessoa é sempre círculo (avatar.radius). */
   --ds-component-accordion-background: #FFFFFF; /** Item elevado que agrupa título e painel. */
   --ds-component-accordion-border: #86EFAC; /** Delimitação discreta entre itens. */
   --ds-component-accordion-title: #14532D; /** Título do disclosure com contraste principal. */
@@ -4112,6 +4264,15 @@
   --ds-color-chart-category-06: #A78BFA; /** Categoria 06 de gráfico: sexta série, na ordem fixa 01→08. Não usar como cor de marca ou ação. */
   --ds-color-chart-category-07: #FBBF24; /** Categoria 07 de gráfico: sétima série, na ordem fixa 01→08. Não usar como âmbar de aviso (feedback.warning). */
   --ds-color-chart-category-08: #F87171; /** Categoria 08 de gráfico: oitava série, na ordem fixa 01→08; par 05×08 com ΔE mínimo garantido no build. Mais de 8 categorias: agrupe em "outros", não invente cor. */
+  --ds-color-identity-01: #1E40AF; /** Identidade 01 (azul) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-02: #9A3412; /** Identidade 02 (laranja queimado) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-03: #115E59; /** Identidade 03 (verde-azulado) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-04: #86198F; /** Identidade 04 (magenta) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-05: #166534; /** Identidade 05 (verde) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-06: #5B21B6; /** Identidade 06 (violeta) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-07: #92400E; /** Identidade 07 (âmbar escuro) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-08: #991B1B; /** Identidade 08 (vermelho) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-text: #FFFFFF; /** Iniciais sobre qualquer cor de identidade do Avatar: branco fixo porque a paleta identity.01–08 é escura o bastante (≥7:1) em claro, escuro e alto contraste. Não usar sobre fundos claros. */
   --ds-font-family-display: Sora, system-ui, sans-serif; /** Títulos e display (Sora). Não usar em corpo de texto nem em rótulo de interface — isso é font.family.ui. */
   --ds-font-family-ui: Gabarito, system-ui, sans-serif; /** Interface e texto corrido (Gabarito): corpo, rótulos, botões, campos. Título de destaque usa font.family.display; código usa font.family.mono. */
   --ds-font-family-mono: 'Chivo Mono', ui-monospace, monospace; /** Código, dados tabulares e valores técnicos (Chivo Mono). Não usar em texto corrido nem título. */
@@ -4316,6 +4477,16 @@
   --ds-component-avatar-overflow-background: #9CCB9B; /** Contagem excedente do grupo com presença de ação. */
   --ds-component-avatar-overflow-text: #12241A; /** Número excedente legível; nome acessível descreve o grupo. */
   --ds-component-avatar-radius: 999px; /** Avatar é círculo por forma; foto e iniciais compartilham a máscara. */
+  --ds-component-avatar-identity-01: #1E40AF; /** Fundo das iniciais quando o hash do nome cai na identidade 01. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-02: #9A3412; /** Fundo das iniciais quando o hash do nome cai na identidade 02. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-03: #115E59; /** Fundo das iniciais quando o hash do nome cai na identidade 03. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-04: #86198F; /** Fundo das iniciais quando o hash do nome cai na identidade 04. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-05: #166534; /** Fundo das iniciais quando o hash do nome cai na identidade 05. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-06: #5B21B6; /** Fundo das iniciais quando o hash do nome cai na identidade 06. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-07: #92400E; /** Fundo das iniciais quando o hash do nome cai na identidade 07. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-08: #991B1B; /** Fundo das iniciais quando o hash do nome cai na identidade 08. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-text: #FFFFFF; /** Iniciais sobre o fundo de identidade; par validado ≥4,5:1 (7:1 em alto contraste) no gate de contraste. */
+  --ds-component-avatar-radius-team: 16px; /** Raio do Avatar de equipe (quadrado arredondado), limitado a 25% do tamanho no CSS para nunca virar círculo. Pessoa é sempre círculo (avatar.radius). */
   --ds-component-accordion-background: #1B3324; /** Item elevado que agrupa título e painel. */
   --ds-component-accordion-border: #3D362C; /** Delimitação discreta entre itens. */
   --ds-component-accordion-title: #F3EEE6; /** Título do disclosure com contraste principal. */
@@ -4619,6 +4790,15 @@
   --ds-color-chart-category-06: #A78BFA; /** Categoria 06 de gráfico: sexta série, na ordem fixa 01→08. Não usar como cor de marca ou ação. */
   --ds-color-chart-category-07: #FBBF24; /** Categoria 07 de gráfico: sétima série, na ordem fixa 01→08. Não usar como âmbar de aviso (feedback.warning). */
   --ds-color-chart-category-08: #F87171; /** Categoria 08 de gráfico: oitava série, na ordem fixa 01→08; par 05×08 com ΔE mínimo garantido no build. Mais de 8 categorias: agrupe em "outros", não invente cor. */
+  --ds-color-identity-01: #1E40AF; /** Identidade 01 (azul) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-02: #9A3412; /** Identidade 02 (laranja queimado) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-03: #115E59; /** Identidade 03 (verde-azulado) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-04: #86198F; /** Identidade 04 (magenta) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-05: #166534; /** Identidade 05 (verde) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-06: #5B21B6; /** Identidade 06 (violeta) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-07: #92400E; /** Identidade 07 (âmbar escuro) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-08: #991B1B; /** Identidade 08 (vermelho) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text. */
+  --ds-color-identity-text: #FFFFFF; /** Iniciais sobre qualquer cor de identidade do Avatar: branco fixo porque a paleta identity.01–08 é escura o bastante (≥7:1) em claro, escuro e alto contraste. Não usar sobre fundos claros. */
   --ds-font-family-display: Sora, system-ui, sans-serif; /** Títulos e display (Sora). Não usar em corpo de texto nem em rótulo de interface — isso é font.family.ui. */
   --ds-font-family-ui: Gabarito, system-ui, sans-serif; /** Interface e texto corrido (Gabarito): corpo, rótulos, botões, campos. Título de destaque usa font.family.display; código usa font.family.mono. */
   --ds-font-family-mono: 'Chivo Mono', ui-monospace, monospace; /** Código, dados tabulares e valores técnicos (Chivo Mono). Não usar em texto corrido nem título. */
@@ -4823,6 +5003,16 @@
   --ds-component-avatar-overflow-background: #9CCB9B; /** Contagem excedente do grupo com presença de ação. */
   --ds-component-avatar-overflow-text: #12241A; /** Número excedente legível; nome acessível descreve o grupo. */
   --ds-component-avatar-radius: 999px; /** Avatar é círculo por forma; foto e iniciais compartilham a máscara. */
+  --ds-component-avatar-identity-01: #1E40AF; /** Fundo das iniciais quando o hash do nome cai na identidade 01. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-02: #9A3412; /** Fundo das iniciais quando o hash do nome cai na identidade 02. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-03: #115E59; /** Fundo das iniciais quando o hash do nome cai na identidade 03. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-04: #86198F; /** Fundo das iniciais quando o hash do nome cai na identidade 04. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-05: #166534; /** Fundo das iniciais quando o hash do nome cai na identidade 05. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-06: #5B21B6; /** Fundo das iniciais quando o hash do nome cai na identidade 06. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-07: #92400E; /** Fundo das iniciais quando o hash do nome cai na identidade 07. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-08: #991B1B; /** Fundo das iniciais quando o hash do nome cai na identidade 08. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência. */
+  --ds-component-avatar-identity-text: #FFFFFF; /** Iniciais sobre o fundo de identidade; par validado ≥4,5:1 (7:1 em alto contraste) no gate de contraste. */
+  --ds-component-avatar-radius-team: 16px; /** Raio do Avatar de equipe (quadrado arredondado), limitado a 25% do tamanho no CSS para nunca virar círculo. Pessoa é sempre círculo (avatar.radius). */
   --ds-component-accordion-background: #1B3324; /** Item elevado que agrupa título e painel. */
   --ds-component-accordion-border: #3D362C; /** Delimitação discreta entre itens. */
   --ds-component-accordion-title: #F3EEE6; /** Título do disclosure com contraste principal. */

@@ -9,7 +9,7 @@
   "publicado": false,
   "idioma": "pt-BR",
   "geradoDe": "fontes reais do repositório (tokens JSON, páginas de componente, registro, CSS) via tools/generate-manifest.mjs — não editar à mão",
-  "hashDasFontes": "b0c8e778ce670934253275a9c0d8eeedb4d5f48185f41abee7b5faaeefa7459f",
+  "hashDasFontes": "0a955ef552ab771f541f482e03a3c61d839c50a0574e8a69e87f26c792aeb389",
   "principios": [
     "Decisões explícitas: resolvida, delegável, julgamento e exceção são categorias visíveis.",
     "Marca escolhe valores dentro da superfície configurável; não redefine semântica, comportamento ou acessibilidade.",
@@ -975,24 +975,26 @@
       "nome": "Avatar",
       "origem": "packages/components (expansão 18/12/2026, ordem do mantenedor)",
       "status": "experimental",
-      "resumo": "Identidade de uma pessoa ou grupo: foto, iniciais ou contagem, com nome acessível.",
+      "resumo": "Identidade de uma pessoa ou equipe: foto, iniciais com cor do nome ou contagem, com nome acessível.",
       "anatomia": [
-        "root — círculo com foto ou iniciais",
+        "root — círculo (pessoa) ou quadrado arredondado (equipe) com foto ou iniciais",
         "image — foto com alt correto ou vazio quando o nome está ao lado",
-        "initials — fallback quando não há foto ou ela falha",
-        "presence — ponto de estado com texto para leitor de tela",
-        "overflow — contagem excedente do grupo, com nome acessível do grupo"
+        "initials — duas iniciais a 40% do diâmetro, sobre a cor de identidade do hash do nome",
+        "presence — ponto de 1/4 do diâmetro no canto inferior direito, anel de 2px, com texto para leitor de tela",
+        "overflow — contagem excedente da pilha depois de quatro rostos, com nome acessível do grupo"
       ],
       "variantes": [
-        "foto — imagem recortada no círculo",
-        "iniciais — fallback sem foto, sem inventar pessoa",
+        "foto — imagem recortada na forma; se falhar, caem as iniciais",
+        "iniciais — sem foto: duas iniciais sobre a cor que o hash do nome escolhe (identity.01–08)",
+        "equipe — quadrado arredondado (ds-avatar--team); pessoa é sempre círculo",
         "presença — online, ausente, ocupado ou offline, sempre com texto",
-        "grupo — avatares sobrepostos com excedente acessível"
+        "pilha — sobreposição de 30% com anel de 2px; depois de quatro rostos, +N"
       ],
       "tamanhos": [
+        "xs — 24px, metadados e pilhas densas",
         "sm — 32px, listas densas",
         "md — 40px, padrão",
-        "lg — 56px, perfil e destaque"
+        "lg — 64px, perfil e destaque"
       ],
       "estados": [
         "com foto",
@@ -1002,6 +1004,7 @@
       "acessibilidade": [
         "Foto com alt do nome, ou alt vazio quando o nome visível está ao lado",
         "Iniciais decorativas quando o nome está no texto; sozinhas, exigem nome acessível",
+        "A cor de identidade nunca é o único identificador: nome ou iniciais sempre presentes",
         "Presença tem texto visually-hidden: o ponto sozinho não diz nada",
         "Grupo anuncia quantas pessoas são, não só o número excedente"
       ],
@@ -1009,6 +1012,15 @@
         "component.avatar.background",
         "component.avatar.text",
         "component.avatar.border",
+        "component.avatar.identity.01",
+        "component.avatar.identity.02",
+        "component.avatar.identity.03",
+        "component.avatar.identity.04",
+        "component.avatar.identity.05",
+        "component.avatar.identity.06",
+        "component.avatar.identity.07",
+        "component.avatar.identity.08",
+        "component.avatar.identityText",
         "component.avatar.presence.online",
         "component.avatar.presence.away",
         "component.avatar.presence.busy",
@@ -1016,23 +1028,36 @@
         "component.avatar.presence.ring",
         "component.avatar.overflow.background",
         "component.avatar.overflow.text",
-        "component.avatar.radius"
+        "component.avatar.radius",
+        "component.avatar.radiusTeam"
       ],
       "faca": [
-        "Use iniciais reais da pessoa como fallback",
+        "Use iniciais reais sobre a cor do hash do nome — mesmo nome, mesma cor, em qualquer plataforma",
+        "Círculo para pessoa, quadrado arredondado para equipe/time",
         "Mantenha o nome visível ao lado em listas e comentários",
-        "Descreva o grupo: Ana, Bruno e mais 3 pessoas"
+        "Descreva o grupo: Ana, Bruno, Carla, Diego e mais 3 pessoas"
       ],
       "naoFaca": [
         "Não invente foto de pessoa para preencher Avatar",
+        "Não escolha a cor de identidade à mão nem mude a cor de uma pessoa entre telas",
         "Não use Avatar como botão sem rótulo de ação",
         "Não sinalize presença só pela cor do ponto"
       ],
       "classes": [
         "ds-avatar",
+        "ds-avatar--identity-1",
+        "ds-avatar--identity-2",
+        "ds-avatar--identity-3",
+        "ds-avatar--identity-4",
+        "ds-avatar--identity-5",
+        "ds-avatar--identity-6",
+        "ds-avatar--identity-7",
+        "ds-avatar--identity-8",
         "ds-avatar--lg",
         "ds-avatar--overflow",
         "ds-avatar--sm",
+        "ds-avatar--team",
+        "ds-avatar--xs",
         "ds-avatar-group",
         "ds-avatar-wrap",
         "ds-avatar__presence",
@@ -4827,6 +4852,231 @@
         }
       },
       {
+        "caminho": "color.identity.01",
+        "variavelCss": "--ds-color-identity-01",
+        "descricao": "Identidade 01 (azul) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text.",
+        "valoresPorMarca": {
+          "cerne": "#1E40AF",
+          "demo-terracota": "#1E40AF",
+          "demo-floresta": "#1E40AF"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#1E40AF",
+            "dark": "#1E40AF",
+            "contrast": "#1E40AF"
+          },
+          "demo-terracota": {
+            "light": "#1E40AF",
+            "dark": "#1E40AF"
+          },
+          "demo-floresta": {
+            "light": "#1E40AF",
+            "dark": "#1E40AF"
+          }
+        }
+      },
+      {
+        "caminho": "color.identity.02",
+        "variavelCss": "--ds-color-identity-02",
+        "descricao": "Identidade 02 (laranja queimado) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text.",
+        "valoresPorMarca": {
+          "cerne": "#9A3412",
+          "demo-terracota": "#9A3412",
+          "demo-floresta": "#9A3412"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#9A3412",
+            "dark": "#9A3412",
+            "contrast": "#9A3412"
+          },
+          "demo-terracota": {
+            "light": "#9A3412",
+            "dark": "#9A3412"
+          },
+          "demo-floresta": {
+            "light": "#9A3412",
+            "dark": "#9A3412"
+          }
+        }
+      },
+      {
+        "caminho": "color.identity.03",
+        "variavelCss": "--ds-color-identity-03",
+        "descricao": "Identidade 03 (verde-azulado) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text.",
+        "valoresPorMarca": {
+          "cerne": "#115E59",
+          "demo-terracota": "#115E59",
+          "demo-floresta": "#115E59"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#115E59",
+            "dark": "#115E59",
+            "contrast": "#115E59"
+          },
+          "demo-terracota": {
+            "light": "#115E59",
+            "dark": "#115E59"
+          },
+          "demo-floresta": {
+            "light": "#115E59",
+            "dark": "#115E59"
+          }
+        }
+      },
+      {
+        "caminho": "color.identity.04",
+        "variavelCss": "--ds-color-identity-04",
+        "descricao": "Identidade 04 (magenta) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text.",
+        "valoresPorMarca": {
+          "cerne": "#86198F",
+          "demo-terracota": "#86198F",
+          "demo-floresta": "#86198F"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#86198F",
+            "dark": "#86198F",
+            "contrast": "#86198F"
+          },
+          "demo-terracota": {
+            "light": "#86198F",
+            "dark": "#86198F"
+          },
+          "demo-floresta": {
+            "light": "#86198F",
+            "dark": "#86198F"
+          }
+        }
+      },
+      {
+        "caminho": "color.identity.05",
+        "variavelCss": "--ds-color-identity-05",
+        "descricao": "Identidade 05 (verde) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text.",
+        "valoresPorMarca": {
+          "cerne": "#166534",
+          "demo-terracota": "#166534",
+          "demo-floresta": "#166534"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#166534",
+            "dark": "#166534",
+            "contrast": "#166534"
+          },
+          "demo-terracota": {
+            "light": "#166534",
+            "dark": "#166534"
+          },
+          "demo-floresta": {
+            "light": "#166534",
+            "dark": "#166534"
+          }
+        }
+      },
+      {
+        "caminho": "color.identity.06",
+        "variavelCss": "--ds-color-identity-06",
+        "descricao": "Identidade 06 (violeta) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text.",
+        "valoresPorMarca": {
+          "cerne": "#5B21B6",
+          "demo-terracota": "#5B21B6",
+          "demo-floresta": "#5B21B6"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#5B21B6",
+            "dark": "#5B21B6",
+            "contrast": "#5B21B6"
+          },
+          "demo-terracota": {
+            "light": "#5B21B6",
+            "dark": "#5B21B6"
+          },
+          "demo-floresta": {
+            "light": "#5B21B6",
+            "dark": "#5B21B6"
+          }
+        }
+      },
+      {
+        "caminho": "color.identity.07",
+        "variavelCss": "--ds-color-identity-07",
+        "descricao": "Identidade 07 (âmbar escuro) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text.",
+        "valoresPorMarca": {
+          "cerne": "#92400E",
+          "demo-terracota": "#92400E",
+          "demo-floresta": "#92400E"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#92400E",
+            "dark": "#92400E",
+            "contrast": "#92400E"
+          },
+          "demo-terracota": {
+            "light": "#92400E",
+            "dark": "#92400E"
+          },
+          "demo-floresta": {
+            "light": "#92400E",
+            "dark": "#92400E"
+          }
+        }
+      },
+      {
+        "caminho": "color.identity.08",
+        "variavelCss": "--ds-color-identity-08",
+        "descricao": "Identidade 08 (vermelho) do Avatar sem foto: cor escolhida por hash determinístico do nome, estável entre temas e marcas. Só para iniciais de pessoa/equipe; não é cor de ação nem de status (feedback.*). Iniciais sobre ela usam color.identity.text.",
+        "valoresPorMarca": {
+          "cerne": "#991B1B",
+          "demo-terracota": "#991B1B",
+          "demo-floresta": "#991B1B"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#991B1B",
+            "dark": "#991B1B",
+            "contrast": "#991B1B"
+          },
+          "demo-terracota": {
+            "light": "#991B1B",
+            "dark": "#991B1B"
+          },
+          "demo-floresta": {
+            "light": "#991B1B",
+            "dark": "#991B1B"
+          }
+        }
+      },
+      {
+        "caminho": "color.identity.text",
+        "variavelCss": "--ds-color-identity-text",
+        "descricao": "Iniciais sobre qualquer cor de identidade do Avatar: branco fixo porque a paleta identity.01–08 é escura o bastante (≥7:1) em claro, escuro e alto contraste. Não usar sobre fundos claros.",
+        "valoresPorMarca": {
+          "cerne": "#FFFFFF",
+          "demo-terracota": "#FFFFFF",
+          "demo-floresta": "#FFFFFF"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#FFFFFF",
+            "dark": "#FFFFFF",
+            "contrast": "#FFFFFF"
+          },
+          "demo-terracota": {
+            "light": "#FFFFFF",
+            "dark": "#FFFFFF"
+          },
+          "demo-floresta": {
+            "light": "#FFFFFF",
+            "dark": "#FFFFFF"
+          }
+        }
+      },
+      {
         "caminho": "color.feedback.error.background",
         "variavelCss": "--ds-color-feedback-error-background",
         "descricao": "Fundo suave de erro (callout/toast/badge de erro). O texto sobre ele é feedback.error.text; não usar como fundo de ação destrutiva (action.danger.background).",
@@ -7502,6 +7752,249 @@
         }
       },
       {
+        "caminho": "component.avatar.identity.01",
+        "variavelCss": "--ds-component-avatar-identity-01",
+        "alias": "{color.identity.01}",
+        "tipo": "color",
+        "justificativa": "Fundo das iniciais quando o hash do nome cai na identidade 01. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência.",
+        "valoresPorMarca": {
+          "cerne": "#1E40AF",
+          "demo-terracota": "#1E40AF",
+          "demo-floresta": "#1E40AF"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#1E40AF",
+            "dark": "#1E40AF",
+            "contrast": "#1E40AF"
+          },
+          "demo-terracota": {
+            "light": "#1E40AF",
+            "dark": "#1E40AF"
+          },
+          "demo-floresta": {
+            "light": "#1E40AF",
+            "dark": "#1E40AF"
+          }
+        }
+      },
+      {
+        "caminho": "component.avatar.identity.02",
+        "variavelCss": "--ds-component-avatar-identity-02",
+        "alias": "{color.identity.02}",
+        "tipo": "color",
+        "justificativa": "Fundo das iniciais quando o hash do nome cai na identidade 02. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência.",
+        "valoresPorMarca": {
+          "cerne": "#9A3412",
+          "demo-terracota": "#9A3412",
+          "demo-floresta": "#9A3412"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#9A3412",
+            "dark": "#9A3412",
+            "contrast": "#9A3412"
+          },
+          "demo-terracota": {
+            "light": "#9A3412",
+            "dark": "#9A3412"
+          },
+          "demo-floresta": {
+            "light": "#9A3412",
+            "dark": "#9A3412"
+          }
+        }
+      },
+      {
+        "caminho": "component.avatar.identity.03",
+        "variavelCss": "--ds-component-avatar-identity-03",
+        "alias": "{color.identity.03}",
+        "tipo": "color",
+        "justificativa": "Fundo das iniciais quando o hash do nome cai na identidade 03. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência.",
+        "valoresPorMarca": {
+          "cerne": "#115E59",
+          "demo-terracota": "#115E59",
+          "demo-floresta": "#115E59"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#115E59",
+            "dark": "#115E59",
+            "contrast": "#115E59"
+          },
+          "demo-terracota": {
+            "light": "#115E59",
+            "dark": "#115E59"
+          },
+          "demo-floresta": {
+            "light": "#115E59",
+            "dark": "#115E59"
+          }
+        }
+      },
+      {
+        "caminho": "component.avatar.identity.04",
+        "variavelCss": "--ds-component-avatar-identity-04",
+        "alias": "{color.identity.04}",
+        "tipo": "color",
+        "justificativa": "Fundo das iniciais quando o hash do nome cai na identidade 04. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência.",
+        "valoresPorMarca": {
+          "cerne": "#86198F",
+          "demo-terracota": "#86198F",
+          "demo-floresta": "#86198F"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#86198F",
+            "dark": "#86198F",
+            "contrast": "#86198F"
+          },
+          "demo-terracota": {
+            "light": "#86198F",
+            "dark": "#86198F"
+          },
+          "demo-floresta": {
+            "light": "#86198F",
+            "dark": "#86198F"
+          }
+        }
+      },
+      {
+        "caminho": "component.avatar.identity.05",
+        "variavelCss": "--ds-component-avatar-identity-05",
+        "alias": "{color.identity.05}",
+        "tipo": "color",
+        "justificativa": "Fundo das iniciais quando o hash do nome cai na identidade 05. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência.",
+        "valoresPorMarca": {
+          "cerne": "#166534",
+          "demo-terracota": "#166534",
+          "demo-floresta": "#166534"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#166534",
+            "dark": "#166534",
+            "contrast": "#166534"
+          },
+          "demo-terracota": {
+            "light": "#166534",
+            "dark": "#166534"
+          },
+          "demo-floresta": {
+            "light": "#166534",
+            "dark": "#166534"
+          }
+        }
+      },
+      {
+        "caminho": "component.avatar.identity.06",
+        "variavelCss": "--ds-component-avatar-identity-06",
+        "alias": "{color.identity.06}",
+        "tipo": "color",
+        "justificativa": "Fundo das iniciais quando o hash do nome cai na identidade 06. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência.",
+        "valoresPorMarca": {
+          "cerne": "#5B21B6",
+          "demo-terracota": "#5B21B6",
+          "demo-floresta": "#5B21B6"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#5B21B6",
+            "dark": "#5B21B6",
+            "contrast": "#5B21B6"
+          },
+          "demo-terracota": {
+            "light": "#5B21B6",
+            "dark": "#5B21B6"
+          },
+          "demo-floresta": {
+            "light": "#5B21B6",
+            "dark": "#5B21B6"
+          }
+        }
+      },
+      {
+        "caminho": "component.avatar.identity.07",
+        "variavelCss": "--ds-component-avatar-identity-07",
+        "alias": "{color.identity.07}",
+        "tipo": "color",
+        "justificativa": "Fundo das iniciais quando o hash do nome cai na identidade 07. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência.",
+        "valoresPorMarca": {
+          "cerne": "#92400E",
+          "demo-terracota": "#92400E",
+          "demo-floresta": "#92400E"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#92400E",
+            "dark": "#92400E",
+            "contrast": "#92400E"
+          },
+          "demo-terracota": {
+            "light": "#92400E",
+            "dark": "#92400E"
+          },
+          "demo-floresta": {
+            "light": "#92400E",
+            "dark": "#92400E"
+          }
+        }
+      },
+      {
+        "caminho": "component.avatar.identity.08",
+        "variavelCss": "--ds-component-avatar-identity-08",
+        "alias": "{color.identity.08}",
+        "tipo": "color",
+        "justificativa": "Fundo das iniciais quando o hash do nome cai na identidade 08. A escolha é determinística (mesmo nome, mesma cor); não escolher à mão por preferência.",
+        "valoresPorMarca": {
+          "cerne": "#991B1B",
+          "demo-terracota": "#991B1B",
+          "demo-floresta": "#991B1B"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#991B1B",
+            "dark": "#991B1B",
+            "contrast": "#991B1B"
+          },
+          "demo-terracota": {
+            "light": "#991B1B",
+            "dark": "#991B1B"
+          },
+          "demo-floresta": {
+            "light": "#991B1B",
+            "dark": "#991B1B"
+          }
+        }
+      },
+      {
+        "caminho": "component.avatar.identityText",
+        "variavelCss": "--ds-component-avatar-identity-text",
+        "alias": "{color.identity.text}",
+        "tipo": "color",
+        "justificativa": "Iniciais sobre o fundo de identidade; par validado ≥4,5:1 (7:1 em alto contraste) no gate de contraste.",
+        "valoresPorMarca": {
+          "cerne": "#FFFFFF",
+          "demo-terracota": "#FFFFFF",
+          "demo-floresta": "#FFFFFF"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#FFFFFF",
+            "dark": "#FFFFFF",
+            "contrast": "#FFFFFF"
+          },
+          "demo-terracota": {
+            "light": "#FFFFFF",
+            "dark": "#FFFFFF"
+          },
+          "demo-floresta": {
+            "light": "#FFFFFF",
+            "dark": "#FFFFFF"
+          }
+        }
+      },
+      {
         "caminho": "component.avatar.overflow.background",
         "variavelCss": "--ds-component-avatar-overflow-background",
         "alias": "{color.action.primary.background}",
@@ -7714,6 +8207,33 @@
           "demo-floresta": {
             "light": "999px",
             "dark": "999px"
+          }
+        }
+      },
+      {
+        "caminho": "component.avatar.radiusTeam",
+        "variavelCss": "--ds-component-avatar-radius-team",
+        "alias": "{radius.surface}",
+        "tipo": "dimension",
+        "justificativa": "Raio do Avatar de equipe (quadrado arredondado), limitado a 25% do tamanho no CSS para nunca virar círculo. Pessoa é sempre círculo (avatar.radius).",
+        "valoresPorMarca": {
+          "cerne": "16px",
+          "demo-terracota": "4px",
+          "demo-floresta": "16px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "16px",
+            "dark": "16px",
+            "contrast": "16px"
+          },
+          "demo-terracota": {
+            "light": "4px",
+            "dark": "4px"
+          },
+          "demo-floresta": {
+            "light": "16px",
+            "dark": "16px"
           }
         }
       },
@@ -17454,6 +17974,54 @@
       "fundo": "color.surface.default",
       "minimo": 3,
       "rotulo": "categoria 08 de gráfico sobre superfície"
+    },
+    {
+      "texto": "color.identity.text",
+      "fundo": "color.identity.01",
+      "minimo": 4.5,
+      "rotulo": "iniciais de Avatar sobre identidade 01"
+    },
+    {
+      "texto": "color.identity.text",
+      "fundo": "color.identity.02",
+      "minimo": 4.5,
+      "rotulo": "iniciais de Avatar sobre identidade 02"
+    },
+    {
+      "texto": "color.identity.text",
+      "fundo": "color.identity.03",
+      "minimo": 4.5,
+      "rotulo": "iniciais de Avatar sobre identidade 03"
+    },
+    {
+      "texto": "color.identity.text",
+      "fundo": "color.identity.04",
+      "minimo": 4.5,
+      "rotulo": "iniciais de Avatar sobre identidade 04"
+    },
+    {
+      "texto": "color.identity.text",
+      "fundo": "color.identity.05",
+      "minimo": 4.5,
+      "rotulo": "iniciais de Avatar sobre identidade 05"
+    },
+    {
+      "texto": "color.identity.text",
+      "fundo": "color.identity.06",
+      "minimo": 4.5,
+      "rotulo": "iniciais de Avatar sobre identidade 06"
+    },
+    {
+      "texto": "color.identity.text",
+      "fundo": "color.identity.07",
+      "minimo": 4.5,
+      "rotulo": "iniciais de Avatar sobre identidade 07"
+    },
+    {
+      "texto": "color.identity.text",
+      "fundo": "color.identity.08",
+      "minimo": 4.5,
+      "rotulo": "iniciais de Avatar sobre identidade 08"
     }
   ],
   "comandos": {
