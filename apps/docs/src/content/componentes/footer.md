@@ -1,13 +1,16 @@
 ---
 titulo: "Footer"
-resumo: "Fecho da página com tagline, links e crédito."
+resumo: "Fecho da página: sem logo, com logo ou sitemap em colunas, sempre com crédito."
 status: "experimental"
 anatomia:
-  - "tagline ou crédito"
-  - "navegação secundária e sociais"
+  - "marca opcional — logo + nome, tagline sob ela (ds-footer__brand)"
+  - "colunas de sitemap opcionais, cada uma navegação nomeada pelo título"
+  - "linha de baixo — crédito e links legais, separada por linha"
   - "linha superior que fecha a página"
 variantes:
-  - "padrão — tagline e links"
+  - "sem logo — tagline e links numa linha"
+  - "com logo — marca à esquerda, tagline sob ela, links à direita"
+  - "sitemap — marca + colunas de links + linha de crédito (ds-footer--sitemap)"
   - "com sociais — IconButtons nomeados"
 tamanhos:
   - "único — largura total"
@@ -16,6 +19,8 @@ estados:
 acessibilidade:
   - "Links nomeiam o destino; sociais nomeiam a rede"
   - "Não repete a navegação principal inteira sem necessidade"
+  - "Cada coluna do sitemap é um nav com aria-label igual ao título visível"
+  - "Logo que leva ao início tem nome acessível; símbolo decorativo fica aria-hidden"
 tokens:
   - "component.footer.background"
   - "component.footer.border"
@@ -30,12 +35,20 @@ naoFaca:
 
 ## Anatomia
 
-Fecho da página com tagline, links e crédito. Anatomia completa no frontmatter acima; o preview renderiza o
+Fecho da página em três tamanhos, conforme o site: sem logo, com logo ou
+sitemap. Anatomia completa no frontmatter acima; o preview renderiza o
 HTML/CSS real nas três marcas, claro e escuro.
 
 ## Variantes
 
-padrão — tagline e links; com sociais — IconButtons nomeados.
+Sem logo: tagline e links numa linha — site pequeno, página única. Com
+logo (`ds-footer__brand` + `ds-footer__logo`): marca à esquerda com a
+tagline sob ela, links à direita. Sitemap (`ds-footer--sitemap`): marca,
+colunas de links agrupadas por assunto (`ds-footer__columns`, cada coluna
+um `nav` nomeado pelo título) e linha de baixo (`ds-footer__bottom`) com
+crédito e links legais; as colunas quebram para menos colunas e empilham
+em tela estreita (≤720px). No React: `logo`, `logoHref` e `columns`.
+Com sociais: IconButtons nomeados, em qualquer variante.
 
 ## Estados
 

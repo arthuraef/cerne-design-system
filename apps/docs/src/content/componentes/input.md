@@ -14,6 +14,9 @@ variantes:
   - "filled — rótulo pequeno dentro do box, valor abaixo dele, ajuda e erro fora da caixa (ds-field--filled)"
   - "underlined — sem caixa, linha apenas embaixo do valor (ds-field--underlined)"
   - "label-left — rótulo à esquerda do campo, empilha em tela estreita (ds-field--label-left)"
+  - "telefone — máscara BR progressiva (81) 99781-3997, aceita fixo e DDI 55 colado (data-ds-format=telefone)"
+  - "moeda — dígitos viram centavos, R$ 1.234,56 (data-ds-format=moeda)"
+  - "documento — CPF até 11 dígitos, CNPJ de 12 a 14, reconhecido pelo tamanho (data-ds-format=documento)"
 tamanhos:
   - "único — altura mínima de 44px, alvo confortável para toque"
 estados:
@@ -28,6 +31,8 @@ acessibilidade:
   - "Contraste de texto, borda essencial e foco validado no build de tokens"
   - "No filled o foco engrossa a borda da caixa inteira na cor do anel; no underlined o foco engrossa a linha na cor do anel"
   - "Uma variante de layout por formulário — misturar quebra a varredura visual"
+  - "Máscara é apresentação, não validação: dígito verificador e existência do número são de quem consome, com erro em texto"
+  - "Valor cru em data-ds-raw-value (dígitos; moeda como decimal com ponto) e evento ds-format-change; colar formatado ou cru funciona"
 tokens:
   - "component.input.background"
   - "component.input.text"
@@ -72,6 +77,18 @@ ajuda/erro alinhados sob o campo, empilhando em tela estreita (≤480px).
 Uma variante por formulário: misturar layouts no mesmo formulário quebra a
 varredura. As variantes valem para o Input; Select e Textarea seguem o
 layout padrão.
+
+Máscara segue o dado, não o layout, e combina com qualquer variante:
+`data-ds-format="telefone|moeda|documento"` no núcleo (no React, `format`)
+formata enquanto digita, preserva o cursor e aceita colar valor cru ou já
+formatado. Telefone assume DDD + 8/9 dígitos e descarta o DDI 55 colado;
+moeda trata os dois últimos dígitos como centavos e campo vazio fica vazio
+(nunca força R$ 0,00); documento é CPF até 11 dígitos e CNPJ de 12 a 14.
+O valor cru fica em `data-ds-raw-value` — só dígitos, moeda como decimal
+com ponto (`1234.56`) — e cada mudança emite `ds-format-change` com
+`{ format, value, rawValue }`. Máscara não valida: dígito verificador,
+DDD existente e valor plausível são de quem consome, sinalizados com
+`aria-invalid` e mensagem em texto.
 
 ## Estados
 

@@ -182,6 +182,9 @@ test('Input, Textarea com contador e Select nativo com erro associado', async ()
       el(C.CerneInput, { label: 'Cidade', variant: 'filled', defaultValue: 'Recife' }),
       el(C.CerneInput, { label: 'Bairro', variant: 'underlined', defaultValue: 'Boa Viagem' }),
       el(C.CerneInput, { label: 'CEP', variant: 'label-left', defaultValue: '51020-000' }),
+      el(C.CerneInput, { label: 'Telefone', format: 'telefone', defaultValue: '81997813997' }),
+      el(C.CerneInput, { label: 'Valor', format: 'moeda', defaultValue: '123456' }),
+      el(C.CerneInput, { label: 'Documento', format: 'documento', defaultValue: '12345678000195' }),
       el(C.CerneTextarea, { label: 'Resumo', maxLength: 280, defaultValue: 'Oi' }),
       el(C.CerneSelect, {
         label: 'Estado',
@@ -197,6 +200,12 @@ test('Input, Textarea com contador e Select nativo com erro associado', async ()
   for (const v of ['filled', 'underlined', 'label-left']) {
     assert.ok(container.querySelector(`.ds-field--input.ds-field--${v} input.ds-input`), `variant ${v} sem classe no campo`);
   }
+  assert.equal(container.querySelector('input[data-ds-format="telefone"]').value, '(81) 99781-3997');
+  assert.equal(container.querySelector('input[data-ds-format="telefone"]').getAttribute('data-ds-raw-value'), '81997813997');
+  assert.equal(container.querySelector('input[data-ds-format="moeda"]').value, 'R$ 1.234,56');
+  assert.equal(container.querySelector('input[data-ds-format="moeda"]').getAttribute('data-ds-raw-value'), '1234.56');
+  assert.equal(container.querySelector('input[data-ds-format="documento"]').value, '12.345.678/0001-95');
+  assert.equal(C.formatTelefone('8133334444'), '(81) 3333-4444');
   const counter = container.querySelector('.ds-field__counter');
   assert.match(counter.textContent, /2 de 280/);
   const select = container.querySelector('select.ds-select');

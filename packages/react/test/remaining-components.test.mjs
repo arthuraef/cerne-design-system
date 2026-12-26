@@ -125,6 +125,11 @@ test('Header/Footer/Sidebar/ListRow/Pagination/MediaCard/SkipLink: navegação n
     el(C.CernePagination, { previous: { href: '/a', title: 'Table' }, next: { href: '/b', title: 'Accordion' } }),
     el(C.CerneMediaCard, { href: '/case', eyebrow: 'Track&Field · 2026', title: 'Um DS', tags: ['IA'] }),
     el(C.CerneFooter, { tagline: 'Cerne', links: [{ label: 'GitHub', href: 'https://example.com' }] }),
+    el(C.CerneFooter, {
+      logo: 'Cerne', logoHref: '/', tagline: 'Núcleo vivo',
+      columns: [{ title: 'Produto', links: [{ label: 'Componentes', href: '/c' }] }],
+      links: [{ label: 'Licença', href: '/l' }],
+    }),
   ));
   assert.equal(container.querySelector('.ds-skip-link').getAttribute('href'), '#conteudo');
   assert.equal(container.querySelector('.ds-header__link').getAttribute('aria-current'), 'page');
@@ -133,6 +138,9 @@ test('Header/Footer/Sidebar/ListRow/Pagination/MediaCard/SkipLink: navegação n
   assert.match(container.querySelector('.ds-pagination').textContent, /AnteriorTablePróximo →Accordion/);
   assert.equal(container.querySelectorAll('a.ds-media-card').length, 1);
   assert.ok(container.querySelector('footer.ds-footer nav[aria-label="Rodapé"]'));
+  assert.ok(container.querySelector('footer.ds-footer--sitemap .ds-footer__logo'));
+  assert.ok(container.querySelector('nav.ds-footer__column[aria-label="Produto"]'));
+  assert.ok(container.querySelector('.ds-footer__bottom nav[aria-label="Rodapé"]'));
   await act(async () => root.unmount());
 });
 

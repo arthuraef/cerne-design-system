@@ -23,6 +23,7 @@
  *   [data-ds-rating]          avaliação por radios com valor em texto
  *   [data-ds-treeview]        árvore com setas, expandir e typeahead
  *   dialog.ds-drawer          painel lateral modal (backdrop fecha)
+ *   [data-ds-format]          máscara progressiva: telefone|moeda|documento
  * Button com aria-busy="true" não ativa (loading sem perder o foco).
  */
 
@@ -745,6 +746,117 @@ function initTreeViews(scope) {
   });
 }
 
+/* Máscaras progressivas do Input (26/12/2026, fila diária): telefone,
+   moeda e documento (CPF/CNPJ). Máscara é apresentação, não validação:
+   dígito verificador e existência do número são de quem consome, que
+   sinaliza erro em texto + aria-invalid. O valor cru fica em
+   data-ds-raw-value (telefone/documento: só dígitos; moeda: decimal com
+   ponto, ex. "1234.56") e o evento ds-format-change carrega os dois. */
+const onlyDigits = (value) => String(value ?? '').replace(/\D/g, '');
+
+function formatTelefone(value) {
+  let d = onlyDigits(value);
+  if (d.length > 11 && d.startsWith('55')) d = d.slice(2); // DDI colado junto
+  d = d.slice(0, 11);
+  if (d.length === 0) return '';
+  if (d.length <= 2) return `(${d}`;
+  const ddd = d.slice(0, 2);
+  const rest = d.slice(2);
+  // 9 dígitos = celular (5+4); até 8 = fixo em formação (4+4)
+  const cut = rest.length > 8 ? 5 : 4;
+  return rest.length > cut
+    ? `(${ddd}) ${rest.slice(0, cut)}-${rest.slice(cut)}`
+    : `(${ddd}) ${rest}`;
+}
+
+function formatDocumento(value) {
+  const d = onlyDigits(value).slice(0, 14);
+  if (d.length <= 11) { // CPF 000.000.000-00 (progressivo)
+    return [d.slice(0, 3), d.slice(3, 6), d.slice(6, 9)].filter(Boolean).join('.')
+      + (d.length > 9 ? `-${d.slice(9)}` : '');
+  }
+  // 12+ dígitos vira CNPJ 00.000.000/0000-00
+  return `${d.slice(0, 2)}.${d.slice(2, 5)}.${d.slice(5, 8)}/${d.slice(8, 12)}`
+    + (d.length > 12 ? `-${d.slice(12)}` : '');
+}
+
+function formatMoeda(value) {
+  const d = onlyDigits(value).replace(/^0+(?=\d)/, '').slice(0, 15);
+  if (d === '') return '';
+  const cents = d.padStart(3, '0');
+  const reais = cents.slice(0, -2).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return `R$ ${reais},${cents.slice(-2)}`;
+}
+
+const DS_FORMATTERS = { telefone: formatTelefone, moeda: formatMoeda, documento: formatDocumento };
+
+function rawValue(kind, formatted) {
+  const d = onlyDigits(formatted);
+  if (kind !== 'moeda') return d;
+  if (d === '') return '';
+  const cents = d.replace(/^0+(?=\d)/, '').padStart(3, '0');
+  return `${cents.slice(0, -2)}.${cents.slice(-2)}`;
+}
+
+function initFormats(scope) {
+  scope.querySelectorAll('input[data-ds-format]').forEach((input) => {
+    const kind = input.getAttribute('data-ds-format');
+    const format = DS_FORMATTERS[kind];
+    if (!format) return;
+    if (!input.hasAttribute('inputmode')) {
+      input.setAttribute('inputmode', kind === 'moeda' ? 'decimal' : 'numeric');
+    }
+    const apply = (keepCaret = true) => {
+      const caret = input.selectionStart ?? input.value.length;
+      const digitsBefore = onlyDigits(input.value.slice(0, caret)).length;
+      const formatted = format(input.value);
+      if (formatted !== input.value) input.value = formatted;
+      input.dataset.dsRawValue = rawValue(kind, formatted);
+      if (keepCaret && document.activeElement === input) {
+        // moeda entra pela direita (centavos): cursor sempre no fim,
+        // senão o zero de preenchimento rouba a posição do próximo dígito
+        let pos = formatted.length;
+        if (kind === 'moeda') {
+          try { input.setSelectionRange(pos, pos); } catch { /* type sem seleção */ }
+        } else {
+        let seen = 0;
+        for (let i = 0; i < formatted.length; i += 1) {
+          if (/\d/.test(formatted[i])) seen += 1;
+          if (seen === digitsBefore) { pos = i + 1; break; }
+        }
+        if (digitsBefore === 0) pos = formatted.search(/\d/);
+        try { input.setSelectionRange(Math.max(pos, 0), Math.max(pos, 0)); } catch { /* type sem seleção */ }
+        }
+      }
+      input.dispatchEvent(new CustomEvent('ds-format-change', {
+        bubbles: true, detail: { format: kind, value: formatted, rawValue: input.dataset.dsRawValue },
+      }));
+    };
+    // Backspace/Delete sobre separador apaga o dígito vizinho, senão a
+    // reformatação prende o cursor no mesmo lugar.
+    input.addEventListener('keydown', (event) => {
+      if (event.key !== 'Backspace' && event.key !== 'Delete') return;
+      const start = input.selectionStart; const end = input.selectionEnd;
+      if (start === null || start !== end) return;
+      const idx = event.key === 'Backspace' ? start - 1 : start;
+      if (idx < 0 || idx >= input.value.length || /\d/.test(input.value[idx])) return;
+      const digitIdx = event.key === 'Backspace'
+        ? input.value.slice(0, idx).search(/\d(?=[^\d]*$)/)
+        : idx + 1 + input.value.slice(idx + 1).search(/\d/);
+      if (digitIdx < 0 || digitIdx >= input.value.length) return;
+      event.preventDefault();
+      input.value = input.value.slice(0, digitIdx) + input.value.slice(digitIdx + 1);
+      const caret = event.key === 'Backspace' ? digitIdx : start;
+      try { input.setSelectionRange(caret, caret); } catch { /* idem */ }
+      apply();
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    input.addEventListener('input', () => apply());
+    if (input.value) apply(false);
+    else input.dataset.dsRawValue = '';
+  });
+}
+
 function initDrawers(scope) {
   scope.querySelectorAll('dialog.ds-drawer').forEach((drawer) => {
     drawer.addEventListener('click', (event) => {
@@ -753,7 +865,7 @@ function initDrawers(scope) {
   });
 }
 
-export function initCerne(scope = document) {
+function initCerne(scope = document) {
   scope.querySelectorAll('[data-ds-tabs]').forEach(initTabs);
   initDialogs(scope);
   initToasts(scope);
@@ -774,7 +886,10 @@ export function initCerne(scope = document) {
   initRatings(scope);
   initTreeViews(scope);
   initDrawers(scope);
+  initFormats(scope);
 }
+
+export { initCerne, formatTelefone, formatMoeda, formatDocumento };
 
 if (typeof document !== 'undefined') {
   if (document.readyState === 'loading') {

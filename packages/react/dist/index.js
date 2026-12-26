@@ -12,7 +12,7 @@ export { CerneCheckbox } from './Checkbox.js';
 export { CerneRadioGroup } from './Radio.js';
 export { CerneSwitch } from './Switch.js';
 export { CerneSearchField } from './SearchField.js';
-export { CerneInput } from './Input.js';
+export { CerneInput, formatTelefone, formatMoeda, formatDocumento, rawFormatValue } from './Input.js';
 export { CerneTextarea } from './Textarea.js';
 export { CerneAutocomplete } from './Autocomplete.js';
 export { CerneSkeleton } from './Skeleton.js';

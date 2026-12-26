@@ -9,7 +9,7 @@
   "publicado": false,
   "idioma": "pt-BR",
   "geradoDe": "fontes reais do repositório (tokens JSON, páginas de componente, registro, CSS) via tools/generate-manifest.mjs — não editar à mão",
-  "hashDasFontes": "f3e72b0bb1eb8c49cf1d41a42f58a29ecdb8a99ca203fd78f9643e97172bf1b3",
+  "hashDasFontes": "4095e24cb4ecd2720ef0cf27234727082ff61dd2bfa53d3816906204e64aefa3",
   "principios": [
     "Decisões explícitas: resolvida, delegável, julgamento e exceção são categorias visíveis.",
     "Marca escolhe valores dentro da superfície configurável; não redefine semântica, comportamento ou acessibilidade.",
@@ -295,7 +295,10 @@
         "outros types nativos (tel, url, search) quando o dado pede",
         "filled — rótulo pequeno dentro do box, valor abaixo dele, ajuda e erro fora da caixa (ds-field--filled)",
         "underlined — sem caixa, linha apenas embaixo do valor (ds-field--underlined)",
-        "label-left — rótulo à esquerda do campo, empilha em tela estreita (ds-field--label-left)"
+        "label-left — rótulo à esquerda do campo, empilha em tela estreita (ds-field--label-left)",
+        "telefone — máscara BR progressiva (81) 99781-3997, aceita fixo e DDI 55 colado (data-ds-format=telefone)",
+        "moeda — dígitos viram centavos, R$ 1.234,56 (data-ds-format=moeda)",
+        "documento — CPF até 11 dígitos, CNPJ de 12 a 14, reconhecido pelo tamanho (data-ds-format=documento)"
       ],
       "tamanhos": [
         "único — altura mínima de 44px, alvo confortável para toque"
@@ -312,7 +315,9 @@
         "autocomplete correto para o dado pedido",
         "Contraste de texto, borda essencial e foco validado no build de tokens",
         "No filled o foco engrossa a borda da caixa inteira na cor do anel; no underlined o foco engrossa a linha na cor do anel",
-        "Uma variante de layout por formulário — misturar quebra a varredura visual"
+        "Uma variante de layout por formulário — misturar quebra a varredura visual",
+        "Máscara é apresentação, não validação: dígito verificador e existência do número são de quem consome, com erro em texto",
+        "Valor cru em data-ds-raw-value (dígitos; moeda como decimal com ponto) e evento ds-format-change; colar formatado ou cru funciona"
       ],
       "tokens": [
         "component.input.background",
@@ -2091,14 +2096,17 @@
       "nome": "Footer",
       "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)",
       "status": "experimental",
-      "resumo": "Fecho da página com tagline, links e crédito.",
+      "resumo": "Fecho da página: sem logo, com logo ou sitemap em colunas, sempre com crédito.",
       "anatomia": [
-        "tagline ou crédito",
-        "navegação secundária e sociais",
+        "marca opcional — logo + nome, tagline sob ela (ds-footer__brand)",
+        "colunas de sitemap opcionais, cada uma navegação nomeada pelo título",
+        "linha de baixo — crédito e links legais, separada por linha",
         "linha superior que fecha a página"
       ],
       "variantes": [
-        "padrão — tagline e links",
+        "sem logo — tagline e links numa linha",
+        "com logo — marca à esquerda, tagline sob ela, links à direita",
+        "sitemap — marca + colunas de links + linha de crédito (ds-footer--sitemap)",
         "com sociais — IconButtons nomeados"
       ],
       "tamanhos": [
@@ -2109,7 +2117,9 @@
       ],
       "acessibilidade": [
         "Links nomeiam o destino; sociais nomeiam a rede",
-        "Não repete a navegação principal inteira sem necessidade"
+        "Não repete a navegação principal inteira sem necessidade",
+        "Cada coluna do sitemap é um nav com aria-label igual ao título visível",
+        "Logo que leva ao início tem nome acessível; símbolo decorativo fica aria-hidden"
       ],
       "tokens": [
         "component.footer.background",
@@ -2126,7 +2136,15 @@
       ],
       "classes": [
         "ds-footer",
-        "ds-footer__nav"
+        "ds-footer--sitemap",
+        "ds-footer__bottom",
+        "ds-footer__brand",
+        "ds-footer__column",
+        "ds-footer__column-title",
+        "ds-footer__columns",
+        "ds-footer__logo",
+        "ds-footer__nav",
+        "ds-footer__tagline"
       ],
       "documentacao": "apps/docs/src/content/componentes/footer.md",
       "pagina": "/componentes/footer/"

@@ -160,6 +160,49 @@ test('variantes de layout do Input 25/12/2026: filled, underlined, label-left', 
   assert.ok(react.includes("variant?: 'default' | 'filled' | 'underlined' | 'label-left'"), 'variant ausente no React');
 });
 
+test('máscaras do Input 26/12/2026: telefone, moeda, documento (core)', async () => {
+  const { formatTelefone, formatMoeda, formatDocumento } = await import('../packages/components/src/cerne.js');
+  assert.equal(formatTelefone('81997813997'), '(81) 99781-3997');
+  assert.equal(formatTelefone('8133334444'), '(81) 3333-4444');
+  assert.equal(formatTelefone('5581997813997'), '(81) 99781-3997', 'DDI colado descartado');
+  assert.equal(formatTelefone('819'), '(81) 9');
+  assert.equal(formatTelefone(''), '');
+  assert.equal(formatMoeda('123456'), 'R$ 1.234,56');
+  assert.equal(formatMoeda('5'), 'R$ 0,05');
+  assert.equal(formatMoeda('100000000'), 'R$ 1.000.000,00');
+  assert.equal(formatMoeda(''), '', 'vazio não força R$ 0,00');
+  assert.equal(formatDocumento('12345678901'), '123.456.789-01');
+  assert.equal(formatDocumento('12345678000195'), '12.345.678/0001-95');
+  assert.equal(formatDocumento('1234'), '123.4');
+  const js = read('packages/components/src/cerne.js');
+  for (const term of ['data-ds-format', 'ds-format-change', 'dsRawValue']) {
+    assert.ok(js.includes(term), `máscara sem ${term}`);
+  }
+  const preview = read('apps/docs/src/components/previews/InputPreview.astro');
+  for (const kind of ['telefone', 'moeda', 'documento']) {
+    assert.ok(preview.includes(`data-ds-format="${kind}"`), `preview sem máscara ${kind}`);
+  }
+  const react = read('packages/react/src/Input.tsx');
+  assert.ok(react.includes("format?: CerneInputFormat"), 'format ausente no React');
+});
+
+test('Footer 26/12/2026: com/sem logo e colunas de sitemap', () => {
+  const css = read('packages/components/src/cerne.css');
+  for (const cls of ['.ds-footer__brand {', '.ds-footer__logo {', '.ds-footer--sitemap {',
+    '.ds-footer__columns {', '.ds-footer__column-title {', '.ds-footer__bottom {',
+    '.ds-footer a:hover {']) {
+    assert.ok(css.includes(cls), `CSS do footer sem ${cls}`);
+  }
+  assert.ok(css.includes('@media (max-width: 720px)'), 'sitemap não empilha em tela estreita');
+  const preview = read('apps/docs/src/components/previews/FooterPreview.astro');
+  for (const cls of ['ds-footer__brand', 'ds-footer__logo', 'ds-footer--sitemap', 'ds-footer__columns', 'ds-footer__bottom']) {
+    assert.ok(preview.includes(cls), `preview do footer sem ${cls}`);
+  }
+  const react = read('packages/react/src/Footer.tsx');
+  assert.ok(react.includes('columns?: CerneFooterColumn[]') && react.includes('logo?: ReactNode'),
+    'logo/columns ausentes no React');
+});
+
 test('JS de comportamento: tabs, dialog, toast, contador, accordion, tabela, avatar e loading', () => {
   const js = read('packages/components/src/cerne.js');
   for (const term of ['ArrowRight', 'ArrowLeft', 'Home', 'End', 'aria-selected',

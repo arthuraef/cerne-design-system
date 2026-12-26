@@ -1,6 +1,7 @@
 ---
 import Preview from '../Preview.astro';
 import Icon from '../Icon.astro';
+import { symbolSvg } from '../../lib/tokens';
 ---
 <Preview label="Footer">
   <footer class="ds-footer" style="width:100%">
@@ -13,5 +14,60 @@ import Icon from '../Icon.astro';
       <span data-ds-copy-feedback aria-live="polite"></span>
     </nav>
   </footer>
-  <p class="preview-hint">Fecha a página com o essencial e o contato copiável.</p>
+  <footer class="ds-footer" style="width:100%">
+    <div class="ds-footer__brand">
+      <a class="ds-footer__logo" href="/">
+        <span aria-hidden="true" style="width:28px;height:28px;display:block" set:html={symbolSvg}></span>
+        Cerne
+      </a>
+      <p class="ds-footer__tagline">Núcleo vivo da madeira: decisões e contratos verificáveis.</p>
+    </div>
+    <nav class="ds-footer__nav" aria-label="Rodapé com marca">
+      <a href="/componentes/">Componentes</a>
+      <a href="/tokens/">Tokens</a>
+      <a href="/governanca/">Governança</a>
+    </nav>
+  </footer>
+  <footer class="ds-footer ds-footer--sitemap" style="width:100%">
+    <div class="ds-footer__brand">
+      <a class="ds-footer__logo" href="/">
+        <span aria-hidden="true" style="width:28px;height:28px;display:block" set:html={symbolSvg}></span>
+        Cerne
+      </a>
+      <p class="ds-footer__tagline">Design System AI-native, white-label e multimarcas.</p>
+    </div>
+    <div class="ds-footer__columns">
+      <nav class="ds-footer__column" aria-label="Produto">
+        <h2 class="ds-footer__column-title">Produto</h2>
+        <ul>
+          <li><a href="/componentes/">Componentes</a></li>
+          <li><a href="/tokens/">Tokens</a></li>
+          <li><a href="/padroes/">Padrões</a></li>
+        </ul>
+      </nav>
+      <nav class="ds-footer__column" aria-label="Projeto">
+        <h2 class="ds-footer__column-title">Projeto</h2>
+        <ul>
+          <li><a href="/governanca/">Governança</a></li>
+          <li><a href="/fundamentos/">Fundamentos</a></li>
+          <li><a href="/agentes/">Agentes</a></li>
+        </ul>
+      </nav>
+      <nav class="ds-footer__column" aria-label="Contato">
+        <h2 class="ds-footer__column-title">Contato</h2>
+        <ul>
+          <li><a href="mailto:arthur.aef@gmail.com">arthur.aef@gmail.com</a></li>
+          <li><a href="https://github.com/arthuraef/cerne-design-system">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="ds-footer__bottom">
+      <span>0.1.0 experimental, licença MIT.</span>
+      <nav class="ds-footer__nav" aria-label="Rodapé legal">
+        <a href="/governanca/">Licença</a>
+        <a href="/governanca/">Privacidade</a>
+      </nav>
+    </div>
+  </footer>
+  <p class="preview-hint">Três fechos: sem logo (tagline e links), com logo (marca e tagline) e sitemap (marca, colunas nomeadas e linha de crédito). Colunas empilham em tela estreita.</p>
 </Preview>

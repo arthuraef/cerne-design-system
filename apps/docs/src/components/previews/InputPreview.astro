@@ -30,5 +30,20 @@ import Preview from '../Preview.astro';
     <input class="ds-input" id="input-cep" name="cep" type="text" autocomplete="postal-code" inputmode="numeric" value="51020-000" aria-describedby="input-cep-help" />
     <p class="ds-field__help" id="input-cep-help">Variante label-left: empilha em tela estreita.</p>
   </div>
-  <p class="preview-hint">Rótulo sempre visível; erro descrito em texto e ligado por aria-describedby — nunca só cor. Layouts: padrão, filled (rótulo no box), underlined (linha embaixo) e label-left (rótulo à esquerda) — uma variante por formulário.</p>
+  <div class="ds-field ds-field--input">
+    <label class="ds-field__label" for="input-telefone">Telefone</label>
+    <p class="ds-field__help" id="input-telefone-help">Com DDD; a máscara formata enquanto digita.</p>
+    <input class="ds-input" id="input-telefone" name="telefone" type="tel" autocomplete="tel" inputmode="numeric" data-ds-format="telefone" value="81997813997" aria-describedby="input-telefone-help" />
+  </div>
+  <div class="ds-field ds-field--input">
+    <label class="ds-field__label" for="input-moeda">Valor mensal</label>
+    <p class="ds-field__help" id="input-moeda-help">Digite só os números: os dois últimos são os centavos.</p>
+    <input class="ds-input" id="input-moeda" name="valor" type="text" inputmode="decimal" data-ds-format="moeda" value="123456" aria-describedby="input-moeda-help" />
+  </div>
+  <div class="ds-field ds-field--input">
+    <label class="ds-field__label" for="input-documento">CPF ou CNPJ</label>
+    <p class="ds-field__help" id="input-documento-help">Só números; a máscara reconhece pelo tamanho.</p>
+    <input class="ds-input" id="input-documento" name="documento" type="text" inputmode="numeric" data-ds-format="documento" value="12345678901" aria-describedby="input-documento-help" />
+  </div>
+  <p class="preview-hint">Rótulo sempre visível; erro descrito em texto e ligado por aria-describedby — nunca só cor. Layouts: padrão, filled (rótulo no box), underlined (linha embaixo) e label-left (rótulo à esquerda) — uma variante por formulário. Máscaras: telefone, moeda e CPF/CNPJ formatam ao digitar (data-ds-format); validar o número é de quem consome.</p>
 </Preview>

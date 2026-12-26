@@ -22,6 +22,10 @@ const { label } = Astro.props;
   </div>
 </section>
 <script>
+  // Preview vivo de verdade: o comportamento é o cerne.js publicado,
+  // não uma cópia — máscaras, tabs, dialog etc. rodam como no consumidor.
+  import { initCerne } from '../../../../packages/components/src/cerne.js';
+  initCerne(document);
   document.querySelectorAll('[data-preview]').forEach((preview) => {
     const stage = preview.querySelector('[data-preview-stage]');
     const wire = (selector, attr) => {
