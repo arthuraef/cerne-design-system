@@ -42,8 +42,12 @@ const { label } = Astro.props;
   });
 </script>
 <style>
-  .preview { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; margin: 32px 0; background: var(--surface); }
-  .preview-bar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+  /* Sem overflow:hidden: painéis absolutos abertos (Autocomplete, Menu,
+     DatePicker) sobrepõem o conteúdo abaixo em vez de serem recortados
+     pela borda do preview. Cantos arredondados vão na barra e no palco. */
+  .preview { position: relative; border: 1px solid var(--line); border-radius: 16px; margin: 32px 0; background: var(--surface); }
+  .preview:has(.ds-autocomplete__listbox:not([hidden]), .ds-menu__list:not([hidden]), .ds-date-picker__calendar:not([hidden])) { z-index: 50; }
+  .preview-bar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 14px 20px; border-bottom: 1px solid var(--line); border-radius: 16px 16px 0 0; }
   .preview-label { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
   .brand-switch { margin-left: auto; display: flex; gap: 6px; }
   .brand-switch + .brand-switch { margin-left: 0; }
@@ -55,6 +59,7 @@ const { label } = Astro.props;
   .brand-switch button[aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
   .preview-stage {
     padding: 36px 28px 28px;
+    border-radius: 0 0 16px 16px;
     background: var(--ds-color-surface-default);
     color: var(--ds-color-text-primary);
     font-family: var(--ds-font-family-ui);

@@ -866,6 +866,12 @@ function initDrawers(scope) {
 }
 
 function initCerne(scope = document) {
+  // Idempotente: auto-init + chamada do consumidor (ou duas cópias do
+  // script na página) não podem ligar os handlers duas vezes — menu e
+  // calendário abririam e fechariam no mesmo clique. A marca vive no DOM.
+  const root = scope === document ? document.documentElement : scope;
+  if (root.dataset?.dsInit) return;
+  if (root.dataset) root.dataset.dsInit = 'true';
   scope.querySelectorAll('[data-ds-tabs]').forEach(initTabs);
   initDialogs(scope);
   initToasts(scope);

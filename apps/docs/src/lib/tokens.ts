@@ -75,7 +75,8 @@ export const contrastResults = brands.flatMap((brand) =>
 const componentsRoot = path.resolve(here, '../../../../packages/components');
 export const componentsCss = readFileSync(path.join(componentsRoot, 'src/cerne.css'), 'utf8');
 export const componentsJs = readFileSync(path.join(componentsRoot, 'src/cerne.js'), 'utf8')
-  .replace('export function initCerne', 'function initCerne');
+  .replace('export function initCerne', 'function initCerne')
+  .replace(/^export \{[^}]*\};?$/m, '');
 export const themesCss = readFileSync(path.join(tokensRoot, 'dist/themes.css'), 'utf8');
 export const symbolSvg = readFileSync(path.resolve(here, '../../../../assets/brand/cerne-symbol.svg'), 'utf8');
 

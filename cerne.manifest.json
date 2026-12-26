@@ -9,7 +9,7 @@
   "publicado": false,
   "idioma": "pt-BR",
   "geradoDe": "fontes reais do repositório (tokens JSON, páginas de componente, registro, CSS) via tools/generate-manifest.mjs — não editar à mão",
-  "hashDasFontes": "4095e24cb4ecd2720ef0cf27234727082ff61dd2bfa53d3816906204e64aefa3",
+  "hashDasFontes": "3792da53a22157bb3433ca02d651ea2b62874172838e6422b984a497387c6cc3",
   "principios": [
     "Decisões explícitas: resolvida, delegável, julgamento e exceção são categorias visíveis.",
     "Marca escolhe valores dentro da superfície configurável; não redefine semântica, comportamento ou acessibilidade.",
