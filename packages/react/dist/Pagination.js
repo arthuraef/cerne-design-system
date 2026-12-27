@@ -1,0 +1,4 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+export function CernePagination({ previous, next, ariaLabel = 'Anterior e próximo' }) {
+    return _jsxs("nav", { className: "ds-pagination", "aria-label": ariaLabel, children: [previous ? _jsxs("a", { className: "ds-pagination__link", href: previous.href, children: [_jsxs("span", { className: "ds-pagination__direction", children: [_jsx("span", { "aria-hidden": "true", children: "\u2190" }), " Anterior"] }), _jsx("span", { className: "ds-pagination__title", children: previous.title })] }) : _jsx("span", {}), next ? _jsxs("a", { className: "ds-pagination__link ds-pagination__link--next", href: next.href, children: [_jsxs("span", { className: "ds-pagination__direction", children: ["Pr\u00F3ximo ", _jsx("span", { "aria-hidden": "true", children: "\u2192" })] }), _jsx("span", { className: "ds-pagination__title", children: next.title })] }) : null] });
+}

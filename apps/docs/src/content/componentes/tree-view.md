@@ -30,6 +30,7 @@ tokens:
   - "component.treeView.toggleIcon"
   - "component.treeView.guideLine"
   - "component.treeView.radius"
+  - "component.treeView.panelRadius"
   - "component.treeView.rowPaddingBlock"
 faca:
   - "Use para hierarquia real com mais de dois níveis"

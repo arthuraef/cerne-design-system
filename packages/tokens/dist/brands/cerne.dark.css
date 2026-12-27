@@ -445,6 +445,7 @@
   --ds-component-autocomplete-option-selected-text: #D8BE96; /** Valor já escolhido marcado em texto, não só cor. */
   --ds-component-autocomplete-empty-text: #C9BFAE; /** Estado vazio da busca subordinado e legível. */
   --ds-component-autocomplete-radius: 10px; /** Raio de controle da marca, família dos campos. */
+  --ds-component-autocomplete-panel-radius: 16px; /** Raio do painel de sugestões (listbox): superfície, nunca o raio de controle — marca pill não transforma painel em elipse. */
   --ds-component-autocomplete-min-height: 44px; /** Altura mínima segue a densidade do campo. */
   --ds-component-autocomplete-padding-inline: 14px; /** Respiro horizontal segue a densidade do campo. */
   --ds-component-skeleton-background: #2E2820; /** Bloco de espera sobre a página, camada intermediária. */
@@ -497,6 +498,7 @@
   --ds-component-date-picker-day-outside-text: #A79C8C; /** Dia de outro mês subordinado, fora da escolha. */
   --ds-component-date-picker-weekday-text: #C9BFAE; /** Cabeçalho de dia da semana subordinado e legível. */
   --ds-component-date-picker-radius: 10px; /** Raio de controle da marca, família dos campos. */
+  --ds-component-date-picker-panel-radius: 16px; /** Raio do painel do calendário: superfície, nunca o raio de controle — marca pill não transforma painel em elipse. */
   --ds-component-date-picker-min-height: 44px; /** Altura mínima segue a densidade do campo. */
   --ds-component-rating-star-empty: #A79C8C; /** Estrela vazia com contorno essencial visível. */
   --ds-component-rating-star-filled: #C99A45; /** Estrela cheia em âmbar de aviso, forma também muda. */
@@ -513,6 +515,7 @@
   --ds-component-tree-view-toggle-icon: #C9BFAE; /** Chevron de expandir subordinado ao nome do nó. */
   --ds-component-tree-view-guide-line: #3D362C; /** Guia de indentação discreta entre níveis. */
   --ds-component-tree-view-radius: 10px; /** Raio de controle do nó focável. */
+  --ds-component-tree-view-panel-radius: 16px; /** Raio do contêiner da árvore: superfície, nunca o raio de controle — marca pill não transforma painel em elipse. */
   --ds-component-tree-view-row-padding-block: 20px; /** Respiro vertical do nó segue a densidade de lista. */
   --ds-component-drawer-background: #211D18; /** Painel lateral elevado sobre a página. */
   --ds-component-drawer-border: #3D362C; /** Divisória entre painel e conteúdo. */

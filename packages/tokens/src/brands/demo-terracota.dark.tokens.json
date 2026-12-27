@@ -59,12 +59,12 @@
         "$description": "Texto de apoio: legenda, metadado, ajuda de campo, placeholder legível. Não usar no texto que a pessoa precisa ler para decidir — esse é text.primary."
       },
       "inverse": {
-        "$value": "{color.night.900}",
+        "$value": "{color.terracota.900}",
         "$type": "color",
         "$description": "Texto sobre surface.inverse. Não usar sobre superfície clara nem sobre preenchimento de ação/feedback — nesses, o par é text.onColor."
       },
       "onColor": {
-        "$value": "{color.night.900}",
+        "$value": "{color.terracota.900}",
         "$type": "color",
         "$description": "Texto e ícone sobre preenchimento forte (ação primária/perigo, feedback sólido). Branco no claro, tinta escura no escuro — nunca presumir branco. Não usar sobre superfície comum."
       }
@@ -94,17 +94,17 @@
       },
       "secondary": {
         "background": {
-          "$value": "{color.night.800}",
+          "$value": "{color.terracota.700}",
           "$type": "color",
           "$description": "Fundo suave da ação alternativa e de áreas neutras de apoio (cabeçalho de tabela, avatar). Não compete com a primária; não usar para destacar a ação principal."
         },
         "backgroundHover": {
-          "$value": "{color.night.700}",
+          "$value": "{color.terracota.600}",
           "$type": "color",
           "$description": "Hover da ação secundária, um degrau além de action.secondary.background, par validado com action.secondary.text. Só no hover."
         },
         "backgroundPressed": {
-          "$value": "{color.night.600}",
+          "$value": "{color.terracota.650}",
           "$type": "color",
           "$description": "Pressed da ação secundária (:active/data-pressed), um degrau além do hover, par validado com action.secondary.text. Só no estado pressionado."
         },
@@ -126,12 +126,12 @@
           "$description": "Ação de baixa ênfase só com texto (cancelar, ver mais) sobre a superfície. Não usar quando a ação precisa de presença de botão — secundária ou primária."
         },
         "backgroundHover": {
-          "$value": "{color.night.800}",
+          "$value": "{color.terracota.700}",
           "$type": "color",
           "$description": "Fundo do hover da ação ghost (em repouso é transparente), par validado com action.ghost.text. Só no hover."
         },
         "backgroundPressed": {
-          "$value": "{color.night.700}",
+          "$value": "{color.terracota.600}",
           "$type": "color",
           "$description": "Fundo do pressed da ação ghost (:active/data-pressed), um degrau além do hover, par validado com action.ghost.text. Só no estado pressionado."
         }
@@ -166,14 +166,14 @@
         "$description": "Anel de foco visível sobre superfície clara/comum (mínimo 3:1). Sobre fundo invertido ou ação primária, use focus.inverse; nunca remover o anel sem substituto."
       },
       "inverse": {
-        "$value": "{color.warm.950}",
+        "$value": "{color.terracota.900}",
         "$type": "color",
         "$description": "Anel de foco sobre surface.inverse e sobre action.primary.background, onde focus.ring some. Não usar sobre superfície comum — lá o par validado é focus.ring."
       }
     },
     "disabled": {
       "background": {
-        "$value": "{color.night.600}",
+        "$value": "{color.terracota.650}",
         "$type": "color",
         "$description": "Fundo de controle indisponível. Não usar para indicar apenas baixa prioridade (isso é hierarquia, não disabled) nem esconder informação essencial."
       },
@@ -185,7 +185,7 @@
     },
     "border": {
       "default": {
-        "$value": "{color.night.700}",
+        "$value": "{color.terracota.600}",
         "$type": "color",
         "$description": "Divisória e contorno decorativo de baixa ênfase (separador, borda de cartão). Não delimita controle essencial — campo e ação secundária usam border.strong/action.secondary.border (3:1)."
       },

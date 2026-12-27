@@ -9,7 +9,7 @@
   "publicado": false,
   "idioma": "pt-BR",
   "geradoDe": "fontes reais do repositório (tokens JSON, páginas de componente, registro, CSS) via tools/generate-manifest.mjs — não editar à mão",
-  "hashDasFontes": "fd4fe71db09e5d3113cd8781de1500f13e28c05b31813eddf5e74a9a8f32f206",
+  "hashDasFontes": "c26d9269112314b7d661b55c298a62fb31af50ffbb2b200c74b6d779c94d61bf",
   "principios": [
     "Decisões explícitas: resolvida, delegável, julgamento e exceção são categorias visíveis.",
     "Marca escolhe valores dentro da superfície configurável; não redefine semântica, comportamento ou acessibilidade.",
@@ -2581,6 +2581,7 @@
         "component.autocomplete.optionSelectedText",
         "component.autocomplete.emptyText",
         "component.autocomplete.radius",
+        "component.autocomplete.panelRadius",
         "component.autocomplete.minHeight",
         "component.autocomplete.paddingInline"
       ],
@@ -2903,6 +2904,7 @@
         "component.datePicker.dayOutsideText",
         "component.datePicker.weekdayText",
         "component.datePicker.radius",
+        "component.datePicker.panelRadius",
         "component.datePicker.minHeight"
       ],
       "faca": [
@@ -3033,6 +3035,7 @@
         "component.treeView.toggleIcon",
         "component.treeView.guideLine",
         "component.treeView.radius",
+        "component.treeView.panelRadius",
         "component.treeView.rowPaddingBlock"
       ],
       "faca": [
@@ -3575,6 +3578,12 @@
         "descricao": "Primitivo — Verde da demo Floresta. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
+        "caminho": "color.floresta.650",
+        "tipo": "color",
+        "valor": "#294738",
+        "descricao": "Primitivo da família floresta. Não consumir direto: use papéis semânticos color.*."
+      },
+      {
         "caminho": "color.floresta.700",
         "tipo": "color",
         "valor": "#24402E",
@@ -3837,6 +3846,12 @@
         "tipo": "color",
         "valor": "#5C3A24",
         "descricao": "Primitivo — Terracota da demo homônima. Não consumir direto em componente/página: use o token semântico que aponta para ele."
+      },
+      {
+        "caminho": "color.terracota.650",
+        "tipo": "color",
+        "valor": "#533420",
+        "descricao": "Primitivo da família terracota. Não consumir direto: use papéis semânticos color.*."
       },
       {
         "caminho": "color.terracota.700",
@@ -4207,11 +4222,11 @@
           },
           "demo-terracota": {
             "light": "#FFF7ED",
-            "dark": "#171410"
+            "dark": "#2A1B12"
           },
           "demo-floresta": {
             "light": "#F0FDF4",
-            "dark": "#171410"
+            "dark": "#12241A"
           }
         }
       },
@@ -4232,11 +4247,11 @@
           },
           "demo-terracota": {
             "light": "#FFFFFF",
-            "dark": "#171410"
+            "dark": "#2A1B12"
           },
           "demo-floresta": {
             "light": "#FFFFFF",
-            "dark": "#171410"
+            "dark": "#12241A"
           }
         }
       },
@@ -4357,11 +4372,11 @@
           },
           "demo-terracota": {
             "light": "#FFEDD5",
-            "dark": "#2E2820"
+            "dark": "#4A2E1D"
           },
           "demo-floresta": {
             "light": "#DCFCE7",
-            "dark": "#2E2820"
+            "dark": "#24402E"
           }
         }
       },
@@ -4382,11 +4397,11 @@
           },
           "demo-terracota": {
             "light": "#FED7AA",
-            "dark": "#3D362C"
+            "dark": "#5C3A24"
           },
           "demo-floresta": {
             "light": "#BBF7D0",
-            "dark": "#3D362C"
+            "dark": "#2E4F38"
           }
         }
       },
@@ -4407,11 +4422,11 @@
           },
           "demo-terracota": {
             "light": "#FDBA74",
-            "dark": "#2A251F"
+            "dark": "#533420"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#2A251F"
+            "dark": "#294738"
           }
         }
       },
@@ -4507,11 +4522,11 @@
           },
           "demo-terracota": {
             "light": "#FFEDD5",
-            "dark": "#2E2820"
+            "dark": "#4A2E1D"
           },
           "demo-floresta": {
             "light": "#DCFCE7",
-            "dark": "#2E2820"
+            "dark": "#24402E"
           }
         }
       },
@@ -4532,11 +4547,11 @@
           },
           "demo-terracota": {
             "light": "#FED7AA",
-            "dark": "#3D362C"
+            "dark": "#5C3A24"
           },
           "demo-floresta": {
             "light": "#BBF7D0",
-            "dark": "#3D362C"
+            "dark": "#2E4F38"
           }
         }
       },
@@ -4682,11 +4697,11 @@
           },
           "demo-terracota": {
             "light": "#FFFFFF",
-            "dark": "#211D16"
+            "dark": "#2A1B12"
           },
           "demo-floresta": {
             "light": "#FFFFFF",
-            "dark": "#211D16"
+            "dark": "#12241A"
           }
         }
       },
@@ -4707,11 +4722,11 @@
           },
           "demo-terracota": {
             "light": "#F3F4F6",
-            "dark": "#2A251F"
+            "dark": "#533420"
           },
           "demo-floresta": {
             "light": "#F3F4F6",
-            "dark": "#2A251F"
+            "dark": "#294738"
           }
         }
       },
@@ -4757,11 +4772,11 @@
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#3D362C"
+            "dark": "#5C3A24"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#3D362C"
+            "dark": "#2E4F38"
           }
         }
       },
@@ -7313,11 +7328,11 @@
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#3D362C"
+            "dark": "#5C3A24"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#3D362C"
+            "dark": "#2E4F38"
           }
         }
       },
@@ -7664,11 +7679,11 @@
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#3D362C"
+            "dark": "#5C3A24"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#3D362C"
+            "dark": "#2E4F38"
           }
         }
       },
@@ -7718,11 +7733,11 @@
           },
           "demo-terracota": {
             "light": "#FFEDD5",
-            "dark": "#2E2820"
+            "dark": "#4A2E1D"
           },
           "demo-floresta": {
             "light": "#DCFCE7",
-            "dark": "#2E2820"
+            "dark": "#24402E"
           }
         }
       },
@@ -7808,6 +7823,33 @@
         }
       },
       {
+        "caminho": "component.autocomplete.panelRadius",
+        "variavelCss": "--ds-component-autocomplete-panel-radius",
+        "alias": "{radius.surface}",
+        "tipo": "dimension",
+        "justificativa": "Raio do painel de sugestões (listbox): superfície, nunca o raio de controle — marca pill não transforma painel em elipse.",
+        "valoresPorMarca": {
+          "cerne": "16px",
+          "demo-terracota": "4px",
+          "demo-floresta": "16px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "16px",
+            "dark": "16px",
+            "contrast": "16px"
+          },
+          "demo-terracota": {
+            "light": "4px",
+            "dark": "4px"
+          },
+          "demo-floresta": {
+            "light": "16px",
+            "dark": "16px"
+          }
+        }
+      },
+      {
         "caminho": "component.autocomplete.radius",
         "variavelCss": "--ds-component-autocomplete-radius",
         "alias": "{radius.control}",
@@ -7880,11 +7922,11 @@
           },
           "demo-terracota": {
             "light": "#FFEDD5",
-            "dark": "#2E2820"
+            "dark": "#4A2E1D"
           },
           "demo-floresta": {
             "light": "#DCFCE7",
-            "dark": "#2E2820"
+            "dark": "#24402E"
           }
         }
       },
@@ -8609,11 +8651,11 @@
           },
           "demo-terracota": {
             "light": "#FFEDD5",
-            "dark": "#2E2820"
+            "dark": "#4A2E1D"
           },
           "demo-floresta": {
             "light": "#DCFCE7",
-            "dark": "#2E2820"
+            "dark": "#24402E"
           }
         }
       },
@@ -9068,11 +9110,11 @@
           },
           "demo-terracota": {
             "light": "#F3F4F6",
-            "dark": "#2A251F"
+            "dark": "#533420"
           },
           "demo-floresta": {
             "light": "#F3F4F6",
-            "dark": "#2A251F"
+            "dark": "#294738"
           }
         }
       },
@@ -9122,11 +9164,11 @@
           },
           "demo-terracota": {
             "light": "#FFEDD5",
-            "dark": "#2E2820"
+            "dark": "#4A2E1D"
           },
           "demo-floresta": {
             "light": "#DCFCE7",
-            "dark": "#2E2820"
+            "dark": "#24402E"
           }
         }
       },
@@ -9149,11 +9191,11 @@
           },
           "demo-terracota": {
             "light": "#FED7AA",
-            "dark": "#3D362C"
+            "dark": "#5C3A24"
           },
           "demo-floresta": {
             "light": "#BBF7D0",
-            "dark": "#3D362C"
+            "dark": "#2E4F38"
           }
         }
       },
@@ -9392,11 +9434,11 @@
           },
           "demo-terracota": {
             "light": "#FFEDD5",
-            "dark": "#2E2820"
+            "dark": "#4A2E1D"
           },
           "demo-floresta": {
             "light": "#DCFCE7",
-            "dark": "#2E2820"
+            "dark": "#24402E"
           }
         }
       },
@@ -9419,11 +9461,11 @@
           },
           "demo-terracota": {
             "light": "#FED7AA",
-            "dark": "#3D362C"
+            "dark": "#5C3A24"
           },
           "demo-floresta": {
             "light": "#BBF7D0",
-            "dark": "#3D362C"
+            "dark": "#2E4F38"
           }
         }
       },
@@ -9446,11 +9488,11 @@
           },
           "demo-terracota": {
             "light": "#FDBA74",
-            "dark": "#2A251F"
+            "dark": "#533420"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#2A251F"
+            "dark": "#294738"
           }
         }
       },
@@ -9797,11 +9839,11 @@
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#3D362C"
+            "dark": "#5C3A24"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#3D362C"
+            "dark": "#2E4F38"
           }
         }
       },
@@ -10121,11 +10163,11 @@
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#3D362C"
+            "dark": "#5C3A24"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#3D362C"
+            "dark": "#2E4F38"
           }
         }
       },
@@ -10175,11 +10217,11 @@
           },
           "demo-terracota": {
             "light": "#FFF7ED",
-            "dark": "#171410"
+            "dark": "#2A1B12"
           },
           "demo-floresta": {
             "light": "#F0FDF4",
-            "dark": "#171410"
+            "dark": "#12241A"
           }
         }
       },
@@ -10391,11 +10433,11 @@
           },
           "demo-terracota": {
             "light": "#FFEDD5",
-            "dark": "#2E2820"
+            "dark": "#4A2E1D"
           },
           "demo-floresta": {
             "light": "#DCFCE7",
-            "dark": "#2E2820"
+            "dark": "#24402E"
           }
         }
       },
@@ -10472,11 +10514,11 @@
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#3D362C"
+            "dark": "#5C3A24"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#3D362C"
+            "dark": "#2E4F38"
           }
         }
       },
@@ -10553,11 +10595,11 @@
           },
           "demo-terracota": {
             "light": "#FFEDD5",
-            "dark": "#2E2820"
+            "dark": "#4A2E1D"
           },
           "demo-floresta": {
             "light": "#DCFCE7",
-            "dark": "#2E2820"
+            "dark": "#24402E"
           }
         }
       },
@@ -10877,11 +10919,11 @@
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#3D362C"
+            "dark": "#5C3A24"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#3D362C"
+            "dark": "#2E4F38"
           }
         }
       },
@@ -10904,11 +10946,11 @@
           },
           "demo-terracota": {
             "light": "#FFEDD5",
-            "dark": "#2E2820"
+            "dark": "#4A2E1D"
           },
           "demo-floresta": {
             "light": "#DCFCE7",
-            "dark": "#2E2820"
+            "dark": "#24402E"
           }
         }
       },
@@ -11156,6 +11198,33 @@
         }
       },
       {
+        "caminho": "component.datePicker.panelRadius",
+        "variavelCss": "--ds-component-date-picker-panel-radius",
+        "alias": "{radius.surface}",
+        "tipo": "dimension",
+        "justificativa": "Raio do painel do calendário: superfície, nunca o raio de controle — marca pill não transforma painel em elipse.",
+        "valoresPorMarca": {
+          "cerne": "16px",
+          "demo-terracota": "4px",
+          "demo-floresta": "16px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "16px",
+            "dark": "16px",
+            "contrast": "16px"
+          },
+          "demo-terracota": {
+            "light": "4px",
+            "dark": "4px"
+          },
+          "demo-floresta": {
+            "light": "16px",
+            "dark": "16px"
+          }
+        }
+      },
+      {
         "caminho": "component.datePicker.radius",
         "variavelCss": "--ds-component-date-picker-radius",
         "alias": "{radius.control}",
@@ -11282,11 +11351,11 @@
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#3D362C"
+            "dark": "#5C3A24"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#3D362C"
+            "dark": "#2E4F38"
           }
         }
       },
@@ -11390,11 +11459,11 @@
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#3D362C"
+            "dark": "#5C3A24"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#3D362C"
+            "dark": "#2E4F38"
           }
         }
       },
@@ -11525,11 +11594,11 @@
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#3D362C"
+            "dark": "#5C3A24"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#3D362C"
+            "dark": "#2E4F38"
           }
         }
       },
@@ -11579,11 +11648,11 @@
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#3D362C"
+            "dark": "#5C3A24"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#3D362C"
+            "dark": "#2E4F38"
           }
         }
       },
@@ -11768,11 +11837,11 @@
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#3D362C"
+            "dark": "#5C3A24"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#3D362C"
+            "dark": "#2E4F38"
           }
         }
       },
@@ -11930,11 +11999,11 @@
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#3D362C"
+            "dark": "#5C3A24"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#3D362C"
+            "dark": "#2E4F38"
           }
         }
       },
@@ -12146,11 +12215,11 @@
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#3D362C"
+            "dark": "#5C3A24"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#3D362C"
+            "dark": "#2E4F38"
           }
         }
       },
@@ -12254,11 +12323,11 @@
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#3D362C"
+            "dark": "#5C3A24"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#3D362C"
+            "dark": "#2E4F38"
           }
         }
       },
@@ -12281,11 +12350,11 @@
           },
           "demo-terracota": {
             "light": "#FFEDD5",
-            "dark": "#2E2820"
+            "dark": "#4A2E1D"
           },
           "demo-floresta": {
             "light": "#DCFCE7",
-            "dark": "#2E2820"
+            "dark": "#24402E"
           }
         }
       },
@@ -12497,11 +12566,11 @@
           },
           "demo-terracota": {
             "light": "#F3F4F6",
-            "dark": "#2A251F"
+            "dark": "#533420"
           },
           "demo-floresta": {
             "light": "#F3F4F6",
-            "dark": "#2A251F"
+            "dark": "#294738"
           }
         }
       },
@@ -12875,11 +12944,11 @@
           },
           "demo-terracota": {
             "light": "#FFEDD5",
-            "dark": "#2E2820"
+            "dark": "#4A2E1D"
           },
           "demo-floresta": {
             "light": "#DCFCE7",
-            "dark": "#2E2820"
+            "dark": "#24402E"
           }
         }
       },
@@ -13010,11 +13079,11 @@
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#3D362C"
+            "dark": "#5C3A24"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#3D362C"
+            "dark": "#2E4F38"
           }
         }
       },
@@ -13064,11 +13133,11 @@
           },
           "demo-terracota": {
             "light": "#FFEDD5",
-            "dark": "#2E2820"
+            "dark": "#4A2E1D"
           },
           "demo-floresta": {
             "light": "#DCFCE7",
-            "dark": "#2E2820"
+            "dark": "#24402E"
           }
         }
       },
@@ -13226,11 +13295,11 @@
           },
           "demo-terracota": {
             "light": "#FFEDD5",
-            "dark": "#2E2820"
+            "dark": "#4A2E1D"
           },
           "demo-floresta": {
             "light": "#DCFCE7",
-            "dark": "#2E2820"
+            "dark": "#24402E"
           }
         }
       },
@@ -13253,11 +13322,11 @@
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#3D362C"
+            "dark": "#5C3A24"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#3D362C"
+            "dark": "#2E4F38"
           }
         }
       },
@@ -13388,11 +13457,11 @@
           },
           "demo-terracota": {
             "light": "#FFF7ED",
-            "dark": "#171410"
+            "dark": "#2A1B12"
           },
           "demo-floresta": {
             "light": "#F0FDF4",
-            "dark": "#171410"
+            "dark": "#12241A"
           }
         }
       },
@@ -13523,11 +13592,11 @@
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#3D362C"
+            "dark": "#5C3A24"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#3D362C"
+            "dark": "#2E4F38"
           }
         }
       },
@@ -13550,11 +13619,11 @@
           },
           "demo-terracota": {
             "light": "#FFEDD5",
-            "dark": "#2E2820"
+            "dark": "#4A2E1D"
           },
           "demo-floresta": {
             "light": "#DCFCE7",
-            "dark": "#2E2820"
+            "dark": "#24402E"
           }
         }
       },
@@ -13685,11 +13754,11 @@
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#3D362C"
+            "dark": "#5C3A24"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#3D362C"
+            "dark": "#2E4F38"
           }
         }
       },
@@ -13739,11 +13808,11 @@
           },
           "demo-terracota": {
             "light": "#FFEDD5",
-            "dark": "#2E2820"
+            "dark": "#4A2E1D"
           },
           "demo-floresta": {
             "light": "#DCFCE7",
-            "dark": "#2E2820"
+            "dark": "#24402E"
           }
         }
       },
@@ -13928,11 +13997,11 @@
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#3D362C"
+            "dark": "#5C3A24"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#3D362C"
+            "dark": "#2E4F38"
           }
         }
       },
@@ -14900,11 +14969,11 @@
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#3D362C"
+            "dark": "#5C3A24"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#3D362C"
+            "dark": "#2E4F38"
           }
         }
       },
@@ -14981,11 +15050,11 @@
           },
           "demo-terracota": {
             "light": "#FFEDD5",
-            "dark": "#2E2820"
+            "dark": "#4A2E1D"
           },
           "demo-floresta": {
             "light": "#DCFCE7",
-            "dark": "#2E2820"
+            "dark": "#24402E"
           }
         }
       },
@@ -15413,11 +15482,11 @@
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#3D362C"
+            "dark": "#5C3A24"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#3D362C"
+            "dark": "#2E4F38"
           }
         }
       },
@@ -15440,11 +15509,11 @@
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#3D362C"
+            "dark": "#5C3A24"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#3D362C"
+            "dark": "#2E4F38"
           }
         }
       },
@@ -15575,11 +15644,11 @@
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#3D362C"
+            "dark": "#5C3A24"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#3D362C"
+            "dark": "#2E4F38"
           }
         }
       },
@@ -16061,11 +16130,11 @@
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#3D362C"
+            "dark": "#5C3A24"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#3D362C"
+            "dark": "#2E4F38"
           }
         }
       },
@@ -16169,11 +16238,11 @@
           },
           "demo-terracota": {
             "light": "#FFEDD5",
-            "dark": "#2E2820"
+            "dark": "#4A2E1D"
           },
           "demo-floresta": {
             "light": "#DCFCE7",
-            "dark": "#2E2820"
+            "dark": "#24402E"
           }
         }
       },
@@ -16250,11 +16319,11 @@
           },
           "demo-terracota": {
             "light": "#FFEDD5",
-            "dark": "#2E2820"
+            "dark": "#4A2E1D"
           },
           "demo-floresta": {
             "light": "#DCFCE7",
-            "dark": "#2E2820"
+            "dark": "#24402E"
           }
         }
       },
@@ -16385,11 +16454,11 @@
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#3D362C"
+            "dark": "#5C3A24"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#3D362C"
+            "dark": "#2E4F38"
           }
         }
       },
@@ -16817,11 +16886,11 @@
           },
           "demo-terracota": {
             "light": "#F3F4F6",
-            "dark": "#2A251F"
+            "dark": "#533420"
           },
           "demo-floresta": {
             "light": "#F3F4F6",
-            "dark": "#2A251F"
+            "dark": "#294738"
           }
         }
       },
@@ -17006,11 +17075,11 @@
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#3D362C"
+            "dark": "#5C3A24"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#3D362C"
+            "dark": "#2E4F38"
           }
         }
       },
@@ -17519,11 +17588,11 @@
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#3D362C"
+            "dark": "#5C3A24"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#3D362C"
+            "dark": "#2E4F38"
           }
         }
       },
@@ -17551,6 +17620,33 @@
           "demo-floresta": {
             "light": "#DCFCE7",
             "dark": "#24402E"
+          }
+        }
+      },
+      {
+        "caminho": "component.treeView.panelRadius",
+        "variavelCss": "--ds-component-tree-view-panel-radius",
+        "alias": "{radius.surface}",
+        "tipo": "dimension",
+        "justificativa": "Raio do contêiner da árvore: superfície, nunca o raio de controle — marca pill não transforma painel em elipse.",
+        "valoresPorMarca": {
+          "cerne": "16px",
+          "demo-terracota": "4px",
+          "demo-floresta": "16px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "16px",
+            "dark": "16px",
+            "contrast": "16px"
+          },
+          "demo-terracota": {
+            "light": "4px",
+            "dark": "4px"
+          },
+          "demo-floresta": {
+            "light": "16px",
+            "dark": "16px"
           }
         }
       },

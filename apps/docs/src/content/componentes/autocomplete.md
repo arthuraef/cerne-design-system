@@ -39,6 +39,7 @@ tokens:
   - "component.autocomplete.optionSelectedText"
   - "component.autocomplete.emptyText"
   - "component.autocomplete.radius"
+  - "component.autocomplete.panelRadius"
   - "component.autocomplete.minHeight"
   - "component.autocomplete.paddingInline"
 faca:
@@ -74,3 +75,7 @@ Família dos campos: fundo, borda, erro e densidade espelham Input/Select; lista
 ## Faça / Não faça
 
 Faça a lista caber na intenção de quem digita. Não transforme Autocomplete em menu de ações.
+
+## Raio do painel
+
+O campo segue o raio de controle da marca (`component.autocomplete.radius`) — numa marca pill, o campo é pill. O painel de sugestões é superfície e usa `component.autocomplete.panelRadius` (`radius.surface`): painel nunca herda o raio de controle, senão vira elipse e corta as opções nas bordas. A mesma regra vale para Menu, calendário do DatePicker e contêiner da TreeView. O destaque da opção ativa usa `color.action.secondary` da marca ativa, em claro e escuro.

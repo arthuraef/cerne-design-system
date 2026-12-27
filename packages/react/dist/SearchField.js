@@ -1,0 +1,5 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { Button, Input, Label, SearchField } from 'react-aria-components';
+export function CerneSearchField({ label, value, defaultValue, onChange, onSubmit, placeholder, hint, isDisabled = false, }) {
+    return (_jsxs(SearchField, { className: "ds-search-field", value: value, defaultValue: defaultValue, onChange: onChange, onSubmit: onSubmit, isDisabled: isDisabled, children: [_jsx(Label, { className: "ds-search-field__label", children: label }), _jsxs("div", { className: "ds-search-field__control", children: [_jsx("span", { className: "ds-search-field__icon", "aria-hidden": "true", children: "\u2315" }), _jsx(Input, { className: "ds-search-field__input", placeholder: placeholder }), _jsx(Button, { className: "ds-search-field__clear", "aria-label": "Limpar busca", children: _jsx("span", { "aria-hidden": "true", children: "\u00D7" }) }), hint ? _jsx("span", { className: "ds-search-field__hint", children: hint }) : null] })] }));
+}

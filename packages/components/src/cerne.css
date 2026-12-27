@@ -262,7 +262,8 @@
   height: 24px;
   margin: 2px 0 0;
   border: var(--ds-border-width-standard) solid var(--ds-component-checkbox-box-border);
-  border-radius: var(--ds-component-checkbox-radius);
+  /* teto de 40%: marca pill não transforma checkbox em círculo (radio) */
+  border-radius: min(var(--ds-component-checkbox-radius), 40%);
   background: var(--ds-component-checkbox-box-background);
   /* position relative + pseudo absoluto: grid/place-content num input
      substituído não centra o ::before (check nascia baixo e à esquerda) */
@@ -1484,7 +1485,8 @@ a.ds-media-card:focus-visible { outline: var(--ds-border-width-emphasis) solid v
   overflow-y: auto;
   background: var(--ds-component-autocomplete-list-background);
   border: var(--ds-border-width-subtle) solid var(--ds-component-autocomplete-list-border);
-  border-radius: var(--ds-component-autocomplete-radius);
+  /* painel usa panelRadius (superfície): marca pill não vira elipse */
+  border-radius: var(--ds-component-autocomplete-panel-radius);
   box-shadow: 0 12px 32px color-mix(in srgb, var(--ds-color-overlay-background) 18%, transparent);
 }
 .ds-autocomplete__listbox[hidden] { display: none; }
@@ -1609,7 +1611,8 @@ a.ds-media-card:focus-visible { outline: var(--ds-border-width-emphasis) solid v
   padding: 16px;
   background: var(--ds-component-date-picker-calendar-background);
   border: var(--ds-border-width-subtle) solid var(--ds-component-date-picker-calendar-border);
-  border-radius: var(--ds-component-date-picker-radius);
+  /* painel usa panelRadius (superfície): marca pill não vira elipse */
+  border-radius: var(--ds-component-date-picker-panel-radius);
   box-shadow: 0 12px 32px color-mix(in srgb, var(--ds-color-overlay-background) 18%, transparent);
 }
 .ds-date-picker__calendar[hidden] { display: none; }
@@ -1653,7 +1656,7 @@ a.ds-media-card:focus-visible { outline: var(--ds-border-width-emphasis) solid v
 .ds-rating--readonly .ds-rating__star--filled .ds-icon { fill: currentColor; }
 
 /* ---------- TreeView ---------- */
-.ds-tree-view { list-style: none; margin: 0; padding: 8px; background: var(--ds-component-tree-view-background); border-radius: var(--ds-component-tree-view-radius); width: 100%; max-width: 28rem; }
+.ds-tree-view { list-style: none; margin: 0; padding: 8px; background: var(--ds-component-tree-view-background); border-radius: var(--ds-component-tree-view-panel-radius); width: 100%; max-width: 28rem; }
 .ds-tree-view__group { list-style: none; margin: 0; padding-left: 22px; border-left: var(--ds-border-width-subtle) solid var(--ds-component-tree-view-guide-line); margin-left: 14px; }
 .ds-tree-view__group[hidden] { display: none; }
 .ds-tree-view__row {

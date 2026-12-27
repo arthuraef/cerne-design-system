@@ -22,7 +22,7 @@ const readJson = (p) => JSON.parse(read(p));
 // ---------- tokens de componente (MVP-104) ----------
 test('tokens de componente: justificativa e referência semântica obrigatórias', () => {
   const componentTokens = flattenTokens(readJson('packages/tokens/src/component.tokens.json'));
-  assert.equal(componentTokens.size, 387, `esperava 387 tokens de componente, há ${componentTokens.size}`);
+  assert.equal(componentTokens.size, 390, `esperava 390 tokens de componente, há ${componentTokens.size}`);
   assert.deepEqual(validateComponentTokens(componentTokens), []);
   // caminho de falha: sem justificativa e apontando para primitivo
   const broken = new Map(componentTokens);
@@ -230,6 +230,30 @@ test('presets de tela e adaptativos 27/12/2026: dado, CSS, docs e React', () => 
   assert.ok(read('packages/react/src/Menu.tsx').includes('adaptive?: boolean'));
   const screen = read('packages/react/src/Screen.tsx');
   assert.ok(screen.includes('CerneScreen') && screen.includes("'list-detail'"), 'CerneScreen ausente');
+});
+
+test('painel não herda radius de controle; demo escura sem cor da marca-mãe (27/12/2026)', () => {
+  const component = flattenTokens(readJson('packages/tokens/src/component.tokens.json'));
+  // painel aberto é superfície: marca pill (Floresta) não vira elipse
+  for (const comp of ['autocomplete', 'datePicker', 'treeView']) {
+    assert.equal(component.get(`component.${comp}.panelRadius`).$value, '{radius.surface}',
+      `${comp}.panelRadius deve ser radius.surface`);
+  }
+  const css = read('packages/components/src/cerne.css');
+  for (const v of ['--ds-component-autocomplete-panel-radius',
+    '--ds-component-date-picker-panel-radius', '--ds-component-tree-view-panel-radius']) {
+    assert.ok(css.includes(`border-radius: var(${v})`), `CSS sem ${v}`);
+  }
+  // checkbox nunca círculo, qualquer que seja a marca
+  assert.ok(css.includes('border-radius: min(var(--ds-component-checkbox-radius), 40%)'));
+  // escuro das demos tingido pela própria família: nada de night/warm/wood
+  for (const f of ['demo-floresta.dark', 'demo-terracota.dark']) {
+    const tokens = flattenTokens(readJson(`packages/tokens/src/brands/${f}.tokens.json`));
+    for (const [name, token] of tokens) {
+      assert.ok(!/\{color\.(night|warm|wood)\./.test(String(token.$value)),
+        `${f}: ${name} usa cor da marca-mãe (${token.$value})`);
+    }
+  }
 });
 
 test('JS de comportamento: tabs, dialog, toast, contador, accordion, tabela, avatar e loading', () => {

@@ -1703,6 +1703,11 @@
         "$type": "dimension",
         "$description": "Raio de controle da marca, família dos campos."
       },
+      "panelRadius": {
+        "$value": "{radius.surface}",
+        "$type": "dimension",
+        "$description": "Raio do painel de sugestões (listbox): superfície, nunca o raio de controle — marca pill não transforma painel em elipse."
+      },
       "minHeight": {
         "$value": "{density.field.minHeight}",
         "$type": "dimension",
@@ -1973,6 +1978,11 @@
         "$type": "dimension",
         "$description": "Raio de controle da marca, família dos campos."
       },
+      "panelRadius": {
+        "$value": "{radius.surface}",
+        "$type": "dimension",
+        "$description": "Raio do painel do calendário: superfície, nunca o raio de controle — marca pill não transforma painel em elipse."
+      },
       "minHeight": {
         "$value": "{density.field.minHeight}",
         "$type": "dimension",
@@ -2056,6 +2066,11 @@
         "$value": "{radius.control}",
         "$type": "dimension",
         "$description": "Raio de controle do nó focável."
+      },
+      "panelRadius": {
+        "$value": "{radius.surface}",
+        "$type": "dimension",
+        "$description": "Raio do contêiner da árvore: superfície, nunca o raio de controle — marca pill não transforma painel em elipse."
       },
       "rowPaddingBlock": {
         "$value": "{density.list.paddingBlock}",

@@ -40,6 +40,7 @@ tokens:
   - "component.datePicker.dayOutsideText"
   - "component.datePicker.weekdayText"
   - "component.datePicker.radius"
+  - "component.datePicker.panelRadius"
   - "component.datePicker.minHeight"
 faca:
   - "Aceite digitação e calendário no mesmo campo"

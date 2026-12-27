@@ -1,0 +1,5 @@
+import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
+import { Label, Slider, SliderOutput, SliderThumb, SliderTrack, } from 'react-aria-components';
+export function CerneSlider({ label, value, defaultValue, minValue = 0, maxValue = 100, step, isDisabled = false, onChange, formatValue, }) {
+    return (_jsxs(Slider, { className: "ds-slider", value: value, defaultValue: defaultValue, minValue: minValue, maxValue: maxValue, step: step, isDisabled: isDisabled, onChange: (v) => onChange?.(Array.isArray(v) ? v[0] : v), children: [_jsx(Label, { className: "ds-slider__label", children: label }), _jsx(SliderOutput, { className: "ds-slider__readout", children: ({ state }) => formatValue ? formatValue(state.values[0]) : String(state.values[0]) }), _jsx(SliderTrack, { className: "ds-slider__track", children: ({ state }) => (_jsxs(_Fragment, { children: [_jsx("div", { className: "ds-slider__rail" }), _jsx("div", { className: "ds-slider__fill", style: { width: `${state.getThumbPercent(0) * 100}%` } }), _jsx(SliderThumb, { className: "ds-slider__thumb" })] })) })] }));
+}

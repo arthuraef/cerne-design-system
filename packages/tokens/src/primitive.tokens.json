@@ -375,6 +375,19 @@
           "hex": "#DCEFDC"
         },
         "$type": "color"
+      },
+      "650": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.160784,
+            0.278431,
+            0.219608
+          ],
+          "hex": "#294738"
+        },
+        "$type": "color",
+        "$description": "Primitivo da família floresta. Não consumir direto: use papéis semânticos color.*."
       }
     },
     "green": {
@@ -955,6 +968,19 @@
           "hex": "#F7DCC8"
         },
         "$type": "color"
+      },
+      "650": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.32549,
+            0.203922,
+            0.12549
+          ],
+          "hex": "#533420"
+        },
+        "$type": "color",
+        "$description": "Primitivo da família terracota. Não consumir direto: use papéis semânticos color.*."
       }
     },
     "warm": {
