@@ -338,6 +338,34 @@
   justify-content: flex-end;
   margin-top: 24px;
 }
+/* Adaptativo por contexto (27/12/2026, fila diária): a intenção é a mesma
+   decisão modal; no compacto (< breakpoint.sm = 640px) a realização vira
+   tela cheia — sem margem de overlay, ações empilhadas e alcançáveis no
+   fim da tela. Semântica, Esc, foco preso e foco inicial na ação segura
+   não mudam: quem muda é só a superfície. */
+@media (max-width: 639px) {
+  .ds-dialog--adaptive[open] {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: 100dvw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    padding: 24px 20px calc(20px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+  }
+  .ds-dialog--adaptive .ds-dialog__actions {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    margin-top: auto;
+    padding-top: 24px;
+  }
+  .ds-dialog--adaptive .ds-dialog__actions > * { width: 100%; }
+}
 
 /* ---------- Tabs ---------- */
 .ds-tabs__list {
@@ -1054,6 +1082,36 @@ pre.ds-code-block { margin: 0; padding: 16px; overflow-x: auto; }
 .ds-menu__check { color: var(--ds-component-menu-item-selected-text); display: inline-flex; visibility: hidden; }
 .ds-menu__item[aria-checked='true'] .ds-menu__check,
 .ds-menu__item[aria-current='true'] .ds-menu__check { visibility: visible; }
+/* Título da folha: só existe visualmente na realização compacta; no
+   desktop o nome acessível já vem do aria-label da lista. */
+.ds-menu__title { display: none; }
+/* Adaptativo por contexto (27/12/2026, fila diária): seleção abre menu
+   ancorado no desktop e folha ancorada na base no compacto
+   (< breakpoint.sm = 640px), com alvo de toque de 48px. Mesmo DOM, mesmo
+   teclado (setas/Esc), mesmo aria-checked — só a superfície muda. */
+@media (max-width: 639px) {
+  .ds-menu--adaptive .ds-menu__list {
+    position: fixed;
+    inset: auto 0 0 0;
+    top: auto;
+    left: 0;
+    min-width: 0;
+    max-height: min(70dvh, 32rem);
+    overflow-y: auto;
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    border-inline: 0;
+    border-bottom: 0;
+    border-radius: var(--ds-component-menu-radius) var(--ds-component-menu-radius) 0 0;
+    z-index: 60;
+  }
+  .ds-menu--adaptive .ds-menu__title {
+    display: block;
+    padding: 10px 12px 6px;
+    font-weight: var(--ds-font-weight-bold);
+    color: var(--ds-component-menu-item-text);
+  }
+  .ds-menu--adaptive .ds-menu__item { min-height: 48px; padding: 12px; }
+}
 
 /* ---------- SearchField ---------- */
 .ds-search-field { display: grid; gap: 6px; max-width: var(--ds-layout-surface-control-wide); width: 100%; }
@@ -1672,6 +1730,44 @@ a.ds-media-card:focus-visible { outline: var(--ds-border-width-emphasis) solid v
   .ds-container { padding-inline: var(--ds-layout-container-gutter-wide); }
   .ds-grid {
     grid-template-columns: repeat(var(--ds-layout-grid-columns), 1fr);
+    gap: var(--ds-layout-grid-gutter-wide);
+  }
+}
+
+/* ---------- Presets de tela (27/12/2026, fila diária) ----------
+   Scaffold como dado: a intenção (regiões, ordem de leitura, o que pode
+   empilhar) vive no manifesto (presetsDeTela); estas classes são a
+   realização padrão do núcleo. A marca pode trocar proporção e
+   superfície dentro dos tokens de layout; nunca a ordem do DOM, nunca
+   esconder região sem caminho de volta. */
+.ds-screen {
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--ds-layout-grid-gutter);
+  width: 100%;
+  align-items: start;
+}
+.ds-screen__list, .ds-screen__detail, .ds-screen__main,
+.ds-screen__support, .ds-screen__pane { min-width: 0; }
+/* Painel único: uma tarefa, uma coluna de leitura centrada. */
+.ds-screen--single { max-width: var(--ds-layout-container-narrow); margin-inline: auto; }
+.ds-screen--single .ds-screen__main { max-width: var(--ds-layout-surface-reading); }
+/* Lista-detalhe e painel de apoio empilham no compacto/médio na ordem
+   do DOM (lista antes do detalhe; principal antes do apoio). */
+@media (min-width: 1024px) {
+  .ds-screen--list-detail {
+    grid-template-columns: minmax(var(--ds-layout-surface-sidebar), var(--ds-layout-surface-drawer)) minmax(0, 1fr);
+    gap: var(--ds-layout-grid-gutter-wide);
+  }
+  .ds-screen--support {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+    gap: var(--ds-layout-grid-gutter-wide);
+  }
+}
+/* Tela dividida: dois painéis pares; empilha abaixo do breakpoint.md. */
+@media (min-width: 768px) {
+  .ds-screen--split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: var(--ds-layout-grid-gutter-wide);
   }
 }

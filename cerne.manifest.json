@@ -9,7 +9,7 @@
   "publicado": false,
   "idioma": "pt-BR",
   "geradoDe": "fontes reais do repositório (tokens JSON, páginas de componente, registro, CSS) via tools/generate-manifest.mjs — não editar à mão",
-  "hashDasFontes": "3792da53a22157bb3433ca02d651ea2b62874172838e6422b984a497387c6cc3",
+  "hashDasFontes": "fd4fe71db09e5d3113cd8781de1500f13e28c05b31813eddf5e74a9a8f32f206",
   "principios": [
     "Decisões explícitas: resolvida, delegável, julgamento e exceção são categorias visíveis.",
     "Marca escolhe valores dentro da superfície configurável; não redefine semântica, comportamento ou acessibilidade.",
@@ -556,7 +556,8 @@
       ],
       "variantes": [
         "confirmação — decisão com consequência, incluindo destrutiva",
-        "informativo — conteúdo que exige atenção antes de continuar"
+        "informativo — conteúdo que exige atenção antes de continuar",
+        "adaptativo (ds-dialog--adaptive) — mesma decisão; no compacto (<640px) vira tela cheia com ações empilhadas"
       ],
       "tamanhos": [
         "único — largura máxima de leitura, margem segura em telas pequenas"
@@ -564,7 +565,8 @@
       "estados": [
         "fechado",
         "aberto modal — showModal, fundo isolado pelo overlay",
-        "fechamento por Esc, cancelar ou confirmar, com foco de volta à origem"
+        "fechamento por Esc, cancelar ou confirmar, com foco de volta à origem",
+        "compacto adaptativo — tela cheia, ações no fim da tela, sem margem de overlay"
       ],
       "acessibilidade": [
         "aria-labelledby no título e aria-describedby na consequência",
@@ -591,6 +593,7 @@
       ],
       "classes": [
         "ds-dialog",
+        "ds-dialog--adaptive",
         "ds-dialog--large",
         "ds-dialog--small",
         "ds-dialog__actions",
@@ -1873,7 +1876,8 @@
       "variantes": [
         "ações — executar e fechar",
         "escolha — menuitemradio com selecionado marcado",
-        "idioma — código, nome e marca no ativo"
+        "idioma — código, nome e marca no ativo",
+        "adaptativo (ds-menu--adaptive) — mesma seleção; no compacto (<640px) abre como folha na base da tela"
       ],
       "tamanhos": [
         "único — largura mínima de leitura"
@@ -1881,7 +1885,8 @@
       "estados": [
         "fechado",
         "aberto — foco no item selecionado ou primeiro",
-        "item sob teclado/cursor"
+        "item sob teclado/cursor",
+        "compacto adaptativo — folha com título visível e itens de 48px"
       ],
       "acessibilidade": [
         "Setas percorrem, Esc fecha e devolve o foco",
@@ -1906,9 +1911,11 @@
       ],
       "classes": [
         "ds-menu",
+        "ds-menu--adaptive",
         "ds-menu__check",
         "ds-menu__item",
-        "ds-menu__list"
+        "ds-menu__list",
+        "ds-menu__title"
       ],
       "documentacao": "apps/docs/src/content/componentes/menu.md",
       "pagina": "/componentes/menu/"
@@ -3144,6 +3151,131 @@
       "nome": "Índice editorial",
       "pagina": "/padroes/",
       "resumo": "ListRow para domínios e índice A–Z, com seção vazia explicada."
+    }
+  ],
+  "presetsDeTela": [
+    {
+      "id": "painel-unico",
+      "nome": "Painel único",
+      "intencao": "Uma tarefa ou leitura por vez, sem região concorrente.",
+      "classe": "ds-screen ds-screen--single",
+      "regioes": [
+        {
+          "papel": "main",
+          "classe": "ds-screen__main",
+          "obrigatoria": true
+        }
+      ],
+      "faixas": {
+        "compacto": "coluna única, gutter compacto",
+        "medio": "coluna única centrada (container narrow)",
+        "expandido": "coluna única centrada; main limitada à largura de leitura"
+      },
+      "quandoUsar": "Formulário, confirmação, artigo, fluxo passo a passo.",
+      "quandoNaoUsar": "Quando comparar ou consultar outra região faz parte da tarefa — use lista-detalhe ou painel de apoio.",
+      "limitesDaMarca": "Largura dentro de layout.container.* e layout.surface.reading; nunca duas colunas disfarçadas."
+    },
+    {
+      "id": "lista-detalhe",
+      "nome": "Lista-detalhe",
+      "intencao": "Escolher um item na lista e ler/editar o detalhe sem perder a lista.",
+      "classe": "ds-screen ds-screen--list-detail",
+      "regioes": [
+        {
+          "papel": "list",
+          "classe": "ds-screen__list",
+          "obrigatoria": true
+        },
+        {
+          "papel": "detail",
+          "classe": "ds-screen__detail",
+          "obrigatoria": true
+        }
+      ],
+      "faixas": {
+        "compacto": "empilha na ordem do DOM: lista, depois detalhe (detalhe pode começar oculto até a seleção, com volta visível para a lista)",
+        "medio": "empilha como no compacto",
+        "expandido": "duas colunas a partir de layout.breakpoint.lg: lista entre layout.surface.sidebar e layout.surface.drawer, detalhe flexível"
+      },
+      "quandoUsar": "Caixa de entrada, catálogo com ficha, configurações por seção.",
+      "quandoNaoUsar": "Detalhe que é decisão modal — isso é Dialog adaptativo, não região.",
+      "limitesDaMarca": "Proporção das colunas dentro dos tokens de layout; ordem lista→detalhe e foco após selecionar são do núcleo."
+    },
+    {
+      "id": "painel-de-apoio",
+      "nome": "Painel de apoio",
+      "intencao": "Conteúdo principal com apoio consultável ao lado (resumo, ajuda, metadados).",
+      "classe": "ds-screen ds-screen--support",
+      "regioes": [
+        {
+          "papel": "main",
+          "classe": "ds-screen__main",
+          "obrigatoria": true
+        },
+        {
+          "papel": "support",
+          "classe": "ds-screen__support",
+          "obrigatoria": true
+        }
+      ],
+      "faixas": {
+        "compacto": "empilha: principal primeiro, apoio depois — apoio nunca empurra a tarefa para fora da primeira tela",
+        "medio": "empilha como no compacto",
+        "expandido": "principal flexível + apoio de 16–22rem a partir de layout.breakpoint.lg"
+      },
+      "quandoUsar": "Checkout com resumo, editor com propriedades, artigo com sumário.",
+      "quandoNaoUsar": "Apoio que vira segunda tarefa — aí são dois painéis pares (tela dividida).",
+      "limitesDaMarca": "Superfície e largura do apoio dentro dos tokens; apoio não recebe a ação primária da tela."
+    },
+    {
+      "id": "tela-dividida",
+      "nome": "Tela dividida",
+      "intencao": "Dois painéis pares para comparar ou transferir entre eles.",
+      "classe": "ds-screen ds-screen--split",
+      "regioes": [
+        {
+          "papel": "pane",
+          "classe": "ds-screen__pane",
+          "obrigatoria": true
+        },
+        {
+          "papel": "pane",
+          "classe": "ds-screen__pane",
+          "obrigatoria": true
+        }
+      ],
+      "faixas": {
+        "compacto": "empilha os dois painéis na ordem do DOM",
+        "medio": "dois painéis iguais a partir de layout.breakpoint.md",
+        "expandido": "dois painéis iguais com gutter largo"
+      },
+      "quandoUsar": "Antes/depois, origem/destino, código e prévia.",
+      "quandoNaoUsar": "Um lado é só apoio do outro — use painel de apoio e declare a hierarquia.",
+      "limitesDaMarca": "Divisor e superfície dos painéis; igualdade de largura é a intenção — proporção desigual muda o preset."
+    }
+  ],
+  "adaptativosPorContexto": [
+    {
+      "id": "decisao-modal",
+      "nome": "Decisão modal",
+      "componente": "dialog",
+      "classe": "ds-dialog ds-dialog--adaptive",
+      "realizacoes": {
+        "compacto": "tela cheia: sem margem de overlay, ações empilhadas no fim da tela",
+        "medioEExpandido": "dialog centrado na largura de layout.surface.dialog*"
+      },
+      "invariantes": "Esc cancela sem confirmar, foco preso, foco inicial na ação segura e retorno de foco à origem — em qualquer faixa."
+    },
+    {
+      "id": "selecao",
+      "nome": "Seleção",
+      "componente": "menu",
+      "classe": "ds-menu ds-menu--adaptive",
+      "realizacoes": {
+        "compacto": "folha ancorada na base da tela, título visível, itens com alvo de 48px",
+        "medioEExpandido": "menu ancorado ao botão que abriu"
+      },
+      "invariantes": "Setas percorrem, Esc fecha e devolve o foco, selecionado anunciado com aria-checked — em qualquer faixa. Escolha em formulário continua sendo Select nativo (a plataforma já abre a folha dela)."
     }
   ],
   "tokens": {
@@ -18059,7 +18191,7 @@
   "comandos": {
     "ci": "npm run ci",
     "auditoria": "npm run audit",
-    "cli": "npm run cerne -- <comando> (audit | components | component <slug> | tokens | token <caminho> | context | verify <arquivo> | evals | exceptions | manifest)",
+    "cli": "npm run cerne -- <comando> (audit | components | component <slug> | presets | tokens | token <caminho> | context | verify <arquivo> | evals | exceptions | manifest)",
     "mcp": "npm run mcp (stdio, JSON-RPC; somente leitura/validação)",
     "evals": "npm run evals",
     "manifesto": "npm run manifest (regenera) / npm run manifest:check (falha se desatualizado)"

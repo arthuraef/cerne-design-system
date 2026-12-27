@@ -244,3 +244,58 @@ a.ds-icon-button {
 .ds-button--danger[data-pressed] { background: var(--ds-component-button-danger-background-pressed); }
 .ds-button--secondary[data-hovered] { background: var(--ds-component-button-secondary-background-hover); }
 .ds-button--ghost[data-hovered] { background: var(--ds-component-button-ghost-background-hover); }
+
+/* Adaptativos por contexto (27/12/2026): o Aria posiciona overlay/popover;
+   no compacto a realização do núcleo assume — Dialog em tela cheia e
+   seleção como folha na base. !important só contra o posicionamento
+   inline do Popover, nunca contra token. */
+@media (max-width: 639px) {
+  .ds-dialog-overlay--adaptive { padding: 0; }
+  .ds-dialog-overlay--adaptive .ds-dialog--adaptive {
+    display: flex;
+    flex-direction: column;
+    width: 100dvw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    padding: 24px 20px calc(20px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    box-sizing: border-box;
+  }
+  .ds-dialog--adaptive .ds-dialog__actions {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    margin-top: auto;
+    padding-top: 24px;
+  }
+  .ds-dialog--adaptive .ds-dialog__actions > * { width: 100%; }
+  .ds-menu__popover--adaptive {
+    position: fixed !important;
+    inset: auto 0 0 0 !important;
+    transform: none !important;
+    width: auto !important;
+    max-width: none !important;
+    background: var(--ds-component-menu-background);
+    border-top: var(--ds-border-width-subtle) solid var(--ds-component-menu-border);
+    border-radius: var(--ds-component-menu-radius) var(--ds-component-menu-radius) 0 0;
+    box-shadow: 0 -12px 32px color-mix(in srgb, var(--ds-color-overlay-background) 18%, transparent);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .ds-menu__popover--adaptive .ds-menu__title {
+    display: block;
+    padding: 14px 20px 6px;
+    font-weight: var(--ds-font-weight-bold);
+    color: var(--ds-component-menu-item-text);
+  }
+  .ds-menu__list--adaptive {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    max-height: min(70dvh, 32rem);
+    overflow-y: auto;
+  }
+  .ds-menu__list--adaptive .ds-menu__item { min-height: 48px; padding: 12px; }
+}

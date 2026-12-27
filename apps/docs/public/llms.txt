@@ -20,7 +20,7 @@
 - [Select](/componentes/select/) (experimental): Escolha de uma opção em lista fechada, com o select nativo da plataforma. Classes: ds-field, ds-field--filled, ds-field--input, ds-field--label-left, ds-field--select, ds-field--textarea, ds-field--underlined, ds-field__counter, ds-field__error, ds-field__help, ds-field__label, ds-select.
 - [Checkbox](/componentes/checkbox/) (experimental): Escolha binária independente, com rótulo inteiro clicável e ajuda opcional. Classes: ds-checkbox, ds-checkbox__box, ds-checkbox__help, ds-checkbox__label.
 - [Card](/componentes/card/) (experimental): Agrupa conteúdo relacionado numa superfície elevada; quem age são os controles dentro dele. Classes: ds-card, ds-card__actions, ds-card__text, ds-card__title.
-- [Dialog](/componentes/dialog/) (experimental): Decisão modal sobre o contexto, com o elemento dialog nativo: Esc, foco preso e retorno de foco. Classes: ds-dialog, ds-dialog--large, ds-dialog--small, ds-dialog__actions, ds-dialog__text, ds-dialog__title.
+- [Dialog](/componentes/dialog/) (experimental): Decisão modal sobre o contexto, com o elemento dialog nativo: Esc, foco preso e retorno de foco. Classes: ds-dialog, ds-dialog--adaptive, ds-dialog--large, ds-dialog--small, ds-dialog__actions, ds-dialog__text, ds-dialog__title.
 - [Tabs](/componentes/tabs/) (experimental): Alterna painéis do mesmo contexto com o padrão ARIA de abas: setas, Home e End. Classes: ds-tabs__list, ds-tabs__panel, ds-tabs__tab.
 - [Toast](/componentes/toast/) (experimental): Feedback temporário de resultado — sucesso, aviso, erro ou informação — anunciado sem roubar o foco. Classes: ds-toast, ds-toast--error, ds-toast--info, ds-toast--success, ds-toast--warning, ds-toast-region, ds-toast__dismiss, ds-toast__icon, ds-toast__text.
 - [Radio](/componentes/radio/) (experimental): Escolha única entre opções visíveis, em grupo nomeado por fieldset e legend. Classes: ds-radio, ds-radio-group, ds-radio-group__error, ds-radio-group__help, ds-radio-group__legend, ds-radio__circle, ds-radio__help, ds-radio__label.
@@ -42,7 +42,7 @@
 - [Slider](/componentes/slider/) (experimental): Valor contínuo ou em passos, com leitura ao vivo em texto. Classes: ds-slider, ds-slider__input, ds-slider__label, ds-slider__readout.
 - [EmptyState](/componentes/empty-state/) (experimental): Vazio explicado, com próximo passo — nunca tela em branco. Classes: ds-empty-state, ds-empty-state__icon, ds-empty-state__text, ds-empty-state__title.
 - [Pagination](/componentes/pagination/) (experimental): Anterior e próximo como destinos nomeados, não setas soltas. Classes: ds-pagination, ds-pagination__direction, ds-pagination__link, ds-pagination__link--next, ds-pagination__title.
-- [Menu](/componentes/menu/) (experimental): Lista de ações ou opções que abre de um botão e fecha com Esc. Classes: ds-menu, ds-menu__check, ds-menu__item, ds-menu__list.
+- [Menu](/componentes/menu/) (experimental): Lista de ações ou opções que abre de um botão e fecha com Esc. Classes: ds-menu, ds-menu--adaptive, ds-menu__check, ds-menu__item, ds-menu__list, ds-menu__title.
 - [SearchField](/componentes/search-field/) (experimental): Busca com ícone, limpar e dica de atalho, ou gatilho que abre a paleta. Classes: ds-search-field, ds-search-field--trigger, ds-search-field__control, ds-search-field__hint, ds-search-field__icon, ds-search-field__input, ds-search-field__label, ds-search-field__placeholder.
 - [CommandPalette](/componentes/command-palette/) (experimental): Busca global em dialog: digitar, filtrar, navegar por teclado e abrir. Classes: ds-command-palette, ds-command-palette__filters, ds-command-palette__foot, ds-command-palette__head, ds-command-palette__result, ds-command-palette__result-excerpt, ds-command-palette__result-title, ds-command-palette__results.
 - [Header](/componentes/header/) (experimental): Barra superior com marca, navegação e ações globais. Classes: ds-header, ds-header__brand, ds-header__link, ds-header__nav.
@@ -73,6 +73,15 @@
 - [Cabeçalho de artigo e de case](/padroes/): Breadcrumb, eyebrow, título, resumo em essência, Avatar, Badge, Tag, Stat e DescriptionList.
 - [Página 404](/padroes/): Erro nomeado com busca, links de saída e Callout — nunca beco sem saída.
 - [Índice editorial](/padroes/): ListRow para domínios e índice A–Z, com seção vazia explicada.
+
+## Presets de tela e adaptativos por contexto
+
+- Painel único (`ds-screen ds-screen--single`): Uma tarefa ou leitura por vez, sem região concorrente. Regiões: ds-screen__main. Compacto: coluna única, gutter compacto. Expandido: coluna única centrada; main limitada à largura de leitura.
+- Lista-detalhe (`ds-screen ds-screen--list-detail`): Escolher um item na lista e ler/editar o detalhe sem perder a lista. Regiões: ds-screen__list, ds-screen__detail. Compacto: empilha na ordem do DOM: lista, depois detalhe (detalhe pode começar oculto até a seleção, com volta visível para a lista). Expandido: duas colunas a partir de layout.breakpoint.lg: lista entre layout.surface.sidebar e layout.surface.drawer, detalhe flexível.
+- Painel de apoio (`ds-screen ds-screen--support`): Conteúdo principal com apoio consultável ao lado (resumo, ajuda, metadados). Regiões: ds-screen__main, ds-screen__support. Compacto: empilha: principal primeiro, apoio depois — apoio nunca empurra a tarefa para fora da primeira tela. Expandido: principal flexível + apoio de 16–22rem a partir de layout.breakpoint.lg.
+- Tela dividida (`ds-screen ds-screen--split`): Dois painéis pares para comparar ou transferir entre eles. Regiões: ds-screen__pane, ds-screen__pane. Compacto: empilha os dois painéis na ordem do DOM. Expandido: dois painéis iguais com gutter largo.
+- Decisão modal (`ds-dialog ds-dialog--adaptive`): compacto = tela cheia: sem margem de overlay, ações empilhadas no fim da tela; demais faixas = dialog centrado na largura de layout.surface.dialog*. Esc cancela sem confirmar, foco preso, foco inicial na ação segura e retorno de foco à origem — em qualquer faixa.
+- Seleção (`ds-menu ds-menu--adaptive`): compacto = folha ancorada na base da tela, título visível, itens com alvo de 48px; demais faixas = menu ancorado ao botão que abriu. Setas percorrem, Esc fecha e devolve o foco, selecionado anunciado com aria-checked — em qualquer faixa. Escolha em formulário continua sendo Select nativo (a plataforma já abre a folha dela).
 
 ## Tokens
 
@@ -220,7 +229,7 @@
 ## Como verificar (sem login, sem MCP obrigatório)
 
 - Auditoria completa: `npm run ci`
-- CLI: `npm run cerne -- <comando> (audit | components | component <slug> | tokens | token <caminho> | context | verify <arquivo> | evals | exceptions | manifest)`
+- CLI: `npm run cerne -- <comando> (audit | components | component <slug> | presets | tokens | token <caminho> | context | verify <arquivo> | evals | exceptions | manifest)`
 - MCP local (opcional, leitura/validação): `npm run mcp (stdio, JSON-RPC; somente leitura/validação)`
 - Evals determinísticas: `npm run evals`
 - Manifesto legível por máquina: cerne.manifest.json

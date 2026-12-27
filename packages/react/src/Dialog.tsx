@@ -30,6 +30,12 @@ export interface CerneDialogProps {
   confirmLabel: string;
   /** Confirmação destrutiva usa a variante danger do Button. */
   danger?: boolean;
+  /**
+   * Adaptativo por contexto: no compacto (<640px) a decisão vira tela
+   * cheia com ações empilhadas; nas demais faixas, dialog centrado.
+   * Semântica, Esc e foco inicial na ação segura não mudam.
+   */
+  adaptive?: boolean;
   isOpen?: boolean;
   onOpenChange?: (isOpen: boolean) => void;
   /** Só é chamado ao confirmar. Esc/cancelar nunca chamam. */
@@ -45,6 +51,7 @@ export function CerneDialog({
   cancelLabel,
   confirmLabel,
   danger = false,
+  adaptive = false,
   isOpen,
   onOpenChange,
   onConfirm,
@@ -57,8 +64,8 @@ export function CerneDialog({
           {triggerLabel}
         </Button>
       ) : null}
-      <ModalOverlay className="ds-dialog-overlay" isDismissable={false}>
-        <Modal className="ds-dialog">
+      <ModalOverlay className={`ds-dialog-overlay${adaptive ? ' ds-dialog-overlay--adaptive' : ''}`} isDismissable={false}>
+        <Modal className={`ds-dialog${adaptive ? ' ds-dialog--adaptive' : ''}`}>
           <Dialog role="alertdialog">
             {({ close }) => (
               <>

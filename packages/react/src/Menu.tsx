@@ -29,6 +29,12 @@ export interface CerneMenuProps {
   items: CerneMenuItem[];
   /** Sem seleção = variante ações. Com selectedId = escolha/idioma. */
   selectedId?: string;
+  /**
+   * Adaptativo por contexto: no compacto (<640px) a seleção abre como
+   * folha ancorada na base da tela; nas demais faixas, menu ancorado.
+   * Teclado, Esc e aria-checked não mudam.
+   */
+  adaptive?: boolean;
   onAction?: (id: string) => void;
   onSelectionChange?: (id: string) => void;
 }
@@ -37,6 +43,7 @@ export function CerneMenu({
   label,
   items,
   selectedId,
+  adaptive = false,
   onAction,
   onSelectionChange,
 }: CerneMenuProps) {
@@ -46,9 +53,12 @@ export function CerneMenu({
       <Button className="ds-button ds-button--secondary" aria-label={label}>
         {label}
       </Button>
-      <Popover className="ds-menu__popover">
+      <Popover className={`ds-menu__popover${adaptive ? ' ds-menu__popover--adaptive' : ''}`}>
+        {adaptive ? (
+          <span className="ds-menu__title" aria-hidden="true">{label}</span>
+        ) : null}
         <Menu
-          className="ds-menu__list ds-menu__list--popover"
+          className={`ds-menu__list ds-menu__list--popover${adaptive ? ' ds-menu__list--adaptive' : ''}`}
           aria-label={label}
           selectionMode={isChoice ? 'single' : 'none'}
           selectedKeys={isChoice ? [selectedId] : undefined}

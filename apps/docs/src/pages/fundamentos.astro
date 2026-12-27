@@ -71,7 +71,11 @@ import { lucideIcons } from '../lib/icons';
   </table></div>
   <p>Consumo: <code>ds-container</code> (com <code>--narrow</code>/<code>--wide</code>) centra a
   página com o gutter da faixa; <code>ds-grid</code> monta a grade 4/8/12. Dialog ganha
-  <code>ds-dialog--small</code> e <code>ds-dialog--large</code>. Breakpoint não pode ser
+  <code>ds-dialog--small</code> e <code>ds-dialog--large</code>. Os presets de tela
+  (<code>ds-screen--single/list-detail/support/split</code>) declaram a intenção como
+  dado no manifesto — regiões, ordem e empilhamento por faixa — e estas classes são a
+  realização padrão; Dialog e Menu adaptativos mudam de superfície no compacto sem
+  mudar a semântica. Breakpoint não pode ser
   <code>var()</code> em media query — os literais do CSS espelham os tokens e um teste
   confere a igualdade.</p>
   <div class="ds-grid" aria-hidden="true">

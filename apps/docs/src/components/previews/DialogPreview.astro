@@ -11,5 +11,14 @@ import Preview from '../Preview.astro';
       <button class="ds-button ds-button--primary" type="button" data-ds-dialog-close>Excluir</button>
     </div>
   </dialog>
-  <p class="preview-hint">Dialog nativo com showModal: Esc fecha, o foco fica preso e volta ao botão que abriu.</p>
+  <button class="ds-button ds-button--secondary" type="button" data-ds-dialog-open="dialog-adaptativo-exemplo">Excluir (adaptativo)</button>
+  <dialog class="ds-dialog ds-dialog--adaptive" id="dialog-adaptativo-exemplo" aria-labelledby="dialog-adaptativo-title" aria-describedby="dialog-adaptativo-text">
+    <h3 class="ds-dialog__title" id="dialog-adaptativo-title">Excluir este projeto?</h3>
+    <p class="ds-dialog__text" id="dialog-adaptativo-text">Os arquivos e o histórico serão removidos. Esta ação não pode ser desfeita. Em tela estreita esta decisão ocupa a tela inteira, com as ações no fim.</p>
+    <div class="ds-dialog__actions">
+      <button class="ds-button ds-button--secondary" type="button" data-ds-dialog-close>Manter projeto</button>
+      <button class="ds-button ds-button--danger" type="button" data-ds-dialog-close>Excluir</button>
+    </div>
+  </dialog>
+  <p class="preview-hint">Dialog nativo com showModal: Esc fecha, o foco fica preso e volta ao botão que abriu. O adaptativo vira tela cheia abaixo de 640px.</p>
 </Preview>

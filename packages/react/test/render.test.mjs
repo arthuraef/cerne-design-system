@@ -102,3 +102,37 @@ test('Dialog aberto: alertdialog rotulado, foco inicial na ação segura, Esc n�
   assert.equal(confirmed, 0);
   await act(async () => root.unmount());
 });
+
+test('Adaptativos 27/12/2026: Dialog/Menu adaptive e CerneScreen list-detail', async () => {
+  const { CerneScreen, CerneScreenRegion } = await import('../dist/index.js');
+  const { container, root } = await render(
+    React.createElement('div', null,
+      React.createElement(CerneScreen, { preset: 'list-detail' },
+        React.createElement(CerneScreenRegion, { region: 'list' }, 'Lista'),
+        React.createElement(CerneScreenRegion, { region: 'detail' }, 'Detalhe')),
+      React.createElement(CerneDialog, {
+        triggerLabel: 'Excluir', isOpen: true, adaptive: true,
+        title: 'Excluir?', text: 'Sem volta.', cancelLabel: 'Manter', confirmLabel: 'Excluir', danger: true,
+      }),
+      React.createElement(CerneMenu, {
+        label: 'Ordenar', adaptive: true, selectedId: 'recentes',
+        items: [{ id: 'recentes', label: 'Mais recentes' }, { id: 'nome', label: 'Nome' }],
+      }),
+    ),
+  );
+  assert.ok(container.querySelector('.ds-screen.ds-screen--list-detail .ds-screen__list'));
+  assert.ok(container.querySelector('.ds-screen--list-detail .ds-screen__detail'));
+  assert.ok(document.querySelector('.ds-dialog-overlay--adaptive .ds-dialog--adaptive'),
+    'dialog adaptativo sem classes de tela cheia');
+  const button = [...container.querySelectorAll('button')].find((b) => b.textContent.includes('Ordenar'));
+  await act(async () => {
+    button.dispatchEvent(new dom.window.MouseEvent('mousedown', { bubbles: true }));
+    button.dispatchEvent(new dom.window.MouseEvent('mouseup', { bubbles: true }));
+    button.click();
+  });
+  const menu = document.querySelector('[role="menu"]');
+  assert.ok(menu && /ds-menu__list--adaptive/.test(menu.className), 'menu adaptativo sem classe de folha');
+  assert.ok(document.querySelector('.ds-menu__popover--adaptive .ds-menu__title'),
+    'folha sem título');
+  await act(async () => root.unmount());
+});

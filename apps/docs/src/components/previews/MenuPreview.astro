@@ -16,5 +16,19 @@ import Icon from '../Icon.astro';
       </button></li>
     </ul>
   </div>
-  <p class="preview-hint">Setas percorrem, Esc fecha e devolve o foco, clique fora fecha.</p>
+  <div class="ds-menu ds-menu--adaptive" data-ds-menu>
+    <button class="ds-button ds-button--secondary" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-ordenar-lista">
+      Ordenar <Icon name="chevron-down" size="sm" />
+    </button>
+    <ul class="ds-menu__list" id="menu-ordenar-lista" role="menu" aria-label="Ordenar" hidden>
+      <li class="ds-menu__title" role="presentation" aria-hidden="true">Ordenar</li>
+      <li><button class="ds-menu__item" type="button" role="menuitemradio" aria-checked="true" data-value="recentes">
+        <span>Mais recentes</span><span class="ds-menu__check"><Icon name="check" size="sm" /></span>
+      </button></li>
+      <li><button class="ds-menu__item" type="button" role="menuitemradio" aria-checked="false" data-value="nome">
+        <span>Nome</span><span class="ds-menu__check"><Icon name="check" size="sm" /></span>
+      </button></li>
+    </ul>
+  </div>
+  <p class="preview-hint">Setas percorrem, Esc fecha e devolve o foco, clique fora fecha. O adaptativo abre como folha na base abaixo de 640px.</p>
 </Preview>

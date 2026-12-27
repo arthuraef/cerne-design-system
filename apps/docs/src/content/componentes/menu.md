@@ -10,12 +10,14 @@ variantes:
   - "ações — executar e fechar"
   - "escolha — menuitemradio com selecionado marcado"
   - "idioma — código, nome e marca no ativo"
+  - "adaptativo (ds-menu--adaptive) — mesma seleção; no compacto (<640px) abre como folha na base da tela"
 tamanhos:
   - "único — largura mínima de leitura"
 estados:
   - "fechado"
   - "aberto — foco no item selecionado ou primeiro"
   - "item sob teclado/cursor"
+  - "compacto adaptativo — folha com título visível e itens de 48px"
 acessibilidade:
   - "Setas percorrem, Esc fecha e devolve o foco"
   - "Clique fora fecha"
@@ -42,7 +44,7 @@ HTML/CSS real nas três marcas, claro e escuro.
 
 ## Variantes
 
-ações — executar e fechar; escolha — menuitemradio com selecionado marcado; idioma — código, nome e marca no ativo.
+ações — executar e fechar; escolha — menuitemradio com selecionado marcado; idioma — código, nome e marca no ativo. Adaptativo por contexto (`ds-menu--adaptive`, React `adaptive`): no desktop a seleção abre como menu ancorado ao botão; no compacto (abaixo de 640px), como folha ancorada na base da tela, com título e alvo de toque de 48px. Mesmo DOM, mesmo teclado, mesmo `aria-checked`. Escolha em formulário continua sendo Select nativo — a plataforma já abre a folha dela.
 
 ## Estados
 

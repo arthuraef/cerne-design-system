@@ -19,7 +19,9 @@
     "identidade",
     "componentes",
     "tokens",
-    "comandos"
+    "comandos",
+    "presetsDeTela",
+    "adaptativosPorContexto"
   ],
   "properties": {
     "nome": {
@@ -55,6 +57,37 @@
     },
     "licenca": {
       "const": "MIT"
+    },
+    "presetsDeTela": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "nome",
+          "intencao",
+          "classe",
+          "regioes",
+          "faixas",
+          "quandoUsar",
+          "quandoNaoUsar",
+          "limitesDaMarca"
+        ]
+      }
+    },
+    "adaptativosPorContexto": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "nome",
+          "componente",
+          "classe",
+          "realizacoes",
+          "invariantes"
+        ]
+      }
     }
   }
 }

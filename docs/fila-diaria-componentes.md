@@ -6,16 +6,13 @@ Rotina pedida por Arthur em 23/12/2026: todos os dias às 8h30 (America/Recife),
 - (nenhuma pendente em 24/12/2026)
 
 
-## Padrões de layout como dado (aprovado por Arthur em 25/12/2026)
-Referência: material 3.23 (md3.io) — scaffold como sistema de layout dirigido por dados.
-- [ ] Presets de tela declarados como dado no manifesto (lista-detalhe, painel de apoio, tela dividida, painel único): intenção no núcleo, realização escolhível pela marca, consumível por agente
-- [ ] Componentes adaptativos por contexto: decisão modal vira tela cheia no compacto; seleção abre folha no celular e menu no desktop
-
 ## Rampas por luminosidade percebida (aprovado por Arthur em 25/12/2026)
 Referência: reel designmotionhq sobre escala de cinzas (OKLCH, fundir degraus redundantes).
 - [ ] Auditar rampas primitivas por luminosidade OKLCH, fundir degraus a menos de 3 pontos percebidos, declarar no contrato distância percebida mínima para degrau novo — sem abandonar o alvo de contraste já documentado
 
 ## Feitos
+- [x] 27/12/2026 Presets de tela como dado no manifesto (`presetsDeTela`: painel único, lista-detalhe, painel de apoio, tela dividida — regiões/faixas/limites da marca; CLI `cerne presets`, llms/contexto, classes `ds-screen*`, React `CerneScreen`)
+- [x] 27/12/2026 Adaptativos por contexto (`adaptativosPorContexto`): Dialog `ds-dialog--adaptive` vira tela cheia no compacto; Menu `ds-menu--adaptive` abre folha na base no celular e menu no desktop (core + React `adaptive`)
 - [x] 26/12/2026 Input telefone: máscara BR progressiva, fixo/celular, DDI 55 colado descartado (core `data-ds-format` + React `format`)
 - [x] 26/12/2026 Input moeda: dígitos viram centavos, R$ 1.234,56, vazio fica vazio, cru decimal em `data-ds-raw-value`
 - [x] 26/12/2026 Input documento: CPF até 11 dígitos, CNPJ 12–14 pelo tamanho; máscara não valida dígito verificador (declarado)

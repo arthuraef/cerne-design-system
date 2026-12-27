@@ -107,6 +107,46 @@ import { componentsJs } from '../lib/tokens';
   </Preview>
 
 
+  <h2>Presets de tela</h2>
+  <p>
+    A tela começa por uma intenção declarada como dado no manifesto
+    (<code>presetsDeTela</code>, CLI <code>cerne presets</code>): regiões, ordem de
+    leitura e o que empilha em cada faixa são do núcleo; a marca troca proporção e
+    superfície dentro dos tokens <code>layout.*</code>, nunca a ordem do DOM.
+    Painel único (<code>ds-screen--single</code>) para uma tarefa por vez;
+    lista-detalhe (<code>ds-screen--list-detail</code>) para escolher e ler sem perder
+    a lista; painel de apoio (<code>ds-screen--support</code>) para principal com resumo
+    ao lado; tela dividida (<code>ds-screen--split</code>) para dois painéis pares.
+    No compacto, decisão modal vira tela cheia (<code>ds-dialog--adaptive</code>) e
+    seleção abre como folha na base (<code>ds-menu--adaptive</code>) — mesma semântica,
+    outra superfície.
+  </p>
+  <Preview label="Preset lista-detalhe">
+    <div class="ds-screen ds-screen--list-detail" style="width:100%">
+      <div class="ds-screen__list">
+        <a class="ds-list-row" href="/componentes/dialog/">
+          <span class="ds-list-row__number">01</span>
+          <span><h3 class="ds-list-row__title">Dialog</h3>
+          <p class="ds-list-row__description">Decisão modal, adaptativa no compacto.</p></span>
+          <span class="ds-list-row__meta">Modal</span>
+        </a>
+        <a class="ds-list-row" href="/componentes/menu/">
+          <span class="ds-list-row__number">02</span>
+          <span><h3 class="ds-list-row__title">Menu</h3>
+          <p class="ds-list-row__description">Seleção que vira folha no celular.</p></span>
+          <span class="ds-list-row__meta">Seleção</span>
+        </a>
+      </div>
+      <div class="ds-screen__detail">
+        <article class="ds-card" style="max-width:none">
+          <h3 class="ds-card__title">Detalhe sem perder a lista</h3>
+          <p class="ds-card__text">Em tela larga, lista e detalhe dividem a largura; no compacto, empilham na ordem do DOM — lista primeiro, detalhe depois, com volta visível.</p>
+        </article>
+      </div>
+    </div>
+    <p class="preview-hint">Redimensione: abaixo de 1024px o preset empilha; a ordem de leitura não muda.</p>
+  </Preview>
+
   <h2>Hero com busca</h2>
   <p>
     Abertura editorial: eyebrow, título em display, manifesto curto e busca como

@@ -159,6 +159,108 @@ export const DECISIONS_TAKEN = [
   'cerne = núcleo vivo da madeira (leitura oficial) + símbolo desenhado',
 ];
 
+// Presets de tela como dado (aprovado por Arthur em 25/12/2026; fila
+// diária 27/12/2026): a intenção — regiões, ordem de leitura, o que
+// empilha em cada faixa — é do núcleo e viaja no manifesto para agente
+// consumir sem ler CSS. A realização padrão são as classes ds-screen*;
+// a marca troca proporção/superfície dentro dos tokens layout.*, nunca
+// a ordem do DOM nem esconde região sem caminho de volta.
+export const SCREEN_PRESETS = [
+  {
+    id: 'painel-unico', nome: 'Painel único',
+    intencao: 'Uma tarefa ou leitura por vez, sem região concorrente.',
+    classe: 'ds-screen ds-screen--single',
+    regioes: [{ papel: 'main', classe: 'ds-screen__main', obrigatoria: true }],
+    faixas: {
+      compacto: 'coluna única, gutter compacto',
+      medio: 'coluna única centrada (container narrow)',
+      expandido: 'coluna única centrada; main limitada à largura de leitura',
+    },
+    quandoUsar: 'Formulário, confirmação, artigo, fluxo passo a passo.',
+    quandoNaoUsar: 'Quando comparar ou consultar outra região faz parte da tarefa — use lista-detalhe ou painel de apoio.',
+    limitesDaMarca: 'Largura dentro de layout.container.* e layout.surface.reading; nunca duas colunas disfarçadas.',
+  },
+  {
+    id: 'lista-detalhe', nome: 'Lista-detalhe',
+    intencao: 'Escolher um item na lista e ler/editar o detalhe sem perder a lista.',
+    classe: 'ds-screen ds-screen--list-detail',
+    regioes: [
+      { papel: 'list', classe: 'ds-screen__list', obrigatoria: true },
+      { papel: 'detail', classe: 'ds-screen__detail', obrigatoria: true },
+    ],
+    faixas: {
+      compacto: 'empilha na ordem do DOM: lista, depois detalhe (detalhe pode começar oculto até a seleção, com volta visível para a lista)',
+      medio: 'empilha como no compacto',
+      expandido: 'duas colunas a partir de layout.breakpoint.lg: lista entre layout.surface.sidebar e layout.surface.drawer, detalhe flexível',
+    },
+    quandoUsar: 'Caixa de entrada, catálogo com ficha, configurações por seção.',
+    quandoNaoUsar: 'Detalhe que é decisão modal — isso é Dialog adaptativo, não região.',
+    limitesDaMarca: 'Proporção das colunas dentro dos tokens de layout; ordem lista→detalhe e foco após selecionar são do núcleo.',
+  },
+  {
+    id: 'painel-de-apoio', nome: 'Painel de apoio',
+    intencao: 'Conteúdo principal com apoio consultável ao lado (resumo, ajuda, metadados).',
+    classe: 'ds-screen ds-screen--support',
+    regioes: [
+      { papel: 'main', classe: 'ds-screen__main', obrigatoria: true },
+      { papel: 'support', classe: 'ds-screen__support', obrigatoria: true },
+    ],
+    faixas: {
+      compacto: 'empilha: principal primeiro, apoio depois — apoio nunca empurra a tarefa para fora da primeira tela',
+      medio: 'empilha como no compacto',
+      expandido: 'principal flexível + apoio de 16–22rem a partir de layout.breakpoint.lg',
+    },
+    quandoUsar: 'Checkout com resumo, editor com propriedades, artigo com sumário.',
+    quandoNaoUsar: 'Apoio que vira segunda tarefa — aí são dois painéis pares (tela dividida).',
+    limitesDaMarca: 'Superfície e largura do apoio dentro dos tokens; apoio não recebe a ação primária da tela.',
+  },
+  {
+    id: 'tela-dividida', nome: 'Tela dividida',
+    intencao: 'Dois painéis pares para comparar ou transferir entre eles.',
+    classe: 'ds-screen ds-screen--split',
+    regioes: [
+      { papel: 'pane', classe: 'ds-screen__pane', obrigatoria: true },
+      { papel: 'pane', classe: 'ds-screen__pane', obrigatoria: true },
+    ],
+    faixas: {
+      compacto: 'empilha os dois painéis na ordem do DOM',
+      medio: 'dois painéis iguais a partir de layout.breakpoint.md',
+      expandido: 'dois painéis iguais com gutter largo',
+    },
+    quandoUsar: 'Antes/depois, origem/destino, código e prévia.',
+    quandoNaoUsar: 'Um lado é só apoio do outro — use painel de apoio e declare a hierarquia.',
+    limitesDaMarca: 'Divisor e superfície dos painéis; igualdade de largura é a intenção — proporção desigual muda o preset.',
+  },
+];
+
+// Componentes adaptativos por contexto (fila diária 27/12/2026): mesma
+// intenção e mesma semântica; a realização muda com a faixa. Compacto =
+// abaixo de layout.breakpoint.sm (640px).
+export const ADAPTIVE_CONTEXTS = [
+  {
+    id: 'decisao-modal', nome: 'Decisão modal',
+    componente: 'dialog', classe: 'ds-dialog ds-dialog--adaptive',
+    realizacoes: {
+      compacto: 'tela cheia: sem margem de overlay, ações empilhadas no fim da tela',
+      medioEExpandido: 'dialog centrado na largura de layout.surface.dialog*',
+    },
+    invariantes: 'Esc cancela sem confirmar, foco preso, foco inicial na ação segura e retorno de foco à origem — em qualquer faixa.',
+  },
+  {
+    id: 'selecao', nome: 'Seleção',
+    componente: 'menu', classe: 'ds-menu ds-menu--adaptive',
+    realizacoes: {
+      compacto: 'folha ancorada na base da tela, título visível, itens com alvo de 48px',
+      medioEExpandido: 'menu ancorado ao botão que abriu',
+    },
+    invariantes: 'Setas percorrem, Esc fecha e devolve o foco, selecionado anunciado com aria-checked — em qualquer faixa. Escolha em formulário continua sendo Select nativo (a plataforma já abre a folha dela).',
+  },
+];
+
+export function listScreenPresets() {
+  return SCREEN_PRESETS;
+}
+
 export function buildManifest(sources = loadSources()) {
   const { pkg, primitiveTokens, foundationTokens, componentTokens, brands, components } = sources;
   // Descrição de uso do token semântico: fundação ou marca-mãe (claro);
@@ -254,6 +356,8 @@ export function buildManifest(sources = loadSources()) {
       { nome: 'Página 404', pagina: '/padroes/', resumo: 'Erro nomeado com busca, links de saída e Callout — nunca beco sem saída.' },
       { nome: 'Índice editorial', pagina: '/padroes/', resumo: 'ListRow para domínios e índice A–Z, com seção vazia explicada.' },
     ],
+    presetsDeTela: SCREEN_PRESETS,
+    adaptativosPorContexto: ADAPTIVE_CONTEXTS,
     tokens: {
       primitivos: [...primitiveTokens.entries()].sort(([a], [b]) => a.localeCompare(b))
         .map(([p, t]) => ({ caminho: p, tipo: t.$type ?? null, valor: cssValue(t.$value, t.$type), descricao: t.$description ?? '' })),
@@ -275,7 +379,7 @@ export function buildManifest(sources = loadSources()) {
     comandos: {
       ci: 'npm run ci',
       auditoria: 'npm run audit',
-      cli: 'npm run cerne -- <comando> (audit | components | component <slug> | tokens | token <caminho> | context | verify <arquivo> | evals | exceptions | manifest)',
+      cli: 'npm run cerne -- <comando> (audit | components | component <slug> | presets | tokens | token <caminho> | context | verify <arquivo> | evals | exceptions | manifest)',
       mcp: 'npm run mcp (stdio, JSON-RPC; somente leitura/validação)',
       evals: 'npm run evals',
       manifesto: 'npm run manifest (regenera) / npm run manifest:check (falha se desatualizado)',
@@ -318,6 +422,11 @@ export function buildLlmsTxt(sources = loadSources()) {
     '## Padrões',
     '',
     ...m.padroes.map((p) => `- [${p.nome}](${p.pagina}): ${p.resumo}`),
+    '',
+    '## Presets de tela e adaptativos por contexto',
+    '',
+    ...m.presetsDeTela.map((p) => `- ${p.nome} (\`${p.classe}\`): ${p.intencao} Regiões: ${p.regioes.map((r) => r.classe).join(', ')}. Compacto: ${p.faixas.compacto}. Expandido: ${p.faixas.expandido}.`),
+    ...m.adaptativosPorContexto.map((a) => `- ${a.nome} (\`${a.classe}\`): compacto = ${a.realizacoes.compacto}; demais faixas = ${a.realizacoes.medioEExpandido}. ${a.invariantes}`),
     '',
     '## Tokens',
     '',
@@ -399,6 +508,11 @@ export function buildContext({ component = null } = {}, sources = loadSources())
     '',
     ...m.marcas.map((b) => `- ${b.nome}: \`data-brand="${b.id}"\` (${b.tipo}), modos ${b.modos.join('/')} via \`data-mode\``),
     '- Densidade: \`data-density="compact"\` aperta controles/campos/listas/tabelas; sem atributo = confortável. Camadas: \`ds-layer-01/02/03\` sobre \`surface.default\`, sem pular nem repetir camada adjacente.',
+    '',
+    '## Presets de tela (intenção no núcleo, realização da marca dentro dos limites)',
+    '',
+    ...m.presetsDeTela.map((p) => `- ${p.nome} (\`${p.classe}\`): ${p.intencao} Quando usar: ${p.quandoUsar} Limites da marca: ${p.limitesDaMarca}`),
+    ...m.adaptativosPorContexto.map((a) => `- Adaptativo ${a.nome} (\`${a.classe}\`): compacto = ${a.realizacoes.compacto}; demais faixas = ${a.realizacoes.medioEExpandido}.`),
     '',
   ];
   for (const c of comps) {

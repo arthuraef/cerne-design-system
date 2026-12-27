@@ -9,12 +9,14 @@ anatomia:
 variantes:
   - "confirmação — decisão com consequência, incluindo destrutiva"
   - "informativo — conteúdo que exige atenção antes de continuar"
+  - "adaptativo (ds-dialog--adaptive) — mesma decisão; no compacto (<640px) vira tela cheia com ações empilhadas"
 tamanhos:
   - "único — largura máxima de leitura, margem segura em telas pequenas"
 estados:
   - "fechado"
   - "aberto modal — showModal, fundo isolado pelo overlay"
   - "fechamento por Esc, cancelar ou confirmar, com foco de volta à origem"
+  - "compacto adaptativo — tela cheia, ações no fim da tela, sem margem de overlay"
 acessibilidade:
   - "aria-labelledby no título e aria-describedby na consequência"
   - "Foco inicial na ação segura em confirmação destrutiva"
@@ -46,6 +48,12 @@ feito à mão — comportamento da plataforma, não reinventado.
 
 Confirmação, para decisão com consequência; informativo, para atenção
 obrigatória. Formulário longo não é variante de dialog.
+
+Adaptativo por contexto (`ds-dialog--adaptive`, React `adaptive`): a
+intenção não muda com a tela — no compacto (abaixo de 640px) a realização
+vira tela cheia, com as ações empilhadas no fim; nas demais faixas é o
+dialog centrado. Esc, foco preso, foco inicial na ação segura e retorno
+de foco valem em qualquer faixa.
 
 ## Estados
 

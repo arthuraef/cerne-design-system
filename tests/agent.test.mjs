@@ -16,6 +16,7 @@ import { runEvals } from '../tools/run-evals.mjs';
 
 const sources = loadSources();
 const read = (p) => readFileSync(path.join(repoRoot, p), 'utf8');
+const schemaPresetsRequired = () => JSON.parse(read('schemas/manifest.schema.json')).properties.presetsDeTela.items.required;
 
 test('manifesto gerado das fontes, em dia e conforme o schema', () => {
   const manifest = buildManifest(sources);
@@ -23,6 +24,13 @@ test('manifesto gerado das fontes, em dia e conforme o schema', () => {
   assert.equal(manifest.publicado, false);
   assert.equal(manifest.componentes.length, 48);
   assert.equal(manifest.padroes.length, 7);
+  assert.deepEqual(manifest.presetsDeTela.map((p) => p.id),
+    ['painel-unico', 'lista-detalhe', 'painel-de-apoio', 'tela-dividida']);
+  for (const preset of manifest.presetsDeTela) {
+    for (const field of schemaPresetsRequired()) assert.ok(field in preset, `${preset.id} sem ${field}`);
+    assert.ok(preset.regioes.length >= 1 && preset.faixas.compacto && preset.faixas.expandido);
+  }
+  assert.deepEqual(manifest.adaptativosPorContexto.map((a) => a.id), ['decisao-modal', 'selecao']);
   assert.equal(manifest.tokens.componente.length, 387);
   assert.equal(manifest.decisoesTomadasEm20261218.length, 15);
   assert.deepEqual(manifest.decisoesPendentesDoMantenedor, []);

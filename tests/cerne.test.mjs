@@ -203,6 +203,35 @@ test('Footer 26/12/2026: com/sem logo e colunas de sitemap', () => {
     'logo/columns ausentes no React');
 });
 
+test('presets de tela e adaptativos 27/12/2026: dado, CSS, docs e React', () => {
+  const css = read('packages/components/src/cerne.css');
+  for (const cls of ['.ds-screen {', '.ds-screen--single', '.ds-screen--list-detail',
+    '.ds-screen--support', '.ds-screen--split', '.ds-screen__list', '.ds-screen__detail',
+    '.ds-screen__main', '.ds-screen__support', '.ds-screen__pane',
+    '.ds-dialog--adaptive[open]', '.ds-menu--adaptive .ds-menu__list',
+    '.ds-menu--adaptive .ds-menu__title', '.ds-menu--adaptive .ds-menu__item']) {
+    assert.ok(css.includes(cls), `CSS sem ${cls}`);
+  }
+  // compacto = abaixo de layout.breakpoint.sm (640px); tela cheia e folha
+  assert.ok(css.includes('@media (max-width: 639px)'), 'corte compacto divergiu do breakpoint.sm');
+  assert.ok(css.includes('height: 100dvh'), 'dialog adaptativo sem tela cheia');
+  assert.ok(css.includes('inset: auto 0 0 0'), 'menu adaptativo sem folha na base');
+  assert.ok(css.includes('min-height: 48px'), 'folha sem alvo de toque de 48px');
+  // presets empilham e só abrem colunas nas faixas declaradas
+  assert.ok(css.includes('@media (min-width: 1024px)'), 'lista-detalhe/apoio sem faixa expandida');
+  assert.ok(css.includes('@media (min-width: 768px)'), 'tela dividida sem faixa média');
+  const padroes = read('apps/docs/src/pages/padroes.astro');
+  for (const term of ['Presets de tela', 'ds-screen--list-detail', 'ds-dialog--adaptive', 'ds-menu--adaptive']) {
+    assert.ok(padroes.includes(term), `padrões sem ${term}`);
+  }
+  assert.ok(read('apps/docs/src/components/previews/DialogPreview.astro').includes('ds-dialog--adaptive'));
+  assert.ok(read('apps/docs/src/components/previews/MenuPreview.astro').includes('ds-menu--adaptive'));
+  assert.ok(read('packages/react/src/Dialog.tsx').includes('adaptive?: boolean'));
+  assert.ok(read('packages/react/src/Menu.tsx').includes('adaptive?: boolean'));
+  const screen = read('packages/react/src/Screen.tsx');
+  assert.ok(screen.includes('CerneScreen') && screen.includes("'list-detail'"), 'CerneScreen ausente');
+});
+
 test('JS de comportamento: tabs, dialog, toast, contador, accordion, tabela, avatar e loading', () => {
   const js = read('packages/components/src/cerne.js');
   for (const term of ['ArrowRight', 'ArrowLeft', 'Home', 'End', 'aria-selected',
