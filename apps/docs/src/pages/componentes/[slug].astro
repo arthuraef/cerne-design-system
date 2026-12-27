@@ -65,6 +65,8 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
 const isColor = (v: string) => /^#[0-9a-f]{6}$/i.test(v);
+// Quebra só em ponto natural (depois de "." ou "-"), nunca no meio da palavra.
+const breakable = (s: string) => s.split(/(?<=[.-])/);
 const PreviewComponent = previews[entry.id];
 ---
 <Base title={d.titulo} current="/componentes/" description={d.resumo}>
@@ -89,14 +91,15 @@ const PreviewComponent = previews[entry.id];
   <ul class="clean">{d.acessibilidade.map((i) => <li>{i}</li>)}</ul>
 
   <h2>Tokens usados</h2>
-  <div class="table-scroll"><table class="ds-table docs-table">
+  <div class="table-scroll"><table class="ds-table docs-table tokens-used">
     <thead><tr><th scope="col">Token</th><th scope="col">CSS</th>{brands.map((b) => <th scope="col">{b.name}</th>)}</tr></thead>
     <tbody>
       {d.tokens.map((p) => (
         <tr>
-          <td><code>{p}</code></td><td><code>{cssVarName(p)}</code></td>
+          <td><code>{breakable(p).map((part) => <>{part}<wbr /></>)}</code></td>
+          <td><code>{breakable(cssVarName(p)).map((part) => <>{part}<wbr /></>)}</code></td>
           {brands.map((b) => (
-            <td>{isColor(b.resolved[p] ?? '') && <span class="swatch" style={`background:${b.resolved[p]}`}></span>}<code>{b.resolved[p] ?? '—'}</code></td>
+            <td data-brand={b.name}>{isColor(b.resolved[p] ?? '') && <span class="swatch" style={`background:${b.resolved[p]}`}></span>}<code>{b.resolved[p] ?? '—'}</code></td>
           ))}
         </tr>
       ))}
