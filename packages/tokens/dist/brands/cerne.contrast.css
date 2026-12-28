@@ -229,6 +229,7 @@
   --ds-component-switch-thumb-background: #FFFFFF; /** Polegar elevado sobre o trilho desligado, par validado. */
   --ds-component-switch-checked-background: #000000; /** Ligado usa o papel de ação da marca. */
   --ds-component-switch-checked-thumb: #FFFFFF; /** Polegar sobre o trilho ligado, par do Button primário. */
+  --ds-component-switch-checked-hover-background: #111827; /** Hover do trilho ligado segue o hover do Button primário. */
   --ds-component-switch-label: #000000; /** Rótulo do efeito imediato, contraste principal. */
   --ds-component-switch-help: #111827; /** Consequência de ligar/desligar, subordinada e legível. */
   --ds-component-switch-radius: 999px; /** Trilho e polegar são cápsula/círculo por forma. */
@@ -344,6 +345,7 @@
   --ds-component-slider-fill: #000000; /** Parte preenchida no papel de ação. */
   --ds-component-slider-thumb-background: #FFFFFF; /** Polegar elevado sobre o trilho. */
   --ds-component-slider-thumb-border: #000000; /** Contorno do polegar no papel de ação. */
+  --ds-component-slider-thumb-hover-background: #F3F4F6; /** Hover do polegar: fundo secundário de hover, sem mudar o preenchimento. */
   --ds-component-slider-label: #000000; /** Rótulo do valor com contraste principal. */
   --ds-component-slider-readout: #111827; /** Valor atual subordinado e legível. */
   --ds-component-slider-radius: 999px; /** Trilho e polegar em cápsula/círculo. */
@@ -358,6 +360,7 @@
   --ds-component-pagination-direction: #111827; /** Direção subordinada: Anterior/Próximo. */
   --ds-component-pagination-title: #000000; /** Título do destino com contraste principal. */
   --ds-component-pagination-hover-background: #FFFFFF; /** Hover suave do destino. */
+  --ds-component-pagination-pressed-background: #D1D5DB; /** Destino pressionado: um degrau além do hover, como no Button secundário. */
   --ds-component-pagination-radius: 16px; /** Raio de superfície da marca. */
   --ds-component-menu-background: #FFFFFF; /** Superfície flutuante elevada. */
   --ds-component-menu-border: #4B5563; /** Delimitação discreta do menu. */

@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   flattenTokens, validateBrand, CONTRAST_PAIRS, contrastRatio, loadTokenDocs,
+  oklchLightness, validatePrimitiveRamps, RAMP_MIN_STEP,
 } from '../packages/tokens/scripts/build.mjs';
 import {
   generatePalette, generateBrandDoc, solveLightness, hexToHsl,
@@ -62,6 +63,29 @@ test('marca demo gerada (examples/paleta-gerada) passa no gate do build', async 
   // regenerar da semente reproduz os arquivos versionados (sem drift manual)
   const regenerated = generateBrandDoc('#FFD400', { id: 'demo-gerada', name: 'Demo Gerada', mode: 'light', target: 'AAA' });
   assert.deepEqual(regenerated, light);
+});
+
+// Rampas por luminosidade percebida (rotina 28/12/2026): degrau vizinho a
+// menos de 3 pontos OKLCH é redundante; o contraste continua mandando.
+test('rampas primitivas: degraus vizinhos distam ao menos 3 pontos OKLCH', async () => {
+  assert.equal(Math.round(oklchLightness('#FFFFFF')), 100);
+  assert.equal(Math.round(oklchLightness('#000000')), 0);
+  const docs = await loadTokenDocs();
+  assert.deepEqual(validatePrimitiveRamps(flattenTokens(docs.primitive)), []);
+});
+
+test('rampas primitivas: degrau redundante é recusado, série de gráfico não é rampa', () => {
+  const prim = (entries) => new Map(entries.map(([p, hex]) => [p, { $value: { hex } }]));
+  const redundante = validatePrimitiveRamps(prim([
+    ['color.warm.200', '#E3D8C4'], ['color.warm.300', '#DDD3C2'],
+  ]));
+  assert.equal(redundante.length, 1);
+  assert.match(redundante[0], /\[RAMP_STEP\].*color\.warm\.200.*color\.warm\.300/);
+  // categorias de gráfico distinguem por matiz: luminosidade próxima é ok
+  assert.deepEqual(validatePrimitiveRamps(prim([
+    ['color.chartLight.01', '#1D4ED8'], ['color.chartLight.02', '#EA580C'],
+  ])), []);
+  assert.equal(RAMP_MIN_STEP, 3);
 });
 
 test('playground: página gerada com 4 componentes, preview e código', () => {

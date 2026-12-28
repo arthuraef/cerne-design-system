@@ -31,7 +31,7 @@ test('manifesto gerado das fontes, em dia e conforme o schema', () => {
     assert.ok(preset.regioes.length >= 1 && preset.faixas.compacto && preset.faixas.expandido);
   }
   assert.deepEqual(manifest.adaptativosPorContexto.map((a) => a.id), ['decisao-modal', 'selecao']);
-  assert.equal(manifest.tokens.componente.length, 390);
+  assert.equal(manifest.tokens.componente.length, 393);
   assert.equal(manifest.decisoesTomadasEm20261218.length, 15);
   assert.deepEqual(manifest.decisoesPendentesDoMantenedor, []);
   assert.equal(manifest.licenca, 'MIT');

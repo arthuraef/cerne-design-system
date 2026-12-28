@@ -537,6 +537,11 @@
           "$value": "{color.action.primary.text}",
           "$type": "color",
           "$description": "Polegar sobre o trilho ligado, par do Button primário."
+        },
+        "hoverBackground": {
+          "$value": "{color.action.primary.backgroundHover}",
+          "$type": "color",
+          "$description": "Hover do trilho ligado segue o hover do Button primário."
         }
       },
       "label": {
@@ -1168,6 +1173,11 @@
         "$type": "color",
         "$description": "Contorno do polegar no papel de ação."
       },
+      "thumbHoverBackground": {
+        "$value": "{color.action.secondary.backgroundHover}",
+        "$type": "color",
+        "$description": "Hover do polegar: fundo secundário de hover, sem mudar o preenchimento."
+      },
       "label": {
         "$value": "{color.text.primary}",
         "$type": "color",
@@ -1241,6 +1251,11 @@
         "$value": "{color.action.secondary.background}",
         "$type": "color",
         "$description": "Hover suave do destino."
+      },
+      "pressedBackground": {
+        "$value": "{color.action.secondary.backgroundPressed}",
+        "$type": "color",
+        "$description": "Destino pressionado: um degrau além do hover, como no Button secundário."
       },
       "radius": {
         "$value": "{radius.surface}",

@@ -350,6 +350,18 @@ function initCopy(scope) {
 }
 
 function initSliders(scope) {
+  // Preenchimento do trilho (WebKit não tem ::-moz-range-progress):
+  // --ds-slider-percent acompanha o valor em todo slider do núcleo.
+  scope.querySelectorAll('.ds-slider__input').forEach((slider) => {
+    const paint = () => {
+      const min = Number(slider.min || 0);
+      const max = Number(slider.max || 100);
+      const percent = max > min ? ((Number(slider.value) - min) / (max - min)) * 100 : 0;
+      slider.style.setProperty('--ds-slider-percent', `${percent}%`);
+    };
+    slider.addEventListener('input', paint);
+    paint();
+  });
   scope.querySelectorAll('[data-ds-slider-readout-for]').forEach((readout) => {
     const slider = document.getElementById(readout.getAttribute('data-ds-slider-readout-for') ?? '');
     if (!slider) return;

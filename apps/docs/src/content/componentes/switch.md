@@ -15,6 +15,7 @@ tamanhos:
 estados:
   - "off — trilho neutro, polegar à esquerda"
   - "on — trilho no papel de ação, polegar à direita"
+  - "hover — trilho ligado segue o hover da ação; desligado reforça a borda"
   - "focus-visible — anel de foco de 3px"
   - "disabled — indisponível com motivo em texto"
 acessibilidade:
@@ -28,6 +29,7 @@ tokens:
   - "component.switch.thumb.background"
   - "component.switch.checked.background"
   - "component.switch.checked.thumb"
+  - "component.switch.checked.hoverBackground"
   - "component.switch.label"
   - "component.switch.help"
   - "component.switch.radius"
@@ -54,7 +56,7 @@ independentes; agrupar visualmente não cria grupo de escolha.
 ## Estados
 
 Off é neutro com polegar à esquerda; on usa o papel de ação com polegar à
-direita. Disabled exige motivo em texto.
+direita. Hover reforça o trilho sem trocar o estado. Disabled apaga o conjunto inteiro (trilho, rótulo e ajuda) e exige motivo em texto.
 
 ## Acessibilidade
 

@@ -530,6 +530,7 @@
 }
 .ds-switch__track {
   appearance: none;
+  box-sizing: border-box;
   width: 52px;
   height: 32px;
   margin: 2px 0 0;
@@ -553,9 +554,12 @@
   transition: transform var(--ds-motion-duration-fast) var(--ds-motion-easing-standard);
 }
 .ds-switch__track:checked { background: var(--ds-component-switch-checked-background); border-color: var(--ds-component-switch-checked-background); }
+.ds-switch:hover .ds-switch__track:checked:not(:disabled) { background: var(--ds-component-switch-checked-hover-background); border-color: var(--ds-component-switch-checked-hover-background); }
+.ds-switch:hover .ds-switch__track:not(:checked):not(:disabled) { border-color: var(--ds-component-switch-checked-background); }
 .ds-switch__track:checked::before { transform: translate(19px, -50%); background: var(--ds-component-switch-checked-thumb); }
 .ds-switch__track:focus-visible { outline: var(--ds-border-width-emphasis) solid var(--ds-color-focus-ring); outline-offset: 3px; }
-.ds-switch__track:disabled { cursor: not-allowed; opacity: .55; }
+.ds-switch__track:disabled { cursor: not-allowed; }
+.ds-switch:has(.ds-switch__track:disabled) { cursor: not-allowed; opacity: .55; }
 .ds-switch__label { font-weight: 700; color: var(--ds-component-switch-label); }
 .ds-switch__help { font-size: .9rem; color: var(--ds-component-switch-help); }
 
@@ -975,15 +979,20 @@ pre.ds-code-block { margin: 0; padding: 16px; overflow-x: auto; }
   width: 100%;
   height: 32px;
   background: transparent;
-  cursor: pointer;
+  cursor: grab;
+  /* Preenchimento WebKit: initSliders mantém --ds-slider-percent no valor
+     atual; sem JS, o padrão é a metade do intervalo. */
+  --ds-slider-percent: 50%;
 }
+.ds-slider__input:active { cursor: grabbing; }
 .ds-slider__input::-webkit-slider-runnable-track {
   height: 6px;
   border-radius: var(--ds-component-slider-radius);
-  background: var(--ds-component-slider-track);
+  background: linear-gradient(to right, var(--ds-component-slider-fill) 0 var(--ds-slider-percent), var(--ds-component-slider-track) var(--ds-slider-percent) 100%);
 }
 .ds-slider__input::-webkit-slider-thumb {
   appearance: none;
+  box-sizing: border-box;
   width: 24px;
   height: 24px;
   margin-top: -9px;
@@ -1002,12 +1011,15 @@ pre.ds-code-block { margin: 0; padding: 16px; overflow-x: auto; }
   background: var(--ds-component-slider-fill);
 }
 .ds-slider__input::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
   border-radius: var(--ds-component-slider-radius);
   background: var(--ds-component-slider-thumb-background);
   border: var(--ds-border-width-emphasis) solid var(--ds-component-slider-thumb-border);
 }
+.ds-slider__input:hover:not(:disabled)::-webkit-slider-thumb { background: var(--ds-component-slider-thumb-hover-background); }
+.ds-slider__input:hover:not(:disabled)::-moz-range-thumb { background: var(--ds-component-slider-thumb-hover-background); }
 .ds-slider__input:focus-visible { outline: var(--ds-border-width-emphasis) solid var(--ds-color-focus-ring); outline-offset: 3px; }
 .ds-slider__input:disabled { cursor: not-allowed; opacity: .55; }
 
@@ -1040,11 +1052,16 @@ pre.ds-code-block { margin: 0; padding: 16px; overflow-x: auto; }
   transition: background-color var(--ds-motion-duration-fast) var(--ds-motion-easing-standard);
 }
 .ds-pagination__link:hover { background: var(--ds-component-pagination-hover-background); }
+.ds-pagination__link:active { background: var(--ds-component-pagination-pressed-background); }
 .ds-pagination__link:focus-visible { outline: var(--ds-border-width-emphasis) solid var(--ds-color-focus-ring); outline-offset: 3px; }
 .ds-pagination__link--next { text-align: right; justify-items: end; }
 .ds-pagination__direction { color: var(--ds-component-pagination-direction); font-size: .8rem; font-weight: var(--ds-font-weight-bold); letter-spacing: .12em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 6px; }
 .ds-pagination__title { color: var(--ds-component-pagination-title); font-family: var(--ds-font-family-display); font-size: 1.15rem; }
-@media (max-width: 640px) { .ds-pagination { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .ds-pagination { grid-template-columns: 1fr; }
+  /* Sem anterior, o espaço reservado não vira linha fantasma no mobile. */
+  .ds-pagination__spacer { display: none; }
+}
 
 /* ---------- Menu ---------- */
 .ds-menu { position: relative; display: inline-block; }

@@ -9,7 +9,7 @@
   "publicado": false,
   "idioma": "pt-BR",
   "geradoDe": "fontes reais do repositório (tokens JSON, páginas de componente, registro, CSS) via tools/generate-manifest.mjs — não editar à mão",
-  "hashDasFontes": "c26d9269112314b7d661b55c298a62fb31af50ffbb2b200c74b6d779c94d61bf",
+  "hashDasFontes": "28d0927592373858cecadeb2a76f94adf29fc6c64ba5f14cb7fa3488d23281e5",
   "principios": [
     "Decisões explícitas: resolvida, delegável, julgamento e exceção são categorias visíveis.",
     "Marca escolhe valores dentro da superfície configurável; não redefine semântica, comportamento ou acessibilidade.",
@@ -811,6 +811,7 @@
       "estados": [
         "off — trilho neutro, polegar à esquerda",
         "on — trilho no papel de ação, polegar à direita",
+        "hover — trilho ligado segue o hover da ação; desligado reforça a borda",
         "focus-visible — anel de foco de 3px",
         "disabled — indisponível com motivo em texto"
       ],
@@ -826,6 +827,7 @@
         "component.switch.thumb.background",
         "component.switch.checked.background",
         "component.switch.checked.thumb",
+        "component.switch.checked.hoverBackground",
         "component.switch.label",
         "component.switch.help",
         "component.switch.radius"
@@ -1721,7 +1723,8 @@
       ],
       "estados": [
         "default",
-        "focus-visible no polegar",
+        "hover no polegar",
+        "focus-visible — anel ao redor do campo",
         "disabled com motivo"
       ],
       "acessibilidade": [
@@ -1734,6 +1737,7 @@
         "component.slider.fill",
         "component.slider.thumbBackground",
         "component.slider.thumbBorder",
+        "component.slider.thumbHoverBackground",
         "component.slider.label",
         "component.slider.readout",
         "component.slider.radius"
@@ -1828,6 +1832,7 @@
       "estados": [
         "default",
         "hover",
+        "pressed — um degrau além do hover",
         "focus-visible",
         "ausente — ponta da sequência vira voltar ao índice"
       ],
@@ -1842,6 +1847,7 @@
         "component.pagination.direction",
         "component.pagination.title",
         "component.pagination.hoverBackground",
+        "component.pagination.pressedBackground",
         "component.pagination.radius"
       ],
       "faca": [
@@ -1857,6 +1863,7 @@
         "ds-pagination__direction",
         "ds-pagination__link",
         "ds-pagination__link--next",
+        "ds-pagination__spacer",
         "ds-pagination__title"
       ],
       "documentacao": "apps/docs/src/content/componentes/pagination.md",
@@ -3574,7 +3581,7 @@
       {
         "caminho": "color.floresta.600",
         "tipo": "color",
-        "valor": "#2E4F38",
+        "valor": "#32533B",
         "descricao": "Primitivo — Verde da demo Floresta. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
@@ -3586,7 +3593,7 @@
       {
         "caminho": "color.floresta.700",
         "tipo": "color",
-        "valor": "#24402E",
+        "valor": "#223E2C",
         "descricao": "Primitivo — Verde da demo Floresta. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
@@ -3604,13 +3611,13 @@
       {
         "caminho": "color.green.100",
         "tipo": "color",
-        "valor": "#DCFCE7",
+        "valor": "#D8F8E3",
         "descricao": "Primitivo — Verde de sucesso no claro. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
         "caminho": "color.green.200",
         "tipo": "color",
-        "valor": "#BBF7D0",
+        "valor": "#B9F5CE",
         "descricao": ""
       },
       {
@@ -3694,7 +3701,7 @@
       {
         "caminho": "color.neutral.950",
         "tipo": "color",
-        "valor": "#1C1917",
+        "valor": "#13100E",
         "descricao": "Primitivo — Neutro de apoio (branco/preto/cinzas). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
@@ -3730,7 +3737,7 @@
       {
         "caminho": "color.orange.100",
         "tipo": "color",
-        "valor": "#FFEDD5",
+        "valor": "#FDEBD3",
         "descricao": "Primitivo — Laranja da demo Terracota. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
@@ -3844,7 +3851,7 @@
       {
         "caminho": "color.terracota.600",
         "tipo": "color",
-        "valor": "#5C3A24",
+        "valor": "#603D27",
         "descricao": "Primitivo — Terracota da demo homônima. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
@@ -3856,7 +3863,7 @@
       {
         "caminho": "color.terracota.700",
         "tipo": "color",
-        "valor": "#4A2E1D",
+        "valor": "#482C1B",
         "descricao": "Primitivo — Terracota da demo homônima. Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
@@ -3886,7 +3893,7 @@
       {
         "caminho": "color.warm.300",
         "tipo": "color",
-        "valor": "#DDD3C2",
+        "valor": "#D8CEBD",
         "descricao": "Primitivo — Paleta quente da marca-mãe (papel/madeira). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
@@ -3904,7 +3911,7 @@
       {
         "caminho": "color.warm.600",
         "tipo": "color",
-        "valor": "#7A6A55",
+        "valor": "#776752",
         "descricao": "Primitivo — Paleta quente da marca-mãe (papel/madeira). Não consumir direto em componente/página: use o token semântico que aponta para ele."
       },
       {
@@ -4061,7 +4068,7 @@
         "descricao": "Fundo escuro de destaque sobre página clara (faixa invertida, bloco de código, rodapé de contraste). Texto sobre ele é text.inverse; não usar como superfície comum nem com text.primary.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -4071,7 +4078,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -4111,8 +4118,8 @@
         "descricao": "Segundo nível aninhado, dentro de layer.01 (área interna de cartão, cabeçalho de tabela). Não usar direto sobre a página — sem layer.01 antes, a hierarquia quebra.",
         "valoresPorMarca": {
           "cerne": "#F0E8DA",
-          "demo-terracota": "#FFEDD5",
-          "demo-floresta": "#DCFCE7"
+          "demo-terracota": "#FDEBD3",
+          "demo-floresta": "#D8F8E3"
         },
         "valoresPorMarcaModo": {
           "cerne": {
@@ -4121,12 +4128,12 @@
             "contrast": "#F3F4F6"
           },
           "demo-terracota": {
-            "light": "#FFEDD5",
-            "dark": "#4A2E1D"
+            "light": "#FDEBD3",
+            "dark": "#482C1B"
           },
           "demo-floresta": {
-            "light": "#DCFCE7",
-            "dark": "#24402E"
+            "light": "#D8F8E3",
+            "dark": "#223E2C"
           }
         }
       },
@@ -4147,11 +4154,11 @@
           },
           "demo-terracota": {
             "light": "#F2BE9E",
-            "dark": "#5C3A24"
+            "dark": "#603D27"
           },
           "demo-floresta": {
             "light": "#BFE0BE",
-            "dark": "#2E4F38"
+            "dark": "#32533B"
           }
         }
       },
@@ -4161,7 +4168,7 @@
         "descricao": "Texto principal: títulos, corpo e rótulos sobre surface/layer. Não usar para apoio/metadado (text.secondary) nem sobre surface.inverse (text.inverse) ou preenchimento forte (text.onColor).",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -4171,7 +4178,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -4361,8 +4368,8 @@
         "descricao": "Fundo suave da ação alternativa e de áreas neutras de apoio (cabeçalho de tabela, avatar). Não compete com a primária; não usar para destacar a ação principal.",
         "valoresPorMarca": {
           "cerne": "#F0E8DA",
-          "demo-terracota": "#FFEDD5",
-          "demo-floresta": "#DCFCE7"
+          "demo-terracota": "#FDEBD3",
+          "demo-floresta": "#D8F8E3"
         },
         "valoresPorMarcaModo": {
           "cerne": {
@@ -4371,12 +4378,12 @@
             "contrast": "#FFFFFF"
           },
           "demo-terracota": {
-            "light": "#FFEDD5",
-            "dark": "#4A2E1D"
+            "light": "#FDEBD3",
+            "dark": "#482C1B"
           },
           "demo-floresta": {
-            "light": "#DCFCE7",
-            "dark": "#24402E"
+            "light": "#D8F8E3",
+            "dark": "#223E2C"
           }
         }
       },
@@ -4387,7 +4394,7 @@
         "valoresPorMarca": {
           "cerne": "#E3D8C4",
           "demo-terracota": "#FED7AA",
-          "demo-floresta": "#BBF7D0"
+          "demo-floresta": "#B9F5CE"
         },
         "valoresPorMarcaModo": {
           "cerne": {
@@ -4397,11 +4404,11 @@
           },
           "demo-terracota": {
             "light": "#FED7AA",
-            "dark": "#5C3A24"
+            "dark": "#603D27"
           },
           "demo-floresta": {
-            "light": "#BBF7D0",
-            "dark": "#2E4F38"
+            "light": "#B9F5CE",
+            "dark": "#32533B"
           }
         }
       },
@@ -4410,13 +4417,13 @@
         "variavelCss": "--ds-color-action-secondary-background-pressed",
         "descricao": "Pressed da ação secundária (:active/data-pressed), um degrau além do hover, par validado com action.secondary.text. Só no estado pressionado.",
         "valoresPorMarca": {
-          "cerne": "#DDD3C2",
+          "cerne": "#D8CEBD",
           "demo-terracota": "#FDBA74",
           "demo-floresta": "#86EFAC"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#DDD3C2",
+            "light": "#D8CEBD",
             "dark": "#2A251F",
             "contrast": "#D1D5DB"
           },
@@ -4511,8 +4518,8 @@
         "descricao": "Fundo do hover da ação ghost (em repouso é transparente), par validado com action.ghost.text. Só no hover.",
         "valoresPorMarca": {
           "cerne": "#F0E8DA",
-          "demo-terracota": "#FFEDD5",
-          "demo-floresta": "#DCFCE7"
+          "demo-terracota": "#FDEBD3",
+          "demo-floresta": "#D8F8E3"
         },
         "valoresPorMarcaModo": {
           "cerne": {
@@ -4521,12 +4528,12 @@
             "contrast": "#F3F4F6"
           },
           "demo-terracota": {
-            "light": "#FFEDD5",
-            "dark": "#4A2E1D"
+            "light": "#FDEBD3",
+            "dark": "#482C1B"
           },
           "demo-floresta": {
-            "light": "#DCFCE7",
-            "dark": "#24402E"
+            "light": "#D8F8E3",
+            "dark": "#223E2C"
           }
         }
       },
@@ -4537,7 +4544,7 @@
         "valoresPorMarca": {
           "cerne": "#E3D8C4",
           "demo-terracota": "#FED7AA",
-          "demo-floresta": "#BBF7D0"
+          "demo-floresta": "#B9F5CE"
         },
         "valoresPorMarcaModo": {
           "cerne": {
@@ -4547,11 +4554,11 @@
           },
           "demo-terracota": {
             "light": "#FED7AA",
-            "dark": "#5C3A24"
+            "dark": "#603D27"
           },
           "demo-floresta": {
-            "light": "#BBF7D0",
-            "dark": "#2E4F38"
+            "light": "#B9F5CE",
+            "dark": "#32533B"
           }
         }
       },
@@ -4760,23 +4767,23 @@
         "variavelCss": "--ds-color-border-default",
         "descricao": "Divisória e contorno decorativo de baixa ênfase (separador, borda de cartão). Não delimita controle essencial — campo e ação secundária usam border.strong/action.secondary.border (3:1).",
         "valoresPorMarca": {
-          "cerne": "#DDD3C2",
+          "cerne": "#D8CEBD",
           "demo-terracota": "#D1D5DB",
           "demo-floresta": "#86EFAC"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#DDD3C2",
+            "light": "#D8CEBD",
             "dark": "#3D362C",
             "contrast": "#4B5563"
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#5C3A24"
+            "dark": "#603D27"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#2E4F38"
+            "dark": "#32533B"
           }
         }
       },
@@ -4785,13 +4792,13 @@
         "variavelCss": "--ds-color-border-strong",
         "descricao": "Borda essencial de campo e controle sobre a superfície (mínimo 3:1). Não usar como divisória comum (border.default) nem para seleção (border.selected).",
         "valoresPorMarca": {
-          "cerne": "#7A6A55",
+          "cerne": "#776752",
           "demo-terracota": "#C2410C",
           "demo-floresta": "#15803D"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#7A6A55",
+            "light": "#776752",
             "dark": "#A79C8C",
             "contrast": "#000000"
           },
@@ -5337,7 +5344,7 @@
         "valoresPorMarca": {
           "cerne": "#F0FDF4",
           "demo-terracota": "#F0FDF4",
-          "demo-floresta": "#DCFCE7"
+          "demo-floresta": "#D8F8E3"
         },
         "valoresPorMarcaModo": {
           "cerne": {
@@ -5350,7 +5357,7 @@
             "dark": "#14301F"
           },
           "demo-floresta": {
-            "light": "#DCFCE7",
+            "light": "#D8F8E3",
             "dark": "#14301F"
           }
         }
@@ -5486,7 +5493,7 @@
         "descricao": "Fundo suave informativo/neutro (callout de informação). Texto sobre ele é feedback.info.text; não usar para sucesso/aviso disfarçado.",
         "valoresPorMarca": {
           "cerne": "#F0E8DA",
-          "demo-terracota": "#FFEDD5",
+          "demo-terracota": "#FDEBD3",
           "demo-floresta": "#EFF6FF"
         },
         "valoresPorMarcaModo": {
@@ -5496,7 +5503,7 @@
             "contrast": "#FFFFFF"
           },
           "demo-terracota": {
-            "light": "#FFEDD5",
+            "light": "#FDEBD3",
             "dark": "#17293D"
           },
           "demo-floresta": {
@@ -5561,7 +5568,7 @@
         "descricao": "Véu atrás de dialog/drawer/menu modal, com opacidade aplicada pelo componente. Não usar como superfície de conteúdo nem como fundo de página.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -5571,7 +5578,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#000000"
           },
           "demo-floresta": {
@@ -7316,23 +7323,23 @@
         "tipo": "color",
         "justificativa": "Delimitação discreta entre itens.",
         "valoresPorMarca": {
-          "cerne": "#DDD3C2",
+          "cerne": "#D8CEBD",
           "demo-terracota": "#D1D5DB",
           "demo-floresta": "#86EFAC"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#DDD3C2",
+            "light": "#D8CEBD",
             "dark": "#3D362C",
             "contrast": "#4B5563"
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#5C3A24"
+            "dark": "#603D27"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#2E4F38"
+            "dark": "#32533B"
           }
         }
       },
@@ -7425,7 +7432,7 @@
         "justificativa": "Título do disclosure com contraste principal.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -7435,7 +7442,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -7478,13 +7485,13 @@
         "tipo": "color",
         "justificativa": "Borda essencial do campo (mínimo 3:1).",
         "valoresPorMarca": {
-          "cerne": "#7A6A55",
+          "cerne": "#776752",
           "demo-terracota": "#C2410C",
           "demo-floresta": "#15803D"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#7A6A55",
+            "light": "#776752",
             "dark": "#A79C8C",
             "contrast": "#000000"
           },
@@ -7614,7 +7621,7 @@
         "justificativa": "Rótulo sempre visível; combobox sem rótulo é defeito.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -7624,7 +7631,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -7667,23 +7674,23 @@
         "tipo": "color",
         "justificativa": "Contorno discreto da lista flutuante.",
         "valoresPorMarca": {
-          "cerne": "#DDD3C2",
+          "cerne": "#D8CEBD",
           "demo-terracota": "#D1D5DB",
           "demo-floresta": "#86EFAC"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#DDD3C2",
+            "light": "#D8CEBD",
             "dark": "#3D362C",
             "contrast": "#4B5563"
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#5C3A24"
+            "dark": "#603D27"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#2E4F38"
+            "dark": "#32533B"
           }
         }
       },
@@ -7722,8 +7729,8 @@
         "justificativa": "Opção ativa por teclado/cursor, sem competir com a seleção.",
         "valoresPorMarca": {
           "cerne": "#F0E8DA",
-          "demo-terracota": "#FFEDD5",
-          "demo-floresta": "#DCFCE7"
+          "demo-terracota": "#FDEBD3",
+          "demo-floresta": "#D8F8E3"
         },
         "valoresPorMarcaModo": {
           "cerne": {
@@ -7732,12 +7739,12 @@
             "contrast": "#FFFFFF"
           },
           "demo-terracota": {
-            "light": "#FFEDD5",
-            "dark": "#4A2E1D"
+            "light": "#FDEBD3",
+            "dark": "#482C1B"
           },
           "demo-floresta": {
-            "light": "#DCFCE7",
-            "dark": "#24402E"
+            "light": "#D8F8E3",
+            "dark": "#223E2C"
           }
         }
       },
@@ -7776,7 +7783,7 @@
         "justificativa": "Opção legível com contraste principal.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -7786,7 +7793,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -7884,7 +7891,7 @@
         "justificativa": "Texto digitado com contraste de texto principal.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -7894,7 +7901,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -7911,8 +7918,8 @@
         "justificativa": "Fundo das iniciais sem competir com a ação primária.",
         "valoresPorMarca": {
           "cerne": "#F0E8DA",
-          "demo-terracota": "#FFEDD5",
-          "demo-floresta": "#DCFCE7"
+          "demo-terracota": "#FDEBD3",
+          "demo-floresta": "#D8F8E3"
         },
         "valoresPorMarcaModo": {
           "cerne": {
@@ -7921,12 +7928,12 @@
             "contrast": "#FFFFFF"
           },
           "demo-terracota": {
-            "light": "#FFEDD5",
-            "dark": "#4A2E1D"
+            "light": "#FDEBD3",
+            "dark": "#482C1B"
           },
           "demo-floresta": {
-            "light": "#DCFCE7",
-            "dark": "#24402E"
+            "light": "#D8F8E3",
+            "dark": "#223E2C"
           }
         }
       },
@@ -8559,7 +8566,7 @@
         "justificativa": "Fundo de informação em superfície própria.",
         "valoresPorMarca": {
           "cerne": "#F0E8DA",
-          "demo-terracota": "#FFEDD5",
+          "demo-terracota": "#FDEBD3",
           "demo-floresta": "#EFF6FF"
         },
         "valoresPorMarcaModo": {
@@ -8569,7 +8576,7 @@
             "contrast": "#FFFFFF"
           },
           "demo-terracota": {
-            "light": "#FFEDD5",
+            "light": "#FDEBD3",
             "dark": "#17293D"
           },
           "demo-floresta": {
@@ -8640,8 +8647,8 @@
         "justificativa": "Status neutro sem competir com ações.",
         "valoresPorMarca": {
           "cerne": "#F0E8DA",
-          "demo-terracota": "#FFEDD5",
-          "demo-floresta": "#DCFCE7"
+          "demo-terracota": "#FDEBD3",
+          "demo-floresta": "#D8F8E3"
         },
         "valoresPorMarcaModo": {
           "cerne": {
@@ -8650,12 +8657,12 @@
             "contrast": "#FFFFFF"
           },
           "demo-terracota": {
-            "light": "#FFEDD5",
-            "dark": "#4A2E1D"
+            "light": "#FDEBD3",
+            "dark": "#482C1B"
           },
           "demo-floresta": {
-            "light": "#DCFCE7",
-            "dark": "#24402E"
+            "light": "#D8F8E3",
+            "dark": "#223E2C"
           }
         }
       },
@@ -8749,7 +8756,7 @@
         "valoresPorMarca": {
           "cerne": "#F0FDF4",
           "demo-terracota": "#F0FDF4",
-          "demo-floresta": "#DCFCE7"
+          "demo-floresta": "#D8F8E3"
         },
         "valoresPorMarcaModo": {
           "cerne": {
@@ -8762,7 +8769,7 @@
             "dark": "#14301F"
           },
           "demo-floresta": {
-            "light": "#DCFCE7",
+            "light": "#D8F8E3",
             "dark": "#14301F"
           }
         }
@@ -8910,7 +8917,7 @@
         "justificativa": "Página atual com contraste principal e sem link.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -8920,7 +8927,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -9153,8 +9160,8 @@
         "justificativa": "Hover da ação ghost: fundo suave aparece, texto mantém o papel ghost.",
         "valoresPorMarca": {
           "cerne": "#F0E8DA",
-          "demo-terracota": "#FFEDD5",
-          "demo-floresta": "#DCFCE7"
+          "demo-terracota": "#FDEBD3",
+          "demo-floresta": "#D8F8E3"
         },
         "valoresPorMarcaModo": {
           "cerne": {
@@ -9163,12 +9170,12 @@
             "contrast": "#F3F4F6"
           },
           "demo-terracota": {
-            "light": "#FFEDD5",
-            "dark": "#4A2E1D"
+            "light": "#FDEBD3",
+            "dark": "#482C1B"
           },
           "demo-floresta": {
-            "light": "#DCFCE7",
-            "dark": "#24402E"
+            "light": "#D8F8E3",
+            "dark": "#223E2C"
           }
         }
       },
@@ -9181,7 +9188,7 @@
         "valoresPorMarca": {
           "cerne": "#E3D8C4",
           "demo-terracota": "#FED7AA",
-          "demo-floresta": "#BBF7D0"
+          "demo-floresta": "#B9F5CE"
         },
         "valoresPorMarcaModo": {
           "cerne": {
@@ -9191,11 +9198,11 @@
           },
           "demo-terracota": {
             "light": "#FED7AA",
-            "dark": "#5C3A24"
+            "dark": "#603D27"
           },
           "demo-floresta": {
-            "light": "#BBF7D0",
-            "dark": "#2E4F38"
+            "light": "#B9F5CE",
+            "dark": "#32533B"
           }
         }
       },
@@ -9423,8 +9430,8 @@
         "justificativa": "Fundo suave da ação alternativa, sem competir com a primária.",
         "valoresPorMarca": {
           "cerne": "#F0E8DA",
-          "demo-terracota": "#FFEDD5",
-          "demo-floresta": "#DCFCE7"
+          "demo-terracota": "#FDEBD3",
+          "demo-floresta": "#D8F8E3"
         },
         "valoresPorMarcaModo": {
           "cerne": {
@@ -9433,12 +9440,12 @@
             "contrast": "#FFFFFF"
           },
           "demo-terracota": {
-            "light": "#FFEDD5",
-            "dark": "#4A2E1D"
+            "light": "#FDEBD3",
+            "dark": "#482C1B"
           },
           "demo-floresta": {
-            "light": "#DCFCE7",
-            "dark": "#24402E"
+            "light": "#D8F8E3",
+            "dark": "#223E2C"
           }
         }
       },
@@ -9451,7 +9458,7 @@
         "valoresPorMarca": {
           "cerne": "#E3D8C4",
           "demo-terracota": "#FED7AA",
-          "demo-floresta": "#BBF7D0"
+          "demo-floresta": "#B9F5CE"
         },
         "valoresPorMarcaModo": {
           "cerne": {
@@ -9461,11 +9468,11 @@
           },
           "demo-terracota": {
             "light": "#FED7AA",
-            "dark": "#5C3A24"
+            "dark": "#603D27"
           },
           "demo-floresta": {
-            "light": "#BBF7D0",
-            "dark": "#2E4F38"
+            "light": "#B9F5CE",
+            "dark": "#32533B"
           }
         }
       },
@@ -9476,13 +9483,13 @@
         "tipo": "color",
         "justificativa": "Pressed da ação secundária, um degrau além do hover.",
         "valoresPorMarca": {
-          "cerne": "#DDD3C2",
+          "cerne": "#D8CEBD",
           "demo-terracota": "#FDBA74",
           "demo-floresta": "#86EFAC"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#DDD3C2",
+            "light": "#D8CEBD",
             "dark": "#2A251F",
             "contrast": "#D1D5DB"
           },
@@ -9558,7 +9565,7 @@
         "justificativa": "Destaque informativo em superfície própria.",
         "valoresPorMarca": {
           "cerne": "#F0E8DA",
-          "demo-terracota": "#FFEDD5",
+          "demo-terracota": "#FDEBD3",
           "demo-floresta": "#EFF6FF"
         },
         "valoresPorMarcaModo": {
@@ -9568,7 +9575,7 @@
             "contrast": "#FFFFFF"
           },
           "demo-terracota": {
-            "light": "#FFEDD5",
+            "light": "#FDEBD3",
             "dark": "#17293D"
           },
           "demo-floresta": {
@@ -9639,7 +9646,7 @@
         "justificativa": "Citação com contraste principal.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -9649,7 +9656,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -9827,23 +9834,23 @@
         "tipo": "color",
         "justificativa": "Delimitação discreta; borda de card não é essencial.",
         "valoresPorMarca": {
-          "cerne": "#DDD3C2",
+          "cerne": "#D8CEBD",
           "demo-terracota": "#D1D5DB",
           "demo-floresta": "#86EFAC"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#DDD3C2",
+            "light": "#D8CEBD",
             "dark": "#3D362C",
             "contrast": "#4B5563"
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#5C3A24"
+            "dark": "#603D27"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#2E4F38"
+            "dark": "#32533B"
           }
         }
       },
@@ -9909,7 +9916,7 @@
         "justificativa": "Título com contraste principal.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -9919,7 +9926,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -9962,13 +9969,13 @@
         "tipo": "color",
         "justificativa": "Contorno essencial da caixa (mínimo 3:1).",
         "valoresPorMarca": {
-          "cerne": "#7A6A55",
+          "cerne": "#776752",
           "demo-terracota": "#C2410C",
           "demo-floresta": "#15803D"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#7A6A55",
+            "light": "#776752",
             "dark": "#A79C8C",
             "contrast": "#000000"
           },
@@ -10071,7 +10078,7 @@
         "justificativa": "Rótulo clicável com contraste principal.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -10081,7 +10088,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -10125,7 +10132,7 @@
         "justificativa": "Código em superfície invertida, distinguível da prosa.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -10135,7 +10142,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -10151,23 +10158,23 @@
         "tipo": "color",
         "justificativa": "Delimitação discreta do bloco.",
         "valoresPorMarca": {
-          "cerne": "#DDD3C2",
+          "cerne": "#D8CEBD",
           "demo-terracota": "#D1D5DB",
           "demo-floresta": "#86EFAC"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#DDD3C2",
+            "light": "#D8CEBD",
             "dark": "#3D362C",
             "contrast": "#4B5563"
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#5C3A24"
+            "dark": "#603D27"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#2E4F38"
+            "dark": "#32533B"
           }
         }
       },
@@ -10259,13 +10266,13 @@
         "tipo": "color",
         "justificativa": "Delimitação forte do dialog de busca.",
         "valoresPorMarca": {
-          "cerne": "#7A6A55",
+          "cerne": "#776752",
           "demo-terracota": "#C2410C",
           "demo-floresta": "#15803D"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#7A6A55",
+            "light": "#776752",
             "dark": "#A79C8C",
             "contrast": "#000000"
           },
@@ -10341,7 +10348,7 @@
         "justificativa": "Fundo que isola a busca do contexto.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -10351,7 +10358,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#000000"
           },
           "demo-floresta": {
@@ -10422,8 +10429,8 @@
         "justificativa": "Resultado selecionado por teclado ou cursor.",
         "valoresPorMarca": {
           "cerne": "#F0E8DA",
-          "demo-terracota": "#FFEDD5",
-          "demo-floresta": "#DCFCE7"
+          "demo-terracota": "#FDEBD3",
+          "demo-floresta": "#D8F8E3"
         },
         "valoresPorMarcaModo": {
           "cerne": {
@@ -10432,12 +10439,12 @@
             "contrast": "#FFFFFF"
           },
           "demo-terracota": {
-            "light": "#FFEDD5",
-            "dark": "#4A2E1D"
+            "light": "#FDEBD3",
+            "dark": "#482C1B"
           },
           "demo-floresta": {
-            "light": "#DCFCE7",
-            "dark": "#24402E"
+            "light": "#D8F8E3",
+            "dark": "#223E2C"
           }
         }
       },
@@ -10449,7 +10456,7 @@
         "justificativa": "Resultado legível com contraste principal.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -10459,7 +10466,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -10502,23 +10509,23 @@
         "tipo": "color",
         "justificativa": "Grade discreta entre linhas e colunas.",
         "valoresPorMarca": {
-          "cerne": "#DDD3C2",
+          "cerne": "#D8CEBD",
           "demo-terracota": "#D1D5DB",
           "demo-floresta": "#86EFAC"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#DDD3C2",
+            "light": "#D8CEBD",
             "dark": "#3D362C",
             "contrast": "#4B5563"
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#5C3A24"
+            "dark": "#603D27"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#2E4F38"
+            "dark": "#32533B"
           }
         }
       },
@@ -10584,8 +10591,8 @@
         "justificativa": "Cabeçalho suave que separa colunas dos dados.",
         "valoresPorMarca": {
           "cerne": "#F0E8DA",
-          "demo-terracota": "#FFEDD5",
-          "demo-floresta": "#DCFCE7"
+          "demo-terracota": "#FDEBD3",
+          "demo-floresta": "#D8F8E3"
         },
         "valoresPorMarcaModo": {
           "cerne": {
@@ -10594,12 +10601,12 @@
             "contrast": "#FFFFFF"
           },
           "demo-terracota": {
-            "light": "#FFEDD5",
-            "dark": "#4A2E1D"
+            "light": "#FDEBD3",
+            "dark": "#482C1B"
           },
           "demo-floresta": {
-            "light": "#DCFCE7",
-            "dark": "#24402E"
+            "light": "#D8F8E3",
+            "dark": "#223E2C"
           }
         }
       },
@@ -10611,7 +10618,7 @@
         "justificativa": "Nome da coluna com contraste principal.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -10621,7 +10628,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -10692,8 +10699,8 @@
         "justificativa": "Hover de linha um nível acima da grade.",
         "valoresPorMarca": {
           "cerne": "#F0E8DA",
-          "demo-terracota": "#FFEDD5",
-          "demo-floresta": "#DCFCE7"
+          "demo-terracota": "#FDEBD3",
+          "demo-floresta": "#D8F8E3"
         },
         "valoresPorMarcaModo": {
           "cerne": {
@@ -10702,12 +10709,12 @@
             "contrast": "#F3F4F6"
           },
           "demo-terracota": {
-            "light": "#FFEDD5",
-            "dark": "#4A2E1D"
+            "light": "#FDEBD3",
+            "dark": "#482C1B"
           },
           "demo-floresta": {
-            "light": "#DCFCE7",
-            "dark": "#24402E"
+            "light": "#D8F8E3",
+            "dark": "#223E2C"
           }
         }
       },
@@ -10719,7 +10726,7 @@
         "justificativa": "Linha selecionada marcada também pelo checkbox, não só cor.",
         "valoresPorMarca": {
           "cerne": "#F0E8DA",
-          "demo-terracota": "#FFEDD5",
+          "demo-terracota": "#FDEBD3",
           "demo-floresta": "#EFF6FF"
         },
         "valoresPorMarcaModo": {
@@ -10729,7 +10736,7 @@
             "contrast": "#FFFFFF"
           },
           "demo-terracota": {
-            "light": "#FFEDD5",
+            "light": "#FDEBD3",
             "dark": "#17293D"
           },
           "demo-floresta": {
@@ -10746,7 +10753,7 @@
         "justificativa": "Célula com contraste principal.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -10756,7 +10763,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -10826,13 +10833,13 @@
         "tipo": "color",
         "justificativa": "Borda essencial do campo (mínimo 3:1).",
         "valoresPorMarca": {
-          "cerne": "#7A6A55",
+          "cerne": "#776752",
           "demo-terracota": "#C2410C",
           "demo-floresta": "#15803D"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#7A6A55",
+            "light": "#776752",
             "dark": "#A79C8C",
             "contrast": "#000000"
           },
@@ -10907,23 +10914,23 @@
         "tipo": "color",
         "justificativa": "Contorno discreto do calendário.",
         "valoresPorMarca": {
-          "cerne": "#DDD3C2",
+          "cerne": "#D8CEBD",
           "demo-terracota": "#D1D5DB",
           "demo-floresta": "#86EFAC"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#DDD3C2",
+            "light": "#D8CEBD",
             "dark": "#3D362C",
             "contrast": "#4B5563"
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#5C3A24"
+            "dark": "#603D27"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#2E4F38"
+            "dark": "#32533B"
           }
         }
       },
@@ -10935,8 +10942,8 @@
         "justificativa": "Dia sob cursor/teclado sem competir com a seleção.",
         "valoresPorMarca": {
           "cerne": "#F0E8DA",
-          "demo-terracota": "#FFEDD5",
-          "demo-floresta": "#DCFCE7"
+          "demo-terracota": "#FDEBD3",
+          "demo-floresta": "#D8F8E3"
         },
         "valoresPorMarcaModo": {
           "cerne": {
@@ -10945,12 +10952,12 @@
             "contrast": "#FFFFFF"
           },
           "demo-terracota": {
-            "light": "#FFEDD5",
-            "dark": "#4A2E1D"
+            "light": "#FDEBD3",
+            "dark": "#482C1B"
           },
           "demo-floresta": {
-            "light": "#DCFCE7",
-            "dark": "#24402E"
+            "light": "#D8F8E3",
+            "dark": "#223E2C"
           }
         }
       },
@@ -11043,7 +11050,7 @@
         "justificativa": "Dia do mês com contraste principal.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -11053,7 +11060,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -11151,7 +11158,7 @@
         "justificativa": "Rótulo sempre visível com formato esperado.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -11161,7 +11168,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -11259,7 +11266,7 @@
         "justificativa": "Data digitada com contraste principal.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -11269,7 +11276,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -11339,23 +11346,23 @@
         "tipo": "color",
         "justificativa": "Divisória discreta entre pares termo/valor.",
         "valoresPorMarca": {
-          "cerne": "#DDD3C2",
+          "cerne": "#D8CEBD",
           "demo-terracota": "#D1D5DB",
           "demo-floresta": "#86EFAC"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#DDD3C2",
+            "light": "#D8CEBD",
             "dark": "#3D362C",
             "contrast": "#4B5563"
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#5C3A24"
+            "dark": "#603D27"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#2E4F38"
+            "dark": "#32533B"
           }
         }
       },
@@ -11394,7 +11401,7 @@
         "justificativa": "Valor com contraste principal, é a informação procurada.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -11404,7 +11411,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -11447,23 +11454,23 @@
         "tipo": "color",
         "justificativa": "Delimitação discreta da superfície modal.",
         "valoresPorMarca": {
-          "cerne": "#DDD3C2",
+          "cerne": "#D8CEBD",
           "demo-terracota": "#D1D5DB",
           "demo-floresta": "#86EFAC"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#DDD3C2",
+            "light": "#D8CEBD",
             "dark": "#3D362C",
             "contrast": "#4B5563"
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#5C3A24"
+            "dark": "#603D27"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#2E4F38"
+            "dark": "#32533B"
           }
         }
       },
@@ -11475,7 +11482,7 @@
         "justificativa": "Fundo que isola a decisão do contexto atrás.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -11485,7 +11492,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#000000"
           },
           "demo-floresta": {
@@ -11556,7 +11563,7 @@
         "justificativa": "Título da decisão com contraste principal.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -11566,7 +11573,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -11582,23 +11589,23 @@
         "tipo": "color",
         "justificativa": "Linha discreta de separação; estrutura não depende dela.",
         "valoresPorMarca": {
-          "cerne": "#DDD3C2",
+          "cerne": "#D8CEBD",
           "demo-terracota": "#D1D5DB",
           "demo-floresta": "#86EFAC"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#DDD3C2",
+            "light": "#D8CEBD",
             "dark": "#3D362C",
             "contrast": "#4B5563"
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#5C3A24"
+            "dark": "#603D27"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#2E4F38"
+            "dark": "#32533B"
           }
         }
       },
@@ -11636,23 +11643,23 @@
         "tipo": "color",
         "justificativa": "Divisória entre painel e conteúdo.",
         "valoresPorMarca": {
-          "cerne": "#DDD3C2",
+          "cerne": "#D8CEBD",
           "demo-terracota": "#D1D5DB",
           "demo-floresta": "#86EFAC"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#DDD3C2",
+            "light": "#D8CEBD",
             "dark": "#3D362C",
             "contrast": "#4B5563"
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#5C3A24"
+            "dark": "#603D27"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#2E4F38"
+            "dark": "#32533B"
           }
         }
       },
@@ -11691,7 +11698,7 @@
         "justificativa": "Véu sobre a página no modo modal, como Dialog.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -11701,7 +11708,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#000000"
           },
           "demo-floresta": {
@@ -11772,7 +11779,7 @@
         "justificativa": "Título do painel com contraste principal.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -11782,7 +11789,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -11825,23 +11832,23 @@
         "tipo": "color",
         "justificativa": "Delimitação discreta da área vazia.",
         "valoresPorMarca": {
-          "cerne": "#DDD3C2",
+          "cerne": "#D8CEBD",
           "demo-terracota": "#D1D5DB",
           "demo-floresta": "#86EFAC"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#DDD3C2",
+            "light": "#D8CEBD",
             "dark": "#3D362C",
             "contrast": "#4B5563"
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#5C3A24"
+            "dark": "#603D27"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#2E4F38"
+            "dark": "#32533B"
           }
         }
       },
@@ -11934,7 +11941,7 @@
         "justificativa": "Explicação do vazio com contraste principal.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -11944,7 +11951,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -11987,23 +11994,23 @@
         "tipo": "color",
         "justificativa": "Delimitação discreta da moldura.",
         "valoresPorMarca": {
-          "cerne": "#DDD3C2",
+          "cerne": "#D8CEBD",
           "demo-terracota": "#D1D5DB",
           "demo-floresta": "#86EFAC"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#DDD3C2",
+            "light": "#D8CEBD",
             "dark": "#3D362C",
             "contrast": "#4B5563"
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#5C3A24"
+            "dark": "#603D27"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#2E4F38"
+            "dark": "#32533B"
           }
         }
       },
@@ -12095,13 +12102,13 @@
         "tipo": "color",
         "justificativa": "Linha superior que fecha a página.",
         "valoresPorMarca": {
-          "cerne": "#7A6A55",
+          "cerne": "#776752",
           "demo-terracota": "#C2410C",
           "demo-floresta": "#15803D"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#7A6A55",
+            "light": "#776752",
             "dark": "#A79C8C",
             "contrast": "#000000"
           },
@@ -12203,23 +12210,23 @@
         "tipo": "color",
         "justificativa": "Linha inferior discreta.",
         "valoresPorMarca": {
-          "cerne": "#DDD3C2",
+          "cerne": "#D8CEBD",
           "demo-terracota": "#D1D5DB",
           "demo-floresta": "#86EFAC"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#DDD3C2",
+            "light": "#D8CEBD",
             "dark": "#3D362C",
             "contrast": "#4B5563"
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#5C3A24"
+            "dark": "#603D27"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#2E4F38"
+            "dark": "#32533B"
           }
         }
       },
@@ -12285,7 +12292,7 @@
         "justificativa": "Marca e navegação com contraste principal.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -12295,7 +12302,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -12311,23 +12318,23 @@
         "tipo": "color",
         "justificativa": "Delimitação discreta quando a variante tem borda.",
         "valoresPorMarca": {
-          "cerne": "#DDD3C2",
+          "cerne": "#D8CEBD",
           "demo-terracota": "#D1D5DB",
           "demo-floresta": "#86EFAC"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#DDD3C2",
+            "light": "#D8CEBD",
             "dark": "#3D362C",
             "contrast": "#4B5563"
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#5C3A24"
+            "dark": "#603D27"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#2E4F38"
+            "dark": "#32533B"
           }
         }
       },
@@ -12339,8 +12346,8 @@
         "justificativa": "Hover suave do botão só-ícone.",
         "valoresPorMarca": {
           "cerne": "#F0E8DA",
-          "demo-terracota": "#FFEDD5",
-          "demo-floresta": "#DCFCE7"
+          "demo-terracota": "#FDEBD3",
+          "demo-floresta": "#D8F8E3"
         },
         "valoresPorMarcaModo": {
           "cerne": {
@@ -12349,12 +12356,12 @@
             "contrast": "#FFFFFF"
           },
           "demo-terracota": {
-            "light": "#FFEDD5",
-            "dark": "#4A2E1D"
+            "light": "#FDEBD3",
+            "dark": "#482C1B"
           },
           "demo-floresta": {
-            "light": "#DCFCE7",
-            "dark": "#24402E"
+            "light": "#D8F8E3",
+            "dark": "#223E2C"
           }
         }
       },
@@ -12447,7 +12454,7 @@
         "justificativa": "Ícone com contraste principal; nome acessível diz a ação.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -12457,7 +12464,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -12500,13 +12507,13 @@
         "tipo": "color",
         "justificativa": "Borda essencial do campo (mínimo 3:1 sobre a superfície).",
         "valoresPorMarca": {
-          "cerne": "#7A6A55",
+          "cerne": "#776752",
           "demo-terracota": "#C2410C",
           "demo-floresta": "#15803D"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#7A6A55",
+            "light": "#776752",
             "dark": "#A79C8C",
             "contrast": "#000000"
           },
@@ -12663,7 +12670,7 @@
         "justificativa": "Rótulo sempre visível, nunca substituído por placeholder.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -12673,7 +12680,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -12798,7 +12805,7 @@
         "justificativa": "Valor digitado com contraste de texto principal.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -12808,7 +12815,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -12851,13 +12858,13 @@
         "tipo": "color",
         "justificativa": "Borda essencial que desenha a tecla.",
         "valoresPorMarca": {
-          "cerne": "#7A6A55",
+          "cerne": "#776752",
           "demo-terracota": "#C2410C",
           "demo-floresta": "#15803D"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#7A6A55",
+            "light": "#776752",
             "dark": "#A79C8C",
             "contrast": "#000000"
           },
@@ -12906,7 +12913,7 @@
         "justificativa": "Símbolo da tecla legível.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -12916,7 +12923,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -12933,8 +12940,8 @@
         "justificativa": "Hover suave sem esconder o sublinhado.",
         "valoresPorMarca": {
           "cerne": "#F0E8DA",
-          "demo-terracota": "#FFEDD5",
-          "demo-floresta": "#DCFCE7"
+          "demo-terracota": "#FDEBD3",
+          "demo-floresta": "#D8F8E3"
         },
         "valoresPorMarcaModo": {
           "cerne": {
@@ -12943,12 +12950,12 @@
             "contrast": "#FFFFFF"
           },
           "demo-terracota": {
-            "light": "#FFEDD5",
-            "dark": "#4A2E1D"
+            "light": "#FDEBD3",
+            "dark": "#482C1B"
           },
           "demo-floresta": {
-            "light": "#DCFCE7",
-            "dark": "#24402E"
+            "light": "#D8F8E3",
+            "dark": "#223E2C"
           }
         }
       },
@@ -12959,13 +12966,13 @@
         "tipo": "color",
         "justificativa": "Sublinhado pontilhado perceptível do link pendente.",
         "valoresPorMarca": {
-          "cerne": "#7A6A55",
+          "cerne": "#776752",
           "demo-terracota": "#C2410C",
           "demo-floresta": "#15803D"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#7A6A55",
+            "light": "#776752",
             "dark": "#A79C8C",
             "contrast": "#000000"
           },
@@ -13067,23 +13074,23 @@
         "tipo": "color",
         "justificativa": "Linha editorial que separa registros.",
         "valoresPorMarca": {
-          "cerne": "#DDD3C2",
+          "cerne": "#D8CEBD",
           "demo-terracota": "#D1D5DB",
           "demo-floresta": "#86EFAC"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#DDD3C2",
+            "light": "#D8CEBD",
             "dark": "#3D362C",
             "contrast": "#4B5563"
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#5C3A24"
+            "dark": "#603D27"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#2E4F38"
+            "dark": "#32533B"
           }
         }
       },
@@ -13122,8 +13129,8 @@
         "justificativa": "Linha sob cursor em fundo secundário.",
         "valoresPorMarca": {
           "cerne": "#F0E8DA",
-          "demo-terracota": "#FFEDD5",
-          "demo-floresta": "#DCFCE7"
+          "demo-terracota": "#FDEBD3",
+          "demo-floresta": "#D8F8E3"
         },
         "valoresPorMarcaModo": {
           "cerne": {
@@ -13132,12 +13139,12 @@
             "contrast": "#FFFFFF"
           },
           "demo-terracota": {
-            "light": "#FFEDD5",
-            "dark": "#4A2E1D"
+            "light": "#FDEBD3",
+            "dark": "#482C1B"
           },
           "demo-floresta": {
-            "light": "#DCFCE7",
-            "dark": "#24402E"
+            "light": "#D8F8E3",
+            "dark": "#223E2C"
           }
         }
       },
@@ -13230,7 +13237,7 @@
         "justificativa": "Título do registro com contraste principal.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -13240,7 +13247,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -13284,8 +13291,8 @@
         "justificativa": "Hover do cartão clicável: fundo suave secundário, texto principal/secundário já validado sobre ele. Nunca superfície invertida — texto claro do destaque sumia no hover.",
         "valoresPorMarca": {
           "cerne": "#F0E8DA",
-          "demo-terracota": "#FFEDD5",
-          "demo-floresta": "#DCFCE7"
+          "demo-terracota": "#FDEBD3",
+          "demo-floresta": "#D8F8E3"
         },
         "valoresPorMarcaModo": {
           "cerne": {
@@ -13294,12 +13301,12 @@
             "contrast": "#FFFFFF"
           },
           "demo-terracota": {
-            "light": "#FFEDD5",
-            "dark": "#4A2E1D"
+            "light": "#FDEBD3",
+            "dark": "#482C1B"
           },
           "demo-floresta": {
-            "light": "#DCFCE7",
-            "dark": "#24402E"
+            "light": "#D8F8E3",
+            "dark": "#223E2C"
           }
         }
       },
@@ -13310,23 +13317,23 @@
         "tipo": "color",
         "justificativa": "Delimitação discreta do cartão.",
         "valoresPorMarca": {
-          "cerne": "#DDD3C2",
+          "cerne": "#D8CEBD",
           "demo-terracota": "#D1D5DB",
           "demo-floresta": "#86EFAC"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#DDD3C2",
+            "light": "#D8CEBD",
             "dark": "#3D362C",
             "contrast": "#4B5563"
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#5C3A24"
+            "dark": "#603D27"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#2E4F38"
+            "dark": "#32533B"
           }
         }
       },
@@ -13392,7 +13399,7 @@
         "justificativa": "Destaque invertido que interrompe a lista.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -13402,7 +13409,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -13527,7 +13534,7 @@
         "justificativa": "Título do case/artigo com contraste principal.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -13537,7 +13544,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -13580,23 +13587,23 @@
         "tipo": "color",
         "justificativa": "Delimitação discreta do menu.",
         "valoresPorMarca": {
-          "cerne": "#DDD3C2",
+          "cerne": "#D8CEBD",
           "demo-terracota": "#D1D5DB",
           "demo-floresta": "#86EFAC"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#DDD3C2",
+            "light": "#D8CEBD",
             "dark": "#3D362C",
             "contrast": "#4B5563"
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#5C3A24"
+            "dark": "#603D27"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#2E4F38"
+            "dark": "#32533B"
           }
         }
       },
@@ -13608,8 +13615,8 @@
         "justificativa": "Item sob cursor/teclado em fundo secundário.",
         "valoresPorMarca": {
           "cerne": "#F0E8DA",
-          "demo-terracota": "#FFEDD5",
-          "demo-floresta": "#DCFCE7"
+          "demo-terracota": "#FDEBD3",
+          "demo-floresta": "#D8F8E3"
         },
         "valoresPorMarcaModo": {
           "cerne": {
@@ -13618,12 +13625,12 @@
             "contrast": "#FFFFFF"
           },
           "demo-terracota": {
-            "light": "#FFEDD5",
-            "dark": "#4A2E1D"
+            "light": "#FDEBD3",
+            "dark": "#482C1B"
           },
           "demo-floresta": {
-            "light": "#DCFCE7",
-            "dark": "#24402E"
+            "light": "#D8F8E3",
+            "dark": "#223E2C"
           }
         }
       },
@@ -13662,7 +13669,7 @@
         "justificativa": "Item legível com contraste principal.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -13672,7 +13679,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -13742,23 +13749,23 @@
         "tipo": "color",
         "justificativa": "Delimitação discreta do cartão.",
         "valoresPorMarca": {
-          "cerne": "#DDD3C2",
+          "cerne": "#D8CEBD",
           "demo-terracota": "#D1D5DB",
           "demo-floresta": "#86EFAC"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#DDD3C2",
+            "light": "#D8CEBD",
             "dark": "#3D362C",
             "contrast": "#4B5563"
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#5C3A24"
+            "dark": "#603D27"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#2E4F38"
+            "dark": "#32533B"
           }
         }
       },
@@ -13797,8 +13804,8 @@
         "justificativa": "Hover suave do destino.",
         "valoresPorMarca": {
           "cerne": "#F0E8DA",
-          "demo-terracota": "#FFEDD5",
-          "demo-floresta": "#DCFCE7"
+          "demo-terracota": "#FDEBD3",
+          "demo-floresta": "#D8F8E3"
         },
         "valoresPorMarcaModo": {
           "cerne": {
@@ -13807,12 +13814,39 @@
             "contrast": "#FFFFFF"
           },
           "demo-terracota": {
-            "light": "#FFEDD5",
-            "dark": "#4A2E1D"
+            "light": "#FDEBD3",
+            "dark": "#482C1B"
           },
           "demo-floresta": {
-            "light": "#DCFCE7",
-            "dark": "#24402E"
+            "light": "#D8F8E3",
+            "dark": "#223E2C"
+          }
+        }
+      },
+      {
+        "caminho": "component.pagination.pressedBackground",
+        "variavelCss": "--ds-component-pagination-pressed-background",
+        "alias": "{color.action.secondary.backgroundPressed}",
+        "tipo": "color",
+        "justificativa": "Destino pressionado: um degrau além do hover, como no Button secundário.",
+        "valoresPorMarca": {
+          "cerne": "#D8CEBD",
+          "demo-terracota": "#FDBA74",
+          "demo-floresta": "#86EFAC"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#D8CEBD",
+            "dark": "#2A251F",
+            "contrast": "#D1D5DB"
+          },
+          "demo-terracota": {
+            "light": "#FDBA74",
+            "dark": "#533420"
+          },
+          "demo-floresta": {
+            "light": "#86EFAC",
+            "dark": "#294738"
           }
         }
       },
@@ -13851,7 +13885,7 @@
         "justificativa": "Título do destino com contraste principal.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -13861,7 +13895,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -13932,7 +13966,7 @@
         "justificativa": "Rótulo do que está progredindo, sempre em texto.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -13942,7 +13976,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -13985,23 +14019,23 @@
         "tipo": "color",
         "justificativa": "Trilho discreto que delimita o total.",
         "valoresPorMarca": {
-          "cerne": "#DDD3C2",
+          "cerne": "#D8CEBD",
           "demo-terracota": "#D1D5DB",
           "demo-floresta": "#86EFAC"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#DDD3C2",
+            "light": "#D8CEBD",
             "dark": "#3D362C",
             "contrast": "#4B5563"
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#5C3A24"
+            "dark": "#603D27"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#2E4F38"
+            "dark": "#32533B"
           }
         }
       },
@@ -14066,13 +14100,13 @@
         "tipo": "color",
         "justificativa": "Contorno essencial do círculo (mínimo 3:1).",
         "valoresPorMarca": {
-          "cerne": "#7A6A55",
+          "cerne": "#776752",
           "demo-terracota": "#C2410C",
           "demo-floresta": "#15803D"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#7A6A55",
+            "light": "#776752",
             "dark": "#A79C8C",
             "contrast": "#000000"
           },
@@ -14202,7 +14236,7 @@
         "justificativa": "Rótulo clicável com contraste principal.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -14212,7 +14246,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -14256,7 +14290,7 @@
         "justificativa": "Pergunta da avaliação com contraste principal.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -14266,7 +14300,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -14336,13 +14370,13 @@
         "tipo": "color",
         "justificativa": "Estrela vazia com contorno essencial visível.",
         "valoresPorMarca": {
-          "cerne": "#7A6A55",
+          "cerne": "#776752",
           "demo-terracota": "#C2410C",
           "demo-floresta": "#15803D"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#7A6A55",
+            "light": "#776752",
             "dark": "#A79C8C",
             "contrast": "#000000"
           },
@@ -14471,13 +14505,13 @@
         "tipo": "color",
         "justificativa": "Borda essencial do campo.",
         "valoresPorMarca": {
-          "cerne": "#7A6A55",
+          "cerne": "#776752",
           "demo-terracota": "#C2410C",
           "demo-floresta": "#15803D"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#7A6A55",
+            "light": "#776752",
             "dark": "#A79C8C",
             "contrast": "#000000"
           },
@@ -14607,7 +14641,7 @@
         "justificativa": "Termo digitado com contraste principal.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -14617,7 +14651,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -14660,13 +14694,13 @@
         "tipo": "color",
         "justificativa": "Borda essencial (mínimo 3:1).",
         "valoresPorMarca": {
-          "cerne": "#7A6A55",
+          "cerne": "#776752",
           "demo-terracota": "#C2410C",
           "demo-floresta": "#15803D"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#7A6A55",
+            "light": "#776752",
             "dark": "#A79C8C",
             "contrast": "#000000"
           },
@@ -14769,7 +14803,7 @@
         "justificativa": "Rótulo visível obrigatório.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -14779,7 +14813,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -14904,7 +14938,7 @@
         "justificativa": "Opção escolhida com contraste principal.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -14914,7 +14948,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -14957,23 +14991,23 @@
         "tipo": "color",
         "justificativa": "Divisória discreta da coluna.",
         "valoresPorMarca": {
-          "cerne": "#DDD3C2",
+          "cerne": "#D8CEBD",
           "demo-terracota": "#D1D5DB",
           "demo-floresta": "#86EFAC"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#DDD3C2",
+            "light": "#D8CEBD",
             "dark": "#3D362C",
             "contrast": "#4B5563"
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#5C3A24"
+            "dark": "#603D27"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#2E4F38"
+            "dark": "#32533B"
           }
         }
       },
@@ -15039,8 +15073,8 @@
         "justificativa": "Item sob cursor em fundo secundário.",
         "valoresPorMarca": {
           "cerne": "#F0E8DA",
-          "demo-terracota": "#FFEDD5",
-          "demo-floresta": "#DCFCE7"
+          "demo-terracota": "#FDEBD3",
+          "demo-floresta": "#D8F8E3"
         },
         "valoresPorMarcaModo": {
           "cerne": {
@@ -15049,12 +15083,12 @@
             "contrast": "#FFFFFF"
           },
           "demo-terracota": {
-            "light": "#FFEDD5",
-            "dark": "#4A2E1D"
+            "light": "#FDEBD3",
+            "dark": "#482C1B"
           },
           "demo-floresta": {
-            "light": "#DCFCE7",
-            "dark": "#24402E"
+            "light": "#D8F8E3",
+            "dark": "#223E2C"
           }
         }
       },
@@ -15066,7 +15100,7 @@
         "justificativa": "Item de navegação legível.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -15076,7 +15110,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -15120,8 +15154,8 @@
         "justificativa": "Bloco de espera sobre a página, camada intermediária.",
         "valoresPorMarca": {
           "cerne": "#F0E8DA",
-          "demo-terracota": "#FFEDD5",
-          "demo-floresta": "#DCFCE7"
+          "demo-terracota": "#FDEBD3",
+          "demo-floresta": "#D8F8E3"
         },
         "valoresPorMarcaModo": {
           "cerne": {
@@ -15130,12 +15164,12 @@
             "contrast": "#F3F4F6"
           },
           "demo-terracota": {
-            "light": "#FFEDD5",
-            "dark": "#4A2E1D"
+            "light": "#FDEBD3",
+            "dark": "#482C1B"
           },
           "demo-floresta": {
-            "light": "#DCFCE7",
-            "dark": "#24402E"
+            "light": "#D8F8E3",
+            "dark": "#223E2C"
           }
         }
       },
@@ -15158,11 +15192,11 @@
           },
           "demo-terracota": {
             "light": "#F2BE9E",
-            "dark": "#5C3A24"
+            "dark": "#603D27"
           },
           "demo-floresta": {
             "light": "#BFE0BE",
-            "dark": "#2E4F38"
+            "dark": "#32533B"
           }
         }
       },
@@ -15336,7 +15370,7 @@
         "justificativa": "Rótulo do valor com contraste principal.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -15346,7 +15380,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -15464,29 +15498,56 @@
         }
       },
       {
+        "caminho": "component.slider.thumbHoverBackground",
+        "variavelCss": "--ds-component-slider-thumb-hover-background",
+        "alias": "{color.action.secondary.backgroundHover}",
+        "tipo": "color",
+        "justificativa": "Hover do polegar: fundo secundário de hover, sem mudar o preenchimento.",
+        "valoresPorMarca": {
+          "cerne": "#E3D8C4",
+          "demo-terracota": "#FED7AA",
+          "demo-floresta": "#B9F5CE"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#E3D8C4",
+            "dark": "#3D362C",
+            "contrast": "#F3F4F6"
+          },
+          "demo-terracota": {
+            "light": "#FED7AA",
+            "dark": "#603D27"
+          },
+          "demo-floresta": {
+            "light": "#B9F5CE",
+            "dark": "#32533B"
+          }
+        }
+      },
+      {
         "caminho": "component.slider.track",
         "variavelCss": "--ds-component-slider-track",
         "alias": "{color.border.default}",
         "tipo": "color",
         "justificativa": "Trilho restante discreto.",
         "valoresPorMarca": {
-          "cerne": "#DDD3C2",
+          "cerne": "#D8CEBD",
           "demo-terracota": "#D1D5DB",
           "demo-floresta": "#86EFAC"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#DDD3C2",
+            "light": "#D8CEBD",
             "dark": "#3D362C",
             "contrast": "#4B5563"
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#5C3A24"
+            "dark": "#603D27"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#2E4F38"
+            "dark": "#32533B"
           }
         }
       },
@@ -15497,23 +15558,23 @@
         "tipo": "color",
         "justificativa": "Divisória discreta entre métricas.",
         "valoresPorMarca": {
-          "cerne": "#DDD3C2",
+          "cerne": "#D8CEBD",
           "demo-terracota": "#D1D5DB",
           "demo-floresta": "#86EFAC"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#DDD3C2",
+            "light": "#D8CEBD",
             "dark": "#3D362C",
             "contrast": "#4B5563"
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#5C3A24"
+            "dark": "#603D27"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#2E4F38"
+            "dark": "#32533B"
           }
         }
       },
@@ -15552,7 +15613,7 @@
         "justificativa": "Número com contraste principal e algarismos tabulares.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -15562,7 +15623,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -15580,7 +15641,7 @@
         "valoresPorMarca": {
           "cerne": "#F0FDF4",
           "demo-terracota": "#F0FDF4",
-          "demo-floresta": "#DCFCE7"
+          "demo-floresta": "#D8F8E3"
         },
         "valoresPorMarcaModo": {
           "cerne": {
@@ -15593,7 +15654,7 @@
             "dark": "#14301F"
           },
           "demo-floresta": {
-            "light": "#DCFCE7",
+            "light": "#D8F8E3",
             "dark": "#14301F"
           }
         }
@@ -15632,23 +15693,23 @@
         "tipo": "color",
         "justificativa": "Linha que liga as etapas sem competir com elas.",
         "valoresPorMarca": {
-          "cerne": "#DDD3C2",
+          "cerne": "#D8CEBD",
           "demo-terracota": "#D1D5DB",
           "demo-floresta": "#86EFAC"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#DDD3C2",
+            "light": "#D8CEBD",
             "dark": "#3D362C",
             "contrast": "#4B5563"
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#5C3A24"
+            "dark": "#603D27"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#2E4F38"
+            "dark": "#32533B"
           }
         }
       },
@@ -15741,7 +15802,7 @@
         "justificativa": "Nome da etapa com contraste principal.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -15751,7 +15812,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -15794,13 +15855,13 @@
         "tipo": "color",
         "justificativa": "Contorno essencial do marcador futuro.",
         "valoresPorMarca": {
-          "cerne": "#7A6A55",
+          "cerne": "#776752",
           "demo-terracota": "#C2410C",
           "demo-floresta": "#15803D"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#7A6A55",
+            "light": "#776752",
             "dark": "#A79C8C",
             "contrast": "#000000"
           },
@@ -15896,6 +15957,33 @@
         }
       },
       {
+        "caminho": "component.switch.checked.hoverBackground",
+        "variavelCss": "--ds-component-switch-checked-hover-background",
+        "alias": "{color.action.primary.backgroundHover}",
+        "tipo": "color",
+        "justificativa": "Hover do trilho ligado segue o hover do Button primário.",
+        "valoresPorMarca": {
+          "cerne": "#463625",
+          "demo-terracota": "#7C2D12",
+          "demo-floresta": "#14532D"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#463625",
+            "dark": "#E6D2AE",
+            "contrast": "#111827"
+          },
+          "demo-terracota": {
+            "light": "#7C2D12",
+            "dark": "#F2BE9E"
+          },
+          "demo-floresta": {
+            "light": "#14532D",
+            "dark": "#BFE0BE"
+          }
+        }
+      },
+      {
         "caminho": "component.switch.checked.thumb",
         "variavelCss": "--ds-component-switch-checked-thumb",
         "alias": "{color.action.primary.text}",
@@ -15957,7 +16045,7 @@
         "justificativa": "Rótulo do efeito imediato, contraste principal.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -15967,7 +16055,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -16037,13 +16125,13 @@
         "tipo": "color",
         "justificativa": "Trilho desligado visível sem fingir estado ativo.",
         "valoresPorMarca": {
-          "cerne": "#7A6A55",
+          "cerne": "#776752",
           "demo-terracota": "#C2410C",
           "demo-floresta": "#15803D"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#7A6A55",
+            "light": "#776752",
             "dark": "#A79C8C",
             "contrast": "#000000"
           },
@@ -16064,13 +16152,13 @@
         "tipo": "color",
         "justificativa": "Delimitação essencial do trilho (mínimo 3:1).",
         "valoresPorMarca": {
-          "cerne": "#7A6A55",
+          "cerne": "#776752",
           "demo-terracota": "#C2410C",
           "demo-floresta": "#15803D"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#7A6A55",
+            "light": "#776752",
             "dark": "#A79C8C",
             "contrast": "#000000"
           },
@@ -16118,23 +16206,23 @@
         "tipo": "color",
         "justificativa": "Grade discreta; estrutura vem do HTML, não da linha.",
         "valoresPorMarca": {
-          "cerne": "#DDD3C2",
+          "cerne": "#D8CEBD",
           "demo-terracota": "#D1D5DB",
           "demo-floresta": "#86EFAC"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#DDD3C2",
+            "light": "#D8CEBD",
             "dark": "#3D362C",
             "contrast": "#4B5563"
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#5C3A24"
+            "dark": "#603D27"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#2E4F38"
+            "dark": "#32533B"
           }
         }
       },
@@ -16227,8 +16315,8 @@
         "justificativa": "Cabeçalho distinguível sem virar ação primária.",
         "valoresPorMarca": {
           "cerne": "#F0E8DA",
-          "demo-terracota": "#FFEDD5",
-          "demo-floresta": "#DCFCE7"
+          "demo-terracota": "#FDEBD3",
+          "demo-floresta": "#D8F8E3"
         },
         "valoresPorMarcaModo": {
           "cerne": {
@@ -16237,12 +16325,12 @@
             "contrast": "#FFFFFF"
           },
           "demo-terracota": {
-            "light": "#FFEDD5",
-            "dark": "#4A2E1D"
+            "light": "#FDEBD3",
+            "dark": "#482C1B"
           },
           "demo-floresta": {
-            "light": "#DCFCE7",
-            "dark": "#24402E"
+            "light": "#D8F8E3",
+            "dark": "#223E2C"
           }
         }
       },
@@ -16254,7 +16342,7 @@
         "justificativa": "Rótulo de coluna com contraste principal sobre o cabeçalho.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -16264,7 +16352,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -16308,8 +16396,8 @@
         "justificativa": "Hover de linha no fundo secundário, sem prometer clique.",
         "valoresPorMarca": {
           "cerne": "#F0E8DA",
-          "demo-terracota": "#FFEDD5",
-          "demo-floresta": "#DCFCE7"
+          "demo-terracota": "#FDEBD3",
+          "demo-floresta": "#D8F8E3"
         },
         "valoresPorMarcaModo": {
           "cerne": {
@@ -16318,12 +16406,12 @@
             "contrast": "#FFFFFF"
           },
           "demo-terracota": {
-            "light": "#FFEDD5",
-            "dark": "#4A2E1D"
+            "light": "#FDEBD3",
+            "dark": "#482C1B"
           },
           "demo-floresta": {
-            "light": "#DCFCE7",
-            "dark": "#24402E"
+            "light": "#D8F8E3",
+            "dark": "#223E2C"
           }
         }
       },
@@ -16389,7 +16477,7 @@
         "justificativa": "Célula com contraste principal.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -16399,7 +16487,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -16442,23 +16530,23 @@
         "tipo": "color",
         "justificativa": "Linha base que organiza o conjunto de abas.",
         "valoresPorMarca": {
-          "cerne": "#DDD3C2",
+          "cerne": "#D8CEBD",
           "demo-terracota": "#D1D5DB",
           "demo-floresta": "#86EFAC"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#DDD3C2",
+            "light": "#D8CEBD",
             "dark": "#3D362C",
             "contrast": "#4B5563"
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#5C3A24"
+            "dark": "#603D27"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#2E4F38"
+            "dark": "#32533B"
           }
         }
       },
@@ -16524,7 +16612,7 @@
         "justificativa": "Conteúdo do painel com contraste principal.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -16534,7 +16622,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -16551,7 +16639,7 @@
         "justificativa": "Aba ativa com contraste principal.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -16561,7 +16649,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -16631,13 +16719,13 @@
         "tipo": "color",
         "justificativa": "Delimitação essencial da Tag (mínimo 3:1).",
         "valoresPorMarca": {
-          "cerne": "#7A6A55",
+          "cerne": "#776752",
           "demo-terracota": "#C2410C",
           "demo-floresta": "#15803D"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#7A6A55",
+            "light": "#776752",
             "dark": "#A79C8C",
             "contrast": "#000000"
           },
@@ -16740,7 +16828,7 @@
         "justificativa": "Rótulo da categoria com contraste principal.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -16750,7 +16838,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -16793,13 +16881,13 @@
         "tipo": "color",
         "justificativa": "Borda essencial da área (mínimo 3:1).",
         "valoresPorMarca": {
-          "cerne": "#7A6A55",
+          "cerne": "#776752",
           "demo-terracota": "#C2410C",
           "demo-floresta": "#15803D"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#7A6A55",
+            "light": "#776752",
             "dark": "#A79C8C",
             "contrast": "#000000"
           },
@@ -16983,7 +17071,7 @@
         "justificativa": "Rótulo sempre visível, nunca placeholder.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -16993,7 +17081,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -17037,7 +17125,7 @@
         "justificativa": "Texto digitado com contraste principal.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -17047,7 +17135,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -17063,23 +17151,23 @@
         "tipo": "color",
         "justificativa": "Linha do tempo discreta.",
         "valoresPorMarca": {
-          "cerne": "#DDD3C2",
+          "cerne": "#D8CEBD",
           "demo-terracota": "#D1D5DB",
           "demo-floresta": "#86EFAC"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#DDD3C2",
+            "light": "#D8CEBD",
             "dark": "#3D362C",
             "contrast": "#4B5563"
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#5C3A24"
+            "dark": "#603D27"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#2E4F38"
+            "dark": "#32533B"
           }
         }
       },
@@ -17172,7 +17260,7 @@
         "justificativa": "Cargo/etapa com contraste principal.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -17182,7 +17270,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {
@@ -17280,7 +17368,7 @@
         "justificativa": "Informação neutra em superfície própria.",
         "valoresPorMarca": {
           "cerne": "#F0E8DA",
-          "demo-terracota": "#FFEDD5",
+          "demo-terracota": "#FDEBD3",
           "demo-floresta": "#EFF6FF"
         },
         "valoresPorMarcaModo": {
@@ -17290,7 +17378,7 @@
             "contrast": "#FFFFFF"
           },
           "demo-terracota": {
-            "light": "#FFEDD5",
+            "light": "#FDEBD3",
             "dark": "#17293D"
           },
           "demo-floresta": {
@@ -17389,7 +17477,7 @@
         "valoresPorMarca": {
           "cerne": "#F0FDF4",
           "demo-terracota": "#F0FDF4",
-          "demo-floresta": "#DCFCE7"
+          "demo-floresta": "#D8F8E3"
         },
         "valoresPorMarcaModo": {
           "cerne": {
@@ -17402,7 +17490,7 @@
             "dark": "#14301F"
           },
           "demo-floresta": {
-            "light": "#DCFCE7",
+            "light": "#D8F8E3",
             "dark": "#14301F"
           }
         }
@@ -17576,23 +17664,23 @@
         "tipo": "color",
         "justificativa": "Guia de indentação discreta entre níveis.",
         "valoresPorMarca": {
-          "cerne": "#DDD3C2",
+          "cerne": "#D8CEBD",
           "demo-terracota": "#D1D5DB",
           "demo-floresta": "#86EFAC"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#DDD3C2",
+            "light": "#D8CEBD",
             "dark": "#3D362C",
             "contrast": "#4B5563"
           },
           "demo-terracota": {
             "light": "#D1D5DB",
-            "dark": "#5C3A24"
+            "dark": "#603D27"
           },
           "demo-floresta": {
             "light": "#86EFAC",
-            "dark": "#2E4F38"
+            "dark": "#32533B"
           }
         }
       },
@@ -17604,8 +17692,8 @@
         "justificativa": "Nó sob cursor um nível acima do fundo.",
         "valoresPorMarca": {
           "cerne": "#F0E8DA",
-          "demo-terracota": "#FFEDD5",
-          "demo-floresta": "#DCFCE7"
+          "demo-terracota": "#FDEBD3",
+          "demo-floresta": "#D8F8E3"
         },
         "valoresPorMarcaModo": {
           "cerne": {
@@ -17614,12 +17702,12 @@
             "contrast": "#F3F4F6"
           },
           "demo-terracota": {
-            "light": "#FFEDD5",
-            "dark": "#4A2E1D"
+            "light": "#FDEBD3",
+            "dark": "#482C1B"
           },
           "demo-floresta": {
-            "light": "#DCFCE7",
-            "dark": "#24402E"
+            "light": "#D8F8E3",
+            "dark": "#223E2C"
           }
         }
       },
@@ -17712,7 +17800,7 @@
         "justificativa": "Nó selecionado marcado também por aria-selected.",
         "valoresPorMarca": {
           "cerne": "#F0E8DA",
-          "demo-terracota": "#FFEDD5",
+          "demo-terracota": "#FDEBD3",
           "demo-floresta": "#EFF6FF"
         },
         "valoresPorMarcaModo": {
@@ -17722,7 +17810,7 @@
             "contrast": "#FFFFFF"
           },
           "demo-terracota": {
-            "light": "#FFEDD5",
+            "light": "#FDEBD3",
             "dark": "#17293D"
           },
           "demo-floresta": {
@@ -17766,7 +17854,7 @@
         "justificativa": "Nó com contraste principal.",
         "valoresPorMarca": {
           "cerne": "#211D16",
-          "demo-terracota": "#1C1917",
+          "demo-terracota": "#13100E",
           "demo-floresta": "#14532D"
         },
         "valoresPorMarcaModo": {
@@ -17776,7 +17864,7 @@
             "contrast": "#000000"
           },
           "demo-terracota": {
-            "light": "#1C1917",
+            "light": "#13100E",
             "dark": "#F3EEE6"
           },
           "demo-floresta": {

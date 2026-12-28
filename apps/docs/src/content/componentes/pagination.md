@@ -13,6 +13,7 @@ tamanhos:
 estados:
   - "default"
   - "hover"
+  - "pressed — um degrau além do hover"
   - "focus-visible"
   - "ausente — ponta da sequência vira voltar ao índice"
 acessibilidade:
@@ -25,6 +26,7 @@ tokens:
   - "component.pagination.direction"
   - "component.pagination.title"
   - "component.pagination.hoverBackground"
+  - "component.pagination.pressedBackground"
   - "component.pagination.radius"
 faca:
   - "Nomeie o destino, não só Anterior"
@@ -45,7 +47,7 @@ anterior/próximo — leitura sequencial; voltar ao índice — nas pontas da se
 
 ## Estados
 
-default; hover; focus-visible; ausente — ponta da sequência vira voltar ao índice.
+default; hover; pressed; focus-visible; ausente — ponta da sequência vira voltar ao índice.
 
 ## Acessibilidade
 

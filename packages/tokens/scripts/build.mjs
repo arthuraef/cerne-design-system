@@ -292,24 +292,69 @@ function relativeLuminance(hex) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
+function okLab(hex) {
+  const [r, g, bl] = hexToRgb(hex).map((channel) => {
+    const n = channel / 255;
+    return n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4;
+  });
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * bl);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * bl);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * bl);
+  return [
+    0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+    1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+    0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s,
+  ];
+}
+
 /** ΔE em OKLab entre dois hex (distinguibilidade de categorias de gráfico). */
 export function deltaEOkLab(a, b) {
-  const lab = (hex) => {
-    const [r, g, bl] = hexToRgb(hex).map((channel) => {
-      const n = channel / 255;
-      return n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4;
-    });
-    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * bl);
-    const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * bl);
-    const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * bl);
-    return [
-      0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
-      1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
-      0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s,
-    ];
-  };
-  const [x, y] = [lab(a), lab(b)];
+  const [x, y] = [okLab(a), okLab(b)];
   return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]);
+}
+
+/** Luminosidade percebida OKLCH (L) de um hex, em pontos 0–100. */
+export function oklchLightness(hex) {
+  return okLab(hex)[0] * 100;
+}
+
+/**
+ * Distância percebida mínima entre degraus vizinhos de uma rampa
+ * primitiva (rotina 28/12/2026, aprovado por Arthur em 25/12): degrau
+ * novo a menos de 3 pontos OKLCH do vizinho é redundante — ou funde com
+ * ele, ou os valores se afastam até o degrau ser percebido. O alvo de
+ * contraste dos pares semânticos (CONTRAST_PAIRS) continua mandando:
+ * afastar degrau nunca pode reprovar par validado.
+ * Fora da regra: séries categóricas de gráfico (chartLight/Dark/Contrast
+ * distinguem por matiz, não por escada de luminosidade) e conjuntos de
+ * papéis sem numeração de degrau (feedbackDark).
+ */
+export const RAMP_MIN_STEP = 3;
+export const RAMP_EXEMPT_FAMILIES = ['chartLight', 'chartDark', 'chartContrast'];
+
+export function validatePrimitiveRamps(primitiveTokens) {
+  const errors = [];
+  const families = new Map();
+  for (const [tokenPath, token] of primitiveTokens) {
+    const match = /^color\.([^.]+)\.(\d+)$/.exec(tokenPath);
+    if (!match || RAMP_EXEMPT_FAMILIES.includes(match[1])) continue;
+    const hex = token.$value?.hex ?? token.$value;
+    if (typeof hex !== 'string') continue;
+    if (!families.has(match[1])) families.set(match[1], []);
+    families.get(match[1]).push({ step: Number(match[2]), tokenPath, hex });
+  }
+  for (const steps of families.values()) {
+    steps.sort((a, b) => a.step - b.step);
+    for (let i = 1; i < steps.length; i += 1) {
+      const delta = Math.abs(oklchLightness(steps[i].hex) - oklchLightness(steps[i - 1].hex));
+      if (delta < RAMP_MIN_STEP) {
+        errors.push(
+          `[RAMP_STEP] ${steps[i - 1].tokenPath} (${steps[i - 1].hex}) e ${steps[i].tokenPath} (${steps[i].hex}) distam ${delta.toFixed(1)} pontos de luminosidade OKLCH (< ${RAMP_MIN_STEP}): degrau redundante. Funda os degraus ou afaste os valores mantendo os pares de contraste.`,
+        );
+      }
+    }
+  }
+  return errors;
 }
 
 export function contrastRatio(foreground, background) {
@@ -610,6 +655,7 @@ export async function buildTokens() {
   const gateErrors = [
     ...[...primitiveTokens, ...foundationTokens].flatMap(([p, t]) => validateDtcgToken(p, t)),
     ...validateComponentTokens(componentTokens),
+    ...validatePrimitiveRamps(primitiveTokens),
     ...validateDescriptions(descriptionMaps),
   ];
 

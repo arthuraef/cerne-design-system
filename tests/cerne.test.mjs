@@ -22,7 +22,7 @@ const readJson = (p) => JSON.parse(read(p));
 // ---------- tokens de componente (MVP-104) ----------
 test('tokens de componente: justificativa e referência semântica obrigatórias', () => {
   const componentTokens = flattenTokens(readJson('packages/tokens/src/component.tokens.json'));
-  assert.equal(componentTokens.size, 390, `esperava 390 tokens de componente, há ${componentTokens.size}`);
+  assert.equal(componentTokens.size, 393, `esperava 393 tokens de componente, há ${componentTokens.size}`);
   assert.deepEqual(validateComponentTokens(componentTokens), []);
   // caminho de falha: sem justificativa e apontando para primitivo
   const broken = new Map(componentTokens);
@@ -138,6 +138,25 @@ test('estados de interação 24/12/2026: pressed, hover legível, limpar único'
   const reactAvatar = read('packages/react/src/Avatar.tsx');
   assert.ok(reactAvatar.includes('avatarIdentityIndex') && reactAvatar.includes('0x811c9dc5'), 'hash de identidade ausente no React');
   assert.ok(reactAvatar.includes('max=4'), 'pilha React não corta em quatro rostos');
+});
+
+test('Slider/Switch/Pagination 28/12/2026: preenchimento, disabled, pressed', () => {
+  const css = read('packages/components/src/cerne.css');
+  const js = read('packages/components/src/cerne.js');
+  // Slider: preenchimento também no WebKit, polegar igual nos motores
+  assert.ok(css.includes('linear-gradient(to right, var(--ds-component-slider-fill) 0 var(--ds-slider-percent)'), 'fill WebKit ausente');
+  assert.ok(js.includes("slider.style.setProperty('--ds-slider-percent'"), 'initSliders não pinta o percentual');
+  assert.ok(css.includes('.ds-slider__input::-moz-range-thumb {\n  box-sizing: border-box;\n  width: 24px;'), 'polegar Firefox fora dos 24px');
+  assert.ok(css.includes('.ds-slider__input:hover:not(:disabled)::-webkit-slider-thumb'), 'hover do polegar ausente');
+  // Switch: hover e disabled no conjunto, sem cursor de clique
+  assert.ok(css.includes('.ds-switch:hover .ds-switch__track:checked:not(:disabled)'), 'hover do Switch ligado ausente');
+  assert.ok(css.includes('.ds-switch:has(.ds-switch__track:disabled) { cursor: not-allowed; opacity: .55; }'), 'disabled do Switch não apaga o conjunto');
+  assert.ok(css.includes('.ds-switch__track {\n  appearance: none;\n  box-sizing: border-box;'), 'trilho do Switch sem box-sizing');
+  // Pagination: pressed e spacer que some no mobile; rel nos dois lados
+  assert.ok(css.includes('.ds-pagination__link:active { background: var(--ds-component-pagination-pressed-background); }'), 'pressed da Pagination ausente');
+  assert.ok(css.includes('.ds-pagination__spacer { display: none; }'), 'spacer visível no mobile');
+  const react = read('packages/react/src/Pagination.tsx');
+  assert.ok(react.includes('rel="prev"') && react.includes('rel="next"') && react.includes('ds-pagination__spacer'), 'React Pagination sem rel/spacer');
 });
 
 test('variantes de layout do Input 25/12/2026: filled, underlined, label-left', () => {

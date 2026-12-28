@@ -15,7 +15,8 @@ tamanhos:
   - "único — trilho de largura total do campo"
 estados:
   - "default"
-  - "focus-visible no polegar"
+  - "hover no polegar"
+  - "focus-visible — anel ao redor do campo"
   - "disabled com motivo"
 acessibilidade:
   - "Input range nativo: setas ajustam, Home/End vão aos extremos"
@@ -26,6 +27,7 @@ tokens:
   - "component.slider.fill"
   - "component.slider.thumbBackground"
   - "component.slider.thumbBorder"
+  - "component.slider.thumbHoverBackground"
   - "component.slider.label"
   - "component.slider.readout"
   - "component.slider.radius"
@@ -48,7 +50,7 @@ contínuo — qualquer valor no intervalo; em passos — incrementos declarados;
 
 ## Estados
 
-default; focus-visible no polegar; disabled com motivo.
+default; hover no polegar; focus-visible com anel ao redor do campo; disabled com motivo. O preenchimento do trilho acompanha o valor também no Chrome/Safari (variável `--ds-slider-percent` mantida por `initSliders`).
 
 ## Acessibilidade
 
