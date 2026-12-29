@@ -59,11 +59,11 @@ import { componentsJs } from '../lib/tokens';
         <textarea class="ds-textarea" id="padrao-descricao" name="descricao" maxlength="280" aria-describedby="padrao-descricao-counter"></textarea>
         <p class="ds-field__counter" id="padrao-descricao-counter" data-ds-counter-for="padrao-descricao">0 de 280 caracteres</p>
       </div>
-      <label class="ds-switch">
-        <input class="ds-switch__track" type="checkbox" role="switch" name="notificacoes" checked />
-        <span><span class="ds-switch__label">Notificações da conta</span><br />
-        <span class="ds-switch__help">Vale na hora ao alternar, mesmo antes de criar a conta.</span></span>
-      </label>
+      <div class="ds-switch">
+        <input class="ds-switch__track" id="padrao-notificacoes" type="checkbox" role="switch" name="notificacoes" checked aria-describedby="padrao-notificacoes-help" />
+        <label class="ds-switch__label" for="padrao-notificacoes">Notificações da conta</label>
+        <span class="ds-switch__help" id="padrao-notificacoes-help">Vale na hora ao alternar, mesmo antes de criar a conta.</span>
+      </div>
       <label class="ds-checkbox">
         <input class="ds-checkbox__box" type="checkbox" name="novidades" />
         <span>

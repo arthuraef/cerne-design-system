@@ -1,10 +1,12 @@
 import type { ReactNode } from 'react';
-import { Switch } from 'react-aria-components';
+import { SwitchButton, SwitchField, Text } from 'react-aria-components';
 
 /**
  * Switch do Cerne (contrato: componentes/switch.md).
  * Liga/desliga com efeito imediato, sem salvar. Se precisa confirmar,
  * o contrato manda Checkbox. Aria expõe role=switch e data-selected.
+ * A ajuda fica fora do botão, no slot de descrição do SwitchField:
+ * vira aria-describedby, fora do nome acessível (nome é só o rótulo).
  */
 export interface CerneSwitchProps {
   isSelected?: boolean;
@@ -24,23 +26,22 @@ export function CerneSwitch({
   children,
 }: CerneSwitchProps) {
   return (
-    <Switch
+    <SwitchField
       className="ds-switch"
       isSelected={isSelected}
       defaultSelected={defaultSelected}
       isDisabled={isDisabled}
       onChange={onChange}
     >
-      <span className="ds-switch__track" aria-hidden="true" />
-      <span>
+      <SwitchButton className="ds-switch__button">
+        <span className="ds-switch__track" aria-hidden="true" />
         <span className="ds-switch__label">{children}</span>
-        {help ? (
-          <>
-            <br />
-            <span className="ds-switch__help">{help}</span>
-          </>
-        ) : null}
-      </span>
-    </Switch>
+      </SwitchButton>
+      {help ? (
+        <Text slot="description" className="ds-switch__help">
+          {help}
+        </Text>
+      ) : null}
+    </SwitchField>
   );
 }

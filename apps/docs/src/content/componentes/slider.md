@@ -7,6 +7,7 @@ anatomia:
   - "trilho com preenchimento"
   - "polegar arrastável e focável"
   - "readout — valor atual em texto"
+  - "bounds — mínimo e máximo visíveis sob o trilho (__min/__max)"
 variantes:
   - "contínuo — qualquer valor no intervalo"
   - "em passos — incrementos declarados"
@@ -20,7 +21,8 @@ estados:
   - "disabled com motivo"
 acessibilidade:
   - "Input range nativo: setas ajustam, Home/End vão aos extremos"
-  - "Valor anunciado pela plataforma e visível no readout"
+  - "Valor anunciado com unidade (React: formatOptions) e visível no readout"
+  - "Alvo de 44px de altura; limites visíveis, fora da leitura (aria-hidden)"
   - "Rótulo e unidade sempre presentes"
 tokens:
   - "component.slider.track"
@@ -50,11 +52,11 @@ contínuo — qualquer valor no intervalo; em passos — incrementos declarados;
 
 ## Estados
 
-default; hover no polegar; focus-visible com anel ao redor do campo; disabled com motivo. O preenchimento do trilho acompanha o valor também no Chrome/Safari (variável `--ds-slider-percent` mantida por `initSliders`).
+default; hover no polegar; focus-visible com anel ao redor do campo; disabled com motivo. O preenchimento do trilho acompanha o valor também no Chrome/Safari (variável `--ds-slider-percent` mantida por `initSliders`). O campo tem 44px de altura clicável e mínimo/máximo visíveis sob o trilho (`.ds-slider__bounds` com `__min`/`__max`, `aria-hidden` porque o slider já anuncia os extremos). No alto contraste do Windows (`forced-colors`), preenchimento e polegar usam cores de sistema.
 
 ## Acessibilidade
 
-Input range nativo: setas ajustam, Home/End vão aos extremos Valor anunciado pela plataforma e visível no readout Rótulo e unidade sempre presentes. Meta WCAG 2.2 AA nos pares declarados; sem garantia
+Input range nativo: setas ajustam, Home/End vão aos extremos. Valor anunciado com unidade e visível no readout; rótulo e unidade sempre presentes. No React, `formatValue` só formata a tela — a unidade anunciada vem de `formatOptions` (ex.: `{ style: 'unit', unit: 'percent' }` anuncia "50%", não "50"). Meta WCAG 2.2 AA nos pares declarados; sem garantia
 global além dos cenários verificados.
 
 ## Tokens

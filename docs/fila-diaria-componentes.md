@@ -3,13 +3,15 @@
 Rotina pedida por Arthur em 23/12/2026: todos os dias às 8h30 (America/Recife), atualizar 2 a 5 componentes — variantes novas e correções. Cada item feito sai da fila com data; itens novos entram no fim. Publicar no main com CI verde e avisar Arthur no chat com resumo do dia.
 
 ## Correções (prioridade)
-- [ ] Slider React: unidade fora do valor anunciado (expor `formatOptions` ao React Aria; tela mostra "50%", leitor anuncia "50")
-- [ ] Switch/Slider: alvo abaixo dos 44px da casa (Switch ≈40px sem ajuda; Slider input 32px) e help do Switch dentro do nome acessível (virar `aria-describedby`)
-- [ ] Slider: preview sem mínimo/máximo visíveis, contra o próprio contrato (classes `__min/__max` ou suavizar o texto)
-- [ ] Pagination: variante "voltar ao índice" declarada sem classe/prop; setas do React são glifos, core usa Lucide
-- [ ] Switch/Slider (sistema): sem bloco `forced-colors` — trilho/polegar podem colapsar no alto contraste do Windows
+- [ ] Cantos concêntricos (aprovado por Arthur em 28/12/2026, referência: corner concentricity da Apple/HIG): regra de contrato raio interno = raio do contêiner − respiro, piso zero; declarar nos fundamentos, aplicar nos componentes que aninham (Card, MediaCard, Dialog, Drawer, Menu, listbox do Autocomplete, Figure) e teste medindo raio/respiro renderizados; marca livre nos valores, núcleo fixa a relação
+- [ ] Checkbox/Radio: mesmo defeito do Switch corrigido em 29/12 — ajuda dentro do rótulo entra no nome acessível (núcleo + React; React Aria tem CheckboxField/RadioField com slot de descrição)
 
 ## Feitos
+- [x] 29/12/2026 Slider React: `formatOptions` exposto ao React Aria (unidade no valor anunciado; readout padrão usa o mesmo formato)
+- [x] 29/12/2026 Switch/Slider: alvo de 44px (Switch sem ajuda e campo do Slider, núcleo + React) e ajuda do Switch fora do nome acessível (`aria-describedby`; React via SwitchField/SwitchButton)
+- [x] 29/12/2026 Slider: mínimo/máximo visíveis sob o trilho (`__bounds/__min/__max`, `aria-hidden`) no preview, no cartão e no React
+- [x] 29/12/2026 Pagination: variante voltar ao índice (`--index`, borda tracejada; React prop `index` só nas pontas) e setas Lucide no React
+- [x] 29/12/2026 Switch/Slider: bloco `forced-colors` com cores de sistema (núcleo + React)
 - [x] 28/12/2026 Rampas primitivas por luminosidade OKLCH: 7 pares vizinhos a <3 pontos afastados (mesmo matiz/croma; fundir apagaria hover≠pressed e superfície≠camada), gate `[RAMP_STEP]` no build cobrando ≥3 pontos para degrau novo, contraste intacto (docs/paleta-gerada.md)
 - [x] 28/12/2026 Slider: preenchimento do trilho também no WebKit (`--ds-slider-percent` via `initSliders`), polegar 24px igual nos motores, hover, grab/grabbing, `box-sizing` próprio
 - [x] 28/12/2026 Switch: hover (ligado segue hover da ação), disabled apaga o conjunto e tira o cursor de clique, `box-sizing` próprio

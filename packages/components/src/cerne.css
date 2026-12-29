@@ -519,15 +519,25 @@
 .ds-radio__help { font-size: .9rem; color: var(--ds-component-radio-help); }
 
 /* ---------- Switch ---------- */
+/* Estrutura: input + <label for> + ajuda com id ligada por aria-describedby.
+   A ajuda fica FORA do <label>: dentro dele, ela entra no nome acessível e o
+   leitor anuncia "Notificações Vale na hora, sem salvar" como nome. */
 .ds-switch {
   display: grid;
   grid-template-columns: auto 1fr;
   column-gap: 12px;
   align-items: start;
+  align-content: center;
+  box-sizing: border-box;
+  /* Alvo da casa: 44px mesmo sem ajuda (trilho 32 + respiro não bastava). */
+  min-height: 44px;
   max-width: var(--ds-layout-surface-field);
   cursor: pointer;
   padding-block: 4px;
 }
+.ds-switch__track { grid-row: 1 / span 2; }
+.ds-switch > .ds-switch__label { grid-column: 2; cursor: pointer; }
+.ds-switch > .ds-switch__help { grid-column: 2; }
 .ds-switch__track {
   appearance: none;
   box-sizing: border-box;
@@ -974,10 +984,21 @@ pre.ds-code-block { margin: 0; padding: 16px; overflow-x: auto; }
 .ds-slider { display: grid; gap: 8px; max-width: var(--ds-layout-surface-control-wide); width: 100%; }
 .ds-slider__label { font-weight: var(--ds-font-weight-bold); color: var(--ds-component-slider-label); }
 .ds-slider__readout { color: var(--ds-component-slider-readout); font-family: var(--ds-font-family-mono); font-size: .9rem; }
+.ds-slider__bounds {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ds-component-slider-readout);
+  font-family: var(--ds-font-family-mono);
+  font-size: .8rem;
+  /* Margem negativa: os limites encostam no trilho sem apertar o readout. */
+  margin-top: -8px;
+}
 .ds-slider__input {
   appearance: none;
+  box-sizing: border-box;
   width: 100%;
-  height: 32px;
+  /* Alvo da casa: 44px de altura clicável; trilho segue 6px, polegar 24px. */
+  height: 44px;
   background: transparent;
   cursor: grab;
   /* Preenchimento WebKit: initSliders mantém --ds-slider-percent no valor
@@ -1023,6 +1044,37 @@ pre.ds-code-block { margin: 0; padding: 16px; overflow-x: auto; }
 .ds-slider__input:focus-visible { outline: var(--ds-border-width-emphasis) solid var(--ds-color-focus-ring); outline-offset: 3px; }
 .ds-slider__input:disabled { cursor: not-allowed; opacity: .55; }
 
+/* Alto contraste do Windows (forced-colors): cor de marca some, então
+   trilho/polegar/preenchimento usam cores de sistema — sem isso o Switch
+   ligado e desligado colapsam e o preenchimento do Slider desaparece. */
+@media (forced-colors: active) {
+  .ds-switch__track {
+    background: Canvas;
+    border-color: ButtonText;
+    forced-color-adjust: none;
+  }
+  .ds-switch__track::before { background: ButtonText; }
+  .ds-switch__track:checked { background: Highlight; border-color: Highlight; }
+  .ds-switch__track:checked::before { background: HighlightText; }
+  .ds-switch__track:disabled { border-color: GrayText; }
+  .ds-switch__track:disabled::before { background: GrayText; }
+  .ds-slider__input::-webkit-slider-runnable-track {
+    background: linear-gradient(to right, Highlight 0 var(--ds-slider-percent), ButtonFace var(--ds-slider-percent) 100%);
+    border: 1px solid ButtonText;
+    forced-color-adjust: none;
+  }
+  .ds-slider__input::-webkit-slider-thumb {
+    background: ButtonFace;
+    border-color: ButtonText;
+    forced-color-adjust: none;
+  }
+  .ds-slider__input::-moz-range-track { background: ButtonFace; border: 1px solid ButtonText; }
+  .ds-slider__input::-moz-range-progress { background: Highlight; }
+  .ds-slider__input::-moz-range-thumb { background: ButtonFace; border-color: ButtonText; }
+  .ds-switch__track:focus-visible,
+  .ds-slider__input:focus-visible { outline-color: Highlight; }
+}
+
 /* ---------- EmptyState ---------- */
 .ds-empty-state {
   background: var(--ds-component-empty-state-background);
@@ -1055,6 +1107,10 @@ pre.ds-code-block { margin: 0; padding: 16px; overflow-x: auto; }
 .ds-pagination__link:active { background: var(--ds-component-pagination-pressed-background); }
 .ds-pagination__link:focus-visible { outline: var(--ds-border-width-emphasis) solid var(--ds-color-focus-ring); outline-offset: 3px; }
 .ds-pagination__link--next { text-align: right; justify-items: end; }
+/* Voltar ao índice: ocupa a ponta que falta na sequência. Borda tracejada
+   e fundo transparente dizem "sair da sequência", não "próximo capítulo". */
+.ds-pagination__link--index { background: transparent; border-style: dashed; }
+.ds-pagination__icon { width: 16px; height: 16px; flex: none; }
 .ds-pagination__direction { color: var(--ds-component-pagination-direction); font-size: .8rem; font-weight: var(--ds-font-weight-bold); letter-spacing: .12em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 6px; }
 .ds-pagination__title { color: var(--ds-component-pagination-title); font-family: var(--ds-font-family-display); font-size: 1.15rem; }
 @media (max-width: 640px) {

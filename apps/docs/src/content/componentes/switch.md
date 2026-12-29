@@ -6,12 +6,12 @@ anatomia:
   - "track — input nativo type=checkbox com role=switch, estilizado como trilho"
   - "thumb — polegar que se move entre desligado e ligado"
   - "label — o que liga, em palavras"
-  - "help — consequência imediata de ligar ou desligar"
+  - "help — consequência imediata, fora do rótulo e ligada por aria-describedby"
 variantes:
   - "único — um efeito imediato por interruptor"
   - "com ajuda — quando o efeito não é óbvio pelo rótulo"
 tamanhos:
-  - "único — trilho de 52×32px com alvo total do rótulo"
+  - "único — trilho de 52×32px, alvo total de no mínimo 44px de altura"
 estados:
   - "off — trilho neutro, polegar à esquerda"
   - "on — trilho no papel de ação, polegar à direita"
@@ -23,6 +23,8 @@ acessibilidade:
   - "Rótulo nomeia o efeito, nunca só Ligado/Desligado solto"
   - "Posição do polegar e cor juntas: estado não depende só de cor"
   - "Motion do polegar por token, desligado em movimento reduzido"
+  - "Nome acessível é só o rótulo; a ajuda é descrição (aria-describedby)"
+  - "Alto contraste do Windows (forced-colors) com cores de sistema"
 tokens:
   - "component.switch.track.background"
   - "component.switch.track.border"
@@ -46,7 +48,9 @@ naoFaca:
 ## Anatomia
 
 Trilho e polegar sobre um checkbox nativo com `role=switch`, rótulo do
-recurso e ajuda com a consequência imediata.
+recurso e ajuda com a consequência imediata. A ajuda fica fora do
+`<label>` e ligada ao input por `aria-describedby`: dentro do rótulo ela
+entraria no nome acessível.
 
 ## Variantes
 
@@ -60,8 +64,11 @@ direita. Hover reforça o trilho sem trocar o estado. Disabled apaga o conjunto 
 
 ## Acessibilidade
 
-Leitor de tela anuncia interruptor ligado ou desligado. Teclado e foco são
-do input nativo; o movimento respeita `prefers-reduced-motion`.
+Leitor de tela anuncia interruptor ligado ou desligado, com o nome sendo
+só o rótulo e a ajuda como descrição. Teclado e foco são do input nativo;
+o movimento respeita `prefers-reduced-motion`. O alvo tem no mínimo 44px
+de altura mesmo sem ajuda, e no `forced-colors` trilho e polegar usam
+cores de sistema (ligado em `Highlight`).
 
 ## Tokens
 

@@ -236,3 +236,37 @@ test('SearchField com limpar e Slider com readout formatado', async () => {
   assert.match(container.querySelector('.ds-slider__readout').textContent, /40%/);
   await act(async () => root.unmount());
 });
+
+test('Slider formatOptions anuncia unidade; Switch ajuda é descrição; Pagination índice', async () => {
+  const { container, root } = await render(
+    el('div', null,
+      el(C.CerneSlider, {
+        label: 'Opacidade',
+        defaultValue: 50,
+        formatOptions: { style: 'unit', unit: 'percent' },
+      }),
+      el(C.CerneSwitch, { help: 'Vale na hora, sem salvar.' }, 'Notificações por e-mail'),
+      el(C.CernePagination, {
+        index: { href: '/componentes/', title: 'Todos os componentes' },
+        next: { href: '/b', title: 'Accordion' },
+      }),
+    ),
+  );
+  const slider = container.querySelector('input[type="range"]');
+  assert.match(slider.getAttribute('aria-valuetext') ?? '', /50\s?%/, 'unidade fora do valor anunciado');
+  assert.match(container.querySelector('.ds-slider__min').textContent, /0\s?%/);
+  assert.match(container.querySelector('.ds-slider__max').textContent, /100\s?%/);
+  const sw = container.querySelector('input[role="switch"]');
+  const describedBy = sw.getAttribute('aria-describedby');
+  assert.ok(describedBy, 'Switch sem aria-describedby para a ajuda');
+  assert.match(document.getElementById(describedBy.split(' ').at(-1)).textContent, /Vale na hora/);
+  const label = container.querySelector('.ds-switch');
+  assert.ok(label.textContent.includes('Notificações por e-mail'));
+  const indexLink = container.querySelector('.ds-pagination__link--index');
+  assert.ok(indexLink, 'link de índice ausente na ponta');
+  assert.match(indexLink.textContent, /Voltar ao índice/);
+  assert.equal(indexLink.getAttribute('href'), '/componentes/');
+  assert.ok(indexLink.querySelector('svg.ds-pagination__icon'), 'seta Lucide ausente');
+  assert.ok(!container.querySelector('.ds-pagination').textContent.includes('←'), 'glifo de seta presente');
+  await act(async () => root.unmount());
+});

@@ -9,7 +9,7 @@
   "publicado": false,
   "idioma": "pt-BR",
   "geradoDe": "fontes reais do repositório (tokens JSON, páginas de componente, registro, CSS) via tools/generate-manifest.mjs — não editar à mão",
-  "hashDasFontes": "28d0927592373858cecadeb2a76f94adf29fc6c64ba5f14cb7fa3488d23281e5",
+  "hashDasFontes": "d084a7775f4e775bf092b0fcc6cb7644a4d64076eec51993cbc24d3c464daa11",
   "principios": [
     "Decisões explícitas: resolvida, delegável, julgamento e exceção são categorias visíveis.",
     "Marca escolhe valores dentro da superfície configurável; não redefine semântica, comportamento ou acessibilidade.",
@@ -799,14 +799,14 @@
         "track — input nativo type=checkbox com role=switch, estilizado como trilho",
         "thumb — polegar que se move entre desligado e ligado",
         "label — o que liga, em palavras",
-        "help — consequência imediata de ligar ou desligar"
+        "help — consequência imediata, fora do rótulo e ligada por aria-describedby"
       ],
       "variantes": [
         "único — um efeito imediato por interruptor",
         "com ajuda — quando o efeito não é óbvio pelo rótulo"
       ],
       "tamanhos": [
-        "único — trilho de 52×32px com alvo total do rótulo"
+        "único — trilho de 52×32px, alvo total de no mínimo 44px de altura"
       ],
       "estados": [
         "off — trilho neutro, polegar à esquerda",
@@ -819,7 +819,9 @@
         "role=switch anuncia ligado/desligado; Espaço alterna",
         "Rótulo nomeia o efeito, nunca só Ligado/Desligado solto",
         "Posição do polegar e cor juntas: estado não depende só de cor",
-        "Motion do polegar por token, desligado em movimento reduzido"
+        "Motion do polegar por token, desligado em movimento reduzido",
+        "Nome acessível é só o rótulo; a ajuda é descrição (aria-describedby)",
+        "Alto contraste do Windows (forced-colors) com cores de sistema"
       ],
       "tokens": [
         "component.switch.track.background",
@@ -1711,7 +1713,8 @@
         "rótulo nomeando o valor",
         "trilho com preenchimento",
         "polegar arrastável e focável",
-        "readout — valor atual em texto"
+        "readout — valor atual em texto",
+        "bounds — mínimo e máximo visíveis sob o trilho (__min/__max)"
       ],
       "variantes": [
         "contínuo — qualquer valor no intervalo",
@@ -1729,7 +1732,8 @@
       ],
       "acessibilidade": [
         "Input range nativo: setas ajustam, Home/End vão aos extremos",
-        "Valor anunciado pela plataforma e visível no readout",
+        "Valor anunciado com unidade (React: formatOptions) e visível no readout",
+        "Alvo de 44px de altura; limites visíveis, fora da leitura (aria-hidden)",
         "Rótulo e unidade sempre presentes"
       ],
       "tokens": [
@@ -1752,6 +1756,7 @@
       ],
       "classes": [
         "ds-slider",
+        "ds-slider__bounds",
         "ds-slider__input",
         "ds-slider__label",
         "ds-slider__readout"
@@ -1824,7 +1829,7 @@
       ],
       "variantes": [
         "anterior/próximo — leitura sequencial",
-        "voltar ao índice — nas pontas da sequência"
+        "voltar ao índice — nas pontas da sequência (ds-pagination__link--index; React: prop index)"
       ],
       "tamanhos": [
         "único — dois cartões lado a lado, empilham no mobile"
@@ -1861,7 +1866,9 @@
       "classes": [
         "ds-pagination",
         "ds-pagination__direction",
+        "ds-pagination__icon",
         "ds-pagination__link",
+        "ds-pagination__link--index",
         "ds-pagination__link--next",
         "ds-pagination__spacer",
         "ds-pagination__title"

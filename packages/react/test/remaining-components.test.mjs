@@ -135,7 +135,7 @@ test('Header/Footer/Sidebar/ListRow/Pagination/MediaCard/SkipLink: navegação n
   assert.equal(container.querySelector('.ds-header__link').getAttribute('aria-current'), 'page');
   assert.match(container.querySelector('.ds-sidebar__empty').textContent, /curadoria/);
   assert.equal(container.querySelector('.ds-list-row--empty').tagName, 'DIV');
-  assert.match(container.querySelector('.ds-pagination').textContent, /AnteriorTablePróximo →Accordion/);
+  assert.match(container.querySelector('.ds-pagination').textContent, /AnteriorTablePróximo Accordion/);
   assert.equal(container.querySelectorAll('a.ds-media-card').length, 1);
   assert.ok(container.querySelector('footer.ds-footer nav[aria-label="Rodapé"]'));
   assert.ok(container.querySelector('footer.ds-footer--sitemap .ds-footer__logo'));

@@ -7,7 +7,7 @@ anatomia:
   - "link próximo com direção e título"
 variantes:
   - "anterior/próximo — leitura sequencial"
-  - "voltar ao índice — nas pontas da sequência"
+  - "voltar ao índice — nas pontas da sequência (ds-pagination__link--index; React: prop index)"
 tamanhos:
   - "único — dois cartões lado a lado, empilham no mobile"
 estados:
@@ -43,7 +43,7 @@ HTML/CSS real nas três marcas, claro e escuro.
 
 ## Variantes
 
-anterior/próximo — leitura sequencial; voltar ao índice — nas pontas da sequência.
+anterior/próximo — leitura sequencial; voltar ao índice — nas pontas da sequência, ocupando o lado que falta, com borda tracejada e fundo transparente para dizer "sair da sequência". No React é a prop `index` (só aparece numa ponta) e as setas são Lucide, iguais às do núcleo.
 
 ## Estados
 

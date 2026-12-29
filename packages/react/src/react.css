@@ -81,7 +81,8 @@
 }
 .ds-checkbox[data-focus-visible] .ds-checkbox__box,
 .ds-radio[data-focus-visible] .ds-radio__circle,
-.ds-switch[data-focus-visible] .ds-switch__track {
+.ds-switch[data-focus-visible] .ds-switch__track,
+.ds-switch__button[data-focus-visible] .ds-switch__track {
   outline: 3px solid var(--ds-color-focus-ring);
   outline-offset: 3px;
 }
@@ -95,7 +96,8 @@
 /* Slider: trilho/polegar do Aria vestidos com os tokens do núcleo. */
 .ds-slider__track {
   position: relative;
-  height: 32px;
+  /* Alvo da casa: 44px, igual ao input do núcleo. */
+  height: 44px;
   width: 100%;
 }
 .ds-slider__rail {
@@ -129,6 +131,52 @@
 }
 .ds-slider[data-disabled] {
   opacity: 0.55;
+}
+
+/* Switch: o Aria separa campo (descrição) e botão (rótulo); o botão
+   ocupa a linha inteira da grade e a ajuda cai na coluna do rótulo. */
+.ds-switch__button {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  align-items: start;
+  grid-column: 1 / -1;
+  cursor: pointer;
+}
+.ds-switch[data-disabled] .ds-switch__button { cursor: not-allowed; }
+/* Hover do Aria (data-hovered no botão) com os mesmos tokens do núcleo. */
+.ds-switch__button[data-hovered]:not([data-disabled])[data-selected] .ds-switch__track {
+  background: var(--ds-component-switch-checked-hover-background);
+  border-color: var(--ds-component-switch-checked-hover-background);
+}
+.ds-switch__button[data-hovered]:not([data-disabled]):not([data-selected]) .ds-switch__track {
+  border-color: var(--ds-component-switch-checked-background);
+}
+.ds-slider__thumb[data-hovered] {
+  background: var(--ds-component-slider-thumb-hover-background);
+}
+
+/* Alto contraste do Windows: trilho/polegar do Aria em cores de sistema,
+   espelhando o bloco forced-colors do núcleo. */
+@media (forced-colors: active) {
+  .ds-switch .ds-switch__track {
+    background: Canvas;
+    border-color: ButtonText;
+    forced-color-adjust: none;
+  }
+  .ds-switch .ds-switch__track::before { background: ButtonText; }
+  .ds-switch[data-selected] .ds-switch__track {
+    background: Highlight;
+    border-color: Highlight;
+  }
+  .ds-switch[data-selected] .ds-switch__track::before { background: HighlightText; }
+  .ds-switch[data-disabled] .ds-switch__track { border-color: GrayText; }
+  .ds-switch[data-disabled] .ds-switch__track::before { background: GrayText; }
+  .ds-slider__rail { background: ButtonFace; border: 1px solid ButtonText; forced-color-adjust: none; }
+  .ds-slider__fill { background: Highlight; forced-color-adjust: none; }
+  .ds-slider__thumb { background: ButtonFace; border-color: ButtonText; forced-color-adjust: none; }
+  .ds-switch__button[data-focus-visible] .ds-switch__track,
+  .ds-slider__thumb[data-focus-visible] { outline-color: Highlight; }
 }
 
 /* SearchField: botão limpar do Aria, visível só com termo. */

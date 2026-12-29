@@ -159,6 +159,39 @@ test('Slider/Switch/Pagination 28/12/2026: preenchimento, disabled, pressed', ()
   assert.ok(react.includes('rel="prev"') && react.includes('rel="next"') && react.includes('ds-pagination__spacer'), 'React Pagination sem rel/spacer');
 });
 
+test('Slider/Switch/Pagination 29/12/2026: unidade anunciada, alvo 44, limites, índice, forced-colors', () => {
+  const css = read('packages/components/src/cerne.css');
+  const reactCss = read('packages/react/src/react.css');
+  // Slider React: formatOptions chega ao Aria (unidade no aria-valuetext)
+  const slider = read('packages/react/src/Slider.tsx');
+  assert.ok(slider.includes('formatOptions={formatOptions}'), 'Slider React não expõe formatOptions');
+  assert.ok(slider.includes('ds-slider__bounds') && slider.includes('ds-slider__min') && slider.includes('ds-slider__max'), 'Slider React sem limites visíveis');
+  // Alvo de 44px: Switch sem ajuda e campo do Slider (núcleo + React)
+  assert.ok(css.includes('min-height: 44px;'), 'Switch sem alvo de 44px');
+  assert.ok(css.includes('height: 44px;'), 'Slider do núcleo sem alvo de 44px');
+  assert.ok(reactCss.includes('height: 44px;'), 'Slider React sem alvo de 44px');
+  // Ajuda do Switch fora do nome: descrição no React, aria-describedby no preview
+  const sw = read('packages/react/src/Switch.tsx');
+  assert.ok(sw.includes('slot="description"'), 'ajuda do Switch React fora do slot de descrição');
+  const preview = read('apps/docs/src/components/previews/SwitchPreview.astro');
+  assert.ok(preview.includes('aria-describedby="switch-notificacoes-help"'), 'preview do Switch sem aria-describedby');
+  assert.ok(!preview.includes('<label class="ds-switch">'), 'preview do Switch com ajuda dentro do label');
+  // Limites visíveis no núcleo
+  assert.ok(css.includes('.ds-slider__bounds {'), 'bounds do Slider ausentes no CSS');
+  const sliderPreview = read('apps/docs/src/components/previews/SliderPreview.astro');
+  assert.ok(sliderPreview.includes('ds-slider__min') && sliderPreview.includes('ds-slider__max'), 'preview do Slider sem mínimo/máximo');
+  // Pagination: variante índice e setas Lucide no React (sem glifo)
+  assert.ok(css.includes('.ds-pagination__link--index {'), 'variante índice ausente no CSS');
+  const pagination = read('packages/react/src/Pagination.tsx');
+  assert.ok(pagination.includes('ds-pagination__link--index') && pagination.includes('Voltar ao índice'), 'Pagination React sem prop/variante índice');
+  assert.ok(!pagination.includes('←') && !pagination.includes('→'), 'Pagination React ainda usa glifo como seta');
+  assert.ok(pagination.includes('m12 19-7-7 7-7'), 'seta Lucide arrow-left ausente no React');
+  // forced-colors: Switch/Slider em cores de sistema nos dois lados
+  assert.ok(css.includes('@media (forced-colors: active)'), 'forced-colors ausente no núcleo');
+  assert.ok(css.includes('.ds-switch__track:checked { background: Highlight;'), 'Switch ligado sem Highlight no forced-colors');
+  assert.ok(reactCss.includes('@media (forced-colors: active)'), 'forced-colors ausente no React');
+});
+
 test('variantes de layout do Input 25/12/2026: filled, underlined, label-left', () => {
   const css = read('packages/components/src/cerne.css');
   // filled: rótulo dentro do box, anel de foco na caixa inteira, erro na borda do rótulo

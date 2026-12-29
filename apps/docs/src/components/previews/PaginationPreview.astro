@@ -13,5 +13,15 @@ import Icon from '../Icon.astro';
       <span class="ds-pagination__title">Accordion</span>
     </a>
   </nav>
-  <p class="preview-hint">Destino nomeado, não seta solta. Nas pontas, vira voltar ao índice.</p>
+  <nav class="ds-pagination" aria-label="Voltar ao índice e próximo" style="width:100%">
+    <a class="ds-pagination__link ds-pagination__link--index" href="/componentes/">
+      <span class="ds-pagination__direction"><Icon name="arrow-left" size="sm" /> Voltar ao índice</span>
+      <span class="ds-pagination__title">Todos os componentes</span>
+    </a>
+    <a class="ds-pagination__link ds-pagination__link--next" href="/componentes/accordion/" rel="next">
+      <span class="ds-pagination__direction">Próximo <Icon name="arrow-right" size="sm" /></span>
+      <span class="ds-pagination__title">Accordion</span>
+    </a>
+  </nav>
+  <p class="preview-hint">Destino nomeado, não seta solta. Nas pontas da sequência, o lado que falta vira voltar ao índice (borda tracejada).</p>
 </Preview>

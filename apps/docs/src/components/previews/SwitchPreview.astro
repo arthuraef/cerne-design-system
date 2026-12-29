@@ -2,20 +2,20 @@
 import Preview from '../Preview.astro';
 ---
 <Preview label="Switch">
-  <label class="ds-switch">
-    <input class="ds-switch__track" type="checkbox" role="switch" name="notificacoes" checked />
-    <span><span class="ds-switch__label">Notificações por e-mail</span><br />
-    <span class="ds-switch__help">Vale na hora, sem salvar.</span></span>
-  </label>
-  <label class="ds-switch">
-    <input class="ds-switch__track" type="checkbox" role="switch" name="resumo-semanal" />
-    <span><span class="ds-switch__label">Resumo semanal</span><br />
-    <span class="ds-switch__help">Toda segunda, às 9h.</span></span>
-  </label>
-  <label class="ds-switch">
-    <input class="ds-switch__track" type="checkbox" role="switch" name="beta" disabled />
-    <span><span class="ds-switch__label">Recursos beta</span><br />
-    <span class="ds-switch__help">Indisponível no seu plano.</span></span>
-  </label>
-  <p class="preview-hint">Efeito imediato é a regra: se precisa salvar ou confirmar, é Checkbox.</p>
+  <div class="ds-switch">
+    <input class="ds-switch__track" id="switch-notificacoes" type="checkbox" role="switch" name="notificacoes" checked aria-describedby="switch-notificacoes-help" />
+    <label class="ds-switch__label" for="switch-notificacoes">Notificações por e-mail</label>
+    <span class="ds-switch__help" id="switch-notificacoes-help">Vale na hora, sem salvar.</span>
+  </div>
+  <div class="ds-switch">
+    <input class="ds-switch__track" id="switch-resumo" type="checkbox" role="switch" name="resumo-semanal" aria-describedby="switch-resumo-help" />
+    <label class="ds-switch__label" for="switch-resumo">Resumo semanal</label>
+    <span class="ds-switch__help" id="switch-resumo-help">Toda segunda, às 9h.</span>
+  </div>
+  <div class="ds-switch">
+    <input class="ds-switch__track" id="switch-beta" type="checkbox" role="switch" name="beta" disabled aria-describedby="switch-beta-help" />
+    <label class="ds-switch__label" for="switch-beta">Recursos beta</label>
+    <span class="ds-switch__help" id="switch-beta-help">Indisponível no seu plano.</span>
+  </div>
+  <p class="preview-hint">Efeito imediato é a regra: se precisa salvar ou confirmar, é Checkbox. A ajuda fica fora do rótulo, ligada por aria-describedby — o nome é só o recurso.</p>
 </Preview>
