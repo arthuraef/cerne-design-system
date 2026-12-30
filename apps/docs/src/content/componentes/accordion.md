@@ -27,6 +27,18 @@ tokens:
   - "component.accordion.text"
   - "component.accordion.icon"
   - "component.accordion.radius"
+quandoUsar:
+  - "Seções de conteúdo que abrem e fecham no fluxo da página: perguntas frequentes, detalhes, especificações"
+  - "Quando a pessoa lê uma seção por vez e as outras podem esperar recolhidas"
+  - "Organizar texto longo sem esconder tudo atrás de navegação"
+quandoNaoUsar:
+  - "Para alternar painéis pares do mesmo objeto com uma seção ativa — use Tabs"
+  - "Para hierarquia navegável de pastas e nós — use TreeView"
+  - "Para esconder navegação lateral por seções do produto — use Sidebar"
+relacionados:
+  - "tabs — quando os painéis são pares e só um aparece por vez"
+  - "tree-view — quando a estrutura é hierárquica e selecionável"
+  - "description-list — quando o conteúdo é pares termo/valor, sem abrir e fechar"
 faca:
   - "Escreva títulos que resumem o conteúdo escondido"
   - "Use um por vez só quando comparar seções não importa"

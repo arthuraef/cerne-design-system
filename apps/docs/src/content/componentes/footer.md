@@ -26,6 +26,18 @@ tokens:
   - "component.footer.border"
   - "component.footer.text"
   - "component.footer.linkText"
+quandoUsar:
+  - "Fechar a página com crédito, links institucionais e sitemap em colunas quando houver"
+  - "Repetir destinos secundários e contato no fim da leitura"
+  - "Assinar a página com ou sem logo, sem competir com o conteúdo"
+quandoNaoUsar:
+  - "Para navegação principal e ações globais — use Header"
+  - "Para ações do contexto atual no fim de um formulário — use Button na página"
+  - "Para metadados de um item específico — use DescriptionList"
+relacionados:
+  - "header — quando é entrada e navegação principal"
+  - "description-list — quando os pares termo/valor são de um item"
+  - "link — os destinos do rodapé são navegação em texto"
 faca:
   - "Feche com o essencial: quem fez, onde mais encontrar"
   - "Mantenha links secundários aqui, não no header"

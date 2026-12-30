@@ -33,6 +33,18 @@ tokens:
   - "component.toast.info.text"
   - "component.toast.info.border"
   - "component.toast.radius"
+quandoUsar:
+  - "Confirmar o resultado de uma ação: salvou, enviou, excluiu, com anúncio sem roubar o foco"
+  - "Avisar um erro recuperável ligado ao que a pessoa acabou de fazer"
+  - "Dar retorno temporário que não exige resposta para a tarefa continuar"
+quandoNaoUsar:
+  - "Para erro de campo que precisa ficar visível até corrigir — use Input com erro em texto"
+  - "Para decisão que exige resposta antes de continuar — use Dialog"
+  - "Para aviso permanente da página, que não pode sumir — use Callout"
+relacionados:
+  - "callout — quando o aviso faz parte do conteúdo e fica na página"
+  - "dialog — quando a pessoa precisa decidir antes de seguir"
+  - "progress — quando a tarefa ainda está em andamento, sem resultado"
 faca:
   - "Diga o resultado e o próximo passo em uma frase"
   - "Erro persiste até dispensar; sucesso pode ser breve"

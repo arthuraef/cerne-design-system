@@ -34,6 +34,18 @@ tokens:
   - "component.commandPalette.highlightBackground"
   - "component.commandPalette.highlightText"
   - "component.commandPalette.radius"
+quandoUsar:
+  - "Busca global em dialog: digitar, filtrar, navegar por teclado e abrir destinos e comandos"
+  - "Atalho para quem já sabe o nome do que procura, sem passar pela navegação"
+  - "Produto com muitas áreas, onde menu e sidebar não dão conta da descoberta"
+quandoNaoUsar:
+  - "Para filtrar a lista que já está na tela — use SearchField"
+  - "Para navegar pelas áreas principais com estrutura visível — use Sidebar"
+  - "Para escolher um valor dentro de um formulário — use Autocomplete"
+relacionados:
+  - "search-field — quando a busca é local, na página atual"
+  - "sidebar — quando a estrutura de navegação deve ficar visível"
+  - "menu — quando são poucas ações de um item, sem digitar"
 faca:
   - "Abra de qualquer lugar com o mesmo atalho"
   - "Mostre categoria e trecho para decidir sem abrir"

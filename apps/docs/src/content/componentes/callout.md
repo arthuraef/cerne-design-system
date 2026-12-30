@@ -28,6 +28,18 @@ tokens:
   - "component.callout.quoteBorder"
   - "component.callout.quoteText"
   - "component.callout.radius"
+quandoUsar:
+  - "Destacar aviso, dica ou citação que interrompe a prosa com intenção"
+  - "Alertar sobre consequência antes da ação, dentro do fluxo de leitura"
+  - "Dar contexto importante que não pode passar batido, sem bloquear a página"
+quandoNaoUsar:
+  - "Para retorno temporário de uma ação já feita — use Toast"
+  - "Para decisão que bloqueia até responder — use Dialog"
+  - "Para tela sem conteúdo com próximo passo — use EmptyState"
+relacionados:
+  - "toast — quando o aviso é temporário e nasce de uma ação"
+  - "dialog — quando a pessoa precisa decidir para continuar"
+  - "badge — quando o sinal cabe num status curto junto ao item"
 faca:
   - "Destaque só o que muda a decisão"
   - "Escreva o título como conclusão, não como Atenção genérico"

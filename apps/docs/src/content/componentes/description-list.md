@@ -24,6 +24,18 @@ tokens:
   - "component.descriptionList.value"
   - "component.descriptionList.border"
   - "component.descriptionList.background"
+quandoUsar:
+  - "Pares termo/valor para metadados de um item: empresa, ano, papel, status"
+  - "Ficha de detalhe onde cada dado tem nome e valor curtos"
+  - "Resumo de contexto ao lado do conteúdo principal"
+quandoNaoUsar:
+  - "Para comparar vários itens por colunas — use Table"
+  - "Para número único em destaque — use Stat"
+  - "Para seções de texto que abrem e fecham — use Accordion"
+relacionados:
+  - "table — quando há vários itens para comparar"
+  - "stat — quando um número merece palco"
+  - "badge — quando o status precisa aparecer junto ao título"
 faca:
   - "Use para metadados de cabeçalho e ficha técnica curta"
   - "Termos consistentes e comparáveis entre itens"

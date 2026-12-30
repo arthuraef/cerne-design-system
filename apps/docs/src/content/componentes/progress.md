@@ -26,6 +26,18 @@ tokens:
   - "component.progress.value"
   - "component.progress.radius"
   - "component.progress.height"
+quandoUsar:
+  - "Mostrar quanto de uma tarefa já foi: envio, importação, etapas concluídas"
+  - "Indicar andamento sem previsão, quando não há percentual honesto"
+  - "Acompanhar processo longo que a pessoa espera na mesma tela"
+quandoNaoUsar:
+  - "Para posição num fluxo de etapas nomeadas — use Stepper"
+  - "Para espaço reservado de conteúdo carregando — use Skeleton"
+  - "Para resultado final de uma ação — use Toast"
+relacionados:
+  - "stepper — quando o avanço é por etapas com nome"
+  - "skeleton — quando o que falta é conteúdo, não tarefa"
+  - "slider — quando o valor é ajustado pela pessoa, não pelo sistema"
 faca:
   - "Nomeie a tarefa: “Enviando fotos”, não só a barra"
   - "Mostre percentual ou fração quando houver número real"

@@ -30,6 +30,18 @@ tokens:
   - "component.listRow.hoverBackground"
   - "component.listRow.arrow"
   - "component.listRow.paddingBlock"
+quandoUsar:
+  - "Linha editorial clicável em lista de leitura: número, título, descrição e metadado"
+  - "Índice de artigos, cases ou capítulos em sequência"
+  - "Itens pares que se comparam pelo título e pelo metadado, sem grade de dados"
+quandoNaoUsar:
+  - "Para dados tabulares comparáveis por coluna — use Table"
+  - "Para item com mídia liderando e cartão inteiro clicável — use MediaCard"
+  - "Para trajetória com período e etapa — use Timeline"
+relacionados:
+  - "table — quando a comparação é por colunas de dados"
+  - "media-card — quando a imagem manda no item"
+  - "timeline — quando a ordem é temporal com períodos"
 faca:
   - "Título que se sustenta fora da lista"
   - "Metadado que ajuda a escolher: contagem, ano, domínio"

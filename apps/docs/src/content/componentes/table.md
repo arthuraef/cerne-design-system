@@ -41,6 +41,18 @@ tokens:
   - "component.table.radius"
   - "component.table.cellPaddingBlock"
   - "component.table.cellPaddingInline"
+quandoUsar:
+  - "Dados tabulares para comparar linhas e colunas: preços, pedidos, registros"
+  - "Quando cada célula ganha sentido pela linha e pela coluna, com caption e escopo"
+  - "Listagem densa que pede ordenação real e leitura por varredura"
+quandoNaoUsar:
+  - "Para ordenar, selecionar linhas e paginar um conjunto grande — use DataGrid"
+  - "Para pares termo/valor de um único item — use DescriptionList"
+  - "Para lista editorial clicável de leitura — use ListRow"
+relacionados:
+  - "data-grid — quando a tabela vira ferramenta de trabalho com seleção e paginação"
+  - "description-list — quando é a ficha de um item, não comparação entre vários"
+  - "list-row — quando cada item é uma entrada de leitura, não uma linha de dados"
 faca:
   - "Ordene pelo dado, com data-sort-value quando o texto formatado engana"
   - "Alinhe números à direita e texto à esquerda"

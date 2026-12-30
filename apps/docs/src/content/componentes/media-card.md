@@ -35,6 +35,18 @@ tokens:
   - "component.mediaCard.featuredBackgroundHover"
   - "component.mediaCard.featuredText"
   - "component.mediaCard.radius"
+quandoUsar:
+  - "Cartão com mídia para case, artigo ou destaque, inteiro clicável"
+  - "Grade de itens onde a imagem é o principal critério de escolha"
+  - "Portfólio, catálogo editorial e coleções visuais"
+quandoNaoUsar:
+  - "Para agrupar conteúdo com ações próprias dentro — use Card, onde quem age são os controles"
+  - "Para lista de leitura sem mídia dominante — use ListRow"
+  - "Para imagem editorial com legenda dentro de texto — use Figure"
+relacionados:
+  - "card — quando há controles internos e o cartão não é um destino só"
+  - "list-row — quando a lista é textual e sequencial"
+  - "figure — quando a mídia ilustra o texto, sem ser destino"
 faca:
   - "Título como entregável, não como nome da empresa"
   - "Eyebrow com contexto: empresa e ano"

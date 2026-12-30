@@ -34,6 +34,18 @@ tokens:
   - "color.chart.category.06"
   - "color.chart.category.07"
   - "color.chart.category.08"
+quandoUsar:
+  - "Mídia com legenda que explica o que olhar: foto, ilustração, captura, diagrama"
+  - "Imagem editorial dentro de artigo ou case, com crédito quando houver"
+  - "Comparar antes e depois com a legenda guiando a leitura"
+quandoNaoUsar:
+  - "Para identidade de pessoa ou equipe — use Avatar"
+  - "Para cartão clicável liderado por mídia — use MediaCard"
+  - "Para código ou diagrama em texto mono — use CodeBlock"
+relacionados:
+  - "media-card — quando a mídia é a porta de entrada de um item clicável"
+  - "avatar — quando a imagem identifica quem é"
+  - "card — quando o agrupamento não depende de mídia"
 faca:
   - "Legende com a conclusão, não com o nome do arquivo"
   - "Dê alt útil ou vazio quando decorativa"

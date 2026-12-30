@@ -29,6 +29,18 @@ tokens:
   - "component.menu.itemHoverBackground"
   - "component.menu.itemSelectedText"
   - "component.menu.radius"
+quandoUsar:
+  - "Agrupar ações secundárias atrás de um gatilho: editar, duplicar, arquivar, excluir"
+  - "Lista de opções que abre de um botão e fecha com Esc, sem sair do contexto"
+  - "Ações de um item de lista ou cartão que não cabem todas visíveis"
+quandoNaoUsar:
+  - "Para escolher um valor de formulário — use Select"
+  - "Para navegar entre áreas do produto — use Sidebar ou Header"
+  - "Para decisão modal com consequência — use Dialog"
+relacionados:
+  - "select — quando a escolha preenche um campo"
+  - "dialog — quando a ação pede confirmação com consequência"
+  - "icon-button — o gatilho típico do menu de mais opções"
 faca:
   - "Use para poucas ações relacionadas ao botão"
   - "Nomeie o botão pelo contexto: Idioma, Opções"

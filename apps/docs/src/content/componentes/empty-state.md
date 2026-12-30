@@ -26,6 +26,18 @@ tokens:
   - "component.emptyState.text"
   - "component.emptyState.icon"
   - "component.emptyState.radius"
+quandoUsar:
+  - "Explicar um vazio com próximo passo: nenhum resultado, lista vazia, primeiro uso"
+  - "Quando a busca ou o filtro não retorna nada e a pessoa precisa saber o que fazer"
+  - "Estado inicial de uma área que ainda não tem conteúdo criado"
+quandoNaoUsar:
+  - "Para conteúdo carregando, ainda sem resposta — use Skeleton ou Progress"
+  - "Para erro que impede o uso e pede decisão — use Dialog ou Callout com a causa"
+  - "Para aviso dentro de conteúdo existente — use Callout"
+relacionados:
+  - "skeleton — quando o conteúdo está a caminho e o espaço já se reserva"
+  - "callout — quando há conteúdo e o aviso é um destaque dentro dele"
+  - "button — o próximo passo do vazio costuma ser uma ação primária"
 faca:
   - "Diga por que está vazio e o que fazer"
   - "Diferencie primeiro uso de busca sem resultado"

@@ -28,6 +28,18 @@ tokens:
   - "component.pagination.hoverBackground"
   - "component.pagination.pressedBackground"
   - "component.pagination.radius"
+quandoUsar:
+  - "Navegar entre páginas de uma listagem longa com anterior e próximo nomeados"
+  - "Resultados de busca, catálogo ou arquivo divididos em páginas estáveis"
+  - "Quando a posição na sequência ajuda a retomar de onde parou"
+quandoNaoUsar:
+  - "Para carregar mais itens na mesma lista sem trocar de página — use Button de carregar mais"
+  - "Para voltar um nível na hierarquia — use Breadcrumb"
+  - "Para grade de dados com seleção e ordenação — use DataGrid, que pagina por dentro"
+relacionados:
+  - "data-grid — quando paginar faz parte de trabalhar os dados"
+  - "breadcrumb — quando o caminho é hierárquico, não sequencial"
+  - "stepper — quando as páginas são etapas de um fluxo"
 faca:
   - "Nomeie o destino, não só Anterior"
   - "Mantenha a sequência previsível"

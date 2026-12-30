@@ -58,6 +58,18 @@ tokens:
   - "component.button.minHeight"
   - "component.button.paddingInline"
   - "font.family.base"
+quandoUsar:
+  - "Executar a ação principal de um contexto: salvar, enviar, confirmar, continuar"
+  - "Disparar uma ação destrutiva nomeando a consequência no rótulo, com confirmação quando irreversível"
+  - "Enviar um formulário ou avançar num fluxo, com estado de loading enquanto processa"
+quandoNaoUsar:
+  - "Para ir a outra página ou seção — navegação usa Link, mesmo com aparência de botão"
+  - "Para uma ação só de ícone em barra de ferramentas — use IconButton, que tem alvo e nome próprios"
+  - "Para ligar e desligar algo com efeito imediato — use Switch"
+relacionados:
+  - "link — quando o destino muda de página ou âncora, não executa ação"
+  - "icon-button — quando o espaço é de ferramenta e o ícone é inequívoco"
+  - "menu — quando há várias ações secundárias para agrupar atrás de um gatilho"
 faca:
   - "Use primary para a ação principal do contexto e secondary/ghost para as demais"
   - "Escreva rótulos como verbos claros: Continuar, Voltar, Cancelar"

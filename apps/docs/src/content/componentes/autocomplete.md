@@ -42,6 +42,18 @@ tokens:
   - "component.autocomplete.panelRadius"
   - "component.autocomplete.minHeight"
   - "component.autocomplete.paddingInline"
+quandoUsar:
+  - "Escolher um valor numa lista longa demais para Select, filtrando ao digitar"
+  - "Cidade, pessoa, produto ou categoria com muitas opções conhecidas"
+  - "Quando a pessoa sabe o começo do nome e a sugestão completa"
+quandoNaoUsar:
+  - "Para lista curta de opções fechadas — use Select ou Radio"
+  - "Para busca que filtra a página sem preencher campo — use SearchField"
+  - "Para texto livre sem lista de valores — use Input"
+relacionados:
+  - "select — quando as opções cabem numa lista recolhida"
+  - "search-field — quando digitar busca, não escolhe valor"
+  - "date-picker — quando o valor é uma data com calendário"
 faca:
   - "Use quando a lista é longa e a pessoa sabe o começo do nome"
   - "Mostre o estado vazio com orientação, não lista em branco"

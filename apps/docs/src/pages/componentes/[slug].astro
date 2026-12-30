@@ -50,6 +50,7 @@ import TreeViewPreview from '../../components/previews/TreeViewPreview.astro';
 import DrawerPreview from '../../components/previews/DrawerPreview.astro';
 import { getCollection, render } from 'astro:content';
 import DoDont from '../../components/DoDont.astro';
+import registry from '../../lib/registry.json';
 import { brands, cssVarName, componentsJs } from '../../lib/tokens';
 
 const previews: Record<string, any> = {
@@ -68,6 +69,12 @@ const isColor = (v: string) => /^#[0-9a-f]{6}$/i.test(v);
 // Quebra só em ponto natural (depois de "." ou "-"), nunca no meio da palavra.
 const breakable = (s: string) => s.split(/(?<=[.-])/);
 const PreviewComponent = previews[entry.id];
+// Relacionados chegam como "slug — quando preferir"; o nome vem do registro.
+const nomePorSlug = Object.fromEntries(registry.map((c) => [c.slug, c.nome]));
+const relacionados = d.relacionados.map((r) => {
+  const [slug, ...resto] = r.split(' — ');
+  return { slug, nome: nomePorSlug[slug] ?? slug, texto: resto.join(' — ') };
+});
 ---
 <Base title={d.titulo} current="/componentes/" description={d.resumo}>
   <p class="kicker">Componente</p>
@@ -76,6 +83,15 @@ const PreviewComponent = previews[entry.id];
 
   {PreviewComponent && <PreviewComponent />}
   <script set:html={componentsJs}></script>
+
+  <h2>Quando usar</h2>
+  <ul class="clean">{d.quandoUsar.map((i) => <li>{i}</li>)}</ul>
+
+  <h2>Quando não usar</h2>
+  <ul class="clean">{d.quandoNaoUsar.map((i) => <li>{i}</li>)}</ul>
+
+  <h2>Relacionados</h2>
+  <ul class="clean">{relacionados.map((r) => <li><a href={`/componentes/${r.slug}/`}>{r.nome}</a> — {r.texto}</li>)}</ul>
 
   <h2>Anatomia</h2>
   <ul class="clean">{d.anatomia.map((i) => <li>{i}</li>)}</ul>

@@ -33,6 +33,18 @@ tokens:
   - "component.slider.label"
   - "component.slider.readout"
   - "component.slider.radius"
+quandoUsar:
+  - "Ajustar um valor contínuo ou em passos vendo o efeito: volume, preço máximo, intensidade"
+  - "Quando a posição relativa na faixa importa mais que o número exato"
+  - "Filtrar por faixa com leitura ao vivo do valor em texto"
+quandoNaoUsar:
+  - "Para valor exato que a pessoa já sabe, como quantidade ou preço preciso — use Input"
+  - "Para escolher entre poucas opções nomeadas — use Radio"
+  - "Para avaliar de 1 a 5 — use Rating"
+relacionados:
+  - "input — quando a precisão do número manda"
+  - "rating — quando a escala é avaliação com estrelas"
+  - "progress — quando o valor é andamento de tarefa, não ajuste da pessoa"
 faca:
   - "Mostre o valor e a consequência ao arrastar"
   - "Use passos que façam sentido para a decisão"

@@ -33,6 +33,18 @@ tokens:
   - "component.radio.help"
   - "component.radio.errorText"
   - "component.radio.radius"
+quandoUsar:
+  - "Escolha única entre 2 a 5 opções que devem ficar todas visíveis para comparar"
+  - "Pergunta de formulário onde ver as alternativas ajuda a decidir: plano, forma de entrega"
+  - "Grupo nomeado por fieldset e legend, com ajuda opcional por opção"
+quandoNaoUsar:
+  - "Para lista longa de opções fechadas — use Select, que recolhe a lista"
+  - "Para marcar vários itens independentes — use Checkbox"
+  - "Para nota de 1 a 5 com estrelas — use Rating, que já é radio por baixo"
+relacionados:
+  - "select — quando as opções são muitas e mostrar todas polui"
+  - "checkbox — quando mais de uma opção pode estar marcada"
+  - "rating — quando a escolha é uma avaliação graduada"
 faca:
   - "Use quando há poucas opções (2 a 5) e comparar importa"
   - "Escreva a legend como pergunta ou decisão: Como quer receber?"

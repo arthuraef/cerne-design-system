@@ -25,6 +25,18 @@ tokens:
   - "component.tabs.border"
   - "component.tabs.panel.background"
   - "component.tabs.panel.text"
+quandoUsar:
+  - "Alternar painéis do mesmo contexto sem sair da página: visão geral, detalhes, histórico"
+  - "Quando as seções são pares, poucas e a pessoa vai e volta entre elas"
+  - "Organizar conteúdo denso de um mesmo objeto, com uma seção visível por vez"
+quandoNaoUsar:
+  - "Para navegar entre páginas ou áreas do produto — use Sidebar ou Header"
+  - "Para seções longas de leitura que abrem e fecham no fluxo — use Accordion"
+  - "Para etapas em ordem, onde voltar e avançar importa — use Stepper"
+relacionados:
+  - "accordion — quando as seções vivem no fluxo da página e podem ficar abertas juntas"
+  - "sidebar — quando a troca é de área do produto, não de painel"
+  - "stepper — quando há ordem e progresso entre as partes"
 faca:
   - "Use para visões alternativas do mesmo assunto"
   - "Rótulos curtos e paralelos: Uso, Estilo, Código"

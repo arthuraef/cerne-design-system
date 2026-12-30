@@ -23,6 +23,18 @@ tokens:
   - "component.timeline.period"
   - "component.timeline.title"
   - "component.timeline.text"
+quandoUsar:
+  - "Trajetória em ordem com período, etapa e descrição: carreira, histórico, marcos"
+  - "Sequência de acontecimentos onde o tempo é o fio condutor"
+  - "Evolução de um projeto ou processo já ocorrido, para leitura"
+quandoNaoUsar:
+  - "Para fluxo de etapas que a pessoa ainda vai cumprir — use Stepper"
+  - "Para lista editorial sem eixo de tempo — use ListRow"
+  - "Para pares termo/valor de ficha — use DescriptionList"
+relacionados:
+  - "stepper — quando as etapas são tarefa em andamento"
+  - "list-row — quando a sequência é de leitura, não de tempo"
+  - "description-list — quando não há ordem temporal"
 faca:
   - "Períodos consistentes e comparáveis"
   - "Descrição com o que mudou em cada etapa"

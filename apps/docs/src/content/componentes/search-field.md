@@ -30,6 +30,18 @@ tokens:
   - "component.searchField.hint"
   - "component.searchField.radius"
   - "component.searchField.minHeight"
+quandoUsar:
+  - "Buscar dentro da página ou da lista atual, com limpar e dica de atalho"
+  - "Filtrar itens enquanto digita, quando o resultado aparece na mesma tela"
+  - "Gatilho que abre a CommandPalette para busca global"
+quandoNaoUsar:
+  - "Para busca global de comandos e destinos do produto — use CommandPalette"
+  - "Para escolher um item de lista longa com sugestões — use Autocomplete"
+  - "Para coletar um dado de formulário — use Input"
+relacionados:
+  - "command-palette — quando a busca atravessa o produto inteiro"
+  - "autocomplete — quando digitar escolhe um valor para o campo"
+  - "input — quando o texto é dado, não consulta"
 faca:
   - "Diga o escopo: Buscar artigos, Buscar cases"
   - "Mantenha o termo visível ao voltar dos resultados"

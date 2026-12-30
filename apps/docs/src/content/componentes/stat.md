@@ -19,6 +19,18 @@ tokens:
   - "component.stat.value"
   - "component.stat.label"
   - "component.stat.border"
+quandoUsar:
+  - "Número com rótulo para resultado que merece destaque: total, taxa, crescimento"
+  - "Resumo de painel com poucos indicadores pares"
+  - "Fecho de case ou relatório com a métrica principal em evidência"
+quandoNaoUsar:
+  - "Para dados completos comparáveis — use Table ou DataGrid"
+  - "Para status curto junto a um item — use Badge"
+  - "Para andamento de uma tarefa em curso — use Progress"
+relacionados:
+  - "table — quando os números pedem comparação linha a linha"
+  - "badge — quando o sinal é status, não métrica"
+  - "description-list — quando são metadados de um item, sem destaque numérico"
 faca:
   - "Use só número real e verificável"
   - "Rótulo completo: o que, em quanto tempo"

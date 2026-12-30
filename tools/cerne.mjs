@@ -67,6 +67,9 @@ try {
       out(c, [
         `${c.nome} (${c.slug}, ${c.status})`, c.resumo, '',
         `Classes: ${c.classes.join(', ')}`,
+        'Quando usar:', ...c.quandoUsar.map((v) => `  - ${v}`),
+        'Quando não usar:', ...c.quandoNaoUsar.map((v) => `  - ${v}`),
+        'Relacionados:', ...c.relacionados.map((v) => `  - ${v}`),
         'Variantes:', ...c.variantes.map((v) => `  - ${v}`),
         'Acessibilidade:', ...c.acessibilidade.map((v) => `  - ${v}`),
         'Faça:', ...c.faca.map((v) => `  - ${v}`),

@@ -42,6 +42,18 @@ tokens:
   - "component.datePicker.radius"
   - "component.datePicker.panelRadius"
   - "component.datePicker.minHeight"
+quandoUsar:
+  - "Escolher uma data digitando dd/mm/aaaa ou pelo calendário em pt-BR"
+  - "Agendamento, vencimento e período onde o dia da semana importa"
+  - "Quando ver o mês ajuda a decidir, sem impedir digitar direto"
+quandoNaoUsar:
+  - "Para texto livre que por acaso é data parcial, como ano — use Input"
+  - "Para escolher entre poucas datas prontas — use Radio ou Select"
+  - "Para período em trajetória de leitura — use Timeline"
+relacionados:
+  - "input — quando o dado é curto e sem calendário"
+  - "select — quando as datas são opções fechadas"
+  - "autocomplete — quando a lista longa é de nomes, não de dias"
 faca:
   - "Aceite digitação e calendário no mesmo campo"
   - "Declare min/max quando o domínio tem limite"

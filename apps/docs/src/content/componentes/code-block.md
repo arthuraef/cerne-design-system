@@ -24,6 +24,18 @@ tokens:
   - "component.codeBlock.text"
   - "component.codeBlock.border"
   - "component.codeBlock.radius"
+quandoUsar:
+  - "Exibir código, comando ou diagrama em bloco invertido, com copiar opcional"
+  - "Documentar exemplo de uso, instalação ou trecho de configuração"
+  - "Mostrar saída de terminal ou JSON sem quebrar a leitura da página"
+quandoNaoUsar:
+  - "Para coletar texto longo da pessoa — use Textarea"
+  - "Para atalho de teclado curto no meio da frase — use Kbd"
+  - "Para número de resultado em destaque — use Stat"
+relacionados:
+  - "kbd — quando é uma tecla ou atalho curto"
+  - "textarea — quando a pessoa escreve, não lê código"
+  - "figure — quando o conteúdo é mídia com legenda"
 faca:
   - "Nomeie a linguagem ou o arquivo"
   - "Mantenha linhas curtas quando der"

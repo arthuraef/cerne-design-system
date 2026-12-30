@@ -47,6 +47,18 @@ tokens:
   - "component.input.minHeight"
   - "component.input.paddingBlock"
   - "component.input.paddingInline"
+quandoUsar:
+  - "Coletar texto curto de uma linha: nome, e-mail, telefone, valor, documento"
+  - "Campo com formato conhecido (telefone, moeda, documento), com máscara de apresentação e validação separada"
+  - "Dado que a pessoa digita livremente e confere na hora, com ajuda e erro em texto"
+quandoNaoUsar:
+  - "Para texto longo de vários parágrafos — use Textarea"
+  - "Para escolher entre opções fechadas conhecidas — use Select ou Radio"
+  - "Para buscar numa lista longa com sugestões — use Autocomplete ou SearchField"
+relacionados:
+  - "textarea — quando o texto passa de uma linha ou pede revisão antes de enviar"
+  - "select — quando as opções são fechadas e cabem numa lista"
+  - "search-field — quando o campo filtra ou busca, não coleta dado"
 faca:
   - "Escreva o rótulo como o nome do dado: E-mail, Nome completo"
   - "Diga o formato esperado na ajuda, antes do erro acontecer"

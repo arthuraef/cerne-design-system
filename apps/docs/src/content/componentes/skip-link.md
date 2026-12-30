@@ -18,6 +18,18 @@ tokens:
   - "component.skipLink.background"
   - "component.skipLink.text"
   - "component.skipLink.radius"
+quandoUsar:
+  - "Atalho de teclado no início da página que pula a navegação e vai ao conteúdo"
+  - "Toda página com Header ou Sidebar repetidos antes do conteúdo principal"
+  - "Primeiro foco da página, visível ao receber foco por teclado"
+quandoNaoUsar:
+  - "Para navegar entre páginas ou seções visíveis — use Link ou Sidebar"
+  - "Para voltar um nível na hierarquia — use Breadcrumb"
+  - "Para atalho de comando dentro do produto — use CommandPalette"
+relacionados:
+  - "header — a barra que este atalho permite pular"
+  - "link — quando o destino é navegação comum, visível"
+  - "breadcrumb — quando o caminho é hierárquico"
 faca:
   - "Coloque em toda página com navegação repetida"
   - "Garanta que o destino recebe foco ou é alcançável"

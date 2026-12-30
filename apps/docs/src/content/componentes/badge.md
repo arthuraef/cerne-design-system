@@ -38,6 +38,18 @@ tokens:
   - "component.badge.error.text"
   - "component.badge.error.border"
   - "component.badge.radius"
+quandoUsar:
+  - "Mostrar status em palavras junto a um item: novo, pendente, aprovado, expirado"
+  - "Sinalizar estado que não é clicável e nunca depende só de cor"
+  - "Etiquetar metadado curto ao lado de título, linha de lista ou cartão"
+quandoNaoUsar:
+  - "Para categoria ou filtro que a pessoa pode tocar e remover — use Tag"
+  - "Para número de destaque com rótulo — use Stat"
+  - "Para aviso que precisa de frase e contexto — use Callout"
+relacionados:
+  - "tag — quando a cápsula é interativa ou removível"
+  - "stat — quando o destaque é uma métrica"
+  - "avatar — quando a identidade é de pessoa ou equipe, não um status"
 faca:
   - "Escreva o status como a pessoa falaria: Publicado, Vencido"
   - "Use uma variante por significado, consistente no produto inteiro"

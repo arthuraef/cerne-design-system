@@ -42,6 +42,9 @@
           "classes",
           "tokens",
           "acessibilidade",
+          "quandoUsar",
+          "quandoNaoUsar",
+          "relacionados",
           "faca",
           "naoFaca"
         ]

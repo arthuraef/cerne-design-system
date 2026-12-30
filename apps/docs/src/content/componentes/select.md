@@ -32,6 +32,18 @@ tokens:
   - "component.select.minHeight"
   - "component.select.paddingBlock"
   - "component.select.paddingInline"
+quandoUsar:
+  - "Escolher uma opção numa lista fechada e conhecida: estado, categoria, ordenação"
+  - "Quando as opções são muitas para mostrar todas, mas poucas para digitar e filtrar"
+  - "Em formulário denso, onde mostrar todas as opções ocuparia a tela"
+quandoNaoUsar:
+  - "Para 2 a 5 opções que a pessoa deve comparar de relance — use Radio, com tudo visível"
+  - "Para lista longa que pede digitação para filtrar — use Autocomplete"
+  - "Para ligar e desligar uma preferência — use Switch"
+relacionados:
+  - "radio — quando as opções são poucas e a comparação visual importa"
+  - "autocomplete — quando a lista é longa e filtrar digitando é mais rápido"
+  - "menu — quando a escolha dispara uma ação, não preenche um campo"
 faca:
   - "Use quando as opções são conhecidas e fechadas"
   - "Ordene as opções pela lógica de quem escolhe, não do banco de dados"

@@ -27,6 +27,18 @@ tokens:
   - "color.layer.01"
   - "color.layer.02"
   - "color.layer.03"
+quandoUsar:
+  - "Agrupar conteúdo relacionado numa superfície: resumo, item de lista rica, bloco de painel"
+  - "Dar fronteira visual a um conjunto que se lê como unidade, com ações dentro dele"
+  - "Organizar painéis lado a lado onde cada um tem título, conteúdo e controles próprios"
+quandoNaoUsar:
+  - "Para um item clicável inteiro que leva a um case ou artigo com mídia — use MediaCard"
+  - "Para uma linha de lista editorial com número e metadado — use ListRow"
+  - "Para destacar um aviso ou citação no meio da prosa — use Callout"
+relacionados:
+  - "media-card — quando a mídia manda e o cartão inteiro é o destino"
+  - "list-row — quando os itens formam uma lista de leitura em sequência"
+  - "stat — quando o conteúdo é um número com rótulo, sem ações"
 faca:
   - "Use para agrupar o que pertence ao mesmo assunto"
   - "Um assunto por card; o título diz qual"

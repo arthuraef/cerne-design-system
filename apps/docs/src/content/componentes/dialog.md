@@ -28,6 +28,18 @@ tokens:
   - "component.dialog.border"
   - "component.dialog.overlay"
   - "component.dialog.radius"
+quandoUsar:
+  - "Uma decisão única que precisa bloquear o resto da página até ser tomada: excluir, descartar, confirmar"
+  - "Tarefa curta e autocontida que não merece página própria, como confirmar com um campo"
+  - "Atenção obrigatória antes de continuar, com consequência e reversibilidade nomeadas"
+quandoNaoUsar:
+  - "Para conteúdo que a pessoa consulta ao lado da página, entrando e saindo — use Drawer"
+  - "Para formulário longo ou fluxo com várias etapas — isso é página, não Dialog; use Stepper na página"
+  - "Para avisar o resultado de uma ação já feita — use Toast, sem roubar o foco"
+relacionados:
+  - "drawer — quando o conteúdo acompanha a página em vez de bloqueá-la"
+  - "toast — quando é só o retorno de algo que já aconteceu"
+  - "menu — quando é escolher uma ação de uma lista, sem decisão modal"
 faca:
   - "Nomeie a consequência no texto: o que some, o que fica, se volta"
   - "Botões com o verbo da decisão: Excluir, Manter projeto"

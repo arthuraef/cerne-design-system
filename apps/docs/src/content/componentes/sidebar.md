@@ -28,6 +28,18 @@ tokens:
   - "component.sidebar.itemHoverBackground"
   - "component.sidebar.itemCurrentText"
   - "component.sidebar.emptyText"
+quandoUsar:
+  - "Navegação lateral por seções de um produto, com item atual marcado"
+  - "Área de trabalho com muitas seções pares que a pessoa alterna o dia todo"
+  - "Estrutura visível de onde a pessoa está e para onde pode ir"
+quandoNaoUsar:
+  - "Para poucos destinos principais no topo — use Header"
+  - "Para painéis do mesmo objeto sem trocar de área — use Tabs"
+  - "Para detalhe que abre ao lado sem sair da página — use Drawer"
+relacionados:
+  - "header — quando a navegação é curta e fica no topo"
+  - "tabs — quando a troca é de painel, não de área"
+  - "drawer — quando o painel é temporário e modal"
 faca:
   - "Agrupe por domínio ou capítulo real"
   - "Mostre onde a pessoa está"

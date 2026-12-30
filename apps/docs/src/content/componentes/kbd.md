@@ -21,6 +21,18 @@ tokens:
   - "component.kbd.text"
   - "component.kbd.border"
   - "component.kbd.radius"
+quandoUsar:
+  - "Ensinar um atalho de teclado junto à ação: buscar, salvar, abrir a paleta"
+  - "Documentar teclas em ajuda, dica de SearchField ou CommandPalette"
+  - "Mostrar a tecla exata quando o caminho rápido faz parte do uso"
+quandoNaoUsar:
+  - "Para categoria ou filtro tocável — use Tag"
+  - "Para status em palavras — use Badge"
+  - "Para código executável ou comando de terminal — use CodeBlock"
+relacionados:
+  - "tag — quando a cápsula classifica ou filtra conteúdo"
+  - "code-block — quando o texto mono é código para copiar"
+  - "command-palette — quando o atalho abre a busca global"
 faca:
   - "Mostre junto da ação que ele acelera"
   - "Use o símbolo da plataforma da pessoa"

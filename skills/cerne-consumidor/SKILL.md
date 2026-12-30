@@ -5,7 +5,7 @@ description: Consumir o Cerne Design System (tokens --ds-*, componentes ds-*) em
 
 # Consumir o Cerne
 
-O Cerne é um Design System AI-native: tokens DTCG em 3 camadas, 39
+O Cerne é um Design System AI-native: tokens DTCG em 3 camadas, 48
 componentes HTML/CSS (`ds-*`), marcas via `data-brand`, claro/escuro via
 `data-mode`. A regra central: **consultar não é provar** — conformidade só
 existe depois de verificada pela CLI ou pelo MCP, com o resultado citado.
@@ -37,6 +37,11 @@ localmente ou como dependência do projeto.
   `cerne token <caminho>` ou as tools MCP equivalentes).
 - Componente consome token semântico ou de componente, nunca valor bruto
   (hex, px solto de raio/espaçamento fora da escala).
+- Antes de escolher um componente, consulte a orientação de escolha dele
+  (`cerne component <slug>` ou MCP `cerne_get_component`): **quando usar**,
+  **quando não usar** (com o componente que resolve no lugar) e
+  **relacionados**. Se o caso cair no "quando não usar", troque pelo
+  componente apontado em vez de forçar o primeiro.
 - Button executa ação e exige `type` explícito; navegação usa link.
   Uma ação primária por contexto. Campo sempre com rótulo associado.
 - Tema de um site consumidor = sobrescrever tokens semânticos `--ds-*`

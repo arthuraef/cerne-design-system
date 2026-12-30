@@ -28,6 +28,18 @@ tokens:
   - "component.checkbox.label"
   - "component.checkbox.help"
   - "component.checkbox.radius"
+quandoUsar:
+  - "Marcar ou desmarcar uma opção independente: aceitar termos, lembrar de mim, incluir item"
+  - "Selecionar vários itens de uma lista, cada um por si, sem excluir os outros"
+  - "Confirmar uma condição antes de enviar, com o rótulo inteiro clicável"
+quandoNaoUsar:
+  - "Para escolha única entre opções que se excluem — use Radio"
+  - "Para ligar e desligar algo com efeito imediato, sem salvar — use Switch"
+  - "Para avaliar com nota de 1 a 5 — use Rating"
+relacionados:
+  - "switch — quando o efeito é imediato e não espera o envio do formulário"
+  - "radio — quando só uma opção pode estar marcada por vez"
+  - "tag — quando o filtro é uma cápsula removível, não um campo de formulário"
 faca:
   - "Escreva o rótulo como afirmação: Receber novidades por e-mail"
   - "Use ajuda para a consequência: frequência, custo, reversibilidade"

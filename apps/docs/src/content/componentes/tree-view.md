@@ -32,6 +32,18 @@ tokens:
   - "component.treeView.radius"
   - "component.treeView.panelRadius"
   - "component.treeView.rowPaddingBlock"
+quandoUsar:
+  - "Hierarquia navegável por teclado, com expandir e selecionar nós: pastas, categorias, estrutura"
+  - "Quando a relação pai e filho é o conteúdo e a pessoa explora níveis"
+  - "Seleção dentro de uma árvore grande sem sair da página"
+quandoNaoUsar:
+  - "Para seções de texto que abrem e fecham sem seleção — use Accordion"
+  - "Para navegação principal por áreas do produto — use Sidebar"
+  - "Para caminho até a página atual — use Breadcrumb"
+relacionados:
+  - "accordion — quando abrir e fechar é leitura, não seleção hierárquica"
+  - "sidebar — quando os níveis são áreas do produto"
+  - "breadcrumb — quando só o caminho atual importa"
 faca:
   - "Use para hierarquia real com mais de dois níveis"
   - "Nomeie a árvore pelo conteúdo: “Componentes por categoria”"

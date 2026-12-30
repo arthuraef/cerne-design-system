@@ -107,6 +107,22 @@ test('CLI: comandos válidos exit 0, inválidos exit != 0', () => {
   assert.equal(json.length, 48);
 });
 
+test('orientação de escolha presente nos 48 componentes', () => {
+  const slugs = new Set(sources.components.map((c) => c.slug));
+  for (const c of sources.components) {
+    assert.ok(c.quandoUsar.length >= 2 && c.quandoUsar.length <= 4, `${c.slug}: quandoUsar`);
+    assert.ok(c.quandoNaoUsar.length >= 2, `${c.slug}: quandoNaoUsar`);
+    assert.ok(c.relacionados.length >= 2, `${c.slug}: relacionados`);
+    for (const r of c.relacionados) {
+      const slugRel = r.split(' — ')[0];
+      assert.ok(slugs.has(slugRel) && slugRel !== c.slug, `${c.slug}: relacionado ${r}`);
+    }
+  }
+  const context = buildContext({ component: 'dialog' }, sources);
+  assert.ok(context.includes('Quando usar:'));
+  assert.ok(context.includes('use Drawer'));
+});
+
 test('contexto para agente traz regras e limites', () => {
   const context = buildContext({ component: 'button' }, sources);
   assert.ok(context.includes('Button executa ação'));

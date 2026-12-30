@@ -25,6 +25,18 @@ tokens:
   - "component.skeleton.highlight"
   - "component.skeleton.radius"
   - "component.skeleton.radiusCircle"
+quandoUsar:
+  - "Reservar o espaço do conteúdo que está carregando, na forma que ele terá"
+  - "Carregamento de lista, cartão ou página onde o layout já é conhecido"
+  - "Evitar salto de layout enquanto os dados não chegam"
+quandoNaoUsar:
+  - "Para tarefa com andamento mensurável ou espera sem forma conhecida — use Progress"
+  - "Para vazio definitivo sem conteúdo — use EmptyState"
+  - "Para retorno de ação concluída — use Toast"
+relacionados:
+  - "progress — quando importa quanto já foi ou que está em curso"
+  - "empty-state — quando não há conteúdo e nem está vindo"
+  - "card — a forma que o esqueleto costuma antecipar"
 faca:
   - "Reserve o espaço real para a página não pular quando o conteúdo chegar"
   - "Combine com texto de status nomeando o que carrega"

@@ -36,6 +36,18 @@ tokens:
   - "component.textarea.disabled.background"
   - "component.textarea.disabled.text"
   - "component.textarea.radius"
+quandoUsar:
+  - "Texto longo de vários parágrafos: descrição, comentário, mensagem, observação"
+  - "Conteúdo que a pessoa revisa antes de enviar, com contador quando há limite"
+  - "Resposta aberta em formulário, onde uma linha só apertaria a escrita"
+quandoNaoUsar:
+  - "Para dado curto de uma linha, como nome ou e-mail — use Input"
+  - "Para escolher entre opções prontas em vez de escrever — use Select ou Radio"
+  - "Para código com copiar e formatação mono — use CodeBlock para exibir, não coletar"
+relacionados:
+  - "input — quando o dado é curto e de uma linha"
+  - "code-block — quando o texto é código para ler e copiar, não para editar"
+  - "autocomplete — quando escrever filtra sugestões de uma lista"
 faca:
   - "Diga o tamanho esperado na ajuda antes de a pessoa escrever"
   - "Use contador só quando existe limite real"

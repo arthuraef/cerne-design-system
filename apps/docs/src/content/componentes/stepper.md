@@ -33,6 +33,18 @@ tokens:
   - "component.stepper.label"
   - "component.stepper.description"
   - "component.stepper.radius"
+quandoUsar:
+  - "Mostrar onde a pessoa está num fluxo de etapas nomeadas: cadastro, checkout, envio"
+  - "Quando voltar a uma etapa anterior precisa ser possível e visível"
+  - "Processo longo dividido em partes com ordem e conclusão por etapa"
+quandoNaoUsar:
+  - "Para trajetória já ocorrida, de leitura — use Timeline"
+  - "Para alternar painéis pares sem ordem — use Tabs"
+  - "Para percentual de uma tarefa única — use Progress"
+relacionados:
+  - "timeline — quando a sequência é histórico, não tarefa"
+  - "tabs — quando as partes não têm ordem nem conclusão"
+  - "pagination — quando as páginas são resultados, não etapas"
 faca:
   - "Nomeie etapas pelo resultado: “Pagamento”, não “Passo 2”"
   - "Mantenha poucas etapas visíveis; agrupe o resto"

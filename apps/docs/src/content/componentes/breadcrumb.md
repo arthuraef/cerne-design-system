@@ -25,6 +25,18 @@ tokens:
   - "component.breadcrumb.link"
   - "component.breadcrumb.current"
   - "component.breadcrumb.separator"
+quandoUsar:
+  - "Mostrar o caminho de ancestrais até a página atual numa hierarquia profunda"
+  - "Permitir voltar a um nível acima sem depender do botão voltar do navegador"
+  - "Situar a pessoa em catálogo, documentação ou área com vários níveis"
+quandoNaoUsar:
+  - "Para navegar entre as áreas principais do produto — use Header ou Sidebar"
+  - "Para paginar resultados em sequência — use Pagination"
+  - "Para mostrar onde a pessoa está num fluxo de etapas — use Stepper"
+relacionados:
+  - "sidebar — quando a navegação é por seções do produto"
+  - "pagination — quando o deslocamento é entre páginas de resultados"
+  - "stepper — quando a posição é numa sequência de tarefas"
 faca:
   - "Mostre a hierarquia real do produto, não o histórico da pessoa"
   - "Mantenha o título atual igual ao título da página"

@@ -16,6 +16,18 @@ acessibilidade:
   - "Estrutura vem de headings, não da linha"
 tokens:
   - "component.divider.line"
+quandoUsar:
+  - "Separar grupos de conteúdo ou de ações sem criar uma nova seção"
+  - "Marcar respiro entre blocos pares dentro de Card, Menu ou página"
+  - "Dividir itens de uma lista quando o espaçamento sozinho não basta"
+quandoNaoUsar:
+  - "Para separar seções com título e estrutura própria — use cabeçalho com Card ou Accordion"
+  - "Para destacar um aviso no meio da prosa — use Callout"
+  - "Para separar colunas de dados — a estrutura é Table, não linha decorativa"
+relacionados:
+  - "card — quando o grupo precisa de superfície e fronteira próprias"
+  - "accordion — quando as partes abrem e fecham"
+  - "callout — quando a interrupção tem intenção e texto"
 faca:
   - "Use com respiro generoso ao redor"
   - "Prefira espaço a linha quando o grupo já se separa"

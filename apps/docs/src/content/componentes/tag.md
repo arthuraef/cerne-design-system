@@ -28,6 +28,18 @@ tokens:
   - "component.tag.selectedBackground"
   - "component.tag.selectedText"
   - "component.tag.radius"
+quandoUsar:
+  - "Categoria, filtro ou tema em cápsula, que pode ser tocada, selecionada ou removida"
+  - "Mostrar filtros ativos que a pessoa pode desfazer um a um"
+  - "Etiquetar itens por assunto em listas e buscas"
+quandoNaoUsar:
+  - "Para status não clicável de um item — use Badge"
+  - "Para marcar opções num formulário com envio — use Checkbox"
+  - "Para atalho de teclado em chip mono — use Kbd"
+relacionados:
+  - "badge — quando é só status, sem interação"
+  - "checkbox — quando a escolha entra num formulário"
+  - "kbd — quando o chip ensina uma tecla, não uma categoria"
 faca:
   - "Use para categoria, tema e filtro"
   - "Mantenha vocabulário curto e consistente"

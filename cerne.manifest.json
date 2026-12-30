@@ -9,7 +9,7 @@
   "publicado": false,
   "idioma": "pt-BR",
   "geradoDe": "fontes reais do repositório (tokens JSON, páginas de componente, registro, CSS) via tools/generate-manifest.mjs — não editar à mão",
-  "hashDasFontes": "d084a7775f4e775bf092b0fcc6cb7644a4d64076eec51993cbc24d3c464daa11",
+  "hashDasFontes": "09050ea00e11e851397a537959eb174041b26fd9d8866797782708b856ff8769",
   "principios": [
     "Decisões explícitas: resolvida, delegável, julgamento e exceção são categorias visíveis.",
     "Marca escolhe valores dentro da superfície configurável; não redefine semântica, comportamento ou acessibilidade.",
@@ -253,6 +253,21 @@
         "component.button.paddingInline",
         "font.family.base"
       ],
+      "quandoUsar": [
+        "Executar a ação principal de um contexto: salvar, enviar, confirmar, continuar",
+        "Disparar uma ação destrutiva nomeando a consequência no rótulo, com confirmação quando irreversível",
+        "Enviar um formulário ou avançar num fluxo, com estado de loading enquanto processa"
+      ],
+      "quandoNaoUsar": [
+        "Para ir a outra página ou seção — navegação usa Link, mesmo com aparência de botão",
+        "Para uma ação só de ícone em barra de ferramentas — use IconButton, que tem alvo e nome próprios",
+        "Para ligar e desligar algo com efeito imediato — use Switch"
+      ],
+      "relacionados": [
+        "link — quando o destino muda de página ou âncora, não executa ação",
+        "icon-button — quando o espaço é de ferramenta e o ícone é inequívoco",
+        "menu — quando há várias ações secundárias para agrupar atrás de um gatilho"
+      ],
       "faca": [
         "Use primary para a ação principal do contexto e secondary/ghost para as demais",
         "Escreva rótulos como verbos claros: Continuar, Voltar, Cancelar",
@@ -334,6 +349,21 @@
         "component.input.paddingBlock",
         "component.input.paddingInline"
       ],
+      "quandoUsar": [
+        "Coletar texto curto de uma linha: nome, e-mail, telefone, valor, documento",
+        "Campo com formato conhecido (telefone, moeda, documento), com máscara de apresentação e validação separada",
+        "Dado que a pessoa digita livremente e confere na hora, com ajuda e erro em texto"
+      ],
+      "quandoNaoUsar": [
+        "Para texto longo de vários parágrafos — use Textarea",
+        "Para escolher entre opções fechadas conhecidas — use Select ou Radio",
+        "Para buscar numa lista longa com sugestões — use Autocomplete ou SearchField"
+      ],
+      "relacionados": [
+        "textarea — quando o texto passa de uma linha ou pede revisão antes de enviar",
+        "select — quando as opções são fechadas e cabem numa lista",
+        "search-field — quando o campo filtra ou busca, não coleta dado"
+      ],
       "faca": [
         "Escreva o rótulo como o nome do dado: E-mail, Nome completo",
         "Diga o formato esperado na ajuda, antes do erro acontecer",
@@ -403,6 +433,21 @@
         "component.select.paddingBlock",
         "component.select.paddingInline"
       ],
+      "quandoUsar": [
+        "Escolher uma opção numa lista fechada e conhecida: estado, categoria, ordenação",
+        "Quando as opções são muitas para mostrar todas, mas poucas para digitar e filtrar",
+        "Em formulário denso, onde mostrar todas as opções ocuparia a tela"
+      ],
+      "quandoNaoUsar": [
+        "Para 2 a 5 opções que a pessoa deve comparar de relance — use Radio, com tudo visível",
+        "Para lista longa que pede digitação para filtrar — use Autocomplete",
+        "Para ligar e desligar uma preferência — use Switch"
+      ],
+      "relacionados": [
+        "radio — quando as opções são poucas e a comparação visual importa",
+        "autocomplete — quando a lista é longa e filtrar digitando é mais rápido",
+        "menu — quando a escolha dispara uma ação, não preenche um campo"
+      ],
       "faca": [
         "Use quando as opções são conhecidas e fechadas",
         "Ordene as opções pela lógica de quem escolhe, não do banco de dados",
@@ -468,6 +513,21 @@
         "component.checkbox.help",
         "component.checkbox.radius"
       ],
+      "quandoUsar": [
+        "Marcar ou desmarcar uma opção independente: aceitar termos, lembrar de mim, incluir item",
+        "Selecionar vários itens de uma lista, cada um por si, sem excluir os outros",
+        "Confirmar uma condição antes de enviar, com o rótulo inteiro clicável"
+      ],
+      "quandoNaoUsar": [
+        "Para escolha única entre opções que se excluem — use Radio",
+        "Para ligar e desligar algo com efeito imediato, sem salvar — use Switch",
+        "Para avaliar com nota de 1 a 5 — use Rating"
+      ],
+      "relacionados": [
+        "switch — quando o efeito é imediato e não espera o envio do formulário",
+        "radio — quando só uma opção pode estar marcada por vez",
+        "tag — quando o filtro é uma cápsula removível, não um campo de formulário"
+      ],
       "faca": [
         "Escreva o rótulo como afirmação: Receber novidades por e-mail",
         "Use ajuda para a consequência: frequência, custo, reversibilidade",
@@ -523,6 +583,21 @@
         "color.layer.01",
         "color.layer.02",
         "color.layer.03"
+      ],
+      "quandoUsar": [
+        "Agrupar conteúdo relacionado numa superfície: resumo, item de lista rica, bloco de painel",
+        "Dar fronteira visual a um conjunto que se lê como unidade, com ações dentro dele",
+        "Organizar painéis lado a lado onde cada um tem título, conteúdo e controles próprios"
+      ],
+      "quandoNaoUsar": [
+        "Para um item clicável inteiro que leva a um case ou artigo com mídia — use MediaCard",
+        "Para uma linha de lista editorial com número e metadado — use ListRow",
+        "Para destacar um aviso ou citação no meio da prosa — use Callout"
+      ],
+      "relacionados": [
+        "media-card — quando a mídia manda e o cartão inteiro é o destino",
+        "list-row — quando os itens formam uma lista de leitura em sequência",
+        "stat — quando o conteúdo é um número com rótulo, sem ações"
       ],
       "faca": [
         "Use para agrupar o que pertence ao mesmo assunto",
@@ -581,6 +656,21 @@
         "component.dialog.overlay",
         "component.dialog.radius"
       ],
+      "quandoUsar": [
+        "Uma decisão única que precisa bloquear o resto da página até ser tomada: excluir, descartar, confirmar",
+        "Tarefa curta e autocontida que não merece página própria, como confirmar com um campo",
+        "Atenção obrigatória antes de continuar, com consequência e reversibilidade nomeadas"
+      ],
+      "quandoNaoUsar": [
+        "Para conteúdo que a pessoa consulta ao lado da página, entrando e saindo — use Drawer",
+        "Para formulário longo ou fluxo com várias etapas — isso é página, não Dialog; use Stepper na página",
+        "Para avisar o resultado de uma ação já feita — use Toast, sem roubar o foco"
+      ],
+      "relacionados": [
+        "drawer — quando o conteúdo acompanha a página em vez de bloqueá-la",
+        "toast — quando é só o retorno de algo que já aconteceu",
+        "menu — quando é escolher uma ação de uma lista, sem decisão modal"
+      ],
       "faca": [
         "Nomeie a consequência no texto: o que some, o que fica, se volta",
         "Botões com o verbo da decisão: Excluir, Manter projeto",
@@ -637,6 +727,21 @@
         "component.tabs.border",
         "component.tabs.panel.background",
         "component.tabs.panel.text"
+      ],
+      "quandoUsar": [
+        "Alternar painéis do mesmo contexto sem sair da página: visão geral, detalhes, histórico",
+        "Quando as seções são pares, poucas e a pessoa vai e volta entre elas",
+        "Organizar conteúdo denso de um mesmo objeto, com uma seção visível por vez"
+      ],
+      "quandoNaoUsar": [
+        "Para navegar entre páginas ou áreas do produto — use Sidebar ou Header",
+        "Para seções longas de leitura que abrem e fecham no fluxo — use Accordion",
+        "Para etapas em ordem, onde voltar e avançar importa — use Stepper"
+      ],
+      "relacionados": [
+        "accordion — quando as seções vivem no fluxo da página e podem ficar abertas juntas",
+        "sidebar — quando a troca é de área do produto, não de painel",
+        "stepper — quando há ordem e progresso entre as partes"
       ],
       "faca": [
         "Use para visões alternativas do mesmo assunto",
@@ -698,6 +803,21 @@
         "component.toast.info.text",
         "component.toast.info.border",
         "component.toast.radius"
+      ],
+      "quandoUsar": [
+        "Confirmar o resultado de uma ação: salvou, enviou, excluiu, com anúncio sem roubar o foco",
+        "Avisar um erro recuperável ligado ao que a pessoa acabou de fazer",
+        "Dar retorno temporário que não exige resposta para a tarefa continuar"
+      ],
+      "quandoNaoUsar": [
+        "Para erro de campo que precisa ficar visível até corrigir — use Input com erro em texto",
+        "Para decisão que exige resposta antes de continuar — use Dialog",
+        "Para aviso permanente da página, que não pode sumir — use Callout"
+      ],
+      "relacionados": [
+        "callout — quando o aviso faz parte do conteúdo e fica na página",
+        "dialog — quando a pessoa precisa decidir antes de seguir",
+        "progress — quando a tarefa ainda está em andamento, sem resultado"
       ],
       "faca": [
         "Diga o resultado e o próximo passo em uma frase",
@@ -765,6 +885,21 @@
         "component.radio.help",
         "component.radio.errorText",
         "component.radio.radius"
+      ],
+      "quandoUsar": [
+        "Escolha única entre 2 a 5 opções que devem ficar todas visíveis para comparar",
+        "Pergunta de formulário onde ver as alternativas ajuda a decidir: plano, forma de entrega",
+        "Grupo nomeado por fieldset e legend, com ajuda opcional por opção"
+      ],
+      "quandoNaoUsar": [
+        "Para lista longa de opções fechadas — use Select, que recolhe a lista",
+        "Para marcar vários itens independentes — use Checkbox",
+        "Para nota de 1 a 5 com estrelas — use Rating, que já é radio por baixo"
+      ],
+      "relacionados": [
+        "select — quando as opções são muitas e mostrar todas polui",
+        "checkbox — quando mais de uma opção pode estar marcada",
+        "rating — quando a escolha é uma avaliação graduada"
       ],
       "faca": [
         "Use quando há poucas opções (2 a 5) e comparar importa",
@@ -834,6 +969,21 @@
         "component.switch.help",
         "component.switch.radius"
       ],
+      "quandoUsar": [
+        "Ligar e desligar uma preferência com efeito imediato: notificações, modo escuro, sincronização",
+        "Configuração que vale na hora, sem botão de salvar nem envio de formulário",
+        "Alternar um estado binário do sistema que a pessoa pode reverter no mesmo toque"
+      ],
+      "quandoNaoUsar": [
+        "Para opção de formulário que só vale ao enviar — use Checkbox",
+        "Para escolher entre duas opções nomeadas com conteúdo próprio — use Radio ou Tabs",
+        "Para executar uma ação pontual, como salvar agora — use Button"
+      ],
+      "relacionados": [
+        "checkbox — quando a marcação entra num envio posterior",
+        "tabs — quando cada lado mostra um painel diferente",
+        "button — quando é ação, não estado permanente"
+      ],
       "faca": [
         "Use só quando o efeito acontece na hora, sem confirmar",
         "Escreva o rótulo como o recurso: Notificações por e-mail",
@@ -898,6 +1048,21 @@
         "component.textarea.disabled.background",
         "component.textarea.disabled.text",
         "component.textarea.radius"
+      ],
+      "quandoUsar": [
+        "Texto longo de vários parágrafos: descrição, comentário, mensagem, observação",
+        "Conteúdo que a pessoa revisa antes de enviar, com contador quando há limite",
+        "Resposta aberta em formulário, onde uma linha só apertaria a escrita"
+      ],
+      "quandoNaoUsar": [
+        "Para dado curto de uma linha, como nome ou e-mail — use Input",
+        "Para escolher entre opções prontas em vez de escrever — use Select ou Radio",
+        "Para código com copiar e formatação mono — use CodeBlock para exibir, não coletar"
+      ],
+      "relacionados": [
+        "input — quando o dado é curto e de uma linha",
+        "code-block — quando o texto é código para ler e copiar, não para editar",
+        "autocomplete — quando escrever filtra sugestões de uma lista"
       ],
       "faca": [
         "Diga o tamanho esperado na ajuda antes de a pessoa escrever",
@@ -973,6 +1138,21 @@
         "component.badge.error.text",
         "component.badge.error.border",
         "component.badge.radius"
+      ],
+      "quandoUsar": [
+        "Mostrar status em palavras junto a um item: novo, pendente, aprovado, expirado",
+        "Sinalizar estado que não é clicável e nunca depende só de cor",
+        "Etiquetar metadado curto ao lado de título, linha de lista ou cartão"
+      ],
+      "quandoNaoUsar": [
+        "Para categoria ou filtro que a pessoa pode tocar e remover — use Tag",
+        "Para número de destaque com rótulo — use Stat",
+        "Para aviso que precisa de frase e contexto — use Callout"
+      ],
+      "relacionados": [
+        "tag — quando a cápsula é interativa ou removível",
+        "stat — quando o destaque é uma métrica",
+        "avatar — quando a identidade é de pessoa ou equipe, não um status"
       ],
       "faca": [
         "Escreva o status como a pessoa falaria: Publicado, Vencido",
@@ -1057,6 +1237,21 @@
         "component.avatar.radius",
         "component.avatar.radiusTeam"
       ],
+      "quandoUsar": [
+        "Identificar uma pessoa ou equipe por foto, iniciais com cor do nome ou contagem",
+        "Mostrar participantes empilhados com +N quando passam de quatro",
+        "Acompanhar nome, comentário ou responsável com presença visual e nome acessível"
+      ],
+      "quandoNaoUsar": [
+        "Para imagem de conteúdo com legenda que explica o que olhar — use Figure",
+        "Para status em palavras ao lado de um item — use Badge",
+        "Para mídia de case ou artigo clicável — use MediaCard"
+      ],
+      "relacionados": [
+        "figure — quando a imagem é conteúdo editorial com legenda",
+        "badge — quando o sinal é status, não identidade",
+        "media-card — quando a imagem lidera um cartão clicável"
+      ],
       "faca": [
         "Use iniciais reais sobre a cor do hash do nome — mesmo nome, mesma cor, em qualquer plataforma",
         "Círculo para pessoa, quadrado arredondado para equipe/time",
@@ -1132,6 +1327,21 @@
         "component.accordion.icon",
         "component.accordion.radius"
       ],
+      "quandoUsar": [
+        "Seções de conteúdo que abrem e fecham no fluxo da página: perguntas frequentes, detalhes, especificações",
+        "Quando a pessoa lê uma seção por vez e as outras podem esperar recolhidas",
+        "Organizar texto longo sem esconder tudo atrás de navegação"
+      ],
+      "quandoNaoUsar": [
+        "Para alternar painéis pares do mesmo objeto com uma seção ativa — use Tabs",
+        "Para hierarquia navegável de pastas e nós — use TreeView",
+        "Para esconder navegação lateral por seções do produto — use Sidebar"
+      ],
+      "relacionados": [
+        "tabs — quando os painéis são pares e só um aparece por vez",
+        "tree-view — quando a estrutura é hierárquica e selecionável",
+        "description-list — quando o conteúdo é pares termo/valor, sem abrir e fechar"
+      ],
       "faca": [
         "Escreva títulos que resumem o conteúdo escondido",
         "Use um por vez só quando comparar seções não importa",
@@ -1186,6 +1396,21 @@
         "component.breadcrumb.link",
         "component.breadcrumb.current",
         "component.breadcrumb.separator"
+      ],
+      "quandoUsar": [
+        "Mostrar o caminho de ancestrais até a página atual numa hierarquia profunda",
+        "Permitir voltar a um nível acima sem depender do botão voltar do navegador",
+        "Situar a pessoa em catálogo, documentação ou área com vários níveis"
+      ],
+      "quandoNaoUsar": [
+        "Para navegar entre as áreas principais do produto — use Header ou Sidebar",
+        "Para paginar resultados em sequência — use Pagination",
+        "Para mostrar onde a pessoa está num fluxo de etapas — use Stepper"
+      ],
+      "relacionados": [
+        "sidebar — quando a navegação é por seções do produto",
+        "pagination — quando o deslocamento é entre páginas de resultados",
+        "stepper — quando a posição é numa sequência de tarefas"
       ],
       "faca": [
         "Mostre a hierarquia real do produto, não o histórico da pessoa",
@@ -1258,6 +1483,21 @@
         "component.table.cellPaddingBlock",
         "component.table.cellPaddingInline"
       ],
+      "quandoUsar": [
+        "Dados tabulares para comparar linhas e colunas: preços, pedidos, registros",
+        "Quando cada célula ganha sentido pela linha e pela coluna, com caption e escopo",
+        "Listagem densa que pede ordenação real e leitura por varredura"
+      ],
+      "quandoNaoUsar": [
+        "Para ordenar, selecionar linhas e paginar um conjunto grande — use DataGrid",
+        "Para pares termo/valor de um único item — use DescriptionList",
+        "Para lista editorial clicável de leitura — use ListRow"
+      ],
+      "relacionados": [
+        "data-grid — quando a tabela vira ferramenta de trabalho com seleção e paginação",
+        "description-list — quando é a ficha de um item, não comparação entre vários",
+        "list-row — quando cada item é uma entrada de leitura, não uma linha de dados"
+      ],
       "faca": [
         "Ordene pelo dado, com data-sort-value quando o texto formatado engana",
         "Alinhe números à direita e texto à esquerda",
@@ -1318,6 +1558,21 @@
         "component.link.pendingText",
         "component.link.pendingBorder"
       ],
+      "quandoUsar": [
+        "Navegar para outra página, seção ou âncora, reconhecível sem depender de cor",
+        "Referenciar fonte, documento ou destino dentro da prosa",
+        "Ação secundária de ir ver, voltar ou abrir detalhe sem peso de botão"
+      ],
+      "quandoNaoUsar": [
+        "Para executar uma ação na página, como salvar ou excluir — use Button",
+        "Para voltar um nível na hierarquia — use Breadcrumb",
+        "Para item de navegação lateral com estado atual — use Sidebar"
+      ],
+      "relacionados": [
+        "button — quando o clique executa, não navega",
+        "breadcrumb — quando o destino é um ancestral da página atual",
+        "pagination — quando os destinos são anterior e próximo de uma listagem"
+      ],
       "faca": [
         "Nomeie o destino no texto",
         "Mantenha o sublinhado em prosa",
@@ -1376,6 +1631,21 @@
         "component.iconButton.border",
         "component.iconButton.radius"
       ],
+      "quandoUsar": [
+        "Ação de ferramenta só com ícone inequívoco: fechar, editar, mais opções, voltar",
+        "Barra de ações densa onde o rótulo textual não cabe, com nome acessível e alvo de 44px",
+        "Gatilho de Menu ou de fechar Dialog e Drawer"
+      ],
+      "quandoNaoUsar": [
+        "Para a ação principal do contexto, que precisa de verbo visível — use Button",
+        "Para navegar a outra página — use Link, com texto do destino",
+        "Para ligar e desligar um estado permanente — use Switch"
+      ],
+      "relacionados": [
+        "button — quando a ação merece rótulo visível",
+        "menu — quando o ícone abre uma lista de ações",
+        "link — quando o destino muda de página"
+      ],
       "faca": [
         "Use ícones conhecidos: fechar, buscar, tema",
         "Mantenha tooltip ou texto perto quando o ícone é ambíguo",
@@ -1432,6 +1702,21 @@
         "component.tag.selectedText",
         "component.tag.radius"
       ],
+      "quandoUsar": [
+        "Categoria, filtro ou tema em cápsula, que pode ser tocada, selecionada ou removida",
+        "Mostrar filtros ativos que a pessoa pode desfazer um a um",
+        "Etiquetar itens por assunto em listas e buscas"
+      ],
+      "quandoNaoUsar": [
+        "Para status não clicável de um item — use Badge",
+        "Para marcar opções num formulário com envio — use Checkbox",
+        "Para atalho de teclado em chip mono — use Kbd"
+      ],
+      "relacionados": [
+        "badge — quando é só status, sem interação",
+        "checkbox — quando a escolha entra num formulário",
+        "kbd — quando o chip ensina uma tecla, não uma categoria"
+      ],
       "faca": [
         "Use para categoria, tema e filtro",
         "Mantenha vocabulário curto e consistente",
@@ -1480,6 +1765,21 @@
         "component.kbd.border",
         "component.kbd.radius"
       ],
+      "quandoUsar": [
+        "Ensinar um atalho de teclado junto à ação: buscar, salvar, abrir a paleta",
+        "Documentar teclas em ajuda, dica de SearchField ou CommandPalette",
+        "Mostrar a tecla exata quando o caminho rápido faz parte do uso"
+      ],
+      "quandoNaoUsar": [
+        "Para categoria ou filtro tocável — use Tag",
+        "Para status em palavras — use Badge",
+        "Para código executável ou comando de terminal — use CodeBlock"
+      ],
+      "relacionados": [
+        "tag — quando a cápsula classifica ou filtra conteúdo",
+        "code-block — quando o texto mono é código para copiar",
+        "command-palette — quando o atalho abre a busca global"
+      ],
       "faca": [
         "Mostre junto da ação que ele acelera",
         "Use o símbolo da plataforma da pessoa",
@@ -1521,6 +1821,21 @@
       ],
       "tokens": [
         "component.divider.line"
+      ],
+      "quandoUsar": [
+        "Separar grupos de conteúdo ou de ações sem criar uma nova seção",
+        "Marcar respiro entre blocos pares dentro de Card, Menu ou página",
+        "Dividir itens de uma lista quando o espaçamento sozinho não basta"
+      ],
+      "quandoNaoUsar": [
+        "Para separar seções com título e estrutura própria — use cabeçalho com Card ou Accordion",
+        "Para destacar um aviso no meio da prosa — use Callout",
+        "Para separar colunas de dados — a estrutura é Table, não linha decorativa"
+      ],
+      "relacionados": [
+        "card — quando o grupo precisa de superfície e fronteira próprias",
+        "accordion — quando as partes abrem e fecham",
+        "callout — quando a interrupção tem intenção e texto"
       ],
       "faca": [
         "Use com respiro generoso ao redor",
@@ -1575,6 +1890,21 @@
         "component.callout.quoteText",
         "component.callout.radius"
       ],
+      "quandoUsar": [
+        "Destacar aviso, dica ou citação que interrompe a prosa com intenção",
+        "Alertar sobre consequência antes da ação, dentro do fluxo de leitura",
+        "Dar contexto importante que não pode passar batido, sem bloquear a página"
+      ],
+      "quandoNaoUsar": [
+        "Para retorno temporário de uma ação já feita — use Toast",
+        "Para decisão que bloqueia até responder — use Dialog",
+        "Para tela sem conteúdo com próximo passo — use EmptyState"
+      ],
+      "relacionados": [
+        "toast — quando o aviso é temporário e nasce de uma ação",
+        "dialog — quando a pessoa precisa decidir para continuar",
+        "badge — quando o sinal cabe num status curto junto ao item"
+      ],
       "faca": [
         "Destaque só o que muda a decisão",
         "Escreva o título como conclusão, não como Atenção genérico"
@@ -1625,6 +1955,21 @@
         "component.codeBlock.text",
         "component.codeBlock.border",
         "component.codeBlock.radius"
+      ],
+      "quandoUsar": [
+        "Exibir código, comando ou diagrama em bloco invertido, com copiar opcional",
+        "Documentar exemplo de uso, instalação ou trecho de configuração",
+        "Mostrar saída de terminal ou JSON sem quebrar a leitura da página"
+      ],
+      "quandoNaoUsar": [
+        "Para coletar texto longo da pessoa — use Textarea",
+        "Para atalho de teclado curto no meio da frase — use Kbd",
+        "Para número de resultado em destaque — use Stat"
+      ],
+      "relacionados": [
+        "kbd — quando é uma tecla ou atalho curto",
+        "textarea — quando a pessoa escreve, não lê código",
+        "figure — quando o conteúdo é mídia com legenda"
       ],
       "faca": [
         "Nomeie a linguagem ou o arquivo",
@@ -1687,6 +2032,21 @@
         "color.chart.category.07",
         "color.chart.category.08"
       ],
+      "quandoUsar": [
+        "Mídia com legenda que explica o que olhar: foto, ilustração, captura, diagrama",
+        "Imagem editorial dentro de artigo ou case, com crédito quando houver",
+        "Comparar antes e depois com a legenda guiando a leitura"
+      ],
+      "quandoNaoUsar": [
+        "Para identidade de pessoa ou equipe — use Avatar",
+        "Para cartão clicável liderado por mídia — use MediaCard",
+        "Para código ou diagrama em texto mono — use CodeBlock"
+      ],
+      "relacionados": [
+        "media-card — quando a mídia é a porta de entrada de um item clicável",
+        "avatar — quando a imagem identifica quem é",
+        "card — quando o agrupamento não depende de mídia"
+      ],
       "faca": [
         "Legende com a conclusão, não com o nome do arquivo",
         "Dê alt útil ou vazio quando decorativa"
@@ -1746,6 +2106,21 @@
         "component.slider.readout",
         "component.slider.radius"
       ],
+      "quandoUsar": [
+        "Ajustar um valor contínuo ou em passos vendo o efeito: volume, preço máximo, intensidade",
+        "Quando a posição relativa na faixa importa mais que o número exato",
+        "Filtrar por faixa com leitura ao vivo do valor em texto"
+      ],
+      "quandoNaoUsar": [
+        "Para valor exato que a pessoa já sabe, como quantidade ou preço preciso — use Input",
+        "Para escolher entre poucas opções nomeadas — use Radio",
+        "Para avaliar de 1 a 5 — use Rating"
+      ],
+      "relacionados": [
+        "input — quando a precisão do número manda",
+        "rating — quando a escala é avaliação com estrelas",
+        "progress — quando o valor é andamento de tarefa, não ajuste da pessoa"
+      ],
       "faca": [
         "Mostre o valor e a consequência ao arrastar",
         "Use passos que façam sentido para a decisão"
@@ -1799,6 +2174,21 @@
         "component.emptyState.text",
         "component.emptyState.icon",
         "component.emptyState.radius"
+      ],
+      "quandoUsar": [
+        "Explicar um vazio com próximo passo: nenhum resultado, lista vazia, primeiro uso",
+        "Quando a busca ou o filtro não retorna nada e a pessoa precisa saber o que fazer",
+        "Estado inicial de uma área que ainda não tem conteúdo criado"
+      ],
+      "quandoNaoUsar": [
+        "Para conteúdo carregando, ainda sem resposta — use Skeleton ou Progress",
+        "Para erro que impede o uso e pede decisão — use Dialog ou Callout com a causa",
+        "Para aviso dentro de conteúdo existente — use Callout"
+      ],
+      "relacionados": [
+        "skeleton — quando o conteúdo está a caminho e o espaço já se reserva",
+        "callout — quando há conteúdo e o aviso é um destaque dentro dele",
+        "button — o próximo passo do vazio costuma ser uma ação primária"
       ],
       "faca": [
         "Diga por que está vazio e o que fazer",
@@ -1854,6 +2244,21 @@
         "component.pagination.hoverBackground",
         "component.pagination.pressedBackground",
         "component.pagination.radius"
+      ],
+      "quandoUsar": [
+        "Navegar entre páginas de uma listagem longa com anterior e próximo nomeados",
+        "Resultados de busca, catálogo ou arquivo divididos em páginas estáveis",
+        "Quando a posição na sequência ajuda a retomar de onde parou"
+      ],
+      "quandoNaoUsar": [
+        "Para carregar mais itens na mesma lista sem trocar de página — use Button de carregar mais",
+        "Para voltar um nível na hierarquia — use Breadcrumb",
+        "Para grade de dados com seleção e ordenação — use DataGrid, que pagina por dentro"
+      ],
+      "relacionados": [
+        "data-grid — quando paginar faz parte de trabalhar os dados",
+        "breadcrumb — quando o caminho é hierárquico, não sequencial",
+        "stepper — quando as páginas são etapas de um fluxo"
       ],
       "faca": [
         "Nomeie o destino, não só Anterior",
@@ -1915,6 +2320,21 @@
         "component.menu.itemSelectedText",
         "component.menu.radius"
       ],
+      "quandoUsar": [
+        "Agrupar ações secundárias atrás de um gatilho: editar, duplicar, arquivar, excluir",
+        "Lista de opções que abre de um botão e fecha com Esc, sem sair do contexto",
+        "Ações de um item de lista ou cartão que não cabem todas visíveis"
+      ],
+      "quandoNaoUsar": [
+        "Para escolher um valor de formulário — use Select",
+        "Para navegar entre áreas do produto — use Sidebar ou Header",
+        "Para decisão modal com consequência — use Dialog"
+      ],
+      "relacionados": [
+        "select — quando a escolha preenche um campo",
+        "dialog — quando a ação pede confirmação com consequência",
+        "icon-button — o gatilho típico do menu de mais opções"
+      ],
       "faca": [
         "Use para poucas ações relacionadas ao botão",
         "Nomeie o botão pelo contexto: Idioma, Opções"
@@ -1973,6 +2393,21 @@
         "component.searchField.hint",
         "component.searchField.radius",
         "component.searchField.minHeight"
+      ],
+      "quandoUsar": [
+        "Buscar dentro da página ou da lista atual, com limpar e dica de atalho",
+        "Filtrar itens enquanto digita, quando o resultado aparece na mesma tela",
+        "Gatilho que abre a CommandPalette para busca global"
+      ],
+      "quandoNaoUsar": [
+        "Para busca global de comandos e destinos do produto — use CommandPalette",
+        "Para escolher um item de lista longa com sugestões — use Autocomplete",
+        "Para coletar um dado de formulário — use Input"
+      ],
+      "relacionados": [
+        "command-palette — quando a busca atravessa o produto inteiro",
+        "autocomplete — quando digitar escolhe um valor para o campo",
+        "input — quando o texto é dado, não consulta"
       ],
       "faca": [
         "Diga o escopo: Buscar artigos, Buscar cases",
@@ -2039,6 +2474,21 @@
         "component.commandPalette.highlightText",
         "component.commandPalette.radius"
       ],
+      "quandoUsar": [
+        "Busca global em dialog: digitar, filtrar, navegar por teclado e abrir destinos e comandos",
+        "Atalho para quem já sabe o nome do que procura, sem passar pela navegação",
+        "Produto com muitas áreas, onde menu e sidebar não dão conta da descoberta"
+      ],
+      "quandoNaoUsar": [
+        "Para filtrar a lista que já está na tela — use SearchField",
+        "Para navegar pelas áreas principais com estrutura visível — use Sidebar",
+        "Para escolher um valor dentro de um formulário — use Autocomplete"
+      ],
+      "relacionados": [
+        "search-field — quando a busca é local, na página atual",
+        "sidebar — quando a estrutura de navegação deve ficar visível",
+        "menu — quando são poucas ações de um item, sem digitar"
+      ],
       "faca": [
         "Abra de qualquer lugar com o mesmo atalho",
         "Mostre categoria e trecho para decidir sem abrir",
@@ -2095,6 +2545,21 @@
         "component.header.linkText",
         "component.header.linkCurrent"
       ],
+      "quandoUsar": [
+        "Barra superior com marca, navegação principal e ações globais do produto ou site",
+        "Ponto de entrada consistente em todas as páginas, com busca e conta",
+        "Identidade e destinos de primeiro nível sempre ao alcance"
+      ],
+      "quandoNaoUsar": [
+        "Para navegação lateral por muitas seções de um produto — use Sidebar",
+        "Para o fecho da página com sitemap e crédito — use Footer",
+        "Para voltar um nível na hierarquia — use Breadcrumb"
+      ],
+      "relacionados": [
+        "sidebar — quando as seções são muitas e laterais",
+        "footer — quando é o encerramento, não a entrada",
+        "skip-link — o atalho que pula esta barra até o conteúdo"
+      ],
       "faca": [
         "Mantenha poucos destinos principais",
         "Deixe a marca sempre levar ao início"
@@ -2147,6 +2612,21 @@
         "component.footer.border",
         "component.footer.text",
         "component.footer.linkText"
+      ],
+      "quandoUsar": [
+        "Fechar a página com crédito, links institucionais e sitemap em colunas quando houver",
+        "Repetir destinos secundários e contato no fim da leitura",
+        "Assinar a página com ou sem logo, sem competir com o conteúdo"
+      ],
+      "quandoNaoUsar": [
+        "Para navegação principal e ações globais — use Header",
+        "Para ações do contexto atual no fim de um formulário — use Button na página",
+        "Para metadados de um item específico — use DescriptionList"
+      ],
+      "relacionados": [
+        "header — quando é entrada e navegação principal",
+        "description-list — quando os pares termo/valor são de um item",
+        "link — os destinos do rodapé são navegação em texto"
       ],
       "faca": [
         "Feche com o essencial: quem fez, onde mais encontrar",
@@ -2208,6 +2688,21 @@
         "component.sidebar.itemCurrentText",
         "component.sidebar.emptyText"
       ],
+      "quandoUsar": [
+        "Navegação lateral por seções de um produto, com item atual marcado",
+        "Área de trabalho com muitas seções pares que a pessoa alterna o dia todo",
+        "Estrutura visível de onde a pessoa está e para onde pode ir"
+      ],
+      "quandoNaoUsar": [
+        "Para poucos destinos principais no topo — use Header",
+        "Para painéis do mesmo objeto sem trocar de área — use Tabs",
+        "Para detalhe que abre ao lado sem sair da página — use Drawer"
+      ],
+      "relacionados": [
+        "header — quando a navegação é curta e fica no topo",
+        "tabs — quando a troca é de painel, não de área",
+        "drawer — quando o painel é temporário e modal"
+      ],
       "faca": [
         "Agrupe por domínio ou capítulo real",
         "Mostre onde a pessoa está"
@@ -2265,6 +2760,21 @@
         "component.listRow.arrow",
         "component.listRow.paddingBlock"
       ],
+      "quandoUsar": [
+        "Linha editorial clicável em lista de leitura: número, título, descrição e metadado",
+        "Índice de artigos, cases ou capítulos em sequência",
+        "Itens pares que se comparam pelo título e pelo metadado, sem grade de dados"
+      ],
+      "quandoNaoUsar": [
+        "Para dados tabulares comparáveis por coluna — use Table",
+        "Para item com mídia liderando e cartão inteiro clicável — use MediaCard",
+        "Para trajetória com período e etapa — use Timeline"
+      ],
+      "relacionados": [
+        "table — quando a comparação é por colunas de dados",
+        "media-card — quando a imagem manda no item",
+        "timeline — quando a ordem é temporal com períodos"
+      ],
       "faca": [
         "Título que se sustenta fora da lista",
         "Metadado que ajuda a escolher: contagem, ano, domínio"
@@ -2312,6 +2822,21 @@
         "component.skipLink.background",
         "component.skipLink.text",
         "component.skipLink.radius"
+      ],
+      "quandoUsar": [
+        "Atalho de teclado no início da página que pula a navegação e vai ao conteúdo",
+        "Toda página com Header ou Sidebar repetidos antes do conteúdo principal",
+        "Primeiro foco da página, visível ao receber foco por teclado"
+      ],
+      "quandoNaoUsar": [
+        "Para navegar entre páginas ou seções visíveis — use Link ou Sidebar",
+        "Para voltar um nível na hierarquia — use Breadcrumb",
+        "Para atalho de comando dentro do produto — use CommandPalette"
+      ],
+      "relacionados": [
+        "header — a barra que este atalho permite pular",
+        "link — quando o destino é navegação comum, visível",
+        "breadcrumb — quando o caminho é hierárquico"
       ],
       "faca": [
         "Coloque em toda página com navegação repetida",
@@ -2372,6 +2897,21 @@
         "component.mediaCard.featuredText",
         "component.mediaCard.radius"
       ],
+      "quandoUsar": [
+        "Cartão com mídia para case, artigo ou destaque, inteiro clicável",
+        "Grade de itens onde a imagem é o principal critério de escolha",
+        "Portfólio, catálogo editorial e coleções visuais"
+      ],
+      "quandoNaoUsar": [
+        "Para agrupar conteúdo com ações próprias dentro — use Card, onde quem age são os controles",
+        "Para lista de leitura sem mídia dominante — use ListRow",
+        "Para imagem editorial com legenda dentro de texto — use Figure"
+      ],
+      "relacionados": [
+        "card — quando há controles internos e o cartão não é um destino só",
+        "list-row — quando a lista é textual e sequencial",
+        "figure — quando a mídia ilustra o texto, sem ser destino"
+      ],
       "faca": [
         "Título como entregável, não como nome da empresa",
         "Eyebrow com contexto: empresa e ano",
@@ -2427,6 +2967,21 @@
         "component.stat.label",
         "component.stat.border"
       ],
+      "quandoUsar": [
+        "Número com rótulo para resultado que merece destaque: total, taxa, crescimento",
+        "Resumo de painel com poucos indicadores pares",
+        "Fecho de case ou relatório com a métrica principal em evidência"
+      ],
+      "quandoNaoUsar": [
+        "Para dados completos comparáveis — use Table ou DataGrid",
+        "Para status curto junto a um item — use Badge",
+        "Para andamento de uma tarefa em curso — use Progress"
+      ],
+      "relacionados": [
+        "table — quando os números pedem comparação linha a linha",
+        "badge — quando o sinal é status, não métrica",
+        "description-list — quando são metadados de um item, sem destaque numérico"
+      ],
       "faca": [
         "Use só número real e verificável",
         "Rótulo completo: o que, em quanto tempo"
@@ -2476,6 +3031,21 @@
         "component.timeline.period",
         "component.timeline.title",
         "component.timeline.text"
+      ],
+      "quandoUsar": [
+        "Trajetória em ordem com período, etapa e descrição: carreira, histórico, marcos",
+        "Sequência de acontecimentos onde o tempo é o fio condutor",
+        "Evolução de um projeto ou processo já ocorrido, para leitura"
+      ],
+      "quandoNaoUsar": [
+        "Para fluxo de etapas que a pessoa ainda vai cumprir — use Stepper",
+        "Para lista editorial sem eixo de tempo — use ListRow",
+        "Para pares termo/valor de ficha — use DescriptionList"
+      ],
+      "relacionados": [
+        "stepper — quando as etapas são tarefa em andamento",
+        "list-row — quando a sequência é de leitura, não de tempo",
+        "description-list — quando não há ordem temporal"
       ],
       "faca": [
         "Períodos consistentes e comparáveis",
@@ -2528,6 +3098,21 @@
         "component.descriptionList.value",
         "component.descriptionList.border",
         "component.descriptionList.background"
+      ],
+      "quandoUsar": [
+        "Pares termo/valor para metadados de um item: empresa, ano, papel, status",
+        "Ficha de detalhe onde cada dado tem nome e valor curtos",
+        "Resumo de contexto ao lado do conteúdo principal"
+      ],
+      "quandoNaoUsar": [
+        "Para comparar vários itens por colunas — use Table",
+        "Para número único em destaque — use Stat",
+        "Para seções de texto que abrem e fecham — use Accordion"
+      ],
+      "relacionados": [
+        "table — quando há vários itens para comparar",
+        "stat — quando um número merece palco",
+        "badge — quando o status precisa aparecer junto ao título"
       ],
       "faca": [
         "Use para metadados de cabeçalho e ficha técnica curta",
@@ -2599,6 +3184,21 @@
         "component.autocomplete.minHeight",
         "component.autocomplete.paddingInline"
       ],
+      "quandoUsar": [
+        "Escolher um valor numa lista longa demais para Select, filtrando ao digitar",
+        "Cidade, pessoa, produto ou categoria com muitas opções conhecidas",
+        "Quando a pessoa sabe o começo do nome e a sugestão completa"
+      ],
+      "quandoNaoUsar": [
+        "Para lista curta de opções fechadas — use Select ou Radio",
+        "Para busca que filtra a página sem preencher campo — use SearchField",
+        "Para texto livre sem lista de valores — use Input"
+      ],
+      "relacionados": [
+        "select — quando as opções cabem numa lista recolhida",
+        "search-field — quando digitar busca, não escolhe valor",
+        "date-picker — quando o valor é uma data com calendário"
+      ],
       "faca": [
         "Use quando a lista é longa e a pessoa sabe o começo do nome",
         "Mostre o estado vazio com orientação, não lista em branco",
@@ -2658,6 +3258,21 @@
         "component.skeleton.radius",
         "component.skeleton.radiusCircle"
       ],
+      "quandoUsar": [
+        "Reservar o espaço do conteúdo que está carregando, na forma que ele terá",
+        "Carregamento de lista, cartão ou página onde o layout já é conhecido",
+        "Evitar salto de layout enquanto os dados não chegam"
+      ],
+      "quandoNaoUsar": [
+        "Para tarefa com andamento mensurável ou espera sem forma conhecida — use Progress",
+        "Para vazio definitivo sem conteúdo — use EmptyState",
+        "Para retorno de ação concluída — use Toast"
+      ],
+      "relacionados": [
+        "progress — quando importa quanto já foi ou que está em curso",
+        "empty-state — quando não há conteúdo e nem está vindo",
+        "card — a forma que o esqueleto costuma antecipar"
+      ],
       "faca": [
         "Reserve o espaço real para a página não pular quando o conteúdo chegar",
         "Combine com texto de status nomeando o que carrega",
@@ -2714,6 +3329,21 @@
         "component.progress.value",
         "component.progress.radius",
         "component.progress.height"
+      ],
+      "quandoUsar": [
+        "Mostrar quanto de uma tarefa já foi: envio, importação, etapas concluídas",
+        "Indicar andamento sem previsão, quando não há percentual honesto",
+        "Acompanhar processo longo que a pessoa espera na mesma tela"
+      ],
+      "quandoNaoUsar": [
+        "Para posição num fluxo de etapas nomeadas — use Stepper",
+        "Para espaço reservado de conteúdo carregando — use Skeleton",
+        "Para resultado final de uma ação — use Toast"
+      ],
+      "relacionados": [
+        "stepper — quando o avanço é por etapas com nome",
+        "skeleton — quando o que falta é conteúdo, não tarefa",
+        "slider — quando o valor é ajustado pela pessoa, não pelo sistema"
       ],
       "faca": [
         "Nomeie a tarefa: “Enviando fotos”, não só a barra",
@@ -2777,6 +3407,21 @@
         "component.stepper.label",
         "component.stepper.description",
         "component.stepper.radius"
+      ],
+      "quandoUsar": [
+        "Mostrar onde a pessoa está num fluxo de etapas nomeadas: cadastro, checkout, envio",
+        "Quando voltar a uma etapa anterior precisa ser possível e visível",
+        "Processo longo dividido em partes com ordem e conclusão por etapa"
+      ],
+      "quandoNaoUsar": [
+        "Para trajetória já ocorrida, de leitura — use Timeline",
+        "Para alternar painéis pares sem ordem — use Tabs",
+        "Para percentual de uma tarefa única — use Progress"
+      ],
+      "relacionados": [
+        "timeline — quando a sequência é histórico, não tarefa",
+        "tabs — quando as partes não têm ordem nem conclusão",
+        "pagination — quando as páginas são resultados, não etapas"
       ],
       "faca": [
         "Nomeie etapas pelo resultado: “Pagamento”, não “Passo 2”",
@@ -2845,6 +3490,21 @@
         "component.dataGrid.radius",
         "component.dataGrid.cellPaddingBlock",
         "component.dataGrid.cellPaddingInline"
+      ],
+      "quandoUsar": [
+        "Grade de dados para trabalhar: ordenar, selecionar linhas e paginar conjuntos grandes",
+        "Gestão de registros onde a pessoa age sobre vários itens de uma vez",
+        "Tabela densa de produto administrativo com ações por linha e em lote"
+      ],
+      "quandoNaoUsar": [
+        "Para leitura comparativa simples, sem seleção — use Table",
+        "Para lista editorial de leitura — use ListRow",
+        "Para ficha de um único item — use DescriptionList"
+      ],
+      "relacionados": [
+        "table — quando é só apresentar e comparar",
+        "pagination — a navegação entre páginas que a grade embute",
+        "checkbox — a seleção de linhas usa marcação independente"
       ],
       "faca": [
         "Nomeie cada checkbox pela linha: “Selecionar Button”",
@@ -2921,6 +3581,21 @@
         "component.datePicker.panelRadius",
         "component.datePicker.minHeight"
       ],
+      "quandoUsar": [
+        "Escolher uma data digitando dd/mm/aaaa ou pelo calendário em pt-BR",
+        "Agendamento, vencimento e período onde o dia da semana importa",
+        "Quando ver o mês ajuda a decidir, sem impedir digitar direto"
+      ],
+      "quandoNaoUsar": [
+        "Para texto livre que por acaso é data parcial, como ano — use Input",
+        "Para escolher entre poucas datas prontas — use Radio ou Select",
+        "Para período em trajetória de leitura — use Timeline"
+      ],
+      "relacionados": [
+        "input — quando o dado é curto e sem calendário",
+        "select — quando as datas são opções fechadas",
+        "autocomplete — quando a lista longa é de nomes, não de dias"
+      ],
       "faca": [
         "Aceite digitação e calendário no mesmo campo",
         "Declare min/max quando o domínio tem limite",
@@ -2987,6 +3662,21 @@
         "component.rating.size",
         "component.rating.radius"
       ],
+      "quandoUsar": [
+        "Avaliar de 1 a 5 com radios reais e valor em texto: satisfação, qualidade, dificuldade",
+        "Coletar nota graduada onde a escala visual ajuda a responder",
+        "Mostrar avaliação média junto a item, com o número em texto"
+      ],
+      "quandoNaoUsar": [
+        "Para escolha única entre opções nomeadas — use Radio",
+        "Para valor contínuo ajustável, como volume — use Slider",
+        "Para status qualitativo curto — use Badge"
+      ],
+      "relacionados": [
+        "radio — quando as opções têm nome próprio, não grau",
+        "slider — quando a escala é contínua e sem estrelas",
+        "stat — quando a média vira número de destaque"
+      ],
       "faca": [
         "Pergunte com legenda clara: “Como foi o atendimento?”",
         "Mostre o valor em texto depois de escolher",
@@ -3052,6 +3742,21 @@
         "component.treeView.panelRadius",
         "component.treeView.rowPaddingBlock"
       ],
+      "quandoUsar": [
+        "Hierarquia navegável por teclado, com expandir e selecionar nós: pastas, categorias, estrutura",
+        "Quando a relação pai e filho é o conteúdo e a pessoa explora níveis",
+        "Seleção dentro de uma árvore grande sem sair da página"
+      ],
+      "quandoNaoUsar": [
+        "Para seções de texto que abrem e fecham sem seleção — use Accordion",
+        "Para navegação principal por áreas do produto — use Sidebar",
+        "Para caminho até a página atual — use Breadcrumb"
+      ],
+      "relacionados": [
+        "accordion — quando abrir e fechar é leitura, não seleção hierárquica",
+        "sidebar — quando os níveis são áreas do produto",
+        "breadcrumb — quando só o caminho atual importa"
+      ],
       "faca": [
         "Use para hierarquia real com mais de dois níveis",
         "Nomeie a árvore pelo conteúdo: “Componentes por categoria”",
@@ -3109,6 +3814,21 @@
         "component.drawer.overlay",
         "component.drawer.closeIcon",
         "component.drawer.radius"
+      ],
+      "quandoUsar": [
+        "Painel lateral modal para detalhe ou tarefa curta sem sair da página: filtros, ficha, edição rápida",
+        "Conteúdo que a pessoa consulta ao lado do contexto e fecha para voltar",
+        "Em telas compactas, a realização que a marca pode preferir ao Dialog centrado"
+      ],
+      "quandoNaoUsar": [
+        "Para decisão única que bloqueia a página — use Dialog",
+        "Para navegação permanente por seções — use Sidebar",
+        "Para formulário longo ou fluxo completo — isso é página, com Stepper se houver etapas"
+      ],
+      "relacionados": [
+        "dialog — quando a interrupção é decisão modal",
+        "sidebar — quando o painel é navegação fixa do produto",
+        "menu — quando são só ações rápidas de um item"
       ],
       "faca": [
         "Use para detalhe da linha ou item selecionado",

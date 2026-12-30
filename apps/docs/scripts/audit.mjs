@@ -30,7 +30,7 @@ const repoRoot = path.resolve(docsRoot, '../..');
 const contentDir = path.join(docsRoot, 'src/content/componentes');
 
 const REQUIRED_FIELDS = ['titulo', 'resumo', 'status', 'anatomia', 'variantes', 'tamanhos',
-  'estados', 'acessibilidade', 'tokens', 'faca', 'naoFaca'];
+  'estados', 'acessibilidade', 'tokens', 'quandoUsar', 'quandoNaoUsar', 'relacionados', 'faca', 'naoFaca'];
 const REQUIRED_SECTIONS = ['Anatomia', 'Variantes', 'Estados', 'Acessibilidade', 'Tokens', 'Faça / Não faça'];
 
 const errors = [];
@@ -123,6 +123,25 @@ for (const v of paginas) {
   for (const section of REQUIRED_SECTIONS) {
     if (!new RegExp(`^##\\s+${section.replace('/', '\\/')}`, 'm').test(v.body)) {
       errors.push(`${v.file}: seção obrigatória ausente no corpo: "## ${section}"`);
+    }
+  }
+  // Orientação de escolha: 2–4 usos, alternativas reais nomeadas e
+  // relacionados apontando para componentes existentes do registro.
+  const slugPagina = v.file.replace(/\.md$/, '');
+  const usos = v.lists.quandoUsar ?? [];
+  if (usos.length < 2 || usos.length > 4) {
+    errors.push(`${v.file}: quandoUsar precisa de 2 a 4 itens (tem ${usos.length})`);
+  }
+  const nomesReais = registry.map((c) => c.nome).filter((n) => n !== v.fields.titulo);
+  for (const item of v.lists.quandoNaoUsar ?? []) {
+    if (!nomesReais.some((n) => new RegExp(`\\b${n}\\b`).test(item))) {
+      errors.push(`${v.file}: quandoNaoUsar sem alternativa real nomeada: "${item}"`);
+    }
+  }
+  for (const item of v.lists.relacionados ?? []) {
+    const slugRel = item.split(' — ')[0];
+    if (!registry.some((c) => c.slug === slugRel) || slugRel === slugPagina) {
+      errors.push(`${v.file}: relacionado inválido (slug inexistente ou o próprio): "${item}"`);
     }
   }
   for (const tokenPath of v.lists.tokens ?? []) {

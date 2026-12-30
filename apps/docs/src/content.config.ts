@@ -18,6 +18,12 @@ const componentes = defineCollection({
     // Caminhos de tokens reais (ex.: color.action.primary.background).
     // O auditor (npm run audit) verifica se cada um existe em packages/tokens.
     tokens: z.array(z.string().regex(/^[a-z]+(\.[a-zA-Z0-9]+)+$/)).min(1),
+    // Orientação de escolha (ponto 1 da análise AI-ready, 30/12/2026):
+    // quando usar / quando não usar (apontando a alternativa) / relacionados
+    // no formato "slug — quando preferir". Servida ao agente via MCP/manifesto.
+    quandoUsar: z.array(z.string().min(1)).min(2).max(4),
+    quandoNaoUsar: z.array(z.string().min(1)).min(2),
+    relacionados: z.array(z.string().regex(/^[a-z-]+ — .+/)).min(2),
     faca: z.array(z.string().min(1)).min(1),
     naoFaca: z.array(z.string().min(1)).min(1),
   }),

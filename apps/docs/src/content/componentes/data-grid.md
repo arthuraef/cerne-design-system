@@ -34,6 +34,18 @@ tokens:
   - "component.dataGrid.radius"
   - "component.dataGrid.cellPaddingBlock"
   - "component.dataGrid.cellPaddingInline"
+quandoUsar:
+  - "Grade de dados para trabalhar: ordenar, selecionar linhas e paginar conjuntos grandes"
+  - "Gestão de registros onde a pessoa age sobre vários itens de uma vez"
+  - "Tabela densa de produto administrativo com ações por linha e em lote"
+quandoNaoUsar:
+  - "Para leitura comparativa simples, sem seleção — use Table"
+  - "Para lista editorial de leitura — use ListRow"
+  - "Para ficha de um único item — use DescriptionList"
+relacionados:
+  - "table — quando é só apresentar e comparar"
+  - "pagination — a navegação entre páginas que a grade embute"
+  - "checkbox — a seleção de linhas usa marcação independente"
 faca:
   - "Nomeie cada checkbox pela linha: “Selecionar Button”"
   - "Mostre quantos selecionados e em que página a pessoa está"

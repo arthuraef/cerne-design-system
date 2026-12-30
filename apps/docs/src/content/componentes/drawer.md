@@ -27,6 +27,18 @@ tokens:
   - "component.drawer.overlay"
   - "component.drawer.closeIcon"
   - "component.drawer.radius"
+quandoUsar:
+  - "Painel lateral modal para detalhe ou tarefa curta sem sair da página: filtros, ficha, edição rápida"
+  - "Conteúdo que a pessoa consulta ao lado do contexto e fecha para voltar"
+  - "Em telas compactas, a realização que a marca pode preferir ao Dialog centrado"
+quandoNaoUsar:
+  - "Para decisão única que bloqueia a página — use Dialog"
+  - "Para navegação permanente por seções — use Sidebar"
+  - "Para formulário longo ou fluxo completo — isso é página, com Stepper se houver etapas"
+relacionados:
+  - "dialog — quando a interrupção é decisão modal"
+  - "sidebar — quando o painel é navegação fixa do produto"
+  - "menu — quando são só ações rápidas de um item"
 faca:
   - "Use para detalhe da linha ou item selecionado"
   - "Nomeie o painel pelo conteúdo, não “Painel”"

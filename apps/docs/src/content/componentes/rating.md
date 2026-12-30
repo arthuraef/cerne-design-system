@@ -28,6 +28,18 @@ tokens:
   - "component.rating.value"
   - "component.rating.size"
   - "component.rating.radius"
+quandoUsar:
+  - "Avaliar de 1 a 5 com radios reais e valor em texto: satisfação, qualidade, dificuldade"
+  - "Coletar nota graduada onde a escala visual ajuda a responder"
+  - "Mostrar avaliação média junto a item, com o número em texto"
+quandoNaoUsar:
+  - "Para escolha única entre opções nomeadas — use Radio"
+  - "Para valor contínuo ajustável, como volume — use Slider"
+  - "Para status qualitativo curto — use Badge"
+relacionados:
+  - "radio — quando as opções têm nome próprio, não grau"
+  - "slider — quando a escala é contínua e sem estrelas"
+  - "stat — quando a média vira número de destaque"
 faca:
   - "Pergunte com legenda clara: “Como foi o atendimento?”"
   - "Mostre o valor em texto depois de escolher"

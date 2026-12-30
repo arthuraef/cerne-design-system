@@ -35,6 +35,18 @@ tokens:
   - "component.switch.label"
   - "component.switch.help"
   - "component.switch.radius"
+quandoUsar:
+  - "Ligar e desligar uma preferência com efeito imediato: notificações, modo escuro, sincronização"
+  - "Configuração que vale na hora, sem botão de salvar nem envio de formulário"
+  - "Alternar um estado binário do sistema que a pessoa pode reverter no mesmo toque"
+quandoNaoUsar:
+  - "Para opção de formulário que só vale ao enviar — use Checkbox"
+  - "Para escolher entre duas opções nomeadas com conteúdo próprio — use Radio ou Tabs"
+  - "Para executar uma ação pontual, como salvar agora — use Button"
+relacionados:
+  - "checkbox — quando a marcação entra num envio posterior"
+  - "tabs — quando cada lado mostra um painel diferente"
+  - "button — quando é ação, não estado permanente"
 faca:
   - "Use só quando o efeito acontece na hora, sem confirmar"
   - "Escreva o rótulo como o recurso: Notificações por e-mail"

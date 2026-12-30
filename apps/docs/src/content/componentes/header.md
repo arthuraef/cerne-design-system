@@ -24,6 +24,18 @@ tokens:
   - "component.header.text"
   - "component.header.linkText"
   - "component.header.linkCurrent"
+quandoUsar:
+  - "Barra superior com marca, navegação principal e ações globais do produto ou site"
+  - "Ponto de entrada consistente em todas as páginas, com busca e conta"
+  - "Identidade e destinos de primeiro nível sempre ao alcance"
+quandoNaoUsar:
+  - "Para navegação lateral por muitas seções de um produto — use Sidebar"
+  - "Para o fecho da página com sitemap e crédito — use Footer"
+  - "Para voltar um nível na hierarquia — use Breadcrumb"
+relacionados:
+  - "sidebar — quando as seções são muitas e laterais"
+  - "footer — quando é o encerramento, não a entrada"
+  - "skip-link — o atalho que pula esta barra até o conteúdo"
 faca:
   - "Mantenha poucos destinos principais"
   - "Deixe a marca sempre levar ao início"

@@ -51,6 +51,18 @@ tokens:
   - "component.avatar.overflow.text"
   - "component.avatar.radius"
   - "component.avatar.radiusTeam"
+quandoUsar:
+  - "Identificar uma pessoa ou equipe por foto, iniciais com cor do nome ou contagem"
+  - "Mostrar participantes empilhados com +N quando passam de quatro"
+  - "Acompanhar nome, comentário ou responsável com presença visual e nome acessível"
+quandoNaoUsar:
+  - "Para imagem de conteúdo com legenda que explica o que olhar — use Figure"
+  - "Para status em palavras ao lado de um item — use Badge"
+  - "Para mídia de case ou artigo clicável — use MediaCard"
+relacionados:
+  - "figure — quando a imagem é conteúdo editorial com legenda"
+  - "badge — quando o sinal é status, não identidade"
+  - "media-card — quando a imagem lidera um cartão clicável"
 faca:
   - "Use iniciais reais sobre a cor do hash do nome — mesmo nome, mesma cor, em qualquer plataforma"
   - "Círculo para pessoa, quadrado arredondado para equipe/time"

@@ -30,6 +30,18 @@ tokens:
   - "component.iconButton.pressedText"
   - "component.iconButton.border"
   - "component.iconButton.radius"
+quandoUsar:
+  - "Ação de ferramenta só com ícone inequívoco: fechar, editar, mais opções, voltar"
+  - "Barra de ações densa onde o rótulo textual não cabe, com nome acessível e alvo de 44px"
+  - "Gatilho de Menu ou de fechar Dialog e Drawer"
+quandoNaoUsar:
+  - "Para a ação principal do contexto, que precisa de verbo visível — use Button"
+  - "Para navegar a outra página — use Link, com texto do destino"
+  - "Para ligar e desligar um estado permanente — use Switch"
+relacionados:
+  - "button — quando a ação merece rótulo visível"
+  - "menu — quando o ícone abre uma lista de ações"
+  - "link — quando o destino muda de página"
 faca:
   - "Use ícones conhecidos: fechar, buscar, tema"
   - "Mantenha tooltip ou texto perto quando o ícone é ambíguo"

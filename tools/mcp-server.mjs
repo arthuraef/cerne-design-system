@@ -21,7 +21,7 @@ const TOOLS = [
   },
   {
     name: 'cerne_get_component',
-    description: 'Contrato estruturado de um componente: anatomia, variantes, estados, acessibilidade, tokens, faça/não faça.',
+    description: 'Contrato estruturado de um componente: quando usar, quando não usar (com a alternativa), relacionados, anatomia, variantes, estados, acessibilidade, tokens, faça/não faça.',
     inputSchema: { type: 'object', properties: { slug: { type: 'string' } }, required: ['slug'] },
     run: ({ slug }) => getComponent(slug, sources),
   },

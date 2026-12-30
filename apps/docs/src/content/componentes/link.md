@@ -25,6 +25,18 @@ tokens:
   - "component.link.hoverBackground"
   - "component.link.pendingText"
   - "component.link.pendingBorder"
+quandoUsar:
+  - "Navegar para outra página, seção ou âncora, reconhecível sem depender de cor"
+  - "Referenciar fonte, documento ou destino dentro da prosa"
+  - "Ação secundária de ir ver, voltar ou abrir detalhe sem peso de botão"
+quandoNaoUsar:
+  - "Para executar uma ação na página, como salvar ou excluir — use Button"
+  - "Para voltar um nível na hierarquia — use Breadcrumb"
+  - "Para item de navegação lateral com estado atual — use Sidebar"
+relacionados:
+  - "button — quando o clique executa, não navega"
+  - "breadcrumb — quando o destino é um ancestral da página atual"
+  - "pagination — quando os destinos são anterior e próximo de uma listagem"
 faca:
   - "Nomeie o destino no texto"
   - "Mantenha o sublinhado em prosa"
