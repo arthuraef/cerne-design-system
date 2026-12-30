@@ -51,8 +51,9 @@ faca:
   - "Mostre categoria e trecho para decidir sem abrir"
   - "Mantenha filtros ativos visíveis e limpáveis"
 naoFaca:
-  - "Não esconda busca essencial só no atalho"
-  - "Não abra paleta sem devolver o foco ao fechar"
+  - "Não esconda busca essencial só no atalho — quem não conhece o atalho fica sem caminho"
+  - "Não abra a paleta sem devolver o foco a quem abriu ao fechar"
+  - "Não liste comando que a pessoa não pode executar no contexto atual"
 ---
 
 ## Anatomia

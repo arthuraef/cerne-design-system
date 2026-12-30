@@ -39,11 +39,13 @@ relacionados:
   - "callout — quando há conteúdo e o aviso é um destaque dentro dele"
   - "button — o próximo passo do vazio costuma ser uma ação primária"
 faca:
-  - "Diga por que está vazio e o que fazer"
-  - "Diferencie primeiro uso de busca sem resultado"
+  - "Diga por que está vazio e o que fazer, com a ação principal visível"
+  - "Diferencie primeiro uso de busca sem resultado: o próximo passo muda"
+  - "Mantenha busca e filtros visíveis para a pessoa ajustar sem voltar"
 naoFaca:
-  - "Não mostre tabela ou lista fantasma"
-  - "Não culpe a pessoa pelo vazio"
+  - "Não mostre tabela ou lista fantasma fingindo conteúdo"
+  - "Não culpe a pessoa pelo vazio: nada de você ainda não cadastrou nada"
+  - "Não deixe o vazio sem saída: sempre uma ação ou um caminho de volta"
 ---
 
 ## Anatomia

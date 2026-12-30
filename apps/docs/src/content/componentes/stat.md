@@ -32,11 +32,13 @@ relacionados:
   - "badge — quando o sinal é status, não métrica"
   - "description-list — quando são metadados de um item, sem destaque numérico"
 faca:
-  - "Use só número real e verificável"
-  - "Rótulo completo: o que, em quanto tempo"
+  - "Use só número real e verificável, com a fonte alcançável"
+  - "Rótulo completo: o que, em quanto tempo, em que base"
+  - "Um Stat de destaque por bloco; os demais apoiam, não competem"
 naoFaca:
   - "Não invente métrica para preencher o espaço"
   - "Não empilhe estatísticas sem hierarquia"
+  - "Não arredonde a ponto de mudar a conclusão"
 ---
 
 ## Anatomia

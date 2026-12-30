@@ -43,9 +43,9 @@ relacionados:
 faca:
   - "Nomeie a consequência no texto: o que some, o que fica, se volta"
   - "Botões com o verbo da decisão: Excluir, Manter projeto"
-  - "Use só quando interromper é realmente necessário"
+  - "Foco inicial na ação segura quando a confirmação é destrutiva"
 naoFaca:
-  - "Não use Dialog para formulário longo — isso é página"
+  - "Não feche o Dialog ao clicar fora quando há decisão pendente — Esc e cancelar são as saídas"
   - "Não empilhe dialog sobre dialog"
   - "Não rotule confirmar como OK ou Sim"
 ---

@@ -31,11 +31,13 @@ relacionados:
   - "link — quando o destino é navegação comum, visível"
   - "breadcrumb — quando o caminho é hierárquico"
 faca:
-  - "Coloque em toda página com navegação repetida"
-  - "Garanta que o destino recebe foco ou é alcançável"
+  - "Coloque em toda página com navegação repetida, como primeiro foco"
+  - "Garanta que o destino recebe foco ou é alcançável pelo teclado"
+  - "Texto nomeia o destino: Ir para o conteúdo, Ir para a busca"
 naoFaca:
-  - "Não esconda com display none"
+  - "Não esconda com display none — ele precisa aparecer no foco"
   - "Não aponte para âncora inexistente"
+  - "Não deixe o SkipLink visível o tempo todo disputando com o header"
 ---
 
 ## Anatomia

@@ -41,11 +41,13 @@ relacionados:
   - "tabs — quando a troca é de painel, não de área"
   - "drawer — quando o painel é temporário e modal"
 faca:
-  - "Agrupe por domínio ou capítulo real"
-  - "Mostre onde a pessoa está"
+  - "Agrupe por domínio ou capítulo real, com título de grupo"
+  - "Mostre onde a pessoa está: item atual marcado e visível sem rolar"
+  - "Ordem estável entre páginas, igual à ordem de leitura do conteúdo"
 naoFaca:
   - "Não use Sidebar para três links — isso é Header"
   - "Não deixe seção vazia sem explicação"
+  - "Não esconda a Sidebar no mobile sem botão que a abra"
 ---
 
 ## Anatomia

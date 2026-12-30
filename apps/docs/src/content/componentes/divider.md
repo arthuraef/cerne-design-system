@@ -29,11 +29,13 @@ relacionados:
   - "accordion — quando as partes abrem e fecham"
   - "callout — quando a interrupção tem intenção e texto"
 faca:
-  - "Use com respiro generoso ao redor"
-  - "Prefira espaço a linha quando o grupo já se separa"
+  - "Use com respiro generoso ao redor: o espaço separa, a linha só confirma"
+  - "Prefira espaço a linha quando o grupo já se separa pelo título"
+  - "Um Divider por fronteira de assunto, na largura do conteúdo que ele separa"
 naoFaca:
-  - "Não empilhe divisores"
+  - "Não empilhe divisores nem cerque cada item com linhas"
   - "Não use linha para fingir hierarquia sem heading"
+  - "Não use Divider como borda de card ou de campo — borda é token do componente"
 ---
 
 ## Anatomia

@@ -144,10 +144,43 @@ for (const v of paginas) {
       errors.push(`${v.file}: relacionado inválido (slug inexistente ou o próprio): "${item}"`);
     }
   }
+  // Faça / Não faça: 3–4 regras por lado, proibição nomeada como tal e
+  // nenhuma regra repetindo a orientação de escolha do próprio componente.
+  for (const campo of ['faca', 'naoFaca']) {
+    const regras = v.lists[campo] ?? [];
+    if (regras.length < 3 || regras.length > 4) {
+      errors.push(`${v.file}: ${campo} precisa de 3 a 4 itens (tem ${regras.length})`);
+    }
+    for (const regra of regras) {
+      if (campo === 'naoFaca' && !regra.startsWith('Não ')) {
+        errors.push(`${v.file}: naoFaca sem proibição explícita: "${regra}"`);
+      }
+      if ([...(v.lists.quandoUsar ?? []), ...(v.lists.quandoNaoUsar ?? [])].includes(regra)) {
+        errors.push(`${v.file}: ${campo} repete a orientação de escolha: "${regra}"`);
+      }
+    }
+  }
   for (const tokenPath of v.lists.tokens ?? []) {
     documentedTokens.add(tokenPath);
     if (!knownTokens.has(tokenPath)) {
       errors.push(`${v.file}: token documentado inexistente em packages/tokens: ${tokenPath}`);
+    }
+  }
+}
+
+// Faça / Não faça genérico: a mesma regra em dois componentes é conselho
+// vago, não regra do componente — cada regra pertence a um só.
+{
+  const donoDaRegra = new Map();
+  for (const v of paginas) {
+    for (const campo of ['faca', 'naoFaca']) {
+      for (const regra of v.lists[campo] ?? []) {
+        const chave = regra.toLowerCase().replace(/[^a-zà-ÿ0-9 ]/gi, '').trim();
+        const dono = donoDaRegra.get(chave);
+        if (dono && dono !== v.file) {
+          errors.push(`${v.file}: regra de ${campo} repetida de ${dono} (genérica): "${regra}"`);
+        } else donoDaRegra.set(chave, v.file);
+      }
     }
   }
 }

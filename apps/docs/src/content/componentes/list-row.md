@@ -43,11 +43,13 @@ relacionados:
   - "media-card — quando a imagem manda no item"
   - "timeline — quando a ordem é temporal com períodos"
 faca:
-  - "Título que se sustenta fora da lista"
+  - "Título que se sustenta fora da lista, sem depender do vizinho"
   - "Metadado que ajuda a escolher: contagem, ano, domínio"
+  - "Alvo de toque na linha inteira, com o destino nomeado no título"
 naoFaca:
   - "Não coloque botões dentro da linha clicável"
-  - "Não finja destino em linha vazia"
+  - "Não finja destino em linha vazia: sem página, sem seta"
+  - "Não esconda o metadado decisivo atrás de truncamento sem acesso ao inteiro"
 ---
 
 ## Anatomia

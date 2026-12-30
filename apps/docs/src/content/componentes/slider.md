@@ -46,11 +46,13 @@ relacionados:
   - "rating — quando a escala é avaliação com estrelas"
   - "progress — quando o valor é andamento de tarefa, não ajuste da pessoa"
 faca:
-  - "Mostre o valor e a consequência ao arrastar"
-  - "Use passos que façam sentido para a decisão"
+  - "Mostre o valor e a consequência ao arrastar, com unidade"
+  - "Use passos que façam sentido para a decisão, não precisão falsa"
+  - "Mínimo e máximo visíveis sob a trilha, como o contrato declara"
 naoFaca:
   - "Não use Slider para valor exato digitável sem campo ao lado"
   - "Não esconda mínimo, máximo e unidade"
+  - "Não anuncie só o número: a unidade faz parte do valor"
 ---
 
 ## Anatomia

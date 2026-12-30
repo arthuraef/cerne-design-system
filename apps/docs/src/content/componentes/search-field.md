@@ -43,11 +43,13 @@ relacionados:
   - "autocomplete — quando digitar escolhe um valor para o campo"
   - "input — quando o texto é dado, não consulta"
 faca:
-  - "Diga o escopo: Buscar artigos, Buscar cases"
+  - "Diga o escopo no rótulo: Buscar artigos, Buscar cases"
   - "Mantenha o termo visível ao voltar dos resultados"
+  - "Limpar aparece só com termo digitado e devolve o foco ao campo"
 naoFaca:
   - "Não use placeholder como único rótulo"
   - "Não finja campo que não aceita digitação sem ser botão"
+  - "Não apague o termo ao mostrar resultado vazio"
 ---
 
 ## Anatomia

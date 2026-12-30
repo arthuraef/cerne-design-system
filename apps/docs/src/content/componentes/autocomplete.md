@@ -55,9 +55,9 @@ relacionados:
   - "search-field — quando digitar busca, não escolhe valor"
   - "date-picker — quando o valor é uma data com calendário"
 faca:
-  - "Use quando a lista é longa e a pessoa sabe o começo do nome"
+  - "Mostre sugestões a partir do segundo caractere, com o trecho digitado destacado"
   - "Mostre o estado vazio com orientação, não lista em branco"
-  - "Pré-preencha o valor atual quando ele existe"
+  - "Pré-preencha o valor atual quando ele existe e deixe limpar em um toque"
 naoFaca:
   - "Não use para poucas opções fechadas — isso é Select ou Radio"
   - "Não esconda ação destrutiva numa sugestão"

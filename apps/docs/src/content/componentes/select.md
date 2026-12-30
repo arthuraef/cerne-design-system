@@ -45,7 +45,7 @@ relacionados:
   - "autocomplete — quando a lista é longa e filtrar digitando é mais rápido"
   - "menu — quando a escolha dispara uma ação, não preenche um campo"
 faca:
-  - "Use quando as opções são conhecidas e fechadas"
+  - "Rótulo nomeia o dado; ajuda diz o critério de escolha, se houver"
   - "Ordene as opções pela lógica de quem escolhe, não do banco de dados"
   - "Pré-selecione o padrão mais comum quando ele existe"
 naoFaca:

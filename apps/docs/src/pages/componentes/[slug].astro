@@ -93,6 +93,13 @@ const relacionados = d.relacionados.map((r) => {
   <h2>Relacionados</h2>
   <ul class="clean">{relacionados.map((r) => <li><a href={`/componentes/${r.slug}/`}>{r.nome}</a> — {r.texto}</li>)}</ul>
 
+  <h2>Faça / Não faça</h2>
+  <DoDont slug={entry.id} faca={d.faca} naoFaca={d.naoFaca} />
+  <div class="grid">
+    <div class="ds-card docs-card"><h3 class="ds-card__title">Faça</h3><ul class="clean">{d.faca.map((i) => <li>{i}</li>)}</ul></div>
+    <div class="ds-card docs-card"><h3 class="ds-card__title">Não faça</h3><ul class="clean">{d.naoFaca.map((i) => <li>{i}</li>)}</ul></div>
+  </div>
+
   <h2>Anatomia</h2>
   <ul class="clean">{d.anatomia.map((i) => <li>{i}</li>)}</ul>
 
@@ -121,13 +128,6 @@ const relacionados = d.relacionados.map((r) => {
       ))}
     </tbody>
   </table></div>
-
-  <h2>Faça / Não faça</h2>
-  <DoDont slug={entry.id} faca={d.faca} naoFaca={d.naoFaca} />
-  <div class="grid">
-    <div class="ds-card docs-card"><h3 class="ds-card__title">Faça</h3><ul class="clean">{d.faca.map((i) => <li>{i}</li>)}</ul></div>
-    <div class="ds-card docs-card"><h3 class="ds-card__title">Não faça</h3><ul class="clean">{d.naoFaca.map((i) => <li>{i}</li>)}</ul></div>
-  </div>
 
   <div class="prose"><Content /></div>
 </Base>

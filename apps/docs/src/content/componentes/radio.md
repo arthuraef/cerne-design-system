@@ -48,8 +48,8 @@ relacionados:
   - "rating — quando a escolha é uma avaliação graduada"
   - "tabs — quando cada opção mostra uma vista, não um valor de formulário"
 faca:
-  - "Use quando há poucas opções (2 a 5) e comparar importa"
   - "Escreva a legend como pergunta ou decisão: Como quer receber?"
+  - "Opções com rótulo curto e consequência na ajuda, quando houver"
   - "Pré-selecione só quando houver padrão seguro e reversível"
 naoFaca:
   - "Não use Radio para muitas opções ou lista longa — isso é Select"

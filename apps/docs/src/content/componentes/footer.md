@@ -39,10 +39,13 @@ relacionados:
   - "description-list — quando os pares termo/valor são de um item"
   - "link — os destinos do rodapé são navegação em texto"
 faca:
-  - "Feche com o essencial: quem fez, onde mais encontrar"
+  - "Feche com o essencial: quem fez, onde mais encontrar, como falar"
   - "Mantenha links secundários aqui, não no header"
+  - "Agrupe os links por assunto com título de coluna, como no sitemap"
 naoFaca:
   - "Não esconda contato ou licença só no rodapé sem outro caminho"
+  - "Não repita a navegação principal inteira no rodapé"
+  - "Não coloque ação principal da página só no Footer"
 ---
 
 ## Anatomia

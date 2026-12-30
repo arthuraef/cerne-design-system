@@ -42,6 +42,10 @@ localmente ou como dependência do projeto.
   **quando não usar** (com o componente que resolve no lugar) e
   **relacionados**. Se o caso cair no "quando não usar", troque pelo
   componente apontado em vez de forçar o primeiro.
+- Ao compor com um componente, respeite o **faça** e o **não faça**
+  dele (mesma consulta): são as regras de uso certo/errado — rótulo,
+  foco, estado, texto — e valem mesmo quando a escolha do componente
+  já está certa.
 - Button executa ação e exige `type` explícito; navegação usa link.
   Uma ação primária por contexto. Campo sempre com rótulo associado.
 - Tema de um site consumidor = sobrescrever tokens semânticos `--ds-*`

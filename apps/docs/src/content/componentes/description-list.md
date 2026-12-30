@@ -37,11 +37,13 @@ relacionados:
   - "stat — quando um número merece palco"
   - "badge — quando o status precisa aparecer junto ao título"
 faca:
-  - "Use para metadados de cabeçalho e ficha técnica curta"
-  - "Termos consistentes e comparáveis entre itens"
+  - "Use para metadados de cabeçalho e ficha técnica curta, termo e valor na mesma linha de leitura"
+  - "Termos consistentes e comparáveis entre itens: mesma ordem, mesmos nomes"
+  - "Valor ausente vira travessão ou Não informado, nunca some sem deixar rastro"
 naoFaca:
   - "Não use para métrica de destaque — isso é Stat"
   - "Não use para dado tabular comparável em linhas e colunas — isso é Table"
+  - "Não misture ação editável na lista: editar é formulário, com Input e Button"
 ---
 
 ## Anatomia

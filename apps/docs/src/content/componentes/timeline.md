@@ -36,11 +36,13 @@ relacionados:
   - "list-row — quando a sequência é de leitura, não de tempo"
   - "description-list — quando não há ordem temporal"
 faca:
-  - "Períodos consistentes e comparáveis"
-  - "Descrição com o que mudou em cada etapa"
+  - "Períodos consistentes e comparáveis, na mesma unidade"
+  - "Descrição com o que mudou em cada etapa, não só o cargo ou o nome"
+  - "Ordem cronológica declarada: mais recente primeiro ou por último, sem misturar"
 naoFaca:
   - "Não use Timeline para lista sem ordem temporal"
   - "Não esconda datas em tooltip"
+  - "Não deixe buraco de anos sem marcar a pausa quando ela importa"
 ---
 
 ## Anatomia

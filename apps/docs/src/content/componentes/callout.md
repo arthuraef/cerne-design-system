@@ -41,11 +41,13 @@ relacionados:
   - "dialog — quando a pessoa precisa decidir para continuar"
   - "badge — quando o sinal cabe num status curto junto ao item"
 faca:
-  - "Destaque só o que muda a decisão"
+  - "Destaque só o que muda a decisão, um Callout por assunto"
   - "Escreva o título como conclusão, não como Atenção genérico"
+  - "Coloque o Callout antes do conteúdo que ele qualifica, não depois"
 naoFaca:
   - "Não transforme a página numa parede de destaques"
   - "Não esconda erro de formulário em Callout longe do campo"
+  - "Não repita no Callout o texto que já está no corpo da página"
 ---
 
 ## Anatomia

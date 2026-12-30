@@ -41,11 +41,13 @@ relacionados:
   - "breadcrumb — quando o caminho é hierárquico, não sequencial"
   - "stepper — quando as páginas são etapas de um fluxo"
 faca:
-  - "Nomeie o destino, não só Anterior"
-  - "Mantenha a sequência previsível"
+  - "Nomeie o destino, não só Anterior: título da página vizinha"
+  - "Mantenha a sequência previsível, com a posição atual marcada"
+  - "rel prev/next nos links para leitor de tela e buscador saberem a ordem"
 naoFaca:
-  - "Não use seta sem título"
-  - "Não esconda o fim da sequência"
+  - "Não use seta sem título acessível"
+  - "Não esconda o fim da sequência: última página alcançável e nomeada"
+  - "Não reinicie a contagem ao filtrar sem avisar que voltou à primeira página"
 ---
 
 ## Anatomia

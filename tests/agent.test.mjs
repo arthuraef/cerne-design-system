@@ -123,6 +123,24 @@ test('orientação de escolha presente nos 48 componentes', () => {
   assert.ok(context.includes('use Drawer'));
 });
 
+test('faça / não faça presente e específico nos 48 componentes', () => {
+  const donoDaRegra = new Map();
+  for (const c of sources.components) {
+    assert.ok(c.faca.length >= 3 && c.faca.length <= 4, `${c.slug}: faca`);
+    assert.ok(c.naoFaca.length >= 3 && c.naoFaca.length <= 4, `${c.slug}: naoFaca`);
+    for (const regra of c.naoFaca) assert.ok(regra.startsWith('Não '), `${c.slug}: ${regra}`);
+    for (const regra of [...c.faca, ...c.naoFaca]) {
+      assert.ok(!c.quandoUsar.includes(regra) && !c.quandoNaoUsar.includes(regra), `${c.slug}: repete escolha`);
+      const dono = donoDaRegra.get(regra);
+      assert.ok(!dono || dono === c.slug, `regra genérica repetida: ${regra}`);
+      donoDaRegra.set(regra, c.slug);
+    }
+  }
+  const context = buildContext({ component: 'dialog' }, sources);
+  assert.ok(context.includes('Faça:'));
+  assert.ok(context.includes('Não empilhe dialog sobre dialog'));
+});
+
 test('contexto para agente traz regras e limites', () => {
   const context = buildContext({ component: 'button' }, sources);
   assert.ok(context.includes('Button executa ação'));

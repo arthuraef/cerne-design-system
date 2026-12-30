@@ -49,9 +49,11 @@ relacionados:
 faca:
   - "Legende com a conclusão, não com o nome do arquivo"
   - "Dê alt útil ou vazio quando decorativa"
+  - "Mantenha a proporção original; corte só com ponto focal declarado"
 naoFaca:
-  - "Não use figura como enfeite sem função"
+  - "Não use figura como enfeite sem função na leitura"
   - "Não coloque texto essencial só dentro da imagem"
+  - "Não estique a imagem até deformar pessoas ou diagramas"
 ---
 
 ## Anatomia

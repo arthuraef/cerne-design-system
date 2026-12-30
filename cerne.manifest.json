@@ -9,7 +9,7 @@
   "publicado": false,
   "idioma": "pt-BR",
   "geradoDe": "fontes reais do repositório (tokens JSON, páginas de componente, registro, CSS) via tools/generate-manifest.mjs — não editar à mão",
-  "hashDasFontes": "8931b515f400405cb660efeec85529705c8aef27b78670564adb4b620e1c1d46",
+  "hashDasFontes": "f8e77dd862aacb306d3af7456a0ce12e6565a0695d8f7e7fae75b84620c60a19",
   "principios": [
     "Decisões explícitas: resolvida, delegável, julgamento e exceção são categorias visíveis.",
     "Marca escolhe valores dentro da superfície configurável; não redefine semântica, comportamento ou acessibilidade.",
@@ -449,7 +449,7 @@
         "menu — quando a escolha dispara uma ação, não preenche um campo"
       ],
       "faca": [
-        "Use quando as opções são conhecidas e fechadas",
+        "Rótulo nomeia o dado; ajuda diz o critério de escolha, se houver",
         "Ordene as opções pela lógica de quem escolhe, não do banco de dados",
         "Pré-selecione o padrão mais comum quando ele existe"
       ],
@@ -674,10 +674,10 @@
       "faca": [
         "Nomeie a consequência no texto: o que some, o que fica, se volta",
         "Botões com o verbo da decisão: Excluir, Manter projeto",
-        "Use só quando interromper é realmente necessário"
+        "Foco inicial na ação segura quando a confirmação é destrutiva"
       ],
       "naoFaca": [
-        "Não use Dialog para formulário longo — isso é página",
+        "Não feche o Dialog ao clicar fora quando há decisão pendente — Esc e cancelar são as saídas",
         "Não empilhe dialog sobre dialog",
         "Não rotule confirmar como OK ou Sim"
       ],
@@ -915,8 +915,8 @@
         "tabs — quando cada opção mostra uma vista, não um valor de formulário"
       ],
       "faca": [
-        "Use quando há poucas opções (2 a 5) e comparar importa",
         "Escreva a legend como pergunta ou decisão: Como quer receber?",
+        "Opções com rótulo curto e consequência na ajuda, quando houver",
         "Pré-selecione só quando houver padrão seguro e reversível"
       ],
       "naoFaca": [
@@ -998,7 +998,7 @@
         "button — quando é ação, não estado permanente"
       ],
       "faca": [
-        "Use só quando o efeito acontece na hora, sem confirmar",
+        "Efeito na hora, sem botão de salvar: ligou, valeu",
         "Escreva o rótulo como o recurso: Notificações por e-mail",
         "Mostre a consequência na ajuda quando ela não é reversível de imediato"
       ],
@@ -1851,12 +1851,14 @@
         "callout — quando a interrupção tem intenção e texto"
       ],
       "faca": [
-        "Use com respiro generoso ao redor",
-        "Prefira espaço a linha quando o grupo já se separa"
+        "Use com respiro generoso ao redor: o espaço separa, a linha só confirma",
+        "Prefira espaço a linha quando o grupo já se separa pelo título",
+        "Um Divider por fronteira de assunto, na largura do conteúdo que ele separa"
       ],
       "naoFaca": [
-        "Não empilhe divisores",
-        "Não use linha para fingir hierarquia sem heading"
+        "Não empilhe divisores nem cerque cada item com linhas",
+        "Não use linha para fingir hierarquia sem heading",
+        "Não use Divider como borda de card ou de campo — borda é token do componente"
       ],
       "classes": [
         "ds-divider",
@@ -1919,12 +1921,14 @@
         "badge — quando o sinal cabe num status curto junto ao item"
       ],
       "faca": [
-        "Destaque só o que muda a decisão",
-        "Escreva o título como conclusão, não como Atenção genérico"
+        "Destaque só o que muda a decisão, um Callout por assunto",
+        "Escreva o título como conclusão, não como Atenção genérico",
+        "Coloque o Callout antes do conteúdo que ele qualifica, não depois"
       ],
       "naoFaca": [
         "Não transforme a página numa parede de destaques",
-        "Não esconda erro de formulário em Callout longe do campo"
+        "Não esconda erro de formulário em Callout longe do campo",
+        "Não repita no Callout o texto que já está no corpo da página"
       ],
       "classes": [
         "ds-blockquote",
@@ -2062,11 +2066,13 @@
       ],
       "faca": [
         "Legende com a conclusão, não com o nome do arquivo",
-        "Dê alt útil ou vazio quando decorativa"
+        "Dê alt útil ou vazio quando decorativa",
+        "Mantenha a proporção original; corte só com ponto focal declarado"
       ],
       "naoFaca": [
-        "Não use figura como enfeite sem função",
-        "Não coloque texto essencial só dentro da imagem"
+        "Não use figura como enfeite sem função na leitura",
+        "Não coloque texto essencial só dentro da imagem",
+        "Não estique a imagem até deformar pessoas ou diagramas"
       ],
       "classes": [
         "ds-figure",
@@ -2135,12 +2141,14 @@
         "progress — quando o valor é andamento de tarefa, não ajuste da pessoa"
       ],
       "faca": [
-        "Mostre o valor e a consequência ao arrastar",
-        "Use passos que façam sentido para a decisão"
+        "Mostre o valor e a consequência ao arrastar, com unidade",
+        "Use passos que façam sentido para a decisão, não precisão falsa",
+        "Mínimo e máximo visíveis sob a trilha, como o contrato declara"
       ],
       "naoFaca": [
         "Não use Slider para valor exato digitável sem campo ao lado",
-        "Não esconda mínimo, máximo e unidade"
+        "Não esconda mínimo, máximo e unidade",
+        "Não anuncie só o número: a unidade faz parte do valor"
       ],
       "classes": [
         "ds-slider",
@@ -2204,12 +2212,14 @@
         "button — o próximo passo do vazio costuma ser uma ação primária"
       ],
       "faca": [
-        "Diga por que está vazio e o que fazer",
-        "Diferencie primeiro uso de busca sem resultado"
+        "Diga por que está vazio e o que fazer, com a ação principal visível",
+        "Diferencie primeiro uso de busca sem resultado: o próximo passo muda",
+        "Mantenha busca e filtros visíveis para a pessoa ajustar sem voltar"
       ],
       "naoFaca": [
-        "Não mostre tabela ou lista fantasma",
-        "Não culpe a pessoa pelo vazio"
+        "Não mostre tabela ou lista fantasma fingindo conteúdo",
+        "Não culpe a pessoa pelo vazio: nada de você ainda não cadastrou nada",
+        "Não deixe o vazio sem saída: sempre uma ação ou um caminho de volta"
       ],
       "classes": [
         "ds-empty-state",
@@ -2274,12 +2284,14 @@
         "stepper — quando as páginas são etapas de um fluxo"
       ],
       "faca": [
-        "Nomeie o destino, não só Anterior",
-        "Mantenha a sequência previsível"
+        "Nomeie o destino, não só Anterior: título da página vizinha",
+        "Mantenha a sequência previsível, com a posição atual marcada",
+        "rel prev/next nos links para leitor de tela e buscador saberem a ordem"
       ],
       "naoFaca": [
-        "Não use seta sem título",
-        "Não esconda o fim da sequência"
+        "Não use seta sem título acessível",
+        "Não esconda o fim da sequência: última página alcançável e nomeada",
+        "Não reinicie a contagem ao filtrar sem avisar que voltou à primeira página"
       ],
       "classes": [
         "ds-pagination",
@@ -2349,12 +2361,14 @@
         "icon-button — o gatilho típico do menu de mais opções"
       ],
       "faca": [
-        "Use para poucas ações relacionadas ao botão",
-        "Nomeie o botão pelo contexto: Idioma, Opções"
+        "Use para poucas ações relacionadas ao botão que abre",
+        "Nomeie o botão pelo contexto: Idioma, Opções do projeto",
+        "Ordene por frequência de uso e separe a ação destrutiva no fim"
       ],
       "naoFaca": [
         "Não esconda navegação principal em menu",
-        "Não use Menu para formulário — isso é Select"
+        "Não use Menu para formulário — isso é Select",
+        "Não deixe o Menu aberto ao navegar ou ao perder o foco"
       ],
       "classes": [
         "ds-menu",
@@ -2423,12 +2437,14 @@
         "input — quando o texto é dado, não consulta"
       ],
       "faca": [
-        "Diga o escopo: Buscar artigos, Buscar cases",
-        "Mantenha o termo visível ao voltar dos resultados"
+        "Diga o escopo no rótulo: Buscar artigos, Buscar cases",
+        "Mantenha o termo visível ao voltar dos resultados",
+        "Limpar aparece só com termo digitado e devolve o foco ao campo"
       ],
       "naoFaca": [
         "Não use placeholder como único rótulo",
-        "Não finja campo que não aceita digitação sem ser botão"
+        "Não finja campo que não aceita digitação sem ser botão",
+        "Não apague o termo ao mostrar resultado vazio"
       ],
       "classes": [
         "ds-search-field",
@@ -2508,8 +2524,9 @@
         "Mantenha filtros ativos visíveis e limpáveis"
       ],
       "naoFaca": [
-        "Não esconda busca essencial só no atalho",
-        "Não abra paleta sem devolver o foco ao fechar"
+        "Não esconda busca essencial só no atalho — quem não conhece o atalho fica sem caminho",
+        "Não abra a paleta sem devolver o foco a quem abriu ao fechar",
+        "Não liste comando que a pessoa não pode executar no contexto atual"
       ],
       "classes": [
         "ds-command-palette",
@@ -2574,12 +2591,14 @@
         "skip-link — o atalho que pula esta barra até o conteúdo"
       ],
       "faca": [
-        "Mantenha poucos destinos principais",
-        "Deixe a marca sempre levar ao início"
+        "Mantenha poucos destinos principais, nomeados pelo destino",
+        "Deixe a marca sempre levar ao início, com nome acessível",
+        "Mostre onde a pessoa está: item atual marcado, não só colorido"
       ],
       "naoFaca": [
         "Não transforme o header em menu de tudo",
-        "Não esconda a navegação sem alternativa no mobile"
+        "Não esconda a navegação sem alternativa no mobile",
+        "Não mude a ordem dos destinos entre páginas"
       ],
       "classes": [
         "ds-header",
@@ -2642,11 +2661,14 @@
         "link — os destinos do rodapé são navegação em texto"
       ],
       "faca": [
-        "Feche com o essencial: quem fez, onde mais encontrar",
-        "Mantenha links secundários aqui, não no header"
+        "Feche com o essencial: quem fez, onde mais encontrar, como falar",
+        "Mantenha links secundários aqui, não no header",
+        "Agrupe os links por assunto com título de coluna, como no sitemap"
       ],
       "naoFaca": [
-        "Não esconda contato ou licença só no rodapé sem outro caminho"
+        "Não esconda contato ou licença só no rodapé sem outro caminho",
+        "Não repita a navegação principal inteira no rodapé",
+        "Não coloque ação principal da página só no Footer"
       ],
       "classes": [
         "ds-footer",
@@ -2717,12 +2739,14 @@
         "drawer — quando o painel é temporário e modal"
       ],
       "faca": [
-        "Agrupe por domínio ou capítulo real",
-        "Mostre onde a pessoa está"
+        "Agrupe por domínio ou capítulo real, com título de grupo",
+        "Mostre onde a pessoa está: item atual marcado e visível sem rolar",
+        "Ordem estável entre páginas, igual à ordem de leitura do conteúdo"
       ],
       "naoFaca": [
         "Não use Sidebar para três links — isso é Header",
-        "Não deixe seção vazia sem explicação"
+        "Não deixe seção vazia sem explicação",
+        "Não esconda a Sidebar no mobile sem botão que a abra"
       ],
       "classes": [
         "ds-sidebar",
@@ -2789,12 +2813,14 @@
         "timeline — quando a ordem é temporal com períodos"
       ],
       "faca": [
-        "Título que se sustenta fora da lista",
-        "Metadado que ajuda a escolher: contagem, ano, domínio"
+        "Título que se sustenta fora da lista, sem depender do vizinho",
+        "Metadado que ajuda a escolher: contagem, ano, domínio",
+        "Alvo de toque na linha inteira, com o destino nomeado no título"
       ],
       "naoFaca": [
         "Não coloque botões dentro da linha clicável",
-        "Não finja destino em linha vazia"
+        "Não finja destino em linha vazia: sem página, sem seta",
+        "Não esconda o metadado decisivo atrás de truncamento sem acesso ao inteiro"
       ],
       "classes": [
         "ds-list-row",
@@ -2852,12 +2878,14 @@
         "breadcrumb — quando o caminho é hierárquico"
       ],
       "faca": [
-        "Coloque em toda página com navegação repetida",
-        "Garanta que o destino recebe foco ou é alcançável"
+        "Coloque em toda página com navegação repetida, como primeiro foco",
+        "Garanta que o destino recebe foco ou é alcançável pelo teclado",
+        "Texto nomeia o destino: Ir para o conteúdo, Ir para a busca"
       ],
       "naoFaca": [
-        "Não esconda com display none",
-        "Não aponte para âncora inexistente"
+        "Não esconda com display none — ele precisa aparecer no foco",
+        "Não aponte para âncora inexistente",
+        "Não deixe o SkipLink visível o tempo todo disputando com o header"
       ],
       "classes": [
         "ds-skip-link"
@@ -2932,7 +2960,8 @@
       ],
       "naoFaca": [
         "Não aninhe links e botões no cartão clicável",
-        "Não encha o cartão de métricas e selos"
+        "Não encha o cartão de métricas e selos: um dado de prova basta",
+        "Não use imagem decorativa que promete conteúdo que a página não entrega"
       ],
       "classes": [
         "ds-media-card",
@@ -2996,12 +3025,14 @@
         "description-list — quando são metadados de um item, sem destaque numérico"
       ],
       "faca": [
-        "Use só número real e verificável",
-        "Rótulo completo: o que, em quanto tempo"
+        "Use só número real e verificável, com a fonte alcançável",
+        "Rótulo completo: o que, em quanto tempo, em que base",
+        "Um Stat de destaque por bloco; os demais apoiam, não competem"
       ],
       "naoFaca": [
         "Não invente métrica para preencher o espaço",
-        "Não empilhe estatísticas sem hierarquia"
+        "Não empilhe estatísticas sem hierarquia",
+        "Não arredonde a ponto de mudar a conclusão"
       ],
       "classes": [
         "ds-stat",
@@ -3061,12 +3092,14 @@
         "description-list — quando não há ordem temporal"
       ],
       "faca": [
-        "Períodos consistentes e comparáveis",
-        "Descrição com o que mudou em cada etapa"
+        "Períodos consistentes e comparáveis, na mesma unidade",
+        "Descrição com o que mudou em cada etapa, não só o cargo ou o nome",
+        "Ordem cronológica declarada: mais recente primeiro ou por último, sem misturar"
       ],
       "naoFaca": [
         "Não use Timeline para lista sem ordem temporal",
-        "Não esconda datas em tooltip"
+        "Não esconda datas em tooltip",
+        "Não deixe buraco de anos sem marcar a pausa quando ela importa"
       ],
       "classes": [
         "ds-timeline",
@@ -3128,12 +3161,14 @@
         "badge — quando o status precisa aparecer junto ao título"
       ],
       "faca": [
-        "Use para metadados de cabeçalho e ficha técnica curta",
-        "Termos consistentes e comparáveis entre itens"
+        "Use para metadados de cabeçalho e ficha técnica curta, termo e valor na mesma linha de leitura",
+        "Termos consistentes e comparáveis entre itens: mesma ordem, mesmos nomes",
+        "Valor ausente vira travessão ou Não informado, nunca some sem deixar rastro"
       ],
       "naoFaca": [
         "Não use para métrica de destaque — isso é Stat",
-        "Não use para dado tabular comparável em linhas e colunas — isso é Table"
+        "Não use para dado tabular comparável em linhas e colunas — isso é Table",
+        "Não misture ação editável na lista: editar é formulário, com Input e Button"
       ],
       "classes": [
         "ds-description-list",
@@ -3213,9 +3248,9 @@
         "date-picker — quando o valor é uma data com calendário"
       ],
       "faca": [
-        "Use quando a lista é longa e a pessoa sabe o começo do nome",
+        "Mostre sugestões a partir do segundo caractere, com o trecho digitado destacado",
         "Mostre o estado vazio com orientação, não lista em branco",
-        "Pré-preencha o valor atual quando ele existe"
+        "Pré-preencha o valor atual quando ele existe e deixe limpar em um toque"
       ],
       "naoFaca": [
         "Não use para poucas opções fechadas — isso é Select ou Radio",

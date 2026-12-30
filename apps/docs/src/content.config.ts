@@ -24,8 +24,11 @@ const componentes = defineCollection({
     quandoUsar: z.array(z.string().min(1)).min(2).max(4),
     quandoNaoUsar: z.array(z.string().min(1)).min(2),
     relacionados: z.array(z.string().regex(/^[a-z-]+ — .+/)).min(2),
-    faca: z.array(z.string().min(1)).min(1),
-    naoFaca: z.array(z.string().min(1)).min(1),
+    // Faça / Não faça (ponto 2 da análise AI-ready, 30/12/2026): regras
+    // curtas de uso certo/errado, 3–4 por lado, servidas ao agente junto
+    // da orientação de escolha. O auditor barra item genérico repetido.
+    faca: z.array(z.string().min(1)).min(3).max(4),
+    naoFaca: z.array(z.string().min(1)).min(3).max(4),
   }),
 });
 

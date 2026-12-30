@@ -42,11 +42,13 @@ relacionados:
   - "dialog — quando a ação pede confirmação com consequência"
   - "icon-button — o gatilho típico do menu de mais opções"
 faca:
-  - "Use para poucas ações relacionadas ao botão"
-  - "Nomeie o botão pelo contexto: Idioma, Opções"
+  - "Use para poucas ações relacionadas ao botão que abre"
+  - "Nomeie o botão pelo contexto: Idioma, Opções do projeto"
+  - "Ordene por frequência de uso e separe a ação destrutiva no fim"
 naoFaca:
   - "Não esconda navegação principal em menu"
   - "Não use Menu para formulário — isso é Select"
+  - "Não deixe o Menu aberto ao navegar ou ao perder o foco"
 ---
 
 ## Anatomia

@@ -37,11 +37,13 @@ relacionados:
   - "footer — quando é o encerramento, não a entrada"
   - "skip-link — o atalho que pula esta barra até o conteúdo"
 faca:
-  - "Mantenha poucos destinos principais"
-  - "Deixe a marca sempre levar ao início"
+  - "Mantenha poucos destinos principais, nomeados pelo destino"
+  - "Deixe a marca sempre levar ao início, com nome acessível"
+  - "Mostre onde a pessoa está: item atual marcado, não só colorido"
 naoFaca:
   - "Não transforme o header em menu de tudo"
   - "Não esconda a navegação sem alternativa no mobile"
+  - "Não mude a ordem dos destinos entre páginas"
 ---
 
 ## Anatomia

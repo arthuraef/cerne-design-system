@@ -48,7 +48,7 @@ relacionados:
   - "tabs — quando cada lado mostra um painel diferente"
   - "button — quando é ação, não estado permanente"
 faca:
-  - "Use só quando o efeito acontece na hora, sem confirmar"
+  - "Efeito na hora, sem botão de salvar: ligou, valeu"
   - "Escreva o rótulo como o recurso: Notificações por e-mail"
   - "Mostre a consequência na ajuda quando ela não é reversível de imediato"
 naoFaca:

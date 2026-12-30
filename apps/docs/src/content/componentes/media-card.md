@@ -53,7 +53,8 @@ faca:
   - "Resumo que ajuda a decidir o clique"
 naoFaca:
   - "Não aninhe links e botões no cartão clicável"
-  - "Não encha o cartão de métricas e selos"
+  - "Não encha o cartão de métricas e selos: um dado de prova basta"
+  - "Não use imagem decorativa que promete conteúdo que a página não entrega"
 ---
 
 ## Anatomia
