@@ -1,8 +1,8 @@
 ---
 import Preview from '../Preview.astro';
 ---
-<Preview label="Tabs">
-  <div data-ds-tabs>
+<Preview label="Tabs — apresentação em abas (sublinhado)">
+  <div class="ds-tabs" data-ds-tabs>
     <div class="ds-tabs__list" role="tablist" aria-label="Seções do componente">
       <button class="ds-tabs__tab" type="button" role="tab" id="tab-uso" aria-controls="painel-uso" aria-selected="true">Uso</button>
       <button class="ds-tabs__tab" type="button" role="tab" id="tab-estilo" aria-controls="painel-estilo" aria-selected="false" tabindex="-1">Estilo</button>
@@ -19,4 +19,23 @@ import Preview from '../Preview.astro';
     </div>
   </div>
   <p class="preview-hint">Setas ← → movem entre abas, Home/End vão aos extremos — padrão ARIA de tabs.</p>
+</Preview>
+<Preview label="Tabs — apresentação segmentada (trilho com pílula)">
+  <div class="ds-tabs ds-tabs--segmented" data-ds-tabs>
+    <div class="ds-tabs__list" role="tablist" aria-label="Período">
+      <button class="ds-tabs__tab" type="button" role="tab" id="tab-dia" aria-controls="painel-dia" aria-selected="true">Dia</button>
+      <button class="ds-tabs__tab" type="button" role="tab" id="tab-semana" aria-controls="painel-semana" aria-selected="false" tabindex="-1">Semana</button>
+      <button class="ds-tabs__tab" type="button" role="tab" id="tab-mes" aria-controls="painel-mes" aria-selected="false" tabindex="-1">Mês</button>
+    </div>
+    <div class="ds-tabs__panel" role="tabpanel" id="painel-dia" aria-labelledby="tab-dia" tabindex="0">
+      O mesmo componente, só o desenho muda: trilho recuado e pílula deslizante no ativo.
+    </div>
+    <div class="ds-tabs__panel" role="tabpanel" id="painel-semana" aria-labelledby="tab-semana" tabindex="0" hidden>
+      Semântica, teclado e estados idênticos aos das abas — leitor de tela anuncia aba.
+    </div>
+    <div class="ds-tabs__panel" role="tabpanel" id="painel-mes" aria-labelledby="tab-mes" tabindex="0" hidden>
+      A marca define a apresentação padrão no arquivo dela; aqui é a classe ds-tabs--segmented.
+    </div>
+  </div>
+  <p class="preview-hint">Mesmo teclado das abas: setas movem e selecionam, Home/End vão aos extremos.</p>
 </Preview>

@@ -30,7 +30,7 @@ const ENUMS = {
   densidade: ['confortavel', 'compacta'],
   motion: ['discreto', 'expressivo'],
   decisaoModal: ['dialog', 'bottom-sheet'],
-  navegacaoSecundaria: ['abas', 'chips'],
+  navegacaoSecundaria: ['abas', 'segmentado', 'chips'],
 };
 const GRUPOS = {
   estilo: ['campo', 'raio', 'densidade'],

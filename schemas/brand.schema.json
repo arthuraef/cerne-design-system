@@ -130,9 +130,10 @@
           ]
         },
         "navegacaoSecundaria": {
-          "description": "Realização da navegação secundária dentro de um contexto: abas (tabs) ou chips selecionáveis. Papéis e teclado são do núcleo.",
+          "description": "Apresentação padrão da navegação secundária dentro de um contexto: abas (Tabs com sublinhado), segmentado (o mesmo Tabs em trilho com pílula — diferença só estética) ou chips selecionáveis. Papéis, estados e teclado são do núcleo nos três.",
           "enum": [
             "abas",
+            "segmentado",
             "chips"
           ]
         }
@@ -156,6 +157,7 @@
         "navegacaoSecundaria": {
           "enum": [
             "abas",
+            "segmentado",
             "chips"
           ]
         }

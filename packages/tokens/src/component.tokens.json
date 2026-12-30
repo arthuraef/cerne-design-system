@@ -371,7 +371,26 @@
       "border": {
         "$value": "{color.border.default}",
         "$type": "color",
-        "$description": "Linha base que organiza o conjunto de abas."
+        "$description": "Linha base que organiza o conjunto de abas; no segmentado, delimita o trilho e o segmento ativo."
+      },
+      "track": {
+        "background": {
+          "$value": "{color.layer.02}",
+          "$type": "color",
+          "$description": "Trilho recuado da apresentação segmentada: camada interna sobre a superfície, sem elevação."
+        },
+        "radius": {
+          "$value": "{radius.control}",
+          "$type": "dimension",
+          "$description": "Canto do trilho segmentado; o segmento ativo usa o raio concêntrico (trilho menos o respiro interno)."
+        }
+      },
+      "selected": {
+        "background": {
+          "$value": "{color.surface.raised}",
+          "$type": "color",
+          "$description": "Segmento ativo elevado sobre o trilho na apresentação segmentada; o texto é tab.selectedText."
+        }
       },
       "panel": {
         "background": {

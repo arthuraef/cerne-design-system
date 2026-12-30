@@ -22,7 +22,7 @@ const readJson = (p) => JSON.parse(read(p));
 // ---------- tokens de componente (MVP-104) ----------
 test('tokens de componente: justificativa e referência semântica obrigatórias', () => {
   const componentTokens = flattenTokens(readJson('packages/tokens/src/component.tokens.json'));
-  assert.equal(componentTokens.size, 393, `esperava 393 tokens de componente, há ${componentTokens.size}`);
+  assert.equal(componentTokens.size, 396, `esperava 396 tokens de componente, há ${componentTokens.size}`);
   assert.deepEqual(validateComponentTokens(componentTokens), []);
   // caminho de falha: sem justificativa e apontando para primitivo
   const broken = new Map(componentTokens);

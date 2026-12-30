@@ -19,7 +19,7 @@ raio e demais tokens continuam nos arquivos DTCG referenciados em
 | `identidade` | `id` (kebab-case, é o nome do arquivo), `nome`, `kind` (`marca-mae`, `marca` ou `demo` — demo é tema de demonstração declarado, nunca marca real) e `descricao` opcional com a intenção da identidade. |
 | `estilo` | `campo` (`outline`, `filled`, `underlined`), `raio` (`pequeno`, `medio`, `amplo`, `pilula`) e `densidade` (`confortavel`, `compacta`). |
 | `interacao` | `motion`: `discreto` ou `expressivo`. |
-| `realizacoes` | `decisaoModal` (`dialog`, `bottom-sheet`) e `navegacaoSecundaria` (`abas`, `chips`): como padrões do núcleo se realizam nesta marca. |
+| `realizacoes` | `decisaoModal` (`dialog`, `bottom-sheet`) e `navegacaoSecundaria` (`abas`, `segmentado`, `chips`): como padrões do núcleo se realizam nesta marca. |
 | `plataformas` | Divergências opcionais de `web` e/ou `mobile` sobre `estilo`, `interacao` e `realizacoes`. Sobrescrita é parcial: chave ausente herda da raiz. Identidade, cores-base e tokens **não** divergem por plataforma. |
 | `coresBase` | `primaria`, `superficie`, `texto` e `textoSobrePrimaria`, em hex sRGB `#RRGGBB` — a semente declarada da paleta. |
 | `tokens` | `claro` e `escuro`: caminhos dos arquivos DTCG da marca em `packages/tokens/src/brands/`, relativos à raiz do repositório. |
@@ -63,7 +63,7 @@ mudança do núcleo (ADR), não um campo novo no arquivo da marca.
 2. **Acessibilidade** — meta WCAG 2.2 AA (`docs/acessibilidade.md`): nome
    acessível, foco visível, teclado completo, `prefers-reduced-motion`.
 3. **Estados obrigatórios** — toda realização entrega os mesmos estados;
-   trocar `dialog` por `bottom-sheet` ou `abas` por `chips` não remove
+   trocar `dialog` por `bottom-sheet`, ou `abas` por `segmentado`/`chips`, não remove
    estado, papel ou tecla.
 4. **Contraste** — pares declarados validados em gate. No arquivo da marca,
    os pares documentados são:

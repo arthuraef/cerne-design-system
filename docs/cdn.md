@@ -15,10 +15,10 @@ servindo a **tag** do GitHub. Regras:
 
 ```html
 <!-- Cerne v0.1.0 via jsDelivr (versão fixa + SRI) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/arthuraef/cerne-design-system@v0.1.0/packages/tokens/dist/themes.css" integrity="sha384-v4EmZVOflPAHt4uWoZE5wU4X/if63f/eqoLjnNfYwNw1yqd6tVB+TteKvtTroR90" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/arthuraef/cerne-design-system@v0.1.0/packages/components/src/cerne.css" integrity="sha384-Whl/W8NmlkXtyoUEdYMlEMmPR9ucwCR5XLnNwYe9YcJ36aF2QkHfT97NOZOG9/y+" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/arthuraef/cerne-design-system@v0.1.0/packages/tokens/dist/themes.css" integrity="sha384-YqybelGt1gOTA5Wpx0Kl4GWtIcA/EpvdFNwEjWxb5vFUlitAkNtX/w7vXjvZz+L8" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/arthuraef/cerne-design-system@v0.1.0/packages/components/src/cerne.css" integrity="sha384-wYGOTGGxEgEnjePHcQn6VKx2dzxtmrk0NFi/POpv2TMYcrZBgnIdHS/amIKzMocs" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/arthuraef/cerne-design-system@v0.1.0/packages/components/src/fonts.css" integrity="sha384-9evKMjDDgI1UtYVXKNLpoknn8J4bUVPTEewZ6ZOjdKwTt+RFETfh2sYb6t77f1CF" crossorigin="anonymous">
-<script src="https://cdn.jsdelivr.net/gh/arthuraef/cerne-design-system@v0.1.0/packages/components/src/cerne.js" integrity="sha384-Q0ePIrGxYUDlMfk8TzQWW/WEP8jWv8phSv0OqxDx1SyJg1w8H3me7NSqidUnI+7c" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/arthuraef/cerne-design-system@v0.1.0/packages/components/src/cerne.js" integrity="sha384-5rcGgyMba6FCO7NBmiwKWDxqn9wDqJYo17pYuwbV5/dgYTF6EgBSG1bwtAXq2PQ/" crossorigin="anonymous" defer></script>
 <html data-brand="cerne" data-mode="light">
 ```
 

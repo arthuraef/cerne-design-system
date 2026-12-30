@@ -145,6 +145,30 @@ test('Tabs: roving tabindex, seta seleciona e troca painel', async () => {
   await act(async () => root.unmount());
 });
 
+test('Tabs segmentado: mesma semântica e teclado, só a apresentação muda', async () => {
+  const { container, root } = await render(
+    el(C.CerneTabs, {
+      label: 'Período',
+      variant: 'segmented',
+      items: [
+        { id: 'dia', label: 'Dia', panel: el('p', null, 'Painel do dia') },
+        { id: 'semana', label: 'Semana', panel: el('p', null, 'Painel da semana') },
+      ],
+    }),
+  );
+  assert.ok(container.querySelector('.ds-tabs--segmented'), 'apresentação segmentada ausente');
+  const tabs = container.querySelectorAll('[role="tab"]');
+  assert.equal(tabs[0].getAttribute('aria-selected'), 'true');
+  assert.equal(tabs[1].getAttribute('tabindex'), '-1');
+  await act(async () => {
+    tabs[0].focus();
+    tabs[0].dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+  });
+  assert.equal(container.querySelectorAll('[role="tab"]')[1].getAttribute('aria-selected'), 'true');
+  assert.match(container.textContent, /Painel da semana/);
+  await act(async () => root.unmount());
+});
+
 test('Checkbox, Switch e RadioGroup: estados e nomes', async () => {
   const { container, root } = await render(
     el('div', null,

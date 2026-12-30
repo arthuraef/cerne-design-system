@@ -76,6 +76,17 @@ p { max-width: 44rem; }
    a largura desconta o trilho de navegação (264px) e o respiro lateral,
    senão invade a navegação e corta a última coluna (defeito 27/12/2026). */
 .table-scroll { width: max(100%, min(1180px, calc(100vw - 264px - 64px))); margin: 16px 0 32px; margin-left: 50%; transform: translateX(-50%); }
+/* Tabelas de comparação no corpo do componente (ex.: abas × segmentado):
+   contidas na coluna, sem scroll lateral, inclusive no celular. */
+.wrap table:not(.ds-table) { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .92rem; margin: 16px 0 32px; }
+.wrap table:not(.ds-table) th, .wrap table:not(.ds-table) td { padding: 10px 12px; text-align: left; vertical-align: top; overflow-wrap: break-word; border-bottom: 1px solid var(--line); }
+.wrap table:not(.ds-table) thead th { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.wrap table:not(.ds-table) th:first-child, .wrap table:not(.ds-table) td:first-child { width: 22%; font-weight: 600; }
+.wrap table:not(.ds-table) code { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .wrap table:not(.ds-table) { font-size: .82rem; }
+  .wrap table:not(.ds-table) th, .wrap table:not(.ds-table) td { padding: 8px 7px; }
+}
 .docs-table { table-layout: fixed; font-size: .92rem; background: transparent; }
 .docs-table th, .docs-table td { padding: 10px 12px; overflow-wrap: break-word; }
 .docs-table td code { background: transparent; padding: 0; font-size: .84em; }

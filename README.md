@@ -68,7 +68,7 @@ Site de documentação local: `npm --prefix apps/docs run dev` (ou `build` +
   [docs/cobertura-portfolio-grimoar.md](docs/cobertura-portfolio-grimoar.md).
   React é camada futura sobre este núcleo, ainda não construída.
 - **Tokens em 3 camadas** — primitivos, semânticos (marca + fundação:
-  tipografia, motion, ícones) e 368 tokens de componente justificados.
+  tipografia, motion, ícones) e 396 tokens de componente justificados.
 - **Identidade própria** — fontes Sora / Gabarito (brasileira) / Chivo Mono
   (OFL, self-hosted; proposta visual), ícones Lucide (ISC), motion por
   tokens com `prefers-reduced-motion`, símbolo em SVG monocromático.

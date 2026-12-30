@@ -52,9 +52,10 @@ const grupos = [
   },
   {
     nome: 'navegacaoSecundaria', legenda: 'Navegação secundária',
-    ajuda: 'Como se navega entre seções dentro de um contexto. Papéis e teclado são do núcleo.',
+    ajuda: 'Como se navega entre seções dentro de um contexto. Abas e segmentado são o mesmo Tabs — diferença só estética. Papéis e teclado são do núcleo.',
     opcoes: [
-      ['abas', 'Abas', 'Tabs com indicador da seção ativa.'],
+      ['abas', 'Abas', 'Tabs com sublinhado na seção ativa.'],
+      ['segmentado', 'Segmentado', 'O mesmo Tabs em trilho com pílula no ativo.'],
       ['chips', 'Chips selecionáveis', 'Filtros em cápsula, um ativo por vez.'],
     ],
   },
@@ -148,6 +149,7 @@ const cores = [
             <select class="ds-select" id={`marca-${plataforma}-nav`} name={`${plataforma}-navegacaoSecundaria`}>
               <option value="">Herdar a escolha-base</option>
               <option value="abas">Abas</option>
+              <option value="segmentado">Segmentado</option>
               <option value="chips">Chips selecionáveis</option>
             </select>
           </div>
@@ -221,6 +223,17 @@ const cores = [
           <div class="ds-tabs__panel" role="tabpanel" id="preview-painel-codigo" aria-labelledby="preview-tab-codigo" tabindex="0" hidden>Marcação, comportamento de teclado e contrato verificável.</div>
         </div>
 
+        <div class="ds-tabs ds-tabs--segmented" data-preview-nav="segmentado" hidden>
+          <div class="ds-tabs__list" role="tablist" aria-label="Seções (preview)">
+            <button class="ds-tabs__tab" type="button" role="tab" id="preview-seg-tab-uso" aria-controls="preview-seg-painel-uso" aria-selected="true">Uso</button>
+            <button class="ds-tabs__tab" type="button" role="tab" id="preview-seg-tab-estilo" aria-controls="preview-seg-painel-estilo" aria-selected="false" tabindex="-1">Estilo</button>
+            <button class="ds-tabs__tab" type="button" role="tab" id="preview-seg-tab-codigo" aria-controls="preview-seg-painel-codigo" aria-selected="false" tabindex="-1">Código</button>
+          </div>
+          <div class="ds-tabs__panel" role="tabpanel" id="preview-seg-painel-uso" aria-labelledby="preview-seg-tab-uso" tabindex="0">Quando usar, quando não usar e o que acontece em cada estado.</div>
+          <div class="ds-tabs__panel" role="tabpanel" id="preview-seg-painel-estilo" aria-labelledby="preview-seg-tab-estilo" tabindex="0" hidden>Tokens, anatomia e decisões visuais da marca.</div>
+          <div class="ds-tabs__panel" role="tabpanel" id="preview-seg-painel-codigo" aria-labelledby="preview-seg-tab-codigo" tabindex="0" hidden>Marcação, comportamento de teclado e contrato verificável.</div>
+        </div>
+
         <div class="marca-preview__chips" data-preview-nav="chips" role="group" aria-label="Seções (preview)" hidden>
           <button class="ds-tag" type="button" aria-pressed="true">Uso</button>
           <button class="ds-tag" type="button" aria-pressed="false">Estilo</button>
@@ -275,7 +288,7 @@ const cores = [
         densidade: ['confortavel', 'compacta'],
         motion: ['discreto', 'expressivo'],
         decisaoModal: ['dialog', 'bottom-sheet'],
-        navegacaoSecundaria: ['abas', 'chips'],
+        navegacaoSecundaria: ['abas', 'segmentado', 'chips'],
       };
       const estado = {
         id: 'minha-marca', nome: 'Minha marca', descricao: '',
@@ -457,6 +470,9 @@ const cores = [
           '--ds-component-tabs-tab-selected-text': texto,
           '--ds-component-tabs-indicator': primaria,
           '--ds-component-tabs-border': borda,
+          '--ds-component-tabs-track-background': suave,
+          '--ds-component-tabs-track-radius': raioControle + 'px',
+          '--ds-component-tabs-selected-background': elevada,
           '--ds-component-tabs-panel-background': superficie,
           '--ds-component-tabs-panel-text': texto,
           '--ds-component-dialog-background': elevada,
@@ -477,7 +493,7 @@ const cores = [
         const dialogo = $('#preview-decisao');
         dialogo.classList.toggle('marca-sheet', realizacoes.decisaoModal === 'bottom-sheet');
         const rotuloModal = realizacoes.decisaoModal === 'dialog' ? 'dialog centrado' : 'bottom sheet';
-        const rotuloNav = realizacoes.navegacaoSecundaria === 'abas' ? 'abas' : 'chips selecionáveis';
+        const rotuloNav = { abas: 'abas', segmentado: 'segmentado', chips: 'chips selecionáveis' }[realizacoes.navegacaoSecundaria];
         $('#marca-preview-dica').textContent =
           `No ${estado.plataformaPreview === 'web' ? 'web' : 'mobile'}: decisão modal como ${rotuloModal}, ` +
           `navegação secundária em ${rotuloNav}. Toque em “Excluir projeto” para ver a decisão.`;
@@ -599,23 +615,37 @@ const cores = [
         });
       });
 
-      // ---------- preview: abas, chips e decisão modal ----------
-      const abas = [...document.querySelectorAll('.ds-tabs__tab')];
-      function selecionarAba(aba, focar = false) {
-        for (const outra of abas) {
-          const ativa = outra === aba;
-          outra.setAttribute('aria-selected', String(ativa));
-          outra.tabIndex = ativa ? 0 : -1;
-          document.getElementById(outra.getAttribute('aria-controls')).hidden = !ativa;
+      // ---------- preview: abas, segmentado, chips e decisão modal ----------
+      // Abas e segmentado são o mesmo Tabs: mesmo teclado, conjuntos separados.
+      document.querySelectorAll('[data-preview-nav="abas"], [data-preview-nav="segmentado"]').forEach((conjunto) => {
+        const abas = [...conjunto.querySelectorAll('.ds-tabs__tab')];
+        const lista = conjunto.querySelector('.ds-tabs__list');
+        function medir() {
+          const ativa = abas.find((a) => a.getAttribute('aria-selected') === 'true');
+          if (!lista || !ativa || ativa.offsetWidth === 0) return;
+          lista.style.setProperty('--ds-tabs-indicator-x', ativa.offsetLeft + 'px');
+          lista.style.setProperty('--ds-tabs-indicator-width', ativa.offsetWidth + 'px');
+          lista.dataset.dsIndicator = 'slide';
         }
-        if (focar) aba.focus();
-      }
-      abas.forEach((aba, i) => {
-        aba.addEventListener('click', () => selecionarAba(aba));
-        aba.addEventListener('keydown', (e) => {
-          const destino = { ArrowRight: (i + 1) % abas.length, ArrowLeft: (i - 1 + abas.length) % abas.length, Home: 0, End: abas.length - 1 }[e.key];
-          if (destino !== undefined) { e.preventDefault(); selecionarAba(abas[destino], true); }
+        function selecionarAba(aba, focar = false) {
+          for (const outra of abas) {
+            const ativa = outra === aba;
+            outra.setAttribute('aria-selected', String(ativa));
+            outra.tabIndex = ativa ? 0 : -1;
+            document.getElementById(outra.getAttribute('aria-controls')).hidden = !ativa;
+          }
+          medir();
+          if (focar) aba.focus();
+        }
+        abas.forEach((aba, i) => {
+          aba.addEventListener('click', () => selecionarAba(aba));
+          aba.addEventListener('keydown', (e) => {
+            const destino = { ArrowRight: (i + 1) % abas.length, ArrowLeft: (i - 1 + abas.length) % abas.length, Home: 0, End: abas.length - 1 }[e.key];
+            if (destino !== undefined) { e.preventDefault(); selecionarAba(abas[destino], true); }
+          });
         });
+        medir();
+        if (typeof ResizeObserver === 'function' && lista) new ResizeObserver(medir).observe(lista);
       });
       const chips = [...document.querySelectorAll('[data-preview-nav="chips"] .ds-tag')];
       chips.forEach((chip) => chip.addEventListener('click', () => {

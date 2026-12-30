@@ -61,7 +61,7 @@ principal (Sora/Gabarito/Chivo Mono — fallback é assunto do CSS). Aliases
 (`duration`/`cubicBezier`) são omitidos porque o Penpot não tem esses tipos;
 motion continua existindo só no código.
 
-Total: 891 tokens exportados de 896 nas fontes (896 − 5 de motion).
+Total: 894 tokens exportados de 899 nas fontes (899 − 5 de motion).
 
 > Reimportar depois de mudar token no código: rode `npm run export:penpot`
 > e importe de novo (Tools → Import substitui os sets). Ajuste visual feito

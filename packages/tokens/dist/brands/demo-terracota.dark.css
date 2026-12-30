@@ -200,7 +200,10 @@
   --ds-component-tabs-tab-text: #C9BFAE; /** Aba não selecionada subordinada, ainda legível. */
   --ds-component-tabs-tab-selected-text: #F3EEE6; /** Aba ativa com contraste principal. */
   --ds-component-tabs-indicator: #E8A37C; /** Indicador da aba ativa: borda de seleção validada sobre a superfície. */
-  --ds-component-tabs-border: #603D27; /** Linha base que organiza o conjunto de abas. */
+  --ds-component-tabs-border: #603D27; /** Linha base que organiza o conjunto de abas; no segmentado, delimita o trilho e o segmento ativo. */
+  --ds-component-tabs-track-background: #482C1B; /** Trilho recuado da apresentação segmentada: camada interna sobre a superfície, sem elevação. */
+  --ds-component-tabs-track-radius: 4px; /** Canto do trilho segmentado; o segmento ativo usa o raio concêntrico (trilho menos o respiro interno). */
+  --ds-component-tabs-selected-background: #3A2417; /** Segmento ativo elevado sobre o trilho na apresentação segmentada; o texto é tab.selectedText. */
   --ds-component-tabs-panel-background: #2A1B12; /** Painel na superfície padrão, sem elevação falsa. */
   --ds-component-tabs-panel-text: #F3EEE6; /** Conteúdo do painel com contraste principal. */
   --ds-component-toast-success-background: #14301F; /** Confirmação de sucesso em superfície própria. */

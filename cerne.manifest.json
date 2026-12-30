@@ -9,7 +9,7 @@
   "publicado": false,
   "idioma": "pt-BR",
   "geradoDe": "fontes reais do repositório (tokens JSON, páginas de componente, registro, CSS) via tools/generate-manifest.mjs — não editar à mão",
-  "hashDasFontes": "09050ea00e11e851397a537959eb174041b26fd9d8866797782708b856ff8769",
+  "hashDasFontes": "8931b515f400405cb660efeec85529705c8aef27b78670564adb4b620e1c1d46",
   "principios": [
     "Decisões explícitas: resolvida, delegável, julgamento e exceção são categorias visíveis.",
     "Marca escolhe valores dentro da superfície configurável; não redefine semântica, comportamento ou acessibilidade.",
@@ -454,7 +454,7 @@
         "Pré-selecione o padrão mais comum quando ele existe"
       ],
       "naoFaca": [
-        "Não use Select para duas ou três opções visíveis — radio ou segmented comunica melhor",
+        "Não use Select para duas ou três opções visíveis — Radio, ou Tabs na apresentação segmentada, comunica melhor",
         "Não esconda ação destrutiva dentro de uma opção",
         "Não recrie dropdown customizado sem necessidade comprovada"
       ],
@@ -698,62 +698,73 @@
       "nome": "Tabs",
       "origem": "packages/components (fase 1)",
       "status": "experimental",
-      "resumo": "Alterna painéis do mesmo contexto com o padrão ARIA de abas: setas, Home e End.",
+      "resumo": "Um componente, duas apresentações estéticas: abas com sublinhado ou segmentado em trilho. Mesmo contrato, mesma função — alternar painéis pares do mesmo contexto.",
       "anatomia": [
-        "tablist — conjunto de abas com rótulo do grupo",
-        "tab — aba com aria-selected e tabindex itinerante",
+        "tablist — conjunto de opções pares com rótulo do grupo",
+        "tab — opção com aria-selected e tabindex itinerante, nas duas apresentações",
+        "indicador — sublinhado deslizante nas abas; pílula deslizante no segmentado",
+        "trilho — só no segmentado: superfície recuada que agrupa as opções",
         "panel — painel associado por aria-controls/aria-labelledby"
       ],
       "variantes": [
-        "única — abas de mesmo nível, um painel visível por vez"
+        "abas (padrão) — sublinhado sobre linha base; apresentação underline",
+        "segmentado — trilho com pílula no ativo; classe ds-tabs--segmented, variant segmented no React",
+        "a marca define a apresentação padrão no arquivo dela; a escolha local pode divergir"
       ],
       "tamanhos": [
-        "único — altura de alvo confortável, indicador de 3px"
+        "único — alvo confortável nas duas; segmentado um pouco mais compacto na altura"
       ],
       "estados": [
-        "selected — texto principal e indicador no papel de ação",
-        "unselected — texto secundário legível",
-        "focus-visible — anel de foco visível na aba focada"
+        "selected — texto principal e indicador (sublinhado ou pílula) na opção ativa",
+        "unselected — texto secundário legível, sem indicador",
+        "focus-visible — anel de foco visível na opção focada, igual nas duas"
       ],
       "acessibilidade": [
         "Setas esquerda/direita movem e selecionam; Home/End vão aos extremos",
-        "Só a aba selecionada entra na ordem de Tab (roving tabindex)",
-        "Painel focável para leitura por teclado após a aba"
+        "Só a opção selecionada entra na ordem de Tab (roving tabindex)",
+        "Painel focável para leitura por teclado após a opção",
+        "Leitor de tela anuncia aba nas duas apresentações: o papel não muda com o desenho"
       ],
       "tokens": [
         "component.tabs.tab.text",
         "component.tabs.tab.selectedText",
         "component.tabs.indicator",
         "component.tabs.border",
+        "component.tabs.track.background",
+        "component.tabs.track.radius",
+        "component.tabs.selected.background",
         "component.tabs.panel.background",
         "component.tabs.panel.text"
       ],
       "quandoUsar": [
         "Alternar painéis do mesmo contexto sem sair da página: visão geral, detalhes, histórico",
         "Quando as seções são pares, poucas e a pessoa vai e volta entre elas",
-        "Organizar conteúdo denso de um mesmo objeto, com uma seção visível por vez"
+        "Alternância curta entre duas ou três vistas — apresentação segmentada costuma ler melhor"
       ],
       "quandoNaoUsar": [
         "Para navegar entre páginas ou áreas do produto — use Sidebar ou Header",
         "Para seções longas de leitura que abrem e fecham no fluxo — use Accordion",
-        "Para etapas em ordem, onde voltar e avançar importa — use Stepper"
+        "Para etapas em ordem, onde voltar e avançar importa — use Stepper",
+        "Para escolher um valor de formulário que será enviado — use Radio"
       ],
       "relacionados": [
         "accordion — quando as seções vivem no fluxo da página e podem ficar abertas juntas",
         "sidebar — quando a troca é de área do produto, não de painel",
-        "stepper — quando há ordem e progresso entre as partes"
+        "stepper — quando há ordem e progresso entre as partes",
+        "radio — quando a escolha é um valor de formulário, não uma vista"
       ],
       "faca": [
-        "Use para visões alternativas do mesmo assunto",
+        "Use para visões alternativas do mesmo assunto, em qualquer apresentação",
         "Rótulos curtos e paralelos: Uso, Estilo, Código",
-        "Mantenha o painel focável e nomeado pela aba"
+        "Mantenha uma apresentação por contexto; a marca define o padrão"
       ],
       "naoFaca": [
+        "Não trate abas e segmentado como funções diferentes — é o mesmo componente",
         "Não use Tabs como navegação principal do site",
-        "Não esconda conteúdo essencial que precisa ser comparado lado a lado",
-        "Não crie aba que executa ação em vez de mostrar painel"
+        "Não crie opção que executa ação em vez de mostrar painel"
       ],
       "classes": [
+        "ds-tabs--segmented",
         "ds-tabs__list",
         "ds-tabs__panel",
         "ds-tabs__tab"
@@ -894,12 +905,14 @@
       "quandoNaoUsar": [
         "Para lista longa de opções fechadas — use Select, que recolhe a lista",
         "Para marcar vários itens independentes — use Checkbox",
-        "Para nota de 1 a 5 com estrelas — use Rating, que já é radio por baixo"
+        "Para nota de 1 a 5 com estrelas — use Rating, que já é radio por baixo",
+        "Para alternar vistas ou painéis do mesmo contexto — use Tabs (abas ou segmentado, é o mesmo componente)"
       ],
       "relacionados": [
         "select — quando as opções são muitas e mostrar todas polui",
         "checkbox — quando mais de uma opção pode estar marcada",
-        "rating — quando a escolha é uma avaliação graduada"
+        "rating — quando a escolha é uma avaliação graduada",
+        "tabs — quando cada opção mostra uma vista, não um valor de formulário"
       ],
       "faca": [
         "Use quando há poucas opções (2 a 5) e comparar importa",
@@ -17255,7 +17268,7 @@
         "variavelCss": "--ds-component-tabs-border",
         "alias": "{color.border.default}",
         "tipo": "color",
-        "justificativa": "Linha base que organiza o conjunto de abas.",
+        "justificativa": "Linha base que organiza o conjunto de abas; no segmentado, delimita o trilho e o segmento ativo.",
         "valoresPorMarca": {
           "cerne": "#D8CEBD",
           "demo-terracota": "#D1D5DB",
@@ -17359,6 +17372,33 @@
         }
       },
       {
+        "caminho": "component.tabs.selected.background",
+        "variavelCss": "--ds-component-tabs-selected-background",
+        "alias": "{color.surface.raised}",
+        "tipo": "color",
+        "justificativa": "Segmento ativo elevado sobre o trilho na apresentação segmentada; o texto é tab.selectedText.",
+        "valoresPorMarca": {
+          "cerne": "#FFFFFF",
+          "demo-terracota": "#FFFFFF",
+          "demo-floresta": "#FFFFFF"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#FFFFFF",
+            "dark": "#211D18",
+            "contrast": "#FFFFFF"
+          },
+          "demo-terracota": {
+            "light": "#FFFFFF",
+            "dark": "#3A2417"
+          },
+          "demo-floresta": {
+            "light": "#FFFFFF",
+            "dark": "#1B3324"
+          }
+        }
+      },
+      {
         "caminho": "component.tabs.tab.selectedText",
         "variavelCss": "--ds-component-tabs-tab-selected-text",
         "alias": "{color.text.primary}",
@@ -17409,6 +17449,60 @@
           "demo-floresta": {
             "light": "#166534",
             "dark": "#C9BFAE"
+          }
+        }
+      },
+      {
+        "caminho": "component.tabs.track.background",
+        "variavelCss": "--ds-component-tabs-track-background",
+        "alias": "{color.layer.02}",
+        "tipo": "color",
+        "justificativa": "Trilho recuado da apresentação segmentada: camada interna sobre a superfície, sem elevação.",
+        "valoresPorMarca": {
+          "cerne": "#F0E8DA",
+          "demo-terracota": "#FDEBD3",
+          "demo-floresta": "#D8F8E3"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#F0E8DA",
+            "dark": "#2E2820",
+            "contrast": "#F3F4F6"
+          },
+          "demo-terracota": {
+            "light": "#FDEBD3",
+            "dark": "#482C1B"
+          },
+          "demo-floresta": {
+            "light": "#D8F8E3",
+            "dark": "#223E2C"
+          }
+        }
+      },
+      {
+        "caminho": "component.tabs.track.radius",
+        "variavelCss": "--ds-component-tabs-track-radius",
+        "alias": "{radius.control}",
+        "tipo": "dimension",
+        "justificativa": "Canto do trilho segmentado; o segmento ativo usa o raio concêntrico (trilho menos o respiro interno).",
+        "valoresPorMarca": {
+          "cerne": "10px",
+          "demo-terracota": "4px",
+          "demo-floresta": "999px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "10px",
+            "dark": "10px",
+            "contrast": "10px"
+          },
+          "demo-terracota": {
+            "light": "4px",
+            "dark": "4px"
+          },
+          "demo-floresta": {
+            "light": "999px",
+            "dark": "999px"
           }
         }
       },

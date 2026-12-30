@@ -49,7 +49,7 @@ faca:
   - "Ordene as opções pela lógica de quem escolhe, não do banco de dados"
   - "Pré-selecione o padrão mais comum quando ele existe"
 naoFaca:
-  - "Não use Select para duas ou três opções visíveis — radio ou segmented comunica melhor"
+  - "Não use Select para duas ou três opções visíveis — Radio, ou Tabs na apresentação segmentada, comunica melhor"
   - "Não esconda ação destrutiva dentro de uma opção"
   - "Não recrie dropdown customizado sem necessidade comprovada"
 ---

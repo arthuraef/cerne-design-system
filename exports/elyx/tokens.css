@@ -198,6 +198,9 @@
   --ds-component-tabs-tab-selected-text: #211D16;
   --ds-component-tabs-indicator: #5B4632;
   --ds-component-tabs-border: #D8CEBD;
+  --ds-component-tabs-track-background: #F0E8DA;
+  --ds-component-tabs-track-radius: 10px;
+  --ds-component-tabs-selected-background: #FFFFFF;
   --ds-component-tabs-panel-background: #FAF8F3;
   --ds-component-tabs-panel-text: #211D16;
   --ds-component-toast-success-background: #F0FDF4;
@@ -726,6 +729,9 @@
   --ds-component-tabs-tab-selected-text: #F3EEE6;
   --ds-component-tabs-indicator: #D8BE96;
   --ds-component-tabs-border: #3D362C;
+  --ds-component-tabs-track-background: #2E2820;
+  --ds-component-tabs-track-radius: 10px;
+  --ds-component-tabs-selected-background: #211D18;
   --ds-component-tabs-panel-background: #171410;
   --ds-component-tabs-panel-text: #F3EEE6;
   --ds-component-toast-success-background: #14301F;
@@ -1254,6 +1260,9 @@
   --ds-component-tabs-tab-selected-text: #13100E;
   --ds-component-tabs-indicator: #9A3412;
   --ds-component-tabs-border: #D1D5DB;
+  --ds-component-tabs-track-background: #FDEBD3;
+  --ds-component-tabs-track-radius: 4px;
+  --ds-component-tabs-selected-background: #FFFFFF;
   --ds-component-tabs-panel-background: #FFF7ED;
   --ds-component-tabs-panel-text: #13100E;
   --ds-component-toast-success-background: #F0FDF4;
@@ -1782,6 +1791,9 @@
   --ds-component-tabs-tab-selected-text: #F3EEE6;
   --ds-component-tabs-indicator: #E8A37C;
   --ds-component-tabs-border: #603D27;
+  --ds-component-tabs-track-background: #482C1B;
+  --ds-component-tabs-track-radius: 4px;
+  --ds-component-tabs-selected-background: #3A2417;
   --ds-component-tabs-panel-background: #2A1B12;
   --ds-component-tabs-panel-text: #F3EEE6;
   --ds-component-toast-success-background: #14301F;
@@ -2310,6 +2322,9 @@
   --ds-component-tabs-tab-selected-text: #14532D;
   --ds-component-tabs-indicator: #166534;
   --ds-component-tabs-border: #86EFAC;
+  --ds-component-tabs-track-background: #D8F8E3;
+  --ds-component-tabs-track-radius: 999px;
+  --ds-component-tabs-selected-background: #FFFFFF;
   --ds-component-tabs-panel-background: #F0FDF4;
   --ds-component-tabs-panel-text: #14532D;
   --ds-component-toast-success-background: #D8F8E3;
@@ -2838,6 +2853,9 @@
   --ds-component-tabs-tab-selected-text: #F3EEE6;
   --ds-component-tabs-indicator: #9CCB9B;
   --ds-component-tabs-border: #32533B;
+  --ds-component-tabs-track-background: #223E2C;
+  --ds-component-tabs-track-radius: 999px;
+  --ds-component-tabs-selected-background: #1B3324;
   --ds-component-tabs-panel-background: #12241A;
   --ds-component-tabs-panel-text: #F3EEE6;
   --ds-component-toast-success-background: #14301F;

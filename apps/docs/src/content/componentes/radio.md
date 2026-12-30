@@ -41,10 +41,12 @@ quandoNaoUsar:
   - "Para lista longa de opções fechadas — use Select, que recolhe a lista"
   - "Para marcar vários itens independentes — use Checkbox"
   - "Para nota de 1 a 5 com estrelas — use Rating, que já é radio por baixo"
+  - "Para alternar vistas ou painéis do mesmo contexto — use Tabs (abas ou segmentado, é o mesmo componente)"
 relacionados:
   - "select — quando as opções são muitas e mostrar todas polui"
   - "checkbox — quando mais de uma opção pode estar marcada"
   - "rating — quando a escolha é uma avaliação graduada"
+  - "tabs — quando cada opção mostra uma vista, não um valor de formulário"
 faca:
   - "Use quando há poucas opções (2 a 5) e comparar importa"
   - "Escreva a legend como pergunta ou decisão: Como quer receber?"

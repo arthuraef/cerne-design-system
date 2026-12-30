@@ -82,23 +82,29 @@ function keydown(dom, el, key) {
   el.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
 }
 
-test('teclado: Tabs navegam com setas, Home e End', () => {
+test('teclado: Tabs navegam com setas, Home e End nas duas apresentações', () => {
   const dom = loadPage('componentes/tabs/index.html', { runCerneJs: true });
   const doc = dom.window.document;
-  const tabs = [...doc.querySelectorAll('[role="tab"]')];
-  assert.ok(tabs.length >= 2, 'preview de Tabs sem abas');
-  tabs[0].focus();
-  keydown(dom, tabs[0], 'ArrowRight');
-  assert.equal(doc.activeElement, tabs[1]);
-  assert.equal(tabs[1].getAttribute('aria-selected'), 'true');
-  assert.equal(tabs[1].tabIndex, 0);
-  assert.equal(tabs[0].tabIndex, -1);
-  keydown(dom, tabs[1], 'End');
-  assert.equal(doc.activeElement, tabs[tabs.length - 1]);
-  keydown(dom, tabs[tabs.length - 1], 'ArrowRight'); // circula
-  assert.equal(doc.activeElement, tabs[0]);
-  keydown(dom, tabs[0], 'Home');
-  assert.equal(doc.activeElement, tabs[0]);
+  // Um contrato, duas apresentações: abas e segmentado, mesmo teclado.
+  const conjuntos = [...doc.querySelectorAll('[data-ds-tabs]')];
+  assert.ok(conjuntos.length >= 2, 'preview de Tabs sem as duas apresentações');
+  assert.ok(doc.querySelector('.ds-tabs--segmented'), 'apresentação segmentada ausente no preview');
+  for (const conjunto of conjuntos) {
+    const tabs = [...conjunto.querySelectorAll('[role="tab"]')];
+    assert.ok(tabs.length >= 2, 'conjunto de Tabs sem abas');
+    tabs[0].focus();
+    keydown(dom, tabs[0], 'ArrowRight');
+    assert.equal(doc.activeElement, tabs[1]);
+    assert.equal(tabs[1].getAttribute('aria-selected'), 'true');
+    assert.equal(tabs[1].tabIndex, 0);
+    assert.equal(tabs[0].tabIndex, -1);
+    keydown(dom, tabs[1], 'End');
+    assert.equal(doc.activeElement, tabs[tabs.length - 1]);
+    keydown(dom, tabs[tabs.length - 1], 'ArrowRight'); // circula
+    assert.equal(doc.activeElement, tabs[0]);
+    keydown(dom, tabs[0], 'Home');
+    assert.equal(doc.activeElement, tabs[0]);
+  }
 });
 
 test('teclado: Menu abre com ArrowDown, navega e fecha com Escape devolvendo foco', () => {

@@ -30,6 +30,18 @@
 function initTabs(root) {
   const tabs = [...root.querySelectorAll('[role="tab"]')];
   if (tabs.length === 0) return;
+  const list = root.querySelector('.ds-tabs__list') ?? tabs[0].parentElement;
+
+  // Indicador deslizante (sublinhado ou pílula, conforme a apresentação):
+  // mede a aba ativa e publica posição/largura para o CSS animar.
+  // Sem medição válida (ex.: oculto), o indicador estático continua.
+  function measure() {
+    const active = tabs.find((t) => t.getAttribute('aria-selected') === 'true');
+    if (!list || !active || active.offsetWidth === 0) return;
+    list.style.setProperty('--ds-tabs-indicator-x', `${active.offsetLeft}px`);
+    list.style.setProperty('--ds-tabs-indicator-width', `${active.offsetWidth}px`);
+    list.dataset.dsIndicator = 'slide';
+  }
 
   function select(tab, focus = false) {
     for (const t of tabs) {
@@ -39,6 +51,7 @@ function initTabs(root) {
       const panel = document.getElementById(t.getAttribute('aria-controls') ?? '');
       if (panel) panel.hidden = !selected;
     }
+    measure();
     if (focus) tab.focus();
   }
 
@@ -58,6 +71,8 @@ function initTabs(root) {
   });
 
   select(tabs.find((t) => t.getAttribute('aria-selected') === 'true') ?? tabs[0]);
+  if (list && typeof ResizeObserver === 'function') new ResizeObserver(measure).observe(list);
+  if (document.fonts?.ready) document.fonts.ready.then(measure);
 }
 
 function initDialogs(scope) {
