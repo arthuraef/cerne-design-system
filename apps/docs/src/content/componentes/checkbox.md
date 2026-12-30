@@ -5,7 +5,7 @@ status: "experimental"
 anatomia:
   - "box — input nativo type=checkbox estilizado"
   - "label — texto da escolha, clicável junto da caixa"
-  - "help — consequência da escolha, quando não é óbvia"
+  - "help — consequência da escolha, fora do rótulo e ligada por aria-describedby"
 variantes:
   - "única — uma decisão binária"
   - "grupo — várias escolhas independentes sob um título comum"
@@ -20,6 +20,7 @@ acessibilidade:
   - "Input nativo: Espaço alterna, estado anunciado pela plataforma"
   - "Rótulo descreve o que acontece ao marcar, não o mecanismo"
   - "Indeterminado só para grupo parcialmente marcado, com aria-checked=mixed"
+  - "Nome acessível é só o rótulo; a ajuda é descrição (aria-describedby)"
 tokens:
   - "component.checkbox.box.background"
   - "component.checkbox.box.border"
@@ -53,7 +54,9 @@ naoFaca:
 ## Anatomia
 
 Caixa nativa, rótulo e ajuda opcional. O rótulo inteiro é a área clicável —
-alvo pequeno é decisão de exclusão, não de estética.
+alvo pequeno é decisão de exclusão, não de estética. A ajuda fica fora do
+`<label>` e ligada ao input por `aria-describedby`: dentro do rótulo ela
+entraria no nome acessível.
 
 ## Variantes
 
@@ -68,7 +71,8 @@ validado. Disabled exige motivo em texto próximo.
 ## Acessibilidade
 
 Semântica e teclado são do input nativo; o Cerne estiliza sem remover foco
-nem esconder o estado de tecnologias assistivas.
+nem esconder o estado de tecnologias assistivas. O nome anunciado é só o
+rótulo; a ajuda chega como descrição, depois do estado.
 
 ## Tokens
 

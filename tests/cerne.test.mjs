@@ -542,3 +542,52 @@ test('layout: tokens existem, CSS consome e media queries espelham breakpoints',
   const themes = read('packages/tokens/dist/themes.css');
   assert.ok(themes.includes('--ds-layout-container-max-width: 1180px'));
 });
+
+// ---------- fila diária 30/12/2026 ----------
+test('Checkbox/Radio: ajuda fora do nome acessível (núcleo + React)', () => {
+  const css = read('packages/components/src/cerne.css');
+  // grade do núcleo: caixa/círculo atravessa, rótulo e ajuda na coluna 2
+  assert.ok(css.includes('.ds-checkbox > .ds-checkbox__help { grid-column: 2; }'), 'ajuda do Checkbox fora da grade');
+  assert.ok(css.includes('.ds-radio > .ds-radio__help { grid-column: 2; }'), 'ajuda do Radio fora da grade');
+  // previews: ajuda ligada por aria-describedby, nunca dentro do label
+  const checkbox = read('apps/docs/src/components/previews/CheckboxPreview.astro');
+  assert.ok(checkbox.includes('aria-describedby="checkbox-novidades-help"'), 'preview do Checkbox sem aria-describedby');
+  const radio = read('apps/docs/src/components/previews/RadioPreview.astro');
+  assert.ok(radio.includes('aria-describedby="radio-entrega-email-help"'), 'preview do Radio sem aria-describedby');
+  for (const preview of [checkbox, radio]) {
+    for (const [, inner] of preview.matchAll(/<label\b[^>]*>([\s\S]*?)<\/label>/g)) {
+      assert.ok(!/__(help)/.test(inner), 'ajuda dentro do label no preview');
+    }
+  }
+  // React: campo + botão, ajuda no slot de descrição (como o Switch)
+  const reactCheckbox = read('packages/react/src/Checkbox.tsx');
+  assert.ok(reactCheckbox.includes('CheckboxField') && reactCheckbox.includes('slot="description"'), 'Checkbox React sem CheckboxField/descrição');
+  const reactRadio = read('packages/react/src/Radio.tsx');
+  assert.ok(reactRadio.includes('RadioField') && reactRadio.includes('slot="description"'), 'Radio React sem RadioField/descrição');
+});
+
+test('cantos concêntricos: raio interno = contêiner − respiro, piso zero', () => {
+  const css = read('packages/components/src/cerne.css');
+  // contêineres publicam a variável já calculada com o respiro real
+  for (const formula of [
+    '--ds-nested-radius: max(0px, calc(var(--ds-component-card-radius) - 24px));',
+    '--ds-nested-radius: max(0px, calc(var(--ds-component-dialog-radius) - 28px));',
+    '--ds-nested-radius: max(0px, calc(var(--ds-component-drawer-radius) - 28px));',
+    '--ds-nested-radius: max(0px, calc(var(--ds-component-figure-radius) - 16px));',
+    '--ds-nested-radius: max(0px, calc(var(--ds-component-menu-radius) - 6px));',
+    '--ds-nested-radius: max(0px, calc(var(--ds-component-menu-radius) - 8px));',
+    '--ds-nested-radius: max(0px, calc(var(--ds-component-autocomplete-panel-radius) - 6px));',
+    '--ds-nested-radius: max(0px, calc(var(--ds-component-command-palette-radius) - 8px));',
+  ]) {
+    assert.ok(css.includes(formula), `fórmula concêntrica ausente: ${formula}`);
+  }
+  // filhos aninhados consomem a variável, não raio solto
+  assert.ok(css.includes('.ds-nested-surface { border-radius: var(--ds-nested-radius, var(--ds-radius-surface)); }'), 'utilitário ds-nested-surface ausente');
+  assert.ok(css.includes('.ds-figure img, .ds-figure svg { max-width: 100%; height: auto; display: block; border-radius: var(--ds-nested-radius); }'), 'mídia da Figure sem raio concêntrico');
+  assert.ok((css.match(/border-radius: var\(--ds-nested-radius, var\(--ds-radius-control\)\);/g) || []).length >= 3, 'item/opção/resultado sem raio concêntrico');
+  // respiro zero (MediaCard): recorte pelo overflow, sem raio próprio na mídia
+  assert.ok(/\.ds-media-card \{\n  display: grid;\n  overflow: hidden;/.test(css), 'MediaCard sem recorte concêntrico');
+  // regra declarada nos fundamentos
+  const fundamentos = read('apps/docs/src/pages/fundamentos.astro');
+  assert.ok(fundamentos.includes('Cantos concêntricos') && fundamentos.includes('--ds-nested-radius'), 'fundamentos sem a regra concêntrica');
+});

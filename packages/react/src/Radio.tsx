@@ -1,9 +1,12 @@
 import type { ReactNode } from 'react';
-import { Label, Radio, RadioGroup, Text } from 'react-aria-components';
+import { Label, RadioButton, RadioField, RadioGroup, Text } from 'react-aria-components';
 
 /**
  * Radio do Cerne (contrato: componentes/radio.md).
  * Escolha única entre opções visíveis, grupo nomeado, erro no grupo.
+ * A ajuda de cada opção fica fora do botão, no slot de descrição do
+ * RadioField: vira aria-describedby da opção, fora do nome acessível
+ * (nome é só o rótulo) — mesmo contrato do Switch/Checkbox (30/12/2026).
  * Atrito: o Aria usa div[role=radiogroup] + Label, não fieldset/legend
  * do núcleo HTML — nome e descrição equivalentes, semântica de grupo
  * preservada; registrado no README.
@@ -48,23 +51,22 @@ export function CerneRadioGroup({
     >
       <Label className="ds-radio-group__legend">{legend}</Label>
       {options.map((option) => (
-        <Radio
+        <RadioField
           key={option.value}
           value={option.value}
           className="ds-radio"
           isDisabled={option.isDisabled}
         >
-          <span className="ds-radio__circle" aria-hidden="true" />
-          <span>
+          <RadioButton className="ds-radio__button">
+            <span className="ds-radio__circle" aria-hidden="true" />
             <span className="ds-radio__label">{option.label}</span>
-            {option.help ? (
-              <>
-                <br />
-                <span className="ds-radio__help">{option.help}</span>
-              </>
-            ) : null}
-          </span>
-        </Radio>
+          </RadioButton>
+          {option.help ? (
+            <Text slot="description" className="ds-radio__help">
+              {option.help}
+            </Text>
+          ) : null}
+        </RadioField>
       ))}
       {help ? (
         <Text slot="description" className="ds-radio-group__help">

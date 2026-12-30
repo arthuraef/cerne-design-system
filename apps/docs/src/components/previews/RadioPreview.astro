@@ -5,21 +5,21 @@ import Preview from '../Preview.astro';
   <fieldset class="ds-radio-group" aria-describedby="radio-entrega-help">
     <legend class="ds-radio-group__legend">Como quer receber?</legend>
     <p class="ds-radio-group__help" id="radio-entrega-help">Você pode trocar depois, sem custo.</p>
-    <label class="ds-radio">
-      <input class="ds-radio__circle" type="radio" name="entrega" value="email" checked />
-      <span><span class="ds-radio__label">Por e-mail</span><br />
-      <span class="ds-radio__help">Chega na hora, sem papel.</span></span>
-    </label>
-    <label class="ds-radio">
-      <input class="ds-radio__circle" type="radio" name="entrega" value="correio" />
-      <span><span class="ds-radio__label">Pelo correio</span><br />
-      <span class="ds-radio__help">Em até 5 dias úteis.</span></span>
-    </label>
-    <label class="ds-radio">
-      <input class="ds-radio__circle" type="radio" name="entrega" value="retirada" disabled />
-      <span><span class="ds-radio__label">Retirada no local</span><br />
-      <span class="ds-radio__help">Indisponível nesta cidade.</span></span>
-    </label>
+    <div class="ds-radio">
+      <input class="ds-radio__circle" id="radio-entrega-email" type="radio" name="entrega" value="email" checked aria-describedby="radio-entrega-email-help" />
+      <label class="ds-radio__label" for="radio-entrega-email">Por e-mail</label>
+      <span class="ds-radio__help" id="radio-entrega-email-help">Chega na hora, sem papel.</span>
+    </div>
+    <div class="ds-radio">
+      <input class="ds-radio__circle" id="radio-entrega-correio" type="radio" name="entrega" value="correio" aria-describedby="radio-entrega-correio-help" />
+      <label class="ds-radio__label" for="radio-entrega-correio">Pelo correio</label>
+      <span class="ds-radio__help" id="radio-entrega-correio-help">Em até 5 dias úteis.</span>
+    </div>
+    <div class="ds-radio">
+      <input class="ds-radio__circle" id="radio-entrega-retirada" type="radio" name="entrega" value="retirada" disabled aria-describedby="radio-entrega-retirada-help" />
+      <label class="ds-radio__label" for="radio-entrega-retirada">Retirada no local</label>
+      <span class="ds-radio__help" id="radio-entrega-retirada-help">Indisponível nesta cidade.</span>
+    </div>
   </fieldset>
   <fieldset class="ds-radio-group" aria-describedby="radio-plano-error" aria-invalid="true">
     <legend class="ds-radio-group__legend">Qual plano?</legend>
@@ -33,5 +33,5 @@ import Preview from '../Preview.astro';
     </label>
     <p class="ds-radio-group__error" id="radio-plano-error">Escolha um plano para continuar.</p>
   </fieldset>
-  <p class="preview-hint">Setas do teclado percorrem o grupo e selecionam. Muitas opções viram Select.</p>
+  <p class="preview-hint">Setas do teclado percorrem o grupo e selecionam. Ajuda da opção fica fora do rótulo, como descrição. Muitas opções viram Select.</p>
 </Preview>

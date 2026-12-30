@@ -43,32 +43,50 @@
 }
 
 /* Checkbox/Radio/Switch: o Aria esconde o input e marca o estado no
-   elemento raiz (data-selected, data-indeterminate, data-focus-visible,
-   data-disabled). O núcleo estiliza :checked no input; aqui a caixa
-   visual (.ds-*__box/__circle/__track) recebe os mesmos tokens. */
+   campo e/ou no botão (data-selected, data-indeterminate,
+   data-focus-visible, data-disabled) — os seletores cobrem os dois.
+   O núcleo estiliza :checked no input; aqui a caixa visual
+   (.ds-*__box/__circle/__track) recebe os mesmos tokens. A ajuda fica
+   fora do botão (slot de descrição do campo): nome é só o rótulo. */
+.ds-checkbox__button, .ds-radio__button {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  align-items: start;
+  grid-column: 1 / -1;
+  cursor: pointer;
+}
+.ds-checkbox[data-disabled] .ds-checkbox__button,
+.ds-radio[data-disabled] .ds-radio__button { cursor: not-allowed; }
 .ds-checkbox .ds-checkbox__box,
 .ds-radio .ds-radio__circle,
 .ds-switch .ds-switch__track {
   flex: none;
 }
 .ds-checkbox[data-selected] .ds-checkbox__box,
-.ds-checkbox[data-indeterminate] .ds-checkbox__box {
+.ds-checkbox[data-indeterminate] .ds-checkbox__box,
+.ds-checkbox__button[data-selected] .ds-checkbox__box,
+.ds-checkbox__button[data-indeterminate] .ds-checkbox__box {
   background: var(--ds-component-checkbox-checked-background);
   border-color: var(--ds-component-checkbox-checked-background);
 }
-.ds-checkbox[data-selected] .ds-checkbox__box::before {
+.ds-checkbox[data-selected] .ds-checkbox__box::before,
+.ds-checkbox__button[data-selected] .ds-checkbox__box::before {
   transform: translate(-50%, -50%) scale(1);
 }
-.ds-checkbox[data-indeterminate] .ds-checkbox__box::before {
+.ds-checkbox[data-indeterminate] .ds-checkbox__box::before,
+.ds-checkbox__button[data-indeterminate] .ds-checkbox__box::before {
   transform: translate(-50%, -50%) scale(1);
   height: 3px;
   clip-path: none;
   border-radius: var(--ds-radius-pill);
 }
-.ds-radio[data-selected] .ds-radio__circle {
+.ds-radio[data-selected] .ds-radio__circle,
+.ds-radio__button[data-selected] .ds-radio__circle {
   border-color: var(--ds-component-radio-checked-border);
 }
-.ds-radio[data-selected] .ds-radio__circle::before {
+.ds-radio[data-selected] .ds-radio__circle::before,
+.ds-radio__button[data-selected] .ds-radio__circle::before {
   transform: translate(-50%, -50%) scale(1);
 }
 .ds-switch[data-selected] .ds-switch__track {
@@ -80,7 +98,9 @@
   background: var(--ds-component-switch-checked-thumb);
 }
 .ds-checkbox[data-focus-visible] .ds-checkbox__box,
+.ds-checkbox__button[data-focus-visible] .ds-checkbox__box,
 .ds-radio[data-focus-visible] .ds-radio__circle,
+.ds-radio__button[data-focus-visible] .ds-radio__circle,
 .ds-switch[data-focus-visible] .ds-switch__track,
 .ds-switch__button[data-focus-visible] .ds-switch__track {
   outline: 3px solid var(--ds-color-focus-ring);
@@ -309,6 +329,7 @@ a.ds-icon-button {
     margin: 0;
     border: 0;
     border-radius: 0;
+    --ds-nested-radius: 0px;
     padding: 24px 20px calc(20px + env(safe-area-inset-bottom));
     overflow-y: auto;
     box-sizing: border-box;

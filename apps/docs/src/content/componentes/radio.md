@@ -6,7 +6,7 @@ anatomia:
   - "fieldset — grupo com legend nomeando a pergunta"
   - "circle — input nativo type=radio estilizado"
   - "label — texto da opção, clicável junto do círculo"
-  - "help — consequência da opção ou do grupo, quando não é óbvia"
+  - "help — consequência da opção fora do rótulo, ligada por aria-describedby; ou do grupo"
   - "error — erro do grupo em texto, ligado por aria-describedby"
 variantes:
   - "grupo vertical — padrão, opções empilhadas e comparáveis"
@@ -24,6 +24,7 @@ acessibilidade:
   - "fieldset/legend nomeiam a pergunta para leitor de tela e para todos"
   - "Erro do grupo associado por aria-describedby no fieldset, em texto"
   - "Rótulo inteiro clicável; alvo não é só o círculo"
+  - "Nome acessível da opção é só o rótulo; a ajuda é descrição (aria-describedby)"
 tokens:
   - "component.radio.box.background"
   - "component.radio.box.border"
@@ -60,7 +61,9 @@ naoFaca:
 ## Anatomia
 
 Grupo em `fieldset` com `legend`, opções como inputs nativos com o mesmo
-`name`, rótulo clicável e ajuda opcional por opção ou do grupo.
+`name`, rótulo clicável e ajuda opcional por opção ou do grupo. A ajuda da
+opção fica fora do `<label>` e ligada ao input por `aria-describedby`:
+dentro do rótulo ela entraria no nome acessível da opção.
 
 ## Variantes
 
@@ -75,7 +78,8 @@ Disabled exige motivo em texto próximo, não só esmaecimento.
 ## Acessibilidade
 
 O teclado é do navegador: setas percorrem o grupo e selecionam, Tab entra
-uma vez. O erro pertence ao grupo e é descrito em texto.
+uma vez. O erro pertence ao grupo e é descrito em texto; o nome de cada
+opção é só o rótulo, com a ajuda como descrição.
 
 ## Tokens
 

@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import {
   repoRoot, loadSources, buildManifest, manifestText, buildLlmsTxt,
   verifyContent, validateException, buildContext, listExamples, getExample,
+  findHistoryInAgentContext,
 } from '../tools/lib/cerne-core.mjs';
 import { runEvals } from '../tools/run-evals.mjs';
 
@@ -21,7 +22,7 @@ const schemaPresetsRequired = () => JSON.parse(read('schemas/manifest.schema.jso
 test('manifesto gerado das fontes, em dia e conforme o schema', () => {
   const manifest = buildManifest(sources);
   assert.equal(manifest.nome, 'Cerne');
-  assert.equal(manifest.publicado, false);
+  assert.equal(manifest.status, 'experimental');
   assert.equal(manifest.componentes.length, 48);
   assert.equal(manifest.padroes.length, 7);
   assert.ok(manifest.exemplos.length >= 8, 'exemplos de composição no manifesto');
@@ -34,8 +35,6 @@ test('manifesto gerado das fontes, em dia e conforme o schema', () => {
   }
   assert.deepEqual(manifest.adaptativosPorContexto.map((a) => a.id), ['decisao-modal', 'selecao']);
   assert.equal(manifest.tokens.componente.length, 396);
-  assert.equal(manifest.decisoesTomadasEm20261218.length, 15);
-  assert.deepEqual(manifest.decisoesPendentesDoMantenedor, []);
   assert.equal(manifest.licenca, 'MIT');
   assert.equal(read('cerne.manifest.json'), manifestText(sources), 'manifesto desatualizado — rode npm run manifest');
   const schema = JSON.parse(read('schemas/manifest.schema.json'));
@@ -51,11 +50,10 @@ test('manifesto gerado das fontes, em dia e conforme o schema', () => {
   }
 });
 
-test('llms.txt gerado, em dia e sem prometer publicação', () => {
+test('llms.txt gerado e em dia', () => {
   const llms = read('apps/docs/public/llms.txt');
   assert.equal(llms, buildLlmsTxt(sources));
   assert.ok(llms.includes('Button executa ação'));
-  assert.ok(llms.includes('não publicado'));
   assert.ok(llms.includes('/agentes/'));
 });
 
@@ -75,6 +73,7 @@ test('verificador: aceita válido e detecta cada anti-padrão', () => {
     ['<ol class="ds-breadcrumb__list"><li><a class="ds-breadcrumb__current" aria-current="page" href="/x/">X</a></li></ol>', 'BREADCRUMB_CURRENT_LINK'],
     ['<label><input class="ds-radio__circle" type="radio">E-mail</label>', 'RADIO_NO_GROUP'],
     ['<label><input class="ds-switch__track" type="checkbox">Notificações</label>', 'SWITCH_NO_ROLE'],
+    ['<label class="ds-checkbox"><input class="ds-checkbox__box" type="checkbox"><span><span class="ds-checkbox__label">Novidades</span><span class="ds-checkbox__help">Uma vez por mês</span></span></label>', 'HELP_IN_ACCESSIBLE_NAME'],
     ['<div class="ds-accordion__item"><p>Detalhes</p></div>', 'ACCORDION_NO_STATE'],
     ['<button class="ds-icon-button" type="button">x</button>', 'ICON_BUTTON_NO_LABEL'],
     ['<button class="ds-tag" type="button">Filtro</button>', 'TAG_FILTER_NO_STATE'],
@@ -150,7 +149,7 @@ test('faça / não faça presente e específico nos 48 componentes', () => {
 test('contexto para agente traz regras e limites', () => {
   const context = buildContext({ component: 'button' }, sources);
   assert.ok(context.includes('Button executa ação'));
-  assert.ok(context.includes('não publicado'));
+  assert.ok(context.includes('experimental'));
   assert.ok(context.includes('ds-button--primary'));
 });
 
@@ -250,4 +249,23 @@ test('exemplos de composição: nome descritivo, busca e código verificável', 
   // Contexto manda procurar exemplo antes de montar do zero.
   assert.ok(buildContext({}, sources).includes('cerne_list_examples'));
   assert.ok(buildLlmsTxt(sources).includes('Exemplos de composição'));
+});
+
+test('contexto do agente sem histórico de decisões nem bugs conhecidos', () => {
+  // Ponto 4 AI-ready: histórico fica para humanos no repositório;
+  // manifesto, llms.txt, contexto e skill só trazem instrução atual.
+  assert.deepEqual(findHistoryInAgentContext(sources), []);
+  const manifest = buildManifest(sources);
+  for (const campo of ['decisoesTomadasEm20261218', 'decisoesPendentesDoMantenedor', 'publicoPrioritario', 'publicado']) {
+    assert.ok(!(campo in manifest), `campo histórico no manifesto: ${campo}`);
+  }
+  for (const c of manifest.componentes) assert.ok(!('origem' in c), `${c.slug}: origem histórica servida`);
+  // Deprecação acionável fica, como regra atual com substituto.
+  assert.ok(manifest.depreciacoes.length >= 1);
+  for (const d of manifest.depreciacoes) assert.ok(d.substituto && d.remocaoEm && !/\d{2}\/\d{2}\/20\d{2}/.test(d.motivo));
+  // O gate detecta histórico se ele voltar a qualquer superfície.
+  const hits = findHistoryInAgentContext(sources, {
+    teste: 'Decisões tomadas em 18/12/2026\nBug conhecido: ver changelog',
+  });
+  assert.equal(hits.length, 2);
 });

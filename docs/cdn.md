@@ -16,7 +16,7 @@ servindo a **tag** do GitHub. Regras:
 ```html
 <!-- Cerne v0.1.0 via jsDelivr (versão fixa + SRI) -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/arthuraef/cerne-design-system@v0.1.0/packages/tokens/dist/themes.css" integrity="sha384-YqybelGt1gOTA5Wpx0Kl4GWtIcA/EpvdFNwEjWxb5vFUlitAkNtX/w7vXjvZz+L8" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/arthuraef/cerne-design-system@v0.1.0/packages/components/src/cerne.css" integrity="sha384-uWf6xB9DkSeCTFP7UgxREVtjDVGqpEYRNGketczgaQsbAcVPLNsbZb12rZb4+YpC" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/arthuraef/cerne-design-system@v0.1.0/packages/components/src/cerne.css" integrity="sha384-OpT5XA3WfSo38PK9skQ6gDRlSx7FVQhJGhmaoEGHHreByoPnABsropuwodxgvjYw" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/arthuraef/cerne-design-system@v0.1.0/packages/components/src/fonts.css" integrity="sha384-9evKMjDDgI1UtYVXKNLpoknn8J4bUVPTEewZ6ZOjdKwTt+RFETfh2sYb6t77f1CF" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/gh/arthuraef/cerne-design-system@v0.1.0/packages/components/src/cerne.js" integrity="sha384-5rcGgyMba6FCO7NBmiwKWDxqn9wDqJYo17pYuwbV5/dgYTF6EgBSG1bwtAXq2PQ/" crossorigin="anonymous" defer></script>
 <html data-brand="cerne" data-mode="light">

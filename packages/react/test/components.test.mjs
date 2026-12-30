@@ -294,3 +294,29 @@ test('Slider formatOptions anuncia unidade; Switch ajuda é descrição; Paginat
   assert.ok(!container.querySelector('.ds-pagination').textContent.includes('←'), 'glifo de seta presente');
   await act(async () => root.unmount());
 });
+
+test('Checkbox/Radio ajuda é descrição, fora do nome acessível', async () => {
+  const { container, root } = await render(
+    el('div', null,
+      el(C.CerneCheckbox, { defaultSelected: true, help: 'Uma vez por mês' }, 'Receber novidades'),
+      el(C.CerneRadioGroup, {
+        legend: 'Como quer receber?',
+        defaultValue: 'email',
+        options: [
+          { value: 'email', label: 'E-mail', help: 'Chega na hora' },
+          { value: 'correio', label: 'Correio' },
+        ],
+      }),
+    ),
+  );
+  const checkbox = container.querySelector('input[type="checkbox"]');
+  const checkboxHelp = document.getElementById(checkbox.getAttribute('aria-describedby'));
+  assert.match(checkboxHelp.textContent, /Uma vez por mês/);
+  assert.equal(container.querySelector('.ds-checkbox__button').textContent.includes('Uma vez'), false, 'ajuda dentro do botão do Checkbox');
+  const radio = container.querySelector('input[type="radio"][value="email"]');
+  const radioHelp = document.getElementById(radio.getAttribute('aria-describedby'));
+  assert.match(radioHelp.textContent, /Chega na hora/);
+  assert.equal(container.querySelector('.ds-radio__button').textContent.includes('Chega'), false, 'ajuda dentro do botão do Radio');
+  assert.equal(container.querySelector('.ds-checkbox').getAttribute('data-selected'), 'true');
+  await act(async () => root.unmount());
+});

@@ -154,3 +154,38 @@ test('teclado: foco visível em botão (outline ou sombra computada)', async () 
   });
   assert.ok(visible, 'primeiro Tab deveria pousar num elemento com foco visível');
 });
+
+test('cantos concêntricos: raio renderizado = contêiner − respiro', async () => {
+  await page.goto(base + '/fundamentos/', { waitUntil: 'networkidle' });
+  const medidas = await page.evaluate(() => {
+    const host = document.createElement('div');
+    host.innerHTML = `
+      <ul class="ds-menu__list" style="position:static"><li><button class="ds-menu__item" type="button">Item</button></li></ul>
+      <ul class="ds-autocomplete__listbox" style="position:static"><li class="ds-autocomplete__option">Opção</li></ul>
+      <figure class="ds-figure"><img alt="" width="120" height="60"></figure>
+      <section class="ds-card"><div class="ds-nested-surface" id="aninhada-card">Filha</div></section>`;
+    document.body.append(host);
+    const px = (el, prop) => parseFloat(getComputedStyle(el)[prop]);
+    const menu = host.querySelector('.ds-menu__list');
+    const item = host.querySelector('.ds-menu__item');
+    const listbox = host.querySelector('.ds-autocomplete__listbox');
+    const option = host.querySelector('.ds-autocomplete__option');
+    const figure = host.querySelector('.ds-figure');
+    const img = host.querySelector('.ds-figure img');
+    const card = host.querySelector('.ds-card');
+    const filha = host.querySelector('#aninhada-card');
+    const out = {
+      menu: [px(menu, 'borderTopLeftRadius'), px(menu, 'paddingLeft'), px(item, 'borderTopLeftRadius')],
+      autocomplete: [px(listbox, 'borderTopLeftRadius'), px(listbox, 'paddingLeft'), px(option, 'borderTopLeftRadius')],
+      figure: [px(figure, 'borderTopLeftRadius'), px(figure, 'paddingLeft'), px(img, 'borderTopLeftRadius')],
+      card: [px(card, 'borderTopLeftRadius'), px(card, 'paddingLeft'), px(filha, 'borderTopLeftRadius')],
+    };
+    host.remove();
+    return out;
+  });
+  for (const [nome, [externo, respiro, interno]] of Object.entries(medidas)) {
+    const esperado = Math.max(0, externo - respiro);
+    assert.ok(Math.abs(interno - esperado) < 0.6,
+      `${nome}: raio interno ${interno}px, esperado ${esperado}px (contêiner ${externo}px − respiro ${respiro}px)`);
+  }
+});

@@ -3,13 +3,11 @@
   "nome": "Cerne",
   "descricao": "Design System AI-native: infraestrutura de decisões e contratos verificáveis para humanos e agentes.",
   "versao": "0.1.0",
-  "status": "experimental-0.1.0-pronto-para-publicar",
+  "status": "experimental",
   "licenca": "MIT",
-  "publicoPrioritario": "prova pública (busca de emprego) > open-source",
-  "publicado": false,
   "idioma": "pt-BR",
   "geradoDe": "fontes reais do repositório (tokens JSON, páginas de componente, registro, CSS) via tools/generate-manifest.mjs — não editar à mão",
-  "hashDasFontes": "b4fdf5457971cb008be1dd5151ecd36d1b475437832da9c3b13c83f55f957fb3",
+  "hashDasFontes": "b06dc0c88608286a52000d9631f0735e9122256453ecfa6e6b9cc4cd697ab706",
   "principios": [
     "Decisões explícitas: resolvida, delegável, julgamento e exceção são categorias visíveis.",
     "Marca escolhe valores dentro da superfície configurável; não redefine semântica, comportamento ou acessibilidade.",
@@ -19,30 +17,11 @@
     "Exceção exige registro, escopo, responsável, aprovação e expiração; agente propõe, nunca aprova."
   ],
   "limites": [
-    "Ainda não publicado: pacote pronto localmente (0.1.0 experimental, MIT); publicação exige ordem explícita do mantenedor.",
-    "Componentes experimentais em HTML/CSS + JS; React é camada futura sobre o núcleo, ainda não construída.",
-    "Acessibilidade verificada por regras determinísticas e contraste nos pares declarados; sem axe em navegador nem revisão manual com tecnologia assistiva neste ambiente.",
-    "MCP local de leitura/validação; não aprova exceção, não altera contrato, não publica.",
-    "Ponte Elyx é preparatória: compatibilidade com o Elyx ainda não foi testada (instalação no Mac pendente)."
+    "Versão 0.1.0 experimental: contratos e APIs podem mudar em minor 0.x; fixe a versão que consome.",
+    "Núcleo CSS/HTML + JS, com camada React sobre os mesmos contratos; a intenção e os limites são do núcleo, a realização visual é da marca.",
+    "Acessibilidade: contraste validado nos pares declarados e regras determinísticas testadas; não alegue conformidade global nem revisão manual com tecnologia assistiva.",
+    "MCP local de leitura/validação; não aprova exceção, não altera contrato, não publica."
   ],
-  "decisoesTomadasEm20261218": [
-    "licença MIT (posicionamento no mercado)",
-    "DTCG 2025.10 como formato canônico",
-    "Style Dictionary como transformador oficial",
-    "publicação só com os 8 componentes (condição cumprida e superada: 39 componentes com cobertura de portfólio+Grimoar; publicar exige ordem explícita)",
-    "CSS/HTML como núcleo, React por cima depois",
-    "Cerne marca-mãe + 2 temas de demonstração",
-    "dark mode oficial por marca",
-    "fontes próprias (Sora/Gabarito/Chivo Mono, aprovadas em 19/12/2026)",
-    "ícones Lucide",
-    "motion dentro do sistema",
-    "público: prova pública > open-source",
-    "WCAG 2.2 AA",
-    "pt-BR primeiro, inglês na publicação",
-    "código como fonte da verdade + Elyx como canvas",
-    "cerne = núcleo vivo da madeira (leitura oficial) + símbolo desenhado"
-  ],
-  "decisoesPendentesDoMantenedor": [],
   "marcas": [
     {
       "id": "cerne",
@@ -103,7 +82,7 @@
       "desde": "0.1.0",
       "remocaoEm": "0.2.0",
       "substituto": "cerne",
-      "motivo": "IDs genéricos de marca substituídos pelos nomes reais na decisão de 18/12/2026; ID antigo não é suportado."
+      "motivo": "ID antigo não é suportado; use \"cerne\"."
     },
     {
       "id": "brand-b",
@@ -111,7 +90,7 @@
       "desde": "0.1.0",
       "remocaoEm": "0.2.0",
       "substituto": "demo-terracota",
-      "motivo": "IDs genéricos de marca substituídos pelos nomes reais na decisão de 18/12/2026; ID antigo não é suportado."
+      "motivo": "ID antigo não é suportado; use \"demo-terracota\"."
     },
     {
       "id": "brand-c",
@@ -119,7 +98,7 @@
       "desde": "0.1.0",
       "remocaoEm": "0.2.0",
       "substituto": "demo-floresta",
-      "motivo": "IDs genéricos de marca substituídos pelos nomes reais na decisão de 18/12/2026; ID antigo não é suportado."
+      "motivo": "ID antigo não é suportado; use \"demo-floresta\"."
     }
   ],
   "identidade": {
@@ -129,20 +108,18 @@
       {
         "papel": "display",
         "familia": "Sora",
-        "licenca": "OFL 1.1",
-        "status": "aprovada pelo mantenedor em 19/12/2026"
+        "licenca": "OFL 1.1"
       },
       {
         "papel": "ui",
         "familia": "Gabarito",
         "licenca": "OFL 1.1",
-        "status": "aprovada pelo mantenedor em 19/12/2026 (brasileira, Naipe Foundry)"
+        "nota": "brasileira, Naipe Foundry"
       },
       {
         "papel": "mono",
         "familia": "Chivo Mono",
-        "licenca": "OFL 1.1",
-        "status": "aprovada pelo mantenedor em 19/12/2026"
+        "licenca": "OFL 1.1"
       }
     ],
     "icones": {
@@ -158,7 +135,7 @@
   },
   "densidade": {
     "atributo": "data-density",
-    "padrao": "comfortable (sem atributo; valores históricos do núcleo)",
+    "padrao": "comfortable (sem atributo; padrão)",
     "valores": [
       "comfortable",
       "compact"
@@ -182,13 +159,12 @@
   "acessibilidade": {
     "meta": "WCAG 2.2 AA",
     "garantidoPorConstrucao": "pares de contraste declarados validados no build, claro e escuro nas 3 marcas; modo contrast da marca-mãe com mínimo AAA para texto (7:1) e 4,5:1 para não-texto",
-    "naoGarantido": "conformidade global; sem axe em navegador nem revisão manual com tecnologia assistiva neste ambiente"
+    "naoGarantido": "conformidade global nem revisão manual com tecnologia assistiva — não alegue além dos pares e regras testados"
   },
   "componentes": [
     {
       "slug": "button",
       "nome": "Button",
-      "origem": "packages/components + ADR-0005",
       "status": "experimental",
       "resumo": "Executa uma ação. Navegação usa link — mesmo quando o link recebe aparência semelhante.",
       "anatomia": [
@@ -295,7 +271,6 @@
     {
       "slug": "input",
       "nome": "Input",
-      "origem": "packages/components (fase 1)",
       "status": "experimental",
       "resumo": "Campo de texto de uma linha com rótulo visível, ajuda e erro em texto — nunca só cor.",
       "anatomia": [
@@ -394,7 +369,6 @@
     {
       "slug": "select",
       "nome": "Select",
-      "origem": "packages/components (fase 1)",
       "status": "experimental",
       "resumo": "Escolha de uma opção em lista fechada, com o select nativo da plataforma.",
       "anatomia": [
@@ -478,13 +452,12 @@
     {
       "slug": "checkbox",
       "nome": "Checkbox",
-      "origem": "packages/components (fase 1)",
       "status": "experimental",
       "resumo": "Escolha binária independente, com rótulo inteiro clicável e ajuda opcional.",
       "anatomia": [
         "box — input nativo type=checkbox estilizado",
         "label — texto da escolha, clicável junto da caixa",
-        "help — consequência da escolha, quando não é óbvia"
+        "help — consequência da escolha, fora do rótulo e ligada por aria-describedby"
       ],
       "variantes": [
         "única — uma decisão binária",
@@ -502,7 +475,8 @@
       "acessibilidade": [
         "Input nativo: Espaço alterna, estado anunciado pela plataforma",
         "Rótulo descreve o que acontece ao marcar, não o mecanismo",
-        "Indeterminado só para grupo parcialmente marcado, com aria-checked=mixed"
+        "Indeterminado só para grupo parcialmente marcado, com aria-checked=mixed",
+        "Nome acessível é só o rótulo; a ajuda é descrição (aria-describedby)"
       ],
       "tokens": [
         "component.checkbox.box.background",
@@ -550,7 +524,6 @@
     {
       "slug": "card",
       "nome": "Card",
-      "origem": "packages/components (fase 1)",
       "status": "experimental",
       "resumo": "Agrupa conteúdo relacionado numa superfície elevada; quem age são os controles dentro dele.",
       "anatomia": [
@@ -621,7 +594,6 @@
     {
       "slug": "dialog",
       "nome": "Dialog",
-      "origem": "packages/components (fase 1)",
       "status": "experimental",
       "resumo": "Decisão modal sobre o contexto, com o elemento dialog nativo: Esc, foco preso e retorno de foco.",
       "anatomia": [
@@ -696,7 +668,6 @@
     {
       "slug": "tabs",
       "nome": "Tabs",
-      "origem": "packages/components (fase 1)",
       "status": "experimental",
       "resumo": "Um componente, duas apresentações estéticas: abas com sublinhado ou segmentado em trilho. Mesmo contrato, mesma função — alternar painéis pares do mesmo contexto.",
       "anatomia": [
@@ -776,7 +747,6 @@
     {
       "slug": "toast",
       "nome": "Toast",
-      "origem": "packages/components (fase 1)",
       "status": "experimental",
       "resumo": "Feedback temporário de resultado — sucesso, aviso, erro ou informação — anunciado sem roubar o foco.",
       "anatomia": [
@@ -858,14 +828,13 @@
     {
       "slug": "radio",
       "nome": "Radio",
-      "origem": "packages/components (expansão 18/12/2026, ordem do mantenedor)",
       "status": "experimental",
       "resumo": "Escolha única entre opções visíveis, em grupo nomeado por fieldset e legend.",
       "anatomia": [
         "fieldset — grupo com legend nomeando a pergunta",
         "circle — input nativo type=radio estilizado",
         "label — texto da opção, clicável junto do círculo",
-        "help — consequência da opção ou do grupo, quando não é óbvia",
+        "help — consequência da opção fora do rótulo, ligada por aria-describedby; ou do grupo",
         "error — erro do grupo em texto, ligado por aria-describedby"
       ],
       "variantes": [
@@ -886,7 +855,8 @@
         "Inputs nativos com o mesmo name: setas movem e selecionam, Tab entra uma vez no grupo",
         "fieldset/legend nomeiam a pergunta para leitor de tela e para todos",
         "Erro do grupo associado por aria-describedby no fieldset, em texto",
-        "Rótulo inteiro clicável; alvo não é só o círculo"
+        "Rótulo inteiro clicável; alvo não é só o círculo",
+        "Nome acessível da opção é só o rótulo; a ajuda é descrição (aria-describedby)"
       ],
       "tokens": [
         "component.radio.box.background",
@@ -941,7 +911,6 @@
     {
       "slug": "switch",
       "nome": "Switch",
-      "origem": "packages/components (expansão 18/12/2026, ordem do mantenedor)",
       "status": "experimental",
       "resumo": "Interruptor liga/desliga com efeito imediato, sem botão de salvar.",
       "anatomia": [
@@ -1020,7 +989,6 @@
     {
       "slug": "textarea",
       "nome": "Textarea",
-      "origem": "packages/components (expansão 18/12/2026, ordem do mantenedor)",
       "status": "experimental",
       "resumo": "Texto longo com rótulo visível, ajuda, erro em texto e contador opcional.",
       "anatomia": [
@@ -1108,7 +1076,6 @@
     {
       "slug": "badge",
       "nome": "Badge",
-      "origem": "packages/components (expansão 18/12/2026, ordem do mantenedor)",
       "status": "experimental",
       "resumo": "Rótulo de status em palavras, nunca clicável e nunca só cor.",
       "anatomia": [
@@ -1193,7 +1160,6 @@
     {
       "slug": "avatar",
       "nome": "Avatar",
-      "origem": "packages/components (expansão 18/12/2026, ordem do mantenedor)",
       "status": "experimental",
       "resumo": "Identidade de uma pessoa ou equipe: foto, iniciais com cor do nome ou contagem, com nome acessível.",
       "anatomia": [
@@ -1307,7 +1273,6 @@
     {
       "slug": "accordion",
       "nome": "Accordion",
-      "origem": "packages/components (expansão 18/12/2026, ordem do mantenedor)",
       "status": "experimental",
       "resumo": "Seções que abrem e fecham com disclosure nativo, um ou vários por vez.",
       "anatomia": [
@@ -1379,7 +1344,6 @@
     {
       "slug": "breadcrumb",
       "nome": "Breadcrumb",
-      "origem": "packages/components (expansão 18/12/2026, ordem do mantenedor)",
       "status": "experimental",
       "resumo": "Caminho de ancestrais até a página atual, que não é link.",
       "anatomia": [
@@ -1449,7 +1413,6 @@
     {
       "slug": "table",
       "nome": "Table",
-      "origem": "packages/components (expansão 18/12/2026, ordem do mantenedor)",
       "status": "experimental",
       "resumo": "Dados tabulares com caption, escopo, ordenação real e rolagem responsiva.",
       "anatomia": [
@@ -1540,7 +1503,6 @@
     {
       "slug": "link",
       "nome": "Link",
-      "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)",
       "status": "experimental",
       "resumo": "Navegação em texto, sublinhada e reconhecível sem depender de cor.",
       "anatomia": [
@@ -1608,7 +1570,6 @@
     {
       "slug": "icon-button",
       "nome": "IconButton",
-      "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)",
       "status": "experimental",
       "resumo": "Ação só com ícone, sempre com nome acessível e alvo de 44px.",
       "anatomia": [
@@ -1681,7 +1642,6 @@
     {
       "slug": "tag",
       "nome": "Tag",
-      "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)",
       "status": "experimental",
       "resumo": "Categoria ou filtro em cápsula; diferente de Badge, pode ser interativa.",
       "anatomia": [
@@ -1751,7 +1711,6 @@
     {
       "slug": "kbd",
       "nome": "Kbd",
-      "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)",
       "status": "experimental",
       "resumo": "Tecla ou atalho em chip mono, para ensinar o caminho rápido.",
       "anatomia": [
@@ -1813,7 +1772,6 @@
     {
       "slug": "divider",
       "nome": "Divider",
-      "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)",
       "status": "experimental",
       "resumo": "Linha que separa grupos sem virar estrutura.",
       "anatomia": [
@@ -1871,7 +1829,6 @@
     {
       "slug": "callout",
       "nome": "Callout",
-      "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)",
       "status": "experimental",
       "resumo": "Destaque ou citação que interrompe a prosa com intenção.",
       "anatomia": [
@@ -1943,7 +1900,6 @@
     {
       "slug": "code-block",
       "nome": "CodeBlock",
-      "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)",
       "status": "experimental",
       "resumo": "Código ou diagrama em bloco invertido, com copiar opcional.",
       "anatomia": [
@@ -2009,7 +1965,6 @@
     {
       "slug": "figure",
       "nome": "Figure",
-      "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)",
       "status": "experimental",
       "resumo": "Mídia com legenda que explica o que olhar.",
       "anatomia": [
@@ -2086,7 +2041,6 @@
     {
       "slug": "slider",
       "nome": "Slider",
-      "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)",
       "status": "experimental",
       "resumo": "Valor contínuo ou em passos, com leitura ao vivo em texto.",
       "anatomia": [
@@ -2164,7 +2118,6 @@
     {
       "slug": "empty-state",
       "nome": "EmptyState",
-      "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)",
       "status": "experimental",
       "resumo": "Vazio explicado, com próximo passo — nunca tela em branco.",
       "anatomia": [
@@ -2234,7 +2187,6 @@
     {
       "slug": "pagination",
       "nome": "Pagination",
-      "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)",
       "status": "experimental",
       "resumo": "Anterior e próximo como destinos nomeados, não setas soltas.",
       "anatomia": [
@@ -2310,7 +2262,6 @@
     {
       "slug": "menu",
       "nome": "Menu",
-      "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)",
       "status": "experimental",
       "resumo": "Lista de ações ou opções que abre de um botão e fecha com Esc.",
       "anatomia": [
@@ -2385,7 +2336,6 @@
     {
       "slug": "search-field",
       "nome": "SearchField",
-      "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)",
       "status": "experimental",
       "resumo": "Busca com ícone, limpar e dica de atalho, ou gatilho que abre a paleta.",
       "anatomia": [
@@ -2463,7 +2413,6 @@
     {
       "slug": "command-palette",
       "nome": "CommandPalette",
-      "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)",
       "status": "experimental",
       "resumo": "Busca global em dialog: digitar, filtrar, navegar por teclado e abrir.",
       "anatomia": [
@@ -2545,7 +2494,6 @@
     {
       "slug": "header",
       "nome": "Header",
-      "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)",
       "status": "experimental",
       "resumo": "Barra superior com marca, navegação e ações globais.",
       "anatomia": [
@@ -2613,7 +2561,6 @@
     {
       "slug": "footer",
       "nome": "Footer",
-      "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)",
       "status": "experimental",
       "resumo": "Fecho da página: sem logo, com logo ou sitemap em colunas, sempre com crédito.",
       "anatomia": [
@@ -2689,7 +2636,6 @@
     {
       "slug": "sidebar",
       "nome": "Sidebar",
-      "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)",
       "status": "experimental",
       "resumo": "Navegação lateral por seções, com item atual e vazio explicado.",
       "anatomia": [
@@ -2761,7 +2707,6 @@
     {
       "slug": "list-row",
       "nome": "ListRow",
-      "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)",
       "status": "experimental",
       "resumo": "Linha editorial clicável: número, título, descrição e metadado.",
       "anatomia": [
@@ -2838,7 +2783,6 @@
     {
       "slug": "skip-link",
       "nome": "SkipLink",
-      "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)",
       "status": "experimental",
       "resumo": "Atalho de teclado que pula a navegação e vai ao conteúdo.",
       "anatomia": [
@@ -2897,7 +2841,6 @@
     {
       "slug": "media-card",
       "nome": "MediaCard",
-      "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)",
       "status": "experimental",
       "resumo": "Cartão com mídia para case, artigo ou destaque, inteiro clicável.",
       "anatomia": [
@@ -2984,7 +2927,6 @@
     {
       "slug": "stat",
       "nome": "Stat",
-      "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)",
       "status": "experimental",
       "resumo": "Número com rótulo, para resultado que merece destaque.",
       "anatomia": [
@@ -3047,7 +2989,6 @@
     {
       "slug": "timeline",
       "nome": "Timeline",
-      "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)",
       "status": "experimental",
       "resumo": "Trajetória em ordem: período, etapa e descrição.",
       "anatomia": [
@@ -3115,7 +3056,6 @@
     {
       "slug": "description-list",
       "nome": "DescriptionList",
-      "origem": "packages/components (cobertura portfólio+Grimoar, 18/12/2026)",
       "status": "experimental",
       "resumo": "Pares termo/valor para metadados: empresa, ano, papel, status e contexto.",
       "anatomia": [
@@ -3184,7 +3124,6 @@
     {
       "slug": "autocomplete",
       "nome": "Autocomplete",
-      "origem": "packages/components (expansão 19/12/2026, ordem do mantenedor)",
       "status": "experimental",
       "resumo": "Campo de texto com sugestões filtráveis, para listas longas demais para Select.",
       "anatomia": [
@@ -3275,7 +3214,6 @@
     {
       "slug": "skeleton",
       "nome": "Skeleton",
-      "origem": "packages/components (expansão 19/12/2026, ordem do mantenedor)",
       "status": "experimental",
       "resumo": "Reserva o espaço do conteúdo que está carregando, sem fingir que ele chegou.",
       "anatomia": [
@@ -3346,7 +3284,6 @@
     {
       "slug": "progress",
       "nome": "Progress",
-      "origem": "packages/components (expansão 19/12/2026, ordem do mantenedor)",
       "status": "experimental",
       "resumo": "Mostra quanto de uma tarefa já foi, ou que ela está em andamento sem previsão.",
       "anatomia": [
@@ -3417,7 +3354,6 @@
     {
       "slug": "stepper",
       "nome": "Stepper",
-      "origem": "packages/components (expansão 19/12/2026, ordem do mantenedor)",
       "status": "experimental",
       "resumo": "Mostra onde a pessoa está num fluxo de etapas nomeadas.",
       "anatomia": [
@@ -3499,7 +3435,6 @@
     {
       "slug": "data-grid",
       "nome": "DataGrid",
-      "origem": "packages/components (expansão 19/12/2026, ordem do mantenedor)",
       "status": "experimental",
       "resumo": "Grade de dados sobre a Table: ordenar, selecionar linhas e paginar.",
       "anatomia": [
@@ -3581,7 +3516,6 @@
     {
       "slug": "date-picker",
       "nome": "DatePicker",
-      "origem": "packages/components (expansão 19/12/2026, ordem do mantenedor)",
       "status": "experimental",
       "resumo": "Escolher uma data digitando dd/mm/aaaa ou pelo calendário em pt-BR.",
       "anatomia": [
@@ -3676,7 +3610,6 @@
     {
       "slug": "rating",
       "nome": "Rating",
-      "origem": "packages/components (expansão 19/12/2026, ordem do mantenedor)",
       "status": "experimental",
       "resumo": "Avaliar de 1 a 5 com radios reais e valor em texto.",
       "anatomia": [
@@ -3752,7 +3685,6 @@
     {
       "slug": "tree-view",
       "nome": "TreeView",
-      "origem": "packages/components (expansão 19/12/2026, ordem do mantenedor)",
       "status": "experimental",
       "resumo": "Hierarquia navegável por teclado, com expandir e selecionar nós.",
       "anatomia": [
@@ -3830,7 +3762,6 @@
     {
       "slug": "drawer",
       "nome": "Drawer",
-      "origem": "packages/components (expansão 19/12/2026, ordem do mantenedor)",
       "status": "experimental",
       "resumo": "Painel lateral modal para detalhe ou tarefa curta sem sair da página.",
       "anatomia": [
@@ -4876,19 +4807,19 @@
         "caminho": "font.primitive.display",
         "tipo": "fontFamily",
         "valor": "Sora, system-ui, sans-serif",
-        "descricao": "Display do Cerne (Sora, OFL), aprovada pelo mantenedor em 19/12/2026."
+        "descricao": "Display do Cerne (Sora, OFL)."
       },
       {
         "caminho": "font.primitive.mono",
         "tipo": "fontFamily",
         "valor": "'Chivo Mono', ui-monospace, monospace",
-        "descricao": "Mono do Cerne (Chivo Mono, OFL, Omnibus-Type) para código e dados, aprovada em 19/12/2026."
+        "descricao": "Mono do Cerne (Chivo Mono, OFL, Omnibus-Type) para código e dados."
       },
       {
         "caminho": "font.primitive.ui",
         "tipo": "fontFamily",
         "valor": "Gabarito, system-ui, sans-serif",
-        "descricao": "Sans de interface do Cerne (Gabarito, OFL, Naipe Foundry — brasileira), aprovada em 19/12/2026."
+        "descricao": "Sans de interface do Cerne (Gabarito, OFL, Naipe Foundry — brasileira)."
       },
       {
         "caminho": "radius.full",

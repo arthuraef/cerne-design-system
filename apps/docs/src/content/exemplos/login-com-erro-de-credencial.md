@@ -25,13 +25,11 @@ componentes:
     <label class="ds-field__label" for="ex-login-senha">Senha</label>
     <input class="ds-input" id="ex-login-senha" name="senha" type="password" autocomplete="current-password" />
   </div>
-  <label class="ds-checkbox" for="ex-login-manter">
-    <input class="ds-checkbox__box" id="ex-login-manter" type="checkbox" name="manter-conectado" />
-    <span>
-      <span class="ds-checkbox__label">Manter conectado</span><br />
-      <span class="ds-checkbox__help">Evite em computadores compartilhados.</span>
-    </span>
-  </label>
+  <div class="ds-checkbox">
+    <input class="ds-checkbox__box" id="ex-login-manter" type="checkbox" name="manter-conectado" aria-describedby="ex-login-manter-help" />
+    <label class="ds-checkbox__label" for="ex-login-manter">Manter conectado</label>
+    <span class="ds-checkbox__help" id="ex-login-manter-help">Evite em computadores compartilhados.</span>
+  </div>
   <p><a class="ds-link" href="#">Esqueci minha senha</a></p>
   <button class="ds-button ds-button--primary" type="submit">Entrar</button>
 </form>

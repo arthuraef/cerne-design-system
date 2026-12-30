@@ -32,21 +32,21 @@ componentes:
     <fieldset class="ds-radio-group" aria-describedby="checkout-pagamento-help">
       <legend class="ds-radio-group__legend">Como quer pagar?</legend>
       <p class="ds-radio-group__help" id="checkout-pagamento-help">Você pode trocar a forma de pagamento até a revisão, sem refazer o pedido.</p>
-      <label class="ds-radio">
-        <input class="ds-radio__circle" type="radio" name="checkout-pagamento" value="pix" checked />
-        <span><span class="ds-radio__label">Pix</span><br />
-        <span class="ds-radio__help">Aprovação na hora; o código aparece na revisão.</span></span>
-      </label>
-      <label class="ds-radio">
-        <input class="ds-radio__circle" type="radio" name="checkout-pagamento" value="cartao" />
-        <span><span class="ds-radio__label">Cartão de crédito</span><br />
-        <span class="ds-radio__help">Em até 3 vezes sem juros; os dados entram na revisão.</span></span>
-      </label>
-      <label class="ds-radio">
-        <input class="ds-radio__circle" type="radio" name="checkout-pagamento" value="boleto" />
-        <span><span class="ds-radio__label">Boleto</span><br />
-        <span class="ds-radio__help">Vence em 2 dias úteis; o envio espera a confirmação.</span></span>
-      </label>
+      <div class="ds-radio">
+        <input class="ds-radio__circle" id="checkout-pagamento-pix" type="radio" name="checkout-pagamento" value="pix" checked aria-describedby="checkout-pagamento-pix-help" />
+        <label class="ds-radio__label" for="checkout-pagamento-pix">Pix</label>
+        <span class="ds-radio__help" id="checkout-pagamento-pix-help">Aprovação na hora; o código aparece na revisão.</span>
+      </div>
+      <div class="ds-radio">
+        <input class="ds-radio__circle" id="checkout-pagamento-cartao" type="radio" name="checkout-pagamento" value="cartao" aria-describedby="checkout-pagamento-cartao-help" />
+        <label class="ds-radio__label" for="checkout-pagamento-cartao">Cartão de crédito</label>
+        <span class="ds-radio__help" id="checkout-pagamento-cartao-help">Em até 3 vezes sem juros; os dados entram na revisão.</span>
+      </div>
+      <div class="ds-radio">
+        <input class="ds-radio__circle" id="checkout-pagamento-boleto" type="radio" name="checkout-pagamento" value="boleto" aria-describedby="checkout-pagamento-boleto-help" />
+        <label class="ds-radio__label" for="checkout-pagamento-boleto">Boleto</label>
+        <span class="ds-radio__help" id="checkout-pagamento-boleto-help">Vence em 2 dias úteis; o envio espera a confirmação.</span>
+      </div>
     </fieldset>
     <div class="ds-field ds-field--input">
       <label class="ds-field__label" for="checkout-cupom">Cupom de desconto</label>

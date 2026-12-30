@@ -200,7 +200,6 @@ export function loadSources() {
     return {
       slug: entry.slug,
       nome: entry.nome,
-      origem: entry.origem,
       status: pagina.fields.status ?? 'experimental',
       resumo: pagina.fields.resumo ?? '',
       anatomia: pagina.lists.anatomia ?? [],
@@ -252,15 +251,6 @@ export function sourcesHash() {
   return hash.digest('hex');
 }
 
-export const DECISIONS_TAKEN = [
-  'licença MIT (posicionamento no mercado)', 'DTCG 2025.10 como formato canônico',
-  'Style Dictionary como transformador oficial', 'publicação só com os 8 componentes (condição cumprida e superada: 39 componentes com cobertura de portfólio+Grimoar; publicar exige ordem explícita)',
-  'CSS/HTML como núcleo, React por cima depois', 'Cerne marca-mãe + 2 temas de demonstração',
-  'dark mode oficial por marca', 'fontes próprias (Sora/Gabarito/Chivo Mono, aprovadas em 19/12/2026)',
-  'ícones Lucide', 'motion dentro do sistema', 'público: prova pública > open-source',
-  'WCAG 2.2 AA', 'pt-BR primeiro, inglês na publicação', 'código como fonte da verdade + Elyx como canvas',
-  'cerne = núcleo vivo da madeira (leitura oficial) + símbolo desenhado',
-];
 
 // Presets de tela como dado (aprovado por Arthur em 25/12/2026; fila
 // diária 27/12/2026): a intenção — regiões, ordem de leitura, o que
@@ -386,10 +376,8 @@ export function buildManifest(sources = loadSources()) {
     nome: 'Cerne',
     descricao: 'Design System AI-native: infraestrutura de decisões e contratos verificáveis para humanos e agentes.',
     versao: pkg.version,
-    status: 'experimental-0.1.0-pronto-para-publicar',
+    status: 'experimental',
     licenca: 'MIT',
-    publicoPrioritario: 'prova pública (busca de emprego) > open-source',
-    publicado: false,
     idioma: 'pt-BR',
     geradoDe: 'fontes reais do repositório (tokens JSON, páginas de componente, registro, CSS) via tools/generate-manifest.mjs — não editar à mão',
     hashDasFontes: sourcesHash(),
@@ -402,14 +390,11 @@ export function buildManifest(sources = loadSources()) {
       'Exceção exige registro, escopo, responsável, aprovação e expiração; agente propõe, nunca aprova.',
     ],
     limites: [
-      'Ainda não publicado: pacote pronto localmente (0.1.0 experimental, MIT); publicação exige ordem explícita do mantenedor.',
-      'Componentes experimentais em HTML/CSS + JS; React é camada futura sobre o núcleo, ainda não construída.',
-      'Acessibilidade verificada por regras determinísticas e contraste nos pares declarados; sem axe em navegador nem revisão manual com tecnologia assistiva neste ambiente.',
+      'Versão 0.1.0 experimental: contratos e APIs podem mudar em minor 0.x; fixe a versão que consome.',
+      'Núcleo CSS/HTML + JS, com camada React sobre os mesmos contratos; a intenção e os limites são do núcleo, a realização visual é da marca.',
+      'Acessibilidade: contraste validado nos pares declarados e regras determinísticas testadas; não alegue conformidade global nem revisão manual com tecnologia assistiva.',
       'MCP local de leitura/validação; não aprova exceção, não altera contrato, não publica.',
-      'Ponte Elyx é preparatória: compatibilidade com o Elyx ainda não foi testada (instalação no Mac pendente).',
     ],
-    decisoesTomadasEm20261218: DECISIONS_TAKEN,
-    decisoesPendentesDoMantenedor: [],
     marcas: brands.map((b) => ({
       id: b.brandId, nome: b.metadata.name, tipo: b.metadata.kind, status: b.metadata.status,
       descricao: b.metadata.description ?? '', seletor: `[data-brand="${b.brandId}"]`,
@@ -427,15 +412,15 @@ export function buildManifest(sources = loadSources()) {
       leituraDoNome: 'cerne = núcleo vivo da madeira',
       simbolo: 'assets/brand/cerne-symbol.svg',
       fontes: [
-        { papel: 'display', familia: 'Sora', licenca: 'OFL 1.1', status: 'aprovada pelo mantenedor em 19/12/2026' },
-        { papel: 'ui', familia: 'Gabarito', licenca: 'OFL 1.1', status: 'aprovada pelo mantenedor em 19/12/2026 (brasileira, Naipe Foundry)' },
-        { papel: 'mono', familia: 'Chivo Mono', licenca: 'OFL 1.1', status: 'aprovada pelo mantenedor em 19/12/2026' },
+        { papel: 'display', familia: 'Sora', licenca: 'OFL 1.1' },
+        { papel: 'ui', familia: 'Gabarito', licenca: 'OFL 1.1', nota: 'brasileira, Naipe Foundry' },
+        { papel: 'mono', familia: 'Chivo Mono', licenca: 'OFL 1.1' },
       ],
       icones: { biblioteca: 'Lucide', licenca: 'ISC', diretorio: 'assets/icons/' },
     },
     tokensFormato: { formato: 'DTCG', versao: '2025.10', transformador: 'Style Dictionary 5.8.1' },
     densidade: {
-      atributo: 'data-density', padrao: 'comfortable (sem atributo; valores históricos do núcleo)',
+      atributo: 'data-density', padrao: 'comfortable (sem atributo; padrão)',
       valores: ['comfortable', 'compact'],
       regra: 'compact aperta altura/padding de Button, Input, Select, SearchField, ListRow e Table via tokens density.*; comfortable reseta aninhado. Compacto é para ponteiro denso, não substitui alvo de toque em ação primária móvel.',
     },
@@ -447,7 +432,7 @@ export function buildManifest(sources = loadSources()) {
     acessibilidade: {
       meta: 'WCAG 2.2 AA',
       garantidoPorConstrucao: 'pares de contraste declarados validados no build, claro e escuro nas 3 marcas; modo contrast da marca-mãe com mínimo AAA para texto (7:1) e 4,5:1 para não-texto',
-      naoGarantido: 'conformidade global; sem axe em navegador nem revisão manual com tecnologia assistiva neste ambiente',
+      naoGarantido: 'conformidade global nem revisão manual com tecnologia assistiva — não alegue além dos pares e regras testados',
     },
     componentes: components,
     padroes: [
@@ -515,8 +500,7 @@ export function buildLlmsTxt(sources = loadSources()) {
     '# Cerne — Design System AI-native',
     '',
     '> Infraestrutura de decisões e contratos verificáveis para humanos e agentes.',
-    '> Versão 0.1.0 experimental, licença MIT, ainda não publicada (publicar exige',
-    '> ordem explícita do mantenedor). Tokens DTCG 2025.10 + Style Dictionary.',
+    '> Versão 0.1.0 experimental, licença MIT. Tokens DTCG 2025.10 + Style Dictionary.',
     '',
     '## Regras que um agente deve seguir',
     '',
@@ -544,7 +528,7 @@ export function buildLlmsTxt(sources = loadSources()) {
     `- ${m.tokens.primitivos.length} primitivos, ${m.tokens.semanticos.length} semânticos obrigatórios, ${m.tokens.componente.length} de componente (com justificativa).`,
     `- Marcas: ${m.marcas.map((b) => `${b.nome} (${b.seletor}, modos ${b.modos.join('/')})`).join('; ')}. Demos não são marcas reais; alto contraste (data-mode="contrast", AAA para texto) existe só na marca-mãe.`,
     '- Densidade: data-density="compact" aperta altura/padding de controles, campos, busca, lista e tabela; sem atributo = confortável (padrão). Camadas de superfície: ds-layer-01/02/03 sobre a página, sem pular nem repetir a camada adjacente.',
-    '- Fontes próprias: Sora (display), Gabarito (UI, brasileira), Chivo Mono (mono) — aprovadas em 19/12/2026. Ícones Lucide. Motion via tokens, com prefers-reduced-motion.',
+    '- Fontes próprias: Sora (display), Gabarito (UI, brasileira), Chivo Mono (mono). Ícones Lucide. Motion via tokens, com prefers-reduced-motion.',
     '- Consumidores usam variáveis CSS `--ds-*` geradas por marca; nunca valores brutos de cor/raio.',
     '- Página de tokens: /tokens/ (gerada dos JSON reais, com contraste validado nos pares declarados).',
     '',
@@ -606,7 +590,7 @@ export function buildContext({ component = null } = {}, sources = loadSources())
   const lines = [
     '# Contexto Cerne para agente',
     '',
-    `Status: ${m.status}, licença ${m.licenca}, versão ${m.versao}. Ainda não publicado.`,
+    `Status: ${m.status}, licença ${m.licenca}, versão ${m.versao}.`,
     '',
     '## Regras obrigatórias',
     '',
@@ -655,6 +639,56 @@ export function buildContext({ component = null } = {}, sources = loadSources())
   }
   lines.push('## Limites', '', ...m.limites.map((l) => `- ${l}`), '');
   return lines.join('\n');
+}
+
+// ---------- contexto do agente sem histórico (ponto 4 AI-ready) ----------
+//
+// Histórico de decisões, changelog e bugs conhecidos rendem menos para o
+// agente consumidor em todas as métricas do tutorial AI-ready do
+// Storybook: gastam contexto e voltas sem ajudar a construir a tela.
+// O histórico continua no repositório para humanos (ADRs, CHANGELOG,
+// docs de governança); o que é servido ao agente — manifesto, llms.txt,
+// pacote de contexto, respostas MCP/CLI derivadas deles e skill de
+// consumo — só traz instrução atual. Deprecação acionável fica, escrita
+// como regra do presente (use o substituto), sem narrativa do passado.
+// Este gate falha se o histórico voltar a qualquer superfície servida.
+export const AGENT_CONTEXT_HISTORY_PATTERNS = [
+  /decisoesTomadas|decisoesPendentes|publicoPrioritario|"publicado"\s*:|"origem"\s*:/,
+  /changelog/i,
+  /bugs? conhecidos|known issues|histórico de decisões/i,
+  /\bTODO\b|\bFIXME\b/,
+  /\d{2}\/\d{2}\/20\d{2}/,
+  /ordem do mantenedor|aprovad[oa] (pelo mantenedor|em \d)|decisão de \d/i,
+  /ainda não publicad|não publicado|busca de emprego/i,
+  /valores históricos|expansão \d{2}\/|cobertura portfólio/i,
+  /\bElyx\b/,
+];
+
+/** Superfícies servidas ao agente consumidor, como texto. */
+export function agentContextSurfaces(sources = loadSources()) {
+  return {
+    manifesto: manifestText(sources),
+    'llms.txt': buildLlmsTxt(sources),
+    contexto: buildContext({}, sources),
+    'skill de consumo': read('skills/cerne-consumidor/SKILL.md'),
+  };
+}
+
+/** Ocorrências de histórico/bugs nas superfícies do agente (vazio = limpo). */
+export function findHistoryInAgentContext(sources = loadSources(), extraSurfaces = {}) {
+  const surfaces = { ...agentContextSurfaces(sources), ...extraSurfaces };
+  const hits = [];
+  for (const [surface, text] of Object.entries(surfaces)) {
+    for (const line of String(text).split('\n')) {
+      for (const pattern of AGENT_CONTEXT_HISTORY_PATTERNS) {
+        if (pattern.test(line)) {
+          hits.push({ surface, pattern: String(pattern), excerpt: line.trim().slice(0, 160) });
+          break;
+        }
+      }
+    }
+  }
+  return hits;
 }
 
 // ---------- verificação de arquivo consumidor (MVP-404/405/408) ----------
@@ -795,6 +829,14 @@ export function verifyContent(content, filename = 'arquivo.html', sources = load
     }
     if (!/\bname\s*=\s*"[^"]+"/.test(m[1])) {
       add('RADIO_NO_GROUP', 'Radio sem name compartilhado — o grupo é definido pelo name', m.index);
+    }
+  }
+  // Ajuda dentro do <label> entra no nome acessível (Switch 29/12,
+  // Checkbox/Radio 30/12): nome é só o rótulo, ajuda é descrição
+  // ligada por aria-describedby fora do label.
+  for (const m of cleaned.matchAll(/<label\b[^>]*>([\s\S]*?)<\/label>/g)) {
+    if (/ds-(checkbox|radio|switch)__help/.test(m[1])) {
+      add('HELP_IN_ACCESSIBLE_NAME', 'Ajuda dentro do <label> vira parte do nome acessível — tire a ajuda do rótulo e ligue por aria-describedby', m.index);
     }
   }
   for (const m of cleaned.matchAll(/<input\b([^>]*\bds-switch__track\b[^>]*)>/g)) {

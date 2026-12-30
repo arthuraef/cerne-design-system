@@ -41,13 +41,28 @@ import { lucideIcons } from '../lib/icons';
   <code>surface.raised</code>), <code>ds-layer-02</code>, <code>ds-layer-03</code>.
   Nunca pule nem repita a camada adjacente; texto primário e secundário são validados
   em contraste sobre as três camadas, em todas as marcas e modos.</p>
-  <div class="ds-layer-01" style="padding:16px;border-radius:var(--ds-radius-surface)">
+  <div class="ds-layer-01" style="padding:16px;border-radius:var(--ds-radius-surface);--ds-nested-radius:max(0px,calc(var(--ds-radius-surface) - 16px))">
     Camada 01
-    <div class="ds-layer-02" style="padding:16px;border-radius:var(--ds-radius-surface);margin-top:12px">
+    <div class="ds-layer-02" style="padding:16px;margin-top:12px;border-radius:max(0px,calc(var(--ds-radius-surface) - 16px));--ds-nested-radius:max(0px,calc(var(--ds-radius-surface) - 32px))">
       Camada 02
-      <div class="ds-layer-03" style="padding:16px;border-radius:var(--ds-radius-surface);margin-top:12px">Camada 03</div>
+      <div class="ds-layer-03 ds-nested-surface" style="padding:16px;margin-top:12px">Camada 03</div>
     </div>
   </div>
+
+  <h2>Cantos concêntricos</h2>
+  <p>Superfície aninhada segue a curva do contêiner: <strong>raio interno =
+  raio do contêiner − respiro entre as bordas, piso zero</strong>. A marca é
+  livre nos valores (tokens de raio); o núcleo fixa a relação — raio igual
+  dentro e fora, com respiro no meio, desenha curvas que brigam. Contêiner
+  que aninha publica <code>--ds-nested-radius</code> já calculado (Card 24px,
+  Dialog e Drawer 28px, Figure 16px, Menu e Autocomplete 6px, folha do Menu
+  8px, CommandPalette 8px) e a superfície filha consome com
+  <code>ds-nested-surface</code> ou direto na variável — item de Menu, opção
+  do Autocomplete e mídia da Figure já consomem. Filho encostado na borda
+  (respiro zero, como a mídia do MediaCard) herda o raio do contêiner pelo
+  recorte. O segmentado das Tabs já nascia assim: pílula é trilho menos
+  respiro. Dialog adaptativo em tela cheia tem raio zero, e o aninhado
+  acompanha: zero.</p>
 
   <h2>Layout</h2>
   <p>Página, grade e superfícies têm tokens próprios (<code>layout.*</code>), iguais

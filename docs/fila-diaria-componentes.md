@@ -3,10 +3,11 @@
 Rotina pedida por Arthur em 23/12/2026: todos os dias às 8h30 (America/Recife), atualizar 2 a 5 componentes — variantes novas e correções. Cada item feito sai da fila com data; itens novos entram no fim. Publicar no main com CI verde e avisar Arthur no chat com resumo do dia.
 
 ## Correções (prioridade)
-- [ ] Cantos concêntricos (aprovado por Arthur em 28/12/2026, referência: corner concentricity da Apple/HIG): regra de contrato raio interno = raio do contêiner − respiro, piso zero; declarar nos fundamentos, aplicar nos componentes que aninham (Card, MediaCard, Dialog, Drawer, Menu, listbox do Autocomplete, Figure) e teste medindo raio/respiro renderizados; marca livre nos valores, núcleo fixa a relação
-- [ ] Checkbox/Radio: mesmo defeito do Switch corrigido em 29/12 — ajuda dentro do rótulo entra no nome acessível (núcleo + React; React Aria tem CheckboxField/RadioField com slot de descrição)
+- [ ] Checkbox/Radio: sem hover (Switch ganhou em 28/12) e disabled só apaga a caixa/círculo, não o conjunto; alvo abaixo dos 44px da casa sem ajuda (achado da auditoria de 30/12 ao corrigir a ajuda)
 
 ## Feitos
+- [x] 30/12/2026 Cantos concêntricos: regra nos fundamentos (raio interno = contêiner − respiro, piso zero), contêineres publicam `--ds-nested-radius` (Card, Dialog, Drawer, Figure, Menu, Autocomplete, CommandPalette), item/opção/mídia consomem, MediaCard encostado recorta pelo overflow, teste renderizado medindo raio/respiro
+- [x] 30/12/2026 Checkbox/Radio: ajuda fora do rótulo como descrição (`aria-describedby` no núcleo; CheckboxField/RadioField no React), previews/padrões/marca/exemplos corrigidos, verificador ganha `HELP_IN_ACCESSIBLE_NAME`
 - [x] 29/12/2026 Slider React: `formatOptions` exposto ao React Aria (unidade no valor anunciado; readout padrão usa o mesmo formato)
 - [x] 29/12/2026 Switch/Slider: alvo de 44px (Switch sem ajuda e campo do Slider, núcleo + React) e ajuda do Switch fora do nome acessível (`aria-describedby`; React via SwitchField/SwitchButton)
 - [x] 29/12/2026 Slider: mínimo/máximo visíveis sob o trilho (`__bounds/__min/__max`, `aria-hidden`) no preview, no cartão e no React

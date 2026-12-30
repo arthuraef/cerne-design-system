@@ -40,6 +40,17 @@
 .ds-layer-02 { background: var(--ds-color-layer-02); }
 .ds-layer-03 { background: var(--ds-color-layer-03); }
 
+/* ---------- Cantos concêntricos (30/12/2026, aprovado 28/12) ----------
+ * Superfície aninhada segue a curva do contêiner: raio interno =
+ * raio do contêiner − respiro entre as bordas, piso zero. A marca é
+ * livre nos valores (tokens de raio); o núcleo fixa a relação.
+ * Contêiner que aninha publica --ds-nested-radius já calculado
+ * (Card, Dialog, Drawer, Menu, Autocomplete, Figure); superfície
+ * filha consome com .ds-nested-surface ou direto na variável.
+ * Filho encostado na borda (respiro zero, ex.: mídia do MediaCard)
+ * herda o raio do contêiner — overflow:hidden recorta na curva. */
+.ds-nested-surface { border-radius: var(--ds-nested-radius, var(--ds-radius-surface)); }
+
 /* ---------- Button ---------- */
 .ds-button {
   min-height: var(--ds-component-button-min-height, 40px);
@@ -248,6 +259,11 @@
 }
 
 /* ---------- Checkbox ---------- */
+/* Estrutura com ajuda: input + <label for> + ajuda com id ligada por
+   aria-describedby (mesmo contrato do Switch, 30/12/2026). A ajuda fica
+   FORA do <label>: dentro dele, ela entra no nome acessível e o leitor
+   anuncia "Receber novidades Um e-mail por lançamento" como nome.
+   Sem ajuda, o <label class="ds-checkbox"> envolvendo o input segue válido. */
 .ds-checkbox {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -256,6 +272,9 @@
   max-width: var(--ds-layout-surface-field);
   cursor: pointer;
 }
+.ds-checkbox__box { grid-row: 1 / span 2; }
+.ds-checkbox > .ds-checkbox__label { grid-column: 2; cursor: pointer; }
+.ds-checkbox > .ds-checkbox__help { grid-column: 2; }
 .ds-checkbox__box {
   appearance: none;
   width: 24px;
@@ -307,6 +326,8 @@
   background: var(--ds-component-card-background);
   border: var(--ds-border-width-subtle) solid var(--ds-component-card-border);
   border-radius: var(--ds-component-card-radius);
+  /* concêntrico: superfície filha a 24px da borda */
+  --ds-nested-radius: max(0px, calc(var(--ds-component-card-radius) - 24px));
   padding: 24px;
   max-width: 26rem;
 }
@@ -323,6 +344,8 @@
 .ds-dialog {
   border: var(--ds-border-width-subtle) solid var(--ds-component-dialog-border);
   border-radius: var(--ds-component-dialog-radius);
+  /* concêntrico: superfície filha a 28px da borda */
+  --ds-nested-radius: max(0px, calc(var(--ds-component-dialog-radius) - 28px));
   background: var(--ds-component-dialog-background);
   padding: 28px;
   max-width: min(var(--ds-layout-surface-dialog), calc(100vw - 48px));
@@ -356,6 +379,7 @@
     margin: 0;
     border: 0;
     border-radius: 0;
+    --ds-nested-radius: 0px;
     padding: 24px 20px calc(20px + env(safe-area-inset-bottom));
     overflow-y: auto;
   }
@@ -562,6 +586,10 @@
 .ds-radio-group__legend { font-weight: 700; color: var(--ds-component-radio-label); padding: 0; margin-bottom: 4px; }
 .ds-radio-group__help { font-size: .9rem; color: var(--ds-component-radio-help); margin: 0; }
 .ds-radio-group__error { font-size: .9rem; font-weight: 700; color: var(--ds-component-radio-error-text); margin: 0; }
+/* Opção com ajuda: input + <label for> + ajuda com id ligada por
+   aria-describedby no input (mesmo contrato do Switch/Checkbox,
+   30/12/2026) — dentro do <label> a ajuda viraria parte do nome
+   acessível da opção. Sem ajuda, <label class="ds-radio"> segue válido. */
 .ds-radio {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -570,6 +598,9 @@
   cursor: pointer;
   padding-block: 4px;
 }
+.ds-radio__circle { grid-row: 1 / span 2; }
+.ds-radio > .ds-radio__label { grid-column: 2; cursor: pointer; }
+.ds-radio > .ds-radio__help { grid-column: 2; }
 .ds-radio__circle {
   appearance: none;
   width: 24px;
@@ -1055,10 +1086,12 @@ pre.ds-code-block { margin: 0; padding: 16px; overflow-x: auto; }
   background: var(--ds-component-figure-background);
   border: var(--ds-border-width-subtle) solid var(--ds-component-figure-border);
   border-radius: var(--ds-component-figure-radius);
+  /* concêntrico: mídia a 16px da borda segue a curva da moldura */
+  --ds-nested-radius: max(0px, calc(var(--ds-component-figure-radius) - 16px));
   padding: 16px;
   max-width: 48rem;
 }
-.ds-figure img, .ds-figure svg { max-width: 100%; height: auto; display: block; }
+.ds-figure img, .ds-figure svg { max-width: 100%; height: auto; display: block; border-radius: var(--ds-nested-radius); }
 .ds-figure__caption { color: var(--ds-component-figure-caption); font-size: .9rem; margin-top: 12px; }
 .ds-figure-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
 
@@ -1214,6 +1247,8 @@ pre.ds-code-block { margin: 0; padding: 16px; overflow-x: auto; }
   background: var(--ds-component-menu-background);
   border: var(--ds-border-width-subtle) solid var(--ds-component-menu-border);
   border-radius: var(--ds-component-menu-radius);
+  /* concêntrico: item a 6px da borda (antes raio de controle solto) */
+  --ds-nested-radius: max(0px, calc(var(--ds-component-menu-radius) - 6px));
   box-shadow: 0 12px 32px color-mix(in srgb, var(--ds-color-overlay-background) 18%, transparent);
   z-index: 40;
 }
@@ -1226,7 +1261,7 @@ pre.ds-code-block { margin: 0; padding: 16px; overflow-x: auto; }
   width: 100%;
   padding: 10px 12px;
   border: 0;
-  border-radius: var(--ds-radius-control);
+  border-radius: var(--ds-nested-radius, var(--ds-radius-control));
   background: transparent;
   color: var(--ds-component-menu-item-text);
   font: inherit;
@@ -1258,6 +1293,8 @@ pre.ds-code-block { margin: 0; padding: 16px; overflow-x: auto; }
     border-inline: 0;
     border-bottom: 0;
     border-radius: var(--ds-component-menu-radius) var(--ds-component-menu-radius) 0 0;
+    /* folha: respiro sobe para 8px, raio do item acompanha */
+    --ds-nested-radius: max(0px, calc(var(--ds-component-menu-radius) - 8px));
     z-index: 60;
   }
   .ds-menu--adaptive .ds-menu__title {
@@ -1325,12 +1362,13 @@ pre.ds-code-block { margin: 0; padding: 16px; overflow-x: auto; }
 .ds-command-palette::backdrop { background: var(--ds-component-command-palette-overlay); opacity: .55; }
 .ds-command-palette__head { display: grid; gap: 12px; padding: 16px; border-bottom: var(--ds-border-width-subtle) solid var(--ds-color-border-default); }
 .ds-command-palette__filters { display: flex; flex-wrap: wrap; gap: 8px; }
-.ds-command-palette__results { list-style: none; margin: 0; padding: 8px; overflow-y: auto; max-height: 46dvh; }
+/* concêntrico: resultado a 8px da borda da paleta */
+.ds-command-palette__results { list-style: none; margin: 0; padding: 8px; overflow-y: auto; max-height: 46dvh; --ds-nested-radius: max(0px, calc(var(--ds-component-command-palette-radius) - 8px)); }
 .ds-command-palette__result {
   display: grid;
   gap: 2px;
   padding: 12px;
-  border-radius: var(--ds-radius-control);
+  border-radius: var(--ds-nested-radius, var(--ds-radius-control));
   color: var(--ds-component-command-palette-result-text);
   text-decoration: none;
 }
@@ -1478,6 +1516,9 @@ a.ds-list-row:focus-visible { outline: var(--ds-border-width-emphasis) solid var
 .ds-skip-link:focus-visible { top: 16px; outline: var(--ds-border-width-emphasis) solid var(--ds-color-focus-ring); outline-offset: 3px; }
 
 /* ---------- MediaCard ---------- */
+/* Mídia encostada na borda (respiro zero): concêntrico é o próprio raio
+   do cartão, aplicado pelo recorte do overflow:hidden — a mídia não
+   ganha raio próprio, senão sobra fundo nos cantos. */
 .ds-media-card {
   display: grid;
   overflow: hidden;
@@ -1642,12 +1683,14 @@ a.ds-media-card:focus-visible { outline: var(--ds-border-width-emphasis) solid v
   border: var(--ds-border-width-subtle) solid var(--ds-component-autocomplete-list-border);
   /* painel usa panelRadius (superfície): marca pill não vira elipse */
   border-radius: var(--ds-component-autocomplete-panel-radius);
+  /* concêntrico: opção a 6px da borda do painel */
+  --ds-nested-radius: max(0px, calc(var(--ds-component-autocomplete-panel-radius) - 6px));
   box-shadow: 0 12px 32px color-mix(in srgb, var(--ds-color-overlay-background) 18%, transparent);
 }
 .ds-autocomplete__listbox[hidden] { display: none; }
 .ds-autocomplete__option {
   padding: 10px 12px;
-  border-radius: var(--ds-radius-control);
+  border-radius: var(--ds-nested-radius, var(--ds-radius-control));
   color: var(--ds-component-autocomplete-option-text);
   cursor: pointer;
 }
@@ -1833,6 +1876,8 @@ a.ds-media-card:focus-visible { outline: var(--ds-border-width-emphasis) solid v
   border: 0;
   border-left: var(--ds-border-width-subtle) solid var(--ds-component-drawer-border);
   border-radius: var(--ds-component-drawer-radius) 0 0 var(--ds-component-drawer-radius);
+  /* concêntrico: superfície filha a 28px da borda */
+  --ds-nested-radius: max(0px, calc(var(--ds-component-drawer-radius) - 28px));
   background: var(--ds-component-drawer-background);
   color: var(--ds-component-drawer-text);
   padding: 28px;

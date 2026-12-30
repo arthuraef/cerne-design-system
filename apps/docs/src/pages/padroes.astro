@@ -64,13 +64,11 @@ import { componentsJs } from '../lib/tokens';
         <label class="ds-switch__label" for="padrao-notificacoes">Notificações da conta</label>
         <span class="ds-switch__help" id="padrao-notificacoes-help">Vale na hora ao alternar, mesmo antes de criar a conta.</span>
       </div>
-      <label class="ds-checkbox">
-        <input class="ds-checkbox__box" type="checkbox" name="novidades" />
-        <span>
-          <span class="ds-checkbox__label">Receber novidades do Cerne</span><br />
-          <span class="ds-checkbox__help">Um e-mail por lançamento. Cancele quando quiser.</span>
-        </span>
-      </label>
+      <div class="ds-checkbox">
+        <input class="ds-checkbox__box" id="padrao-novidades" type="checkbox" name="novidades" aria-describedby="padrao-novidades-help" />
+        <label class="ds-checkbox__label" for="padrao-novidades">Receber novidades do Cerne</label>
+        <span class="ds-checkbox__help" id="padrao-novidades-help">Um e-mail por lançamento. Cancele quando quiser.</span>
+      </div>
       <div class="row">
         <button class="ds-button ds-button--primary" type="submit">Criar conta</button>
         <button class="ds-button ds-button--ghost" type="button">Cancelar</button>

@@ -104,10 +104,11 @@ const cores = [
             <legend class="ds-radio-group__legend">{grupo.legenda}</legend>
             <p class="ds-radio-group__help" id={`ajuda-${grupo.nome}`}>{grupo.ajuda}</p>
             {grupo.opcoes.map(([valor, rotulo, ajuda], i) => (
-              <label class="ds-radio">
-                <input class="ds-radio__circle" type="radio" name={grupo.nome} value={valor} checked={i === (grupo.nome === 'raio' ? 1 : 0)} />
-                <span><span class="ds-radio__label">{rotulo}</span><br /><span class="ds-radio__help">{ajuda}</span></span>
-              </label>
+              <div class="ds-radio">
+                <input class="ds-radio__circle" id={`opcao-${grupo.nome}-${valor}`} type="radio" name={grupo.nome} value={valor} checked={i === (grupo.nome === 'raio' ? 1 : 0)} aria-describedby={`ajuda-opcao-${grupo.nome}-${valor}`} />
+                <label class="ds-radio__label" for={`opcao-${grupo.nome}-${valor}`}>{rotulo}</label>
+                <span class="ds-radio__help" id={`ajuda-opcao-${grupo.nome}-${valor}`}>{ajuda}</span>
+              </div>
             ))}
           </fieldset>
         ))}
@@ -121,10 +122,11 @@ const cores = [
             <legend class="ds-radio-group__legend">{grupo.legenda}</legend>
             <p class="ds-radio-group__help" id={`ajuda-${grupo.nome}`}>{grupo.ajuda}</p>
             {grupo.opcoes.map(([valor, rotulo, ajuda], i) => (
-              <label class="ds-radio">
-                <input class="ds-radio__circle" type="radio" name={grupo.nome} value={valor} checked={i === 0} />
-                <span><span class="ds-radio__label">{rotulo}</span><br /><span class="ds-radio__help">{ajuda}</span></span>
-              </label>
+              <div class="ds-radio">
+                <input class="ds-radio__circle" id={`opcao-${grupo.nome}-${valor}`} type="radio" name={grupo.nome} value={valor} checked={i === 0} aria-describedby={`ajuda-opcao-${grupo.nome}-${valor}`} />
+                <label class="ds-radio__label" for={`opcao-${grupo.nome}-${valor}`}>{rotulo}</label>
+                <span class="ds-radio__help" id={`ajuda-opcao-${grupo.nome}-${valor}`}>{ajuda}</span>
+              </div>
             ))}
           </fieldset>
         ))}
