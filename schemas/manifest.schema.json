@@ -8,13 +8,10 @@
     "nome",
     "versao",
     "status",
-    "publicado",
     "licenca",
     "hashDasFontes",
     "principios",
     "limites",
-    "decisoesTomadasEm20261218",
-    "decisoesPendentesDoMantenedor",
     "marcas",
     "identidade",
     "componentes",
@@ -27,9 +24,6 @@
   "properties": {
     "nome": {
       "const": "Cerne"
-    },
-    "publicado": {
-      "type": "boolean"
     },
     "componentes": {
       "type": "array",

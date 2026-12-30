@@ -1496,7 +1496,7 @@
           "sans-serif"
         ],
         "$type": "fontFamily",
-        "$description": "Display do Cerne (Sora, OFL), aprovada pelo mantenedor em 19/12/2026."
+        "$description": "Display do Cerne (Sora, OFL)."
       },
       "mono": {
         "$value": [
@@ -1505,7 +1505,7 @@
           "monospace"
         ],
         "$type": "fontFamily",
-        "$description": "Mono do Cerne (Chivo Mono, OFL, Omnibus-Type) para código e dados, aprovada em 19/12/2026."
+        "$description": "Mono do Cerne (Chivo Mono, OFL, Omnibus-Type) para código e dados."
       },
       "ui": {
         "$value": [
@@ -1514,7 +1514,7 @@
           "sans-serif"
         ],
         "$type": "fontFamily",
-        "$description": "Sans de interface do Cerne (Gabarito, OFL, Naipe Foundry — brasileira), aprovada em 19/12/2026."
+        "$description": "Sans de interface do Cerne (Gabarito, OFL, Naipe Foundry — brasileira)."
       }
     }
   },

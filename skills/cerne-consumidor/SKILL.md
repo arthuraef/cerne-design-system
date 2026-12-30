@@ -86,7 +86,8 @@ auditoria; vencida ou incompleta bloqueia.
 
 ## Limites honestos
 
-Versão 0.1.0 experimental, ainda não publicada como biblioteca pública.
+Versão 0.1.0 experimental: fixe a versão que consome; contratos e APIs
+podem mudar em minor 0.x.
 MCP testado com o SDK oficial via stdio (`docs/mcp.md`); clientes
 específicos não foram executados. Acessibilidade AA garantida nos pares
 declarados e regras testadas, não conformidade global.

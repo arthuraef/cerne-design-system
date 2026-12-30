@@ -102,7 +102,7 @@ test('identidade: símbolo SVG monocromático, favicon e apresentação', () => 
   assert.ok(existsSync(path.join(root, 'assets/brand/cerne-marca-apresentacao.svg')));
 });
 
-test('publicação pronta sem publicar: MIT, 0.1.0, workflow, changelog, README EN', () => {
+test('pacote: MIT, 0.1.0, workflow, changelog, README EN', () => {
   assert.ok(read('LICENSE').startsWith('MIT License'));
   assert.ok(read('LICENSE').includes('Arthur Adolpho Elias Ferreira'));
   const pkg = JSON.parse(read('package.json'));
@@ -113,6 +113,5 @@ test('publicação pronta sem publicar: MIT, 0.1.0, workflow, changelog, README 
   assert.ok(read('CHANGELOG.md').includes('[0.1.0]'));
   assert.ok(read('README.en.md').includes('MIT'));
   const manifest = buildManifest(loadSources());
-  assert.equal(manifest.publicado, false, 'nada pode se declarar publicado');
   assert.equal(manifest.versao, '0.1.0');
 });

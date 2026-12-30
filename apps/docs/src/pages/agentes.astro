@@ -13,7 +13,7 @@ import Base from '../layouts/Base.astro';
   <h2>Comece pelo contexto</h2>
   <ul class="clean">
     <li><a href="/llms.txt"><code>/llms.txt</code></a> — resumo público para agentes: regras, componentes, tokens, comandos e limites. Gerado das fontes; se as fontes mudam e ele não, a auditoria falha.</li>
-    <li><code>cerne.manifest.json</code> — manifesto legível por máquina com princípios, marcas, componentes, tokens por marca/modo e as 15 decisões tomadas em 18/12/2026.</li>
+    <li><code>cerne.manifest.json</code> — manifesto legível por máquina com princípios, marcas, componentes, exemplos e tokens por marca/modo.</li>
     <li><code>npm run cerne -- context</code> — pacote de contexto em markdown para colar num agente (aceita <code>--component button</code> para focar).</li>
   </ul>
 
@@ -57,9 +57,8 @@ import Base from '../layouts/Base.astro';
 
   <div class="ds-callout">
     <p>
-      Limites: versão 0.1.0 experimental, licença MIT, ainda não publicada —
-      publicar exige ordem explícita do mantenedor. React é camada futura
-      sobre o núcleo CSS/HTML.
+      Limites: versão 0.1.0 experimental, licença MIT — fixe a versão que
+      consome. Núcleo CSS/HTML, com camada React sobre os mesmos contratos.
     </p>
   </div>
 </Base>

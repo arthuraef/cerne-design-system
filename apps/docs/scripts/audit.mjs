@@ -14,14 +14,16 @@
 //  8. componente registrado sem preview vivo;
 //  9. cor/raio bruto no CSS dos componentes (MVP-208);
 // 10. manifesto/llms.txt/exportação Elyx desatualizados vs fontes (fase 3);
-// 11. exemplo consumidor inválido e exceções vencidas/incompletas (MVP-405/406).
+// 11. exemplo consumidor inválido e exceções vencidas/incompletas (MVP-405/406);
+// 12. exemplos de composição válidos (ponto 3 AI-ready);
+// 13. contexto do agente sem histórico de decisões/bugs (ponto 4 AI-ready).
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { flattenTokens, REQUIRED_TOKENS, BRAND_TOKENS, FOUNDATION_TOKENS, validateComponentTokens } from '../../../packages/tokens/scripts/build.mjs';
 import {
   loadSources, manifestText, buildLlmsTxt, buildElyxExport,
-  verifyFile, loadExceptions, verifyContent,
+  verifyFile, loadExceptions, verifyContent, findHistoryInAgentContext,
 } from '../../../tools/lib/cerne-core.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -281,6 +283,13 @@ try {
       errors.push(`exemplo ${e.slug} viola o verificador [${problem.code}] linha ${problem.line ?? '?'}: ${problem.message}`);
     }
   }
+}
+
+// 13: contexto servido ao agente sem histórico de decisões, changelog
+// ou bugs conhecidos (ponto 4 AI-ready). Histórico fica para humanos no
+// repositório; manifesto/llms.txt/contexto/skill só instrução atual.
+for (const hit of findHistoryInAgentContext(loadSources())) {
+  errors.push(`histórico no contexto do agente (${hit.surface}): "${hit.excerpt}" — reescreva como regra atual ou remova da superfície servida`);
 }
 
 // --- relatório ---
