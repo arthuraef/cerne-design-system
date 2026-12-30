@@ -6,6 +6,16 @@ mudanças incompatíveis podem ocorrer entre minors — sempre registradas aqui.
 ## [Não lançado]
 
 ### Adicionado
+- Cantos da tela (30/12/2026): contrato de adaptação ao raio do canto do
+  aparelho — canto encostado segue a curva da tela, canto livre mantém o
+  raio da marca, respiro subtrai (concêntrico até a borda). Resolução em
+  três degraus com origem registrada: declarado pelo hospedeiro
+  (`--ds-screen-radius`), aproximado pelos safe-area insets
+  (`screen.cornerRadius.approximation` 40px / `radius.screenFallback` da
+  marca) ou desconhecido = zero; a web não expõe o raio exato. Marca
+  desliga com `cantosDaTela: fixo`; utilitários `ds-edge-*`; Header,
+  Footer, Sidebar, Drawer, folha do Menu, Dialog e CommandPalette em
+  tela cheia consomem.
 - Auditoria externa (designsystems.surf, 24/12/2026): papéis
   `color.text.onColor`, `color.focus.inverse` e `color.border.selected`
   com pares no gate de contraste; pesos de borda `border.width.*`

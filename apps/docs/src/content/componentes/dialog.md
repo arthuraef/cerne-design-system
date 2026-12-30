@@ -84,3 +84,5 @@ Superfície elevada, overlay e raio de superfície da marca.
 ## Faça / Não faça
 
 Faça a interrupção valer a pena. Não use dialog como gaveta de conteúdo comum.
+
+Na realização em tela cheia, os quatro cantos seguem a curva da tela e a superfície filha segue concêntrica a ela (contrato de cantos da tela nos fundamentos).

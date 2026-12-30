@@ -833,6 +833,13 @@
         "unit": "px"
       },
       "$type": "dimension"
+    },
+    "screenFallback": {
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$type": "dimension"
     }
   }
 }

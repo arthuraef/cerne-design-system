@@ -97,7 +97,7 @@
 
 ## Tokens
 
-- 120 primitivos, 131 semânticos obrigatórios, 396 de componente (com justificativa).
+- 120 primitivos, 132 semânticos obrigatórios, 396 de componente (com justificativa).
 - Marcas: Cerne ([data-brand="cerne"], modos light/dark/contrast); Demo Terracota ([data-brand="demo-terracota"], modos light/dark); Demo Floresta ([data-brand="demo-floresta"], modos light/dark). Demos não são marcas reais; alto contraste (data-mode="contrast", AAA para texto) existe só na marca-mãe.
 - Densidade: data-density="compact" aperta altura/padding de controles, campos, busca, lista e tabela; sem atributo = confortável (padrão). Camadas de superfície: ds-layer-01/02/03 sobre a página, sem pular nem repetir a camada adjacente.
 - Fontes próprias: Sora (display), Gabarito (UI, brasileira), Chivo Mono (mono). Ícones Lucide. Motion via tokens, com prefers-reduced-motion.
@@ -172,6 +172,7 @@
 - `radius.control` (--ds-radius-control): Canto de controle interativo (botão, campo, select, chip de ação). Superfície grande usa radius.surface; pílula/avatar usa radius.pill.
 - `radius.surface` (--ds-radius-surface): Canto de superfície (cartão, dialog, painel, menu). Não usar em controle pequeno — fica redondo demais; controle é radius.control.
 - `radius.pill` (--ds-radius-pill): Canto totalmente arredondado: badge, tag, avatar, trilho de switch. Não usar em cartão/dialog (radius.surface) nem botão retangular (radius.control).
+- `radius.screenFallback` (--ds-radius-screen-fallback): Raio de canto de tela que a marca declara como aproximação quando o hospedeiro não informa o raio real do aparelho. Não muda a curva física: só alimenta --ds-screen-radius quando a marca opta por declarar. Canto livre continua radius.surface.
 - `font.family.display` (--ds-font-family-display): Títulos e display (Sora). Não usar em corpo de texto nem em rótulo de interface — isso é font.family.ui.
 - `font.family.ui` (--ds-font-family-ui): Interface e texto corrido (Gabarito): corpo, rótulos, botões, campos. Título de destaque usa font.family.display; código usa font.family.mono.
 - `font.family.mono` (--ds-font-family-mono): Código, dados tabulares e valores técnicos (Chivo Mono). Não usar em texto corrido nem título.

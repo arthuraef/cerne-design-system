@@ -328,6 +328,13 @@
     "pill": {
       "$value": "{radius.full}",
       "$type": "dimension"
+    },
+    "screenFallback": {
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$type": "dimension"
     }
   }
 }

@@ -7,7 +7,7 @@
   "licenca": "MIT",
   "idioma": "pt-BR",
   "geradoDe": "fontes reais do repositório (tokens JSON, páginas de componente, registro, CSS) via tools/generate-manifest.mjs — não editar à mão",
-  "hashDasFontes": "b06dc0c88608286a52000d9631f0735e9122256453ecfa6e6b9cc4cd697ab706",
+  "hashDasFontes": "0673c458e07c59b392ba7aadd32dbdfbeec5594d2f9bfe5ccf5a92a274ece9a5",
   "principios": [
     "Decisões explícitas: resolvida, delegável, julgamento e exceção são categorias visíveis.",
     "Marca escolhe valores dentro da superfície configurável; não redefine semântica, comportamento ou acessibilidade.",
@@ -2522,7 +2522,8 @@
         "component.header.border",
         "component.header.text",
         "component.header.linkText",
-        "component.header.linkCurrent"
+        "component.header.linkCurrent",
+        "radius.screenFallback"
       ],
       "quandoUsar": [
         "Barra superior com marca, navegação principal e ações globais do produto ou site",
@@ -6500,6 +6501,31 @@
           "demo-floresta": {
             "light": "999px",
             "dark": "999px"
+          }
+        }
+      },
+      {
+        "caminho": "radius.screenFallback",
+        "variavelCss": "--ds-radius-screen-fallback",
+        "descricao": "Raio de canto de tela que a marca declara como aproximação quando o hospedeiro não informa o raio real do aparelho. Não muda a curva física: só alimenta --ds-screen-radius quando a marca opta por declarar. Canto livre continua radius.surface.",
+        "valoresPorMarca": {
+          "cerne": "40px",
+          "demo-terracota": "32px",
+          "demo-floresta": "48px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "40px",
+            "dark": "40px",
+            "contrast": "40px"
+          },
+          "demo-terracota": {
+            "light": "32px",
+            "dark": "32px"
+          },
+          "demo-floresta": {
+            "light": "48px",
+            "dark": "48px"
           }
         }
       },

@@ -24,6 +24,7 @@
  *   [data-ds-treeview]        árvore com setas, expandir e typeahead
  *   dialog.ds-drawer          painel lateral modal (backdrop fecha)
  *   [data-ds-format]          máscara progressiva: telefone|moeda|documento
+ *   cantos da tela            resolve --ds-screen-radius-resolved (ver fundamentos)
  * Button com aria-busy="true" não ativa (loading sem perder o foco).
  */
 
@@ -892,6 +893,73 @@ function initDrawers(scope) {
   });
 }
 
+/**
+ * Cantos da tela: a web não expõe o raio exato do canto do aparelho
+ * (só env(safe-area-inset-*)). Contrato: valor declarado pelo
+ * hospedeiro/marca vence; sem declaração, insets que indicam tela
+ * arredondada (notch/ilha/home indicator) ligam a aproximação do
+ * núcleo; sem sinal, zero — desconhecido não inventa curva.
+ * App nativo/webview que lê o raio real (Android API 31+
+ * WindowInsets.getRoundedCorner) injeta --ds-screen-radius ou
+ * data-ds-screen-radius no <html> antes do init.
+ */
+function estimateScreenCornerRadius(insets, approximation = 40) {
+  const { top = 0, right = 0, bottom = 0, left = 0 } = insets ?? {};
+  const rounded = top >= 40 || bottom >= 20 || left >= 40 || right >= 40;
+  return rounded && approximation > 0 ? approximation : 0;
+}
+
+function readSafeAreaInsets() {
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;' +
+    'padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';
+  document.body?.append(probe);
+  const cs = getComputedStyle(probe);
+  const insets = {
+    top: parseFloat(cs.paddingTop) || 0,
+    right: parseFloat(cs.paddingRight) || 0,
+    bottom: parseFloat(cs.paddingBottom) || 0,
+    left: parseFloat(cs.paddingLeft) || 0,
+  };
+  probe.remove();
+  return insets;
+}
+
+function initScreenCorners() {
+  const root = document.documentElement;
+  const resolve = () => {
+    if (root.dataset.dsScreenCorners === 'off') {
+      root.dataset.dsScreenCornersSource = 'desligado';
+      return;
+    }
+    const declaredAttr = parseFloat(root.dataset.dsScreenRadius ?? '');
+    if (Number.isFinite(declaredAttr) && declaredAttr > 0) {
+      root.style.setProperty('--ds-screen-radius-resolved', `${declaredAttr}px`);
+      root.dataset.dsScreenCornersSource = 'declarado';
+      return;
+    }
+    const declaredCss = parseFloat(getComputedStyle(root).getPropertyValue('--ds-screen-radius')) || 0;
+    if (declaredCss > 0) {
+      root.dataset.dsScreenCornersSource = 'declarado';
+      return;
+    }
+    const styles = getComputedStyle(root);
+    const approximation = parseFloat(styles.getPropertyValue('--ds-radius-screen-fallback')) ||
+      parseFloat(styles.getPropertyValue('--ds-screen-corner-radius-approximation')) || 40;
+    const estimated = estimateScreenCornerRadius(readSafeAreaInsets(), approximation);
+    root.style.setProperty('--ds-screen-radius-resolved', `${estimated}px`);
+    root.dataset.dsScreenCornersSource = estimated > 0 ? 'aproximado' : 'desconhecido';
+  };
+  resolve();
+  // Girar o aparelho muda os insets: re-resolve sem religar handlers.
+  if (!root.dataset.dsScreenCornersListening) {
+    root.dataset.dsScreenCornersListening = 'true';
+    addEventListener('resize', resolve, { passive: true });
+    addEventListener('orientationchange', resolve, { passive: true });
+  }
+}
+
+
 function initCerne(scope = document) {
   // Idempotente: auto-init + chamada do consumidor (ou duas cópias do
   // script na página) não podem ligar os handlers duas vezes — menu e
@@ -899,6 +967,7 @@ function initCerne(scope = document) {
   const root = scope === document ? document.documentElement : scope;
   if (root.dataset?.dsInit) return;
   if (root.dataset) root.dataset.dsInit = 'true';
+  if (scope === document) initScreenCorners();
   scope.querySelectorAll('[data-ds-tabs]').forEach(initTabs);
   initDialogs(scope);
   initToasts(scope);
@@ -922,7 +991,7 @@ function initCerne(scope = document) {
   initFormats(scope);
 }
 
-export { initCerne, formatTelefone, formatMoeda, formatDocumento };
+export { initCerne, formatTelefone, formatMoeda, formatDocumento, estimateScreenCornerRadius };
 
 if (typeof document !== 'undefined') {
   if (document.readyState === 'loading') {

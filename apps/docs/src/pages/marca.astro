@@ -51,6 +51,14 @@ const grupos = [
     ],
   },
   {
+    nome: 'cantosDaTela', legenda: 'Cantos da tela',
+    ajuda: 'Superfície encostada na borda do celular (header, footer, folha inferior) segue a curva do aparelho ou fica reta. Canto livre é sempre o raio da marca.',
+    opcoes: [
+      ['adaptativo', 'Adaptativo', 'Canto encostado acompanha a curva da tela.'],
+      ['fixo', 'Fixo', 'Canto encostado reto, sem adaptação.'],
+    ],
+  },
+  {
     nome: 'navegacaoSecundaria', legenda: 'Navegação secundária',
     ajuda: 'Como se navega entre seções dentro de um contexto. Abas e segmentado são o mesmo Tabs — diferença só estética. Papéis e teclado são do núcleo.',
     opcoes: [
@@ -291,12 +299,13 @@ const cores = [
         motion: ['discreto', 'expressivo'],
         decisaoModal: ['dialog', 'bottom-sheet'],
         navegacaoSecundaria: ['abas', 'segmentado', 'chips'],
+        cantosDaTela: ['adaptativo', 'fixo'],
       };
       const estado = {
         id: 'minha-marca', nome: 'Minha marca', descricao: '',
         estilo: { campo: 'outline', raio: 'medio', densidade: 'confortavel' },
         interacao: { motion: 'discreto' },
-        realizacoes: { decisaoModal: 'dialog', navegacaoSecundaria: 'abas' },
+        realizacoes: { decisaoModal: 'dialog', navegacaoSecundaria: 'abas', cantosDaTela: 'adaptativo' },
         plataformas: { web: {}, mobile: {} }, // só divergências declaradas
         coresBase: { primaria: '#5b4632', superficie: '#faf8f3', texto: '#211d16' },
         plataformaPreview: 'web',
@@ -540,6 +549,7 @@ const cores = [
         motion: ['interacao', 'motion'],
         decisaoModal: ['realizacoes', 'decisaoModal'],
         navegacaoSecundaria: ['realizacoes', 'navegacaoSecundaria'],
+        cantosDaTela: ['realizacoes', 'cantosDaTela'],
       };
       document.querySelectorAll('#marca-form input[type="radio"]').forEach((radio) => {
         radio.addEventListener('change', () => {
@@ -698,13 +708,14 @@ const cores = [
         checarGrupo(dados.estilo, ['campo', 'raio', 'densidade'], 'estilo');
         checarGrupo(dados.interacao, ['motion'], 'interacao');
         checarGrupo(dados.realizacoes, ['decisaoModal', 'navegacaoSecundaria'], 'realizacoes');
+        if (dados.realizacoes?.cantosDaTela !== undefined && !ENUMS.cantosDaTela.includes(dados.realizacoes.cantosDaTela)) erros.push('realizacoes.cantosDaTela tem valor fora do espaço validado');
         if (dados.plataformas !== undefined) {
           if (!ehObjeto(dados.plataformas)) erros.push('plataformas precisa ser um objeto');
           else for (const p of ['web', 'mobile']) {
             if (dados.plataformas[p] === undefined) continue;
             checarGrupo(dados.plataformas[p].estilo, ['campo', 'raio', 'densidade'], `plataformas.${p}.estilo`, true);
             checarGrupo(dados.plataformas[p].interacao, ['motion'], `plataformas.${p}.interacao`, true);
-            checarGrupo(dados.plataformas[p].realizacoes, ['decisaoModal', 'navegacaoSecundaria'], `plataformas.${p}.realizacoes`, true);
+            checarGrupo(dados.plataformas[p].realizacoes, ['decisaoModal', 'navegacaoSecundaria', 'cantosDaTela'], `plataformas.${p}.realizacoes`, true);
           }
         }
         const cores = dados.coresBase;
@@ -731,7 +742,7 @@ const cores = [
         estado.descricao = dados.identidade.descricao ?? '';
         estado.estilo = { ...dados.estilo };
         estado.interacao = { ...dados.interacao };
-        estado.realizacoes = { ...dados.realizacoes };
+        estado.realizacoes = { cantosDaTela: 'adaptativo', ...dados.realizacoes };
         estado.plataformas = { web: {}, mobile: {} };
         for (const p of ['web', 'mobile']) {
           for (const grupo of ['estilo', 'interacao', 'realizacoes']) {

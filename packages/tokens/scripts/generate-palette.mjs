@@ -281,6 +281,7 @@ export function generateBrandDoc(seedHex, { id, name, mode = 'light', target = '
     control: { $value: { value: 10, unit: 'px' }, $type: 'dimension' },
     surface: { $value: { value: 16, unit: 'px' }, $type: 'dimension' },
     pill: { $value: { value: 999, unit: 'px' }, $type: 'dimension' },
+    screenFallback: { $value: { value: 40, unit: 'px' }, $type: 'dimension' },
   };
   return doc;
 }

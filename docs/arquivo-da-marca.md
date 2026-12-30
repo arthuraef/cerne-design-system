@@ -19,7 +19,7 @@ raio e demais tokens continuam nos arquivos DTCG referenciados em
 | `identidade` | `id` (kebab-case, é o nome do arquivo), `nome`, `kind` (`marca-mae`, `marca` ou `demo` — demo é tema de demonstração declarado, nunca marca real) e `descricao` opcional com a intenção da identidade. |
 | `estilo` | `campo` (`outline`, `filled`, `underlined`), `raio` (`pequeno`, `medio`, `amplo`, `pilula`) e `densidade` (`confortavel`, `compacta`). |
 | `interacao` | `motion`: `discreto` ou `expressivo`. |
-| `realizacoes` | `decisaoModal` (`dialog`, `bottom-sheet`) e `navegacaoSecundaria` (`abas`, `segmentado`, `chips`): como padrões do núcleo se realizam nesta marca. |
+| `realizacoes` | `decisaoModal` (`dialog`, `bottom-sheet`), `navegacaoSecundaria` (`abas`, `segmentado`, `chips`) e `cantosDaTela` opcional (`adaptativo`, padrão, ou `fixo`): como padrões do núcleo se realizam nesta marca. |
 | `plataformas` | Divergências opcionais de `web` e/ou `mobile` sobre `estilo`, `interacao` e `realizacoes`. Sobrescrita é parcial: chave ausente herda da raiz. Identidade, cores-base e tokens **não** divergem por plataforma. |
 | `coresBase` | `primaria`, `superficie`, `texto` e `textoSobrePrimaria`, em hex sRGB `#RRGGBB` — a semente declarada da paleta. |
 | `tokens` | `claro` e `escuro`: caminhos dos arquivos DTCG da marca em `packages/tokens/src/brands/`, relativos à raiz do repositório. |
@@ -34,7 +34,7 @@ mudança do núcleo (ADR), não um campo novo no arquivo da marca.
 - Sua identidade declarada e a intenção por trás das escolhas.
 - Estilo de campo, caráter do raio e densidade padrão — inclusive divergindo
   entre web e mobile (ex.: densidade compacta no web, confortável no mobile).
-- Caráter do motion e as realizações de decisão modal e navegação secundária,
+- Caráter do motion e as realizações de decisão modal, navegação secundária e cantos da tela (superfície encostada na borda segue a curva do aparelho ou fica reta; o valor do raio é do hospedeiro/aproximação do núcleo, nunca inventado pela marca),
   também por plataforma (ex.: `dialog` no web, `bottom-sheet` no mobile).
 - As cores-base da paleta e o par sobre a primária (branco ou tinta — abaixo).
 - Quais arquivos de tokens DTCG a realizam, claro e escuro.

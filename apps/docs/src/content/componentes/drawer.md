@@ -72,3 +72,5 @@ Fundo elevado, véu de overlay e título principal; raio só nas bordas internas
 ## Faça / Não faça
 
 Faça o painel ser uma visita curta. Não transforme em página escondida.
+
+O lado encostado na borda segue a curva da tela; o lado livre usa o raio da marca (contrato de cantos da tela nos fundamentos).

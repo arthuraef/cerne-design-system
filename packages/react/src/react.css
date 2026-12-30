@@ -328,9 +328,10 @@ a.ds-icon-button {
     max-height: none;
     margin: 0;
     border: 0;
-    border-radius: 0;
-    --ds-nested-radius: 0px;
-    padding: 24px 20px calc(20px + env(safe-area-inset-bottom));
+    /* tela cheia: cantos são os da tela (contrato de borda do núcleo) */
+    border-radius: var(--ds-screen-radius-top-left, var(--ds-screen-radius-resolved)) var(--ds-screen-radius-top-right, var(--ds-screen-radius-resolved)) var(--ds-screen-radius-bottom-right, var(--ds-screen-radius-resolved)) var(--ds-screen-radius-bottom-left, var(--ds-screen-radius-resolved));
+    --ds-nested-radius: max(0px, calc(var(--ds-screen-radius-resolved) - 20px));
+    padding: calc(24px + env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
     overflow-y: auto;
     box-sizing: border-box;
   }
@@ -349,7 +350,7 @@ a.ds-icon-button {
     max-width: none !important;
     background: var(--ds-component-menu-background);
     border-top: var(--ds-border-width-subtle) solid var(--ds-component-menu-border);
-    border-radius: var(--ds-component-menu-radius) var(--ds-component-menu-radius) 0 0;
+    border-radius: var(--ds-component-menu-radius) var(--ds-component-menu-radius) var(--ds-screen-radius-bottom-right, var(--ds-screen-radius-resolved)) var(--ds-screen-radius-bottom-left, var(--ds-screen-radius-resolved));
     box-shadow: 0 -12px 32px color-mix(in srgb, var(--ds-color-overlay-background) 18%, transparent);
     padding-bottom: env(safe-area-inset-bottom);
   }

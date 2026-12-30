@@ -77,7 +77,7 @@ export const BRAND_TOKENS = [
   'color.feedback.success.background', 'color.feedback.success.text', 'color.feedback.success.border',
   'color.feedback.warning.background', 'color.feedback.warning.text', 'color.feedback.warning.border',
   'color.feedback.info.background', 'color.feedback.info.text', 'color.feedback.info.border',
-  'color.overlay.background', 'radius.control', 'radius.surface', 'radius.pill',
+  'color.overlay.background', 'radius.control', 'radius.surface', 'radius.pill', 'radius.screenFallback',
 ];
 
 /** Todos os semânticos obrigatórios (fundação + marca). */

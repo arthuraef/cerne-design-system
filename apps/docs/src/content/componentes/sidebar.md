@@ -76,3 +76,5 @@ contraste validado no build nas três marcas, claro e escuro.
 ## Faça / Não faça
 
 Agrupe por domínio ou capítulo real Mostre onde a pessoa está. Não use Sidebar para três links — isso é Header Não deixe seção vazia sem explicação Quando não usar: Poucos destinos são Header; trilha é Breadcrumb.
+
+Coluna encostada à esquerda: os cantos esquerdos seguem a curva da tela (contrato de cantos da tela nos fundamentos).

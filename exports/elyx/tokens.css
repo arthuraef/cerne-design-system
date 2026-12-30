@@ -66,6 +66,7 @@
   --ds-radius-control: 10px;
   --ds-radius-surface: 16px;
   --ds-radius-pill: 999px;
+  --ds-radius-screen-fallback: 40px;
   --ds-font-family-display: Sora, system-ui, sans-serif;
   --ds-font-family-ui: Gabarito, system-ui, sans-serif;
   --ds-font-family-mono: 'Chivo Mono', ui-monospace, monospace;
@@ -597,6 +598,7 @@
   --ds-radius-control: 10px;
   --ds-radius-surface: 16px;
   --ds-radius-pill: 999px;
+  --ds-radius-screen-fallback: 40px;
   --ds-font-family-display: Sora, system-ui, sans-serif;
   --ds-font-family-ui: Gabarito, system-ui, sans-serif;
   --ds-font-family-mono: 'Chivo Mono', ui-monospace, monospace;
@@ -1128,6 +1130,7 @@
   --ds-radius-control: 4px;
   --ds-radius-surface: 4px;
   --ds-radius-pill: 999px;
+  --ds-radius-screen-fallback: 32px;
   --ds-font-family-display: Sora, system-ui, sans-serif;
   --ds-font-family-ui: Gabarito, system-ui, sans-serif;
   --ds-font-family-mono: 'Chivo Mono', ui-monospace, monospace;
@@ -1659,6 +1662,7 @@
   --ds-radius-control: 4px;
   --ds-radius-surface: 4px;
   --ds-radius-pill: 999px;
+  --ds-radius-screen-fallback: 32px;
   --ds-font-family-display: Sora, system-ui, sans-serif;
   --ds-font-family-ui: Gabarito, system-ui, sans-serif;
   --ds-font-family-mono: 'Chivo Mono', ui-monospace, monospace;
@@ -2190,6 +2194,7 @@
   --ds-radius-control: 999px;
   --ds-radius-surface: 16px;
   --ds-radius-pill: 999px;
+  --ds-radius-screen-fallback: 48px;
   --ds-font-family-display: Sora, system-ui, sans-serif;
   --ds-font-family-ui: Gabarito, system-ui, sans-serif;
   --ds-font-family-mono: 'Chivo Mono', ui-monospace, monospace;
@@ -2721,6 +2726,7 @@
   --ds-radius-control: 999px;
   --ds-radius-surface: 16px;
   --ds-radius-pill: 999px;
+  --ds-radius-screen-fallback: 48px;
   --ds-font-family-display: Sora, system-ui, sans-serif;
   --ds-font-family-ui: Gabarito, system-ui, sans-serif;
   --ds-font-family-mono: 'Chivo Mono', ui-monospace, monospace;

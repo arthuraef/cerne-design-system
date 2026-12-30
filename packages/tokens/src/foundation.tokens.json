@@ -533,5 +533,17 @@
         "$description": "Ênfase máxima de borda (3px): indicador ativo e destaque raro. Uso frequente achata a hierarquia — padrão é standard."
       }
     }
+  },
+  "screen": {
+    "cornerRadius": {
+      "approximation": {
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Aproximação do raio do canto da tela quando a plataforma não expõe o valor exato (web só expõe safe-area). Só entra quando os insets indicam tela arredondada; valor declarado pelo hospedeiro/marca (--ds-screen-radius) sempre vence. Não é medida do aparelho."
+      }
+    }
   }
 }

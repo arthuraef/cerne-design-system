@@ -33,6 +33,7 @@ ADRs marcados como proposta não são decisões aprovadas.
 
 ```bash
 npm run ci            # tokens + site + testes + evals + CLI + auditor
+npm run test:changed  # só o que mudou (+ dependentes), saída compacta p/ agente
 npm run cerne -- <comando>   # audit|components|component|tokens|token|context|verify|evals|exceptions|manifest
 npm run mcp           # MCP local stdio, leitura/validação, mesma lógica da CLI
 npm run evals         # mede o verificador, não um modelo
@@ -52,3 +53,11 @@ paralela numa interface. Manifesto/llms.txt/exportação Elyx/ícones do site
 são gerados — nunca edite à mão. Evals não alegam desempenho de agente sem
 execução real registrada. As 15 decisões tomadas estão em
 `docs/decisoes-pendentes.md` e no ADR-0014.
+
+## Loop de autocorreção (agente)
+
+Após qualquer mudança, rode `npm run test:changed` (detecta o que mudou
+desde o HEAD; aceita `--desde <ref>` ou arquivos explícitos). Corrija só
+as falhas introduzidas pela sua mudança — ignore falhas pré-existentes e
+não relacionadas — e repita até verde antes de entregar para revisão
+humana. `npm run ci` continua sendo o gate completo antes de publicar.

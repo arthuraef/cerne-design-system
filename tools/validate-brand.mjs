@@ -31,11 +31,12 @@ const ENUMS = {
   motion: ['discreto', 'expressivo'],
   decisaoModal: ['dialog', 'bottom-sheet'],
   navegacaoSecundaria: ['abas', 'segmentado', 'chips'],
+  cantosDaTela: ['adaptativo', 'fixo'],
 };
 const GRUPOS = {
   estilo: ['campo', 'raio', 'densidade'],
   interacao: ['motion'],
-  realizacoes: ['decisaoModal', 'navegacaoSecundaria'],
+  realizacoes: ['decisaoModal', 'navegacaoSecundaria', 'cantosDaTela'],
 };
 const HEX = /^#[0-9A-Fa-f]{6}$/;
 const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -118,7 +119,8 @@ function validarArquivo(caminhoAbsoluto) {
     if (parcial && Object.keys(valor).length === 0) erro(`"${caminho}" está vazio: declare a divergência ou remova o grupo.`);
     for (const chave of chaves) {
       if (!(chave in valor)) {
-        if (!parcial) erro(`"${caminho}.${chave}" é obrigatório (um de: ${ENUMS[chave].join(', ')}).`);
+        // cantosDaTela é opcional: ausente = adaptativo (padrão do núcleo)
+        if (!parcial && chave !== 'cantosDaTela') erro(`"${caminho}.${chave}" é obrigatório (um de: ${ENUMS[chave].join(', ')}).`);
       } else if (!ENUMS[chave].includes(valor[chave])) {
         erro(`"${caminho}.${chave}" deve ser um de: ${ENUMS[chave].join(', ')}; recebido: ${JSON.stringify(valor[chave])}.`);
       }

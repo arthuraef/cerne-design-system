@@ -383,6 +383,14 @@
       "$value": "{radius.full}",
       "$type": "dimension",
       "$description": "Canto totalmente arredondado: badge, tag, avatar, trilho de switch. Não usar em cartão/dialog (radius.surface) nem botão retangular (radius.control)."
+    },
+    "screenFallback": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$type": "dimension",
+      "$description": "Raio de canto de tela que a marca declara como aproximação quando o hospedeiro não informa o raio real do aparelho. Não muda a curva física: só alimenta --ds-screen-radius quando a marca opta por declarar. Canto livre continua radius.surface."
     }
   }
 }

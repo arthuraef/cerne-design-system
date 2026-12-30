@@ -85,6 +85,7 @@
   --ds-radius-pill: 999px; /** Canto totalmente arredondado: badge, tag, avatar, trilho de switch. Não usar em cartão/dialog (radius.surface) nem botão retangular (radius.control). */
   --ds-radius-control: 10px; /** Canto de controle interativo (botão, campo, select, chip de ação). Superfície grande usa radius.surface; pílula/avatar usa radius.pill. */
   --ds-radius-surface: 16px; /** Canto de superfície (cartão, dialog, painel, menu). Não usar em controle pequeno — fica redondo demais; controle é radius.control. */
+  --ds-radius-screen-fallback: 40px; /** Raio de canto de tela que a marca declara como aproximação quando o hospedeiro não informa o raio real do aparelho. Não muda a curva física: só alimenta --ds-screen-radius quando a marca opta por declarar. Canto livre continua radius.surface. */
   --ds-motion-duration-fast: 120ms; /** Micro-interação: hover, checkbox, troca de estado pequena. Entrada de superfície é motion.duration.base/slow. */
   --ds-motion-duration-base: 200ms; /** Transição padrão de superfície e preview (abrir painel, trocar aba). Micro-interação é fast; dialog/toast é slow. */
   --ds-motion-duration-slow: 320ms; /** Entrada de dialog/toast e mudança grande de contexto. Não usar em hover — parece atraso. */

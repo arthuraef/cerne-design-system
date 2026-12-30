@@ -40,6 +40,53 @@
 .ds-layer-02 { background: var(--ds-color-layer-02); }
 .ds-layer-03 { background: var(--ds-color-layer-03); }
 
+/* ---------- Cantos da tela (contrato de borda) ----------
+ * Cada celular tem uma curva; a web NÃO expõe o raio exato do canto
+ * (só env(safe-area-inset-*)). O núcleo fixa a relação, não o valor:
+ * superfície encostada na borda segue a curva da tela nos cantos
+ * encostados; canto livre mantém o raio da marca. Com respiro g da
+ * borda, vale o concêntrico: raio = max(0, raio da tela − g).
+ * Fontes do valor, nesta ordem: (1) declarado pelo hospedeiro/marca
+ * em --ds-screen-radius (ou por canto, --ds-screen-radius-top-left
+ * etc. — app nativo/webview que lê o raio real injeta aqui);
+ * (2) aproximação do núcleo (screen.cornerRadius.approximation),
+ * aplicada pelo cerne.js só quando os safe-area insets indicam tela
+ * arredondada; (3) zero — desconhecido não inventa curva.
+ * Desligar: data-ds-screen-corners="off" no <html> (realização
+ * cantosDaTela: fixo da marca). Exige viewport-fit=cover para os
+ * insets existirem. --ds-screen-radius-resolved é a saída do
+ * contrato; data-ds-screen-corners-source registra a origem
+ * (declarado|aproximado|desconhecido|desligado). */
+:root {
+  --ds-screen-radius: 0px;
+  --ds-screen-radius-resolved: var(--ds-screen-radius);
+  /* Por canto (--ds-screen-radius-top-left etc.) é opcional e sem padrão
+     no :root de propósito: variável calculada no :root herdaria o valor
+     já resolvido e ignoraria simulação/declaração num contêiner. Quem
+     usa lê var(--ds-screen-radius-top-left, var(--ds-screen-radius-resolved)). */
+  --ds-edge-gap: 0px;
+}
+html[data-ds-screen-corners='off'] {
+  --ds-screen-radius-resolved: 0px;
+  --ds-screen-radius-top-left: 0px;
+  --ds-screen-radius-top-right: 0px;
+  --ds-screen-radius-bottom-right: 0px;
+  --ds-screen-radius-bottom-left: 0px;
+}
+/* Superfície de borda: publica os raios já derivados do respiro.
+   Encostada (gap 0) herda a curva; afastada, concêntrica à tela. */
+.ds-edge-top, .ds-edge-bottom, .ds-edge-left, .ds-edge-right, .ds-edge-fullscreen {
+  --ds-edge-radius-top-left: max(0px, calc(var(--ds-screen-radius-top-left, var(--ds-screen-radius-resolved)) - var(--ds-edge-gap)));
+  --ds-edge-radius-top-right: max(0px, calc(var(--ds-screen-radius-top-right, var(--ds-screen-radius-resolved)) - var(--ds-edge-gap)));
+  --ds-edge-radius-bottom-right: max(0px, calc(var(--ds-screen-radius-bottom-right, var(--ds-screen-radius-resolved)) - var(--ds-edge-gap)));
+  --ds-edge-radius-bottom-left: max(0px, calc(var(--ds-screen-radius-bottom-left, var(--ds-screen-radius-resolved)) - var(--ds-edge-gap)));
+}
+.ds-edge-top { border-radius: var(--ds-edge-radius-top-left) var(--ds-edge-radius-top-right) 0 0; }
+.ds-edge-bottom { border-radius: 0 0 var(--ds-edge-radius-bottom-right) var(--ds-edge-radius-bottom-left); }
+.ds-edge-left { border-radius: var(--ds-edge-radius-top-left) 0 0 var(--ds-edge-radius-bottom-left); }
+.ds-edge-right { border-radius: 0 var(--ds-edge-radius-top-right) var(--ds-edge-radius-bottom-right) 0; }
+.ds-edge-fullscreen { border-radius: var(--ds-edge-radius-top-left) var(--ds-edge-radius-top-right) var(--ds-edge-radius-bottom-right) var(--ds-edge-radius-bottom-left); }
+
 /* ---------- Cantos concêntricos (30/12/2026, aprovado 28/12) ----------
  * Superfície aninhada segue a curva do contêiner: raio interno =
  * raio do contêiner − respiro entre as bordas, piso zero. A marca é
@@ -378,9 +425,10 @@
     max-height: none;
     margin: 0;
     border: 0;
-    border-radius: 0;
-    --ds-nested-radius: 0px;
-    padding: 24px 20px calc(20px + env(safe-area-inset-bottom));
+    /* tela cheia: os quatro cantos são os da tela; filha a 20px segue concêntrica */
+    border-radius: var(--ds-screen-radius-top-left, var(--ds-screen-radius-resolved)) var(--ds-screen-radius-top-right, var(--ds-screen-radius-resolved)) var(--ds-screen-radius-bottom-right, var(--ds-screen-radius-resolved)) var(--ds-screen-radius-bottom-left, var(--ds-screen-radius-resolved));
+    --ds-nested-radius: max(0px, calc(var(--ds-screen-radius-resolved) - 20px));
+    padding: calc(24px + env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
     overflow-y: auto;
   }
   .ds-dialog--adaptive .ds-dialog__actions {
@@ -1292,7 +1340,7 @@ pre.ds-code-block { margin: 0; padding: 16px; overflow-x: auto; }
     padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
     border-inline: 0;
     border-bottom: 0;
-    border-radius: var(--ds-component-menu-radius) var(--ds-component-menu-radius) 0 0;
+    border-radius: var(--ds-component-menu-radius) var(--ds-component-menu-radius) var(--ds-screen-radius-bottom-right, var(--ds-screen-radius-resolved)) var(--ds-screen-radius-bottom-left, var(--ds-screen-radius-resolved));
     /* folha: respiro sobe para 8px, raio do item acompanha */
     --ds-nested-radius: max(0px, calc(var(--ds-component-menu-radius) - 8px));
     z-index: 60;
@@ -1392,7 +1440,7 @@ pre.ds-code-block { margin: 0; padding: 16px; overflow-x: auto; }
   font-size: .85rem;
 }
 @media (max-width: 640px) {
-  .ds-command-palette { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; }
+  .ds-command-palette { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: var(--ds-screen-radius-top-left, var(--ds-screen-radius-resolved)) var(--ds-screen-radius-top-right, var(--ds-screen-radius-resolved)) var(--ds-screen-radius-bottom-right, var(--ds-screen-radius-resolved)) var(--ds-screen-radius-bottom-left, var(--ds-screen-radius-resolved)); }
   .ds-command-palette__foot { display: none; }
 }
 
@@ -1402,7 +1450,9 @@ pre.ds-code-block { margin: 0; padding: 16px; overflow-x: auto; }
   display: flex;
   align-items: center;
   gap: 24px;
-  padding: 14px 24px;
+  padding: calc(14px + env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) 14px max(24px, env(safe-area-inset-left));
+  /* encostado no topo: cantos superiores seguem a curva da tela */
+  border-radius: var(--ds-screen-radius-top-left, var(--ds-screen-radius-resolved)) var(--ds-screen-radius-top-right, var(--ds-screen-radius-resolved)) 0 0;
   background: var(--ds-component-header-background);
   border-bottom: var(--ds-border-width-subtle) solid var(--ds-component-header-border);
   color: var(--ds-component-header-text);
@@ -1418,7 +1468,9 @@ pre.ds-code-block { margin: 0; padding: 16px; overflow-x: auto; }
   flex-wrap: wrap;
   gap: 16px 32px;
   align-items: center;
-  padding: 28px 24px;
+  padding: 28px max(24px, env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+  /* encostado na base: cantos inferiores seguem a curva da tela */
+  border-radius: 0 0 var(--ds-screen-radius-bottom-right, var(--ds-screen-radius-resolved)) var(--ds-screen-radius-bottom-left, var(--ds-screen-radius-resolved));
   background: var(--ds-component-footer-background);
   border-top: var(--ds-border-width-emphasis) solid var(--ds-component-footer-border);
   color: var(--ds-component-footer-text);
@@ -1449,7 +1501,9 @@ pre.ds-code-block { margin: 0; padding: 16px; overflow-x: auto; }
 .ds-sidebar {
   background: var(--ds-component-sidebar-background);
   border-right: var(--ds-border-width-subtle) solid var(--ds-component-sidebar-border);
-  padding: 20px 16px;
+  padding: calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  /* coluna encostada à esquerda: cantos esquerdos seguem a tela */
+  border-radius: var(--ds-screen-radius-top-left, var(--ds-screen-radius-resolved)) 0 0 var(--ds-screen-radius-bottom-left, var(--ds-screen-radius-resolved));
   display: grid;
   align-content: start;
   gap: 8px;
@@ -1875,12 +1929,13 @@ a.ds-media-card:focus-visible { outline: var(--ds-border-width-emphasis) solid v
 .ds-drawer {
   border: 0;
   border-left: var(--ds-border-width-subtle) solid var(--ds-component-drawer-border);
-  border-radius: var(--ds-component-drawer-radius) 0 0 var(--ds-component-drawer-radius);
+  /* lado livre = raio da marca; lado encostado = curva da tela */
+  border-radius: var(--ds-component-drawer-radius) var(--ds-screen-radius-top-right, var(--ds-screen-radius-resolved)) var(--ds-screen-radius-bottom-right, var(--ds-screen-radius-resolved)) var(--ds-component-drawer-radius);
   /* concêntrico: superfície filha a 28px da borda */
   --ds-nested-radius: max(0px, calc(var(--ds-component-drawer-radius) - 28px));
   background: var(--ds-component-drawer-background);
   color: var(--ds-component-drawer-text);
-  padding: 28px;
+  padding: calc(28px + env(safe-area-inset-top)) max(28px, env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) 28px;
   width: min(var(--ds-layout-surface-drawer), calc(100vw - 48px));
   max-width: none;
   height: 100dvh;
@@ -1888,7 +1943,7 @@ a.ds-media-card:focus-visible { outline: var(--ds-border-width-emphasis) solid v
   margin: 0 0 0 auto;
   overflow-y: auto;
 }
-.ds-drawer--left { margin: 0 auto 0 0; border-left: 0; border-right: var(--ds-border-width-subtle) solid var(--ds-component-drawer-border); border-radius: 0 var(--ds-component-drawer-radius) var(--ds-component-drawer-radius) 0; }
+.ds-drawer--left { margin: 0 auto 0 0; border-left: 0; border-right: var(--ds-border-width-subtle) solid var(--ds-component-drawer-border); border-radius: var(--ds-screen-radius-top-left, var(--ds-screen-radius-resolved)) var(--ds-component-drawer-radius) var(--ds-component-drawer-radius) var(--ds-screen-radius-bottom-left, var(--ds-screen-radius-resolved)); }
 .ds-drawer::backdrop { background: var(--ds-component-drawer-overlay); opacity: .55; }
 .ds-drawer[open] { animation: ds-drawer-in var(--ds-motion-duration-base) var(--ds-motion-easing-emphasized); }
 .ds-drawer--left[open] { animation-name: ds-drawer-in-left; }

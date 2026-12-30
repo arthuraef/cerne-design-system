@@ -77,3 +77,5 @@ contraste validado no build nas três marcas, claro e escuro.
 ## Faça / Não faça
 
 Use para poucas ações relacionadas ao botão Nomeie o botão pelo contexto: Idioma, Opções. Não esconda navegação principal em menu Não use Menu para formulário — isso é Select Quando não usar: Escolha em formulário é Select; alternar painel é Tabs; ação direta é Button.
+
+Na folha ancorada na base, os cantos inferiores seguem a curva da tela; os superiores usam o raio da marca (contrato de cantos da tela nos fundamentos).

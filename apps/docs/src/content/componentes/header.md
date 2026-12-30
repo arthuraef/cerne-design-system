@@ -24,6 +24,7 @@ tokens:
   - "component.header.text"
   - "component.header.linkText"
   - "component.header.linkCurrent"
+  - "radius.screenFallback"
 quandoUsar:
   - "Barra superior com marca, navegação principal e ações globais do produto ou site"
   - "Ponto de entrada consistente em todas as páginas, com busca e conta"
@@ -72,3 +73,5 @@ contraste validado no build nas três marcas, claro e escuro.
 ## Faça / Não faça
 
 Mantenha poucos destinos principais Deixe a marca sempre levar ao início. Não transforme o header em menu de tudo Não esconda a navegação sem alternativa no mobile Quando não usar: Navegação lateral profunda é Sidebar; trilha é Breadcrumb.
+
+Encostado no topo da tela, os cantos superiores seguem a curva do aparelho (contrato de cantos da tela nos fundamentos); os inferiores são livres. O respiro superior soma o safe-area inset.

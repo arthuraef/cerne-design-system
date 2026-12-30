@@ -136,6 +136,13 @@
             "segmentado",
             "chips"
           ]
+        },
+        "cantosDaTela": {
+          "description": "Superfícies encostadas na borda da tela (header, footer, folha inferior, drawer, dialog em tela cheia): adaptativo segue a curva do aparelho nos cantos encostados (valor declarado pelo hospedeiro ou aproximação do núcleo); fixo desliga a adaptação e mantém canto reto na borda. Canto livre é sempre o raio da marca.",
+          "enum": [
+            "adaptativo",
+            "fixo"
+          ]
         }
       },
       "required": [
@@ -159,6 +166,12 @@
             "abas",
             "segmentado",
             "chips"
+          ]
+        },
+        "cantosDaTela": {
+          "enum": [
+            "adaptativo",
+            "fixo"
           ]
         }
       },

@@ -61,8 +61,67 @@ import { lucideIcons } from '../lib/icons';
   do Autocomplete e mídia da Figure já consomem. Filho encostado na borda
   (respiro zero, como a mídia do MediaCard) herda o raio do contêiner pelo
   recorte. O segmentado das Tabs já nascia assim: pílula é trilho menos
-  respiro. Dialog adaptativo em tela cheia tem raio zero, e o aninhado
-  acompanha: zero.</p>
+  respiro. Dialog adaptativo em tela cheia segue a curva da tela (seção
+  seguinte), e o aninhado acompanha pela mesma conta.</p>
+
+
+  <h2>Cantos da tela</h2>
+  <p>Cada celular tem uma curva própria no canto da tela — e componente
+  encostado na borda (header, footer, folha inferior, drawer, dialog em
+  tela cheia) com canto reto ou com o raio da marca briga com essa curva.
+  O contrato estende o concêntrico até a borda: <strong>canto encostado
+  segue a curva da tela; canto livre mantém o raio da marca</strong>.
+  Afastada da borda por um respiro <em>g</em>, a superfície usa
+  <code>max(0, raio da tela − g)</code> — a mesma conta do aninhado.</p>
+  <p><strong>O que dá para detectar de verdade:</strong> a web não expõe o
+  raio exato do canto — só os <code>env(safe-area-inset-*)</code>, que dizem
+  onde o conteúdo está seguro, não qual é a curva. Android nativo expõe o
+  raio por canto desde a API 31 (<code>WindowInsets.getRoundedCorner</code>);
+  iOS não tem API pública para isso. Então o Cerne não finge precisão:
+  resolve o valor em três degraus e registra a origem em
+  <code>data-ds-screen-corners-source</code>.</p>
+  <ol>
+    <li><strong>Declarado</strong> — o hospedeiro que conhece o aparelho
+    (app nativo, webview, marca) injeta <code>--ds-screen-radius</code>
+    (ou por canto: <code>--ds-screen-radius-top-left</code> etc., ou
+    <code>data-ds-screen-radius="55"</code> no <code>&lt;html&gt;</code>).
+    Valor declarado sempre vence.</li>
+    <li><strong>Aproximado</strong> — sem declaração, se os safe-area
+    insets indicam tela arredondada (notch, ilha ou indicador de início),
+    o <code>cerne.js</code> aplica a aproximação do núcleo
+    (<code>screen.cornerRadius.approximation</code>, 40px; a marca pode
+    declarar a dela em <code>radius.screenFallback</code>). É aproximação
+    declarada, não medida.</li>
+    <li><strong>Desconhecido</strong> — sem sinal, raio zero: canto reto,
+    como antes. Desconhecido não inventa curva.</li>
+  </ol>
+  <p>A marca desliga a adaptação na realização
+  <code>cantosDaTela: fixo</code> do arquivo dela (o padrão é
+  <code>adaptativo</code>); em runtime, <code>data-ds-screen-corners="off"</code>
+  no <code>&lt;html&gt;</code>. Superfície própria de borda usa os
+  utilitários <code>ds-edge-top</code>, <code>ds-edge-bottom</code>,
+  <code>ds-edge-left</code>, <code>ds-edge-right</code> e
+  <code>ds-edge-fullscreen</code>, com <code>--ds-edge-gap</code> para o
+  respiro quando ela flutua perto da borda. Header, Footer, Sidebar,
+  Drawer, folha do Menu adaptativo, Dialog adaptativo em tela cheia e
+  CommandPalette em tela cheia já consomem o contrato. Para os insets
+  existirem, a página precisa de <code>viewport-fit=cover</code> — e o
+  respiro de segurança continua valendo: seguir a curva não autoriza
+  pôr conteúdo sob o notch.</p>
+  <div style="display:flex;gap:16px;flex-wrap:wrap" aria-hidden="true">
+    {[0, 32, 56].map((raio) => (
+      <figure style="margin:0">
+        <div style={`width:150px;height:260px;border:2px solid var(--ds-color-border-strong);border-radius:${raio}px;overflow:hidden;display:flex;flex-direction:column;background:var(--ds-color-surface-default);--ds-screen-radius-resolved:${raio}px`}>
+          <div class="ds-edge-top" style="background:var(--ds-color-layer-02);padding:14px 12px;font-weight:700">Header</div>
+          <div style="flex:1;padding:12px;color:var(--ds-color-text-secondary)">conteúdo</div>
+          <div class="ds-edge-bottom" style="background:var(--ds-color-layer-02);padding:14px 12px;font-weight:700">Footer</div>
+        </div>
+        <figcaption style="text-align:center;margin-top:6px">tela de {raio}px</figcaption>
+      </figure>
+    ))}
+  </div>
+  <p class="muted">Preview simulado: o mesmo header/footer em três curvas
+  de tela. No aparelho real o valor vem da resolução acima, não do desenho.</p>
 
   <h2>Layout</h2>
   <p>Página, grade e superfícies têm tokens próprios (<code>layout.*</code>), iguais

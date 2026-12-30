@@ -82,3 +82,5 @@ contraste validado no build nas três marcas, claro e escuro.
 ## Faça / Não faça
 
 Feche com o essencial: quem fez, onde mais encontrar Mantenha links secundários aqui, não no header. Não esconda contato ou licença só no rodapé sem outro caminho Quando não usar: Ação principal da página fica no conteúdo, não no Footer.
+
+Encostado na base da tela, os cantos inferiores seguem a curva do aparelho (contrato de cantos da tela nos fundamentos); os superiores são livres. O respiro inferior soma o safe-area inset.

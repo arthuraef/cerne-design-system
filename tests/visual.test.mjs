@@ -189,3 +189,30 @@ test('cantos concêntricos: raio renderizado = contêiner − respiro', async ()
       `${nome}: raio interno ${interno}px, esperado ${esperado}px (contêiner ${externo}px − respiro ${respiro}px)`);
   }
 });
+
+test('cantos da tela: raio derivado = tela − respiro, piso zero', async () => {
+  await page.goto(base + '/fundamentos/', { waitUntil: 'networkidle' });
+  const medidas = await page.evaluate(() => {
+    const host = document.createElement('div');
+    host.style.setProperty('--ds-screen-radius-resolved', '48px');
+    host.innerHTML = `
+      <div class="ds-edge-top" id="edge-top">topo</div>
+      <div class="ds-edge-bottom" id="edge-bottom" style="--ds-edge-gap:12px">base afastada</div>
+      <div class="ds-edge-fullscreen" id="edge-full" style="--ds-edge-gap:60px">respiro maior que a curva</div>
+      <header class="ds-header" id="edge-header"><a class="ds-header__brand" href="#">Marca</a></header>`;
+    document.body.append(host);
+    const px = (id, prop) => parseFloat(getComputedStyle(host.querySelector(id))[prop]);
+    const out = {
+      topo: px('#edge-top', 'borderTopLeftRadius'),
+      baseAfastada: px('#edge-bottom', 'borderBottomLeftRadius'),
+      piso: px('#edge-full', 'borderTopLeftRadius'),
+      header: px('#edge-header', 'borderTopRightRadius'),
+    };
+    host.remove();
+    return out;
+  });
+  assert.ok(Math.abs(medidas.topo - 48) < 0.6, `encostado deveria herdar 48px, veio ${medidas.topo}`);
+  assert.ok(Math.abs(medidas.baseAfastada - 36) < 0.6, `afastado 12px deveria ser 36px, veio ${medidas.baseAfastada}`);
+  assert.equal(medidas.piso, 0, 'respiro maior que a curva tem piso zero');
+  assert.ok(Math.abs(medidas.header - 48) < 0.6, `header deveria seguir a tela, veio ${medidas.header}`);
+});

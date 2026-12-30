@@ -66,9 +66,14 @@ localmente ou como dependência do projeto.
    - MCP: tool `cerne_verify` com o conteúdo.
 2. Cite o resultado (ok/problemas com códigos) na resposta. Sem
    verificação executada, diga "não verificado" — nunca presuma.
-3. Contexto (`cerne context`, `llms.txt`, manifesto) orienta a escrita;
+3. Trabalhando no repositório do Cerne, após qualquer mudança rode
+   `npm run test:changed` (testa só o que mudou, dependentes incluídos,
+   com acessibilidade das páginas afetadas e saída compacta). Corrija só
+   as falhas da sua mudança e repita até verde antes de entregar para
+   revisão humana; `npm run ci` é o gate completo antes de publicar.
+4. Contexto (`cerne context`, `llms.txt`, manifesto) orienta a escrita;
    quem prova é o verificador. Iterar até `ok: true` é o fluxo esperado.
-4. Não invente métricas, compatibilidade, benchmark ou garantia de
+5. Não invente métricas, compatibilidade, benchmark ou garantia de
    acessibilidade além dos pares de contraste declarados e dos testes
    existentes.
 

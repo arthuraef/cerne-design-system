@@ -14,6 +14,7 @@ import {
   flattenTokens, validateComponentTokens, validateDescriptions, REQUIRED_TOKENS, CONTRAST_PAIRS,
   contrastRatio, contrastMinimum, densityCss, DENSITY_COMPONENT_MAP, validateBrand,
 } from '../packages/tokens/scripts/build.mjs';
+import { estimateScreenCornerRadius } from '../packages/components/src/cerne.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(path.join(root, p), 'utf8');
@@ -590,4 +591,39 @@ test('cantos concêntricos: raio interno = contêiner − respiro, piso zero', (
   // regra declarada nos fundamentos
   const fundamentos = read('apps/docs/src/pages/fundamentos.astro');
   assert.ok(fundamentos.includes('Cantos concêntricos') && fundamentos.includes('--ds-nested-radius'), 'fundamentos sem a regra concêntrica');
+});
+
+test('cantos da tela: declarado vence, aproximação só com sinal, desconhecido é zero', () => {
+  // heurística pura: insets de notch/ilha/home indicator ligam a aproximação
+  assert.equal(estimateScreenCornerRadius({ top: 59, bottom: 34 }, 40), 40);
+  assert.equal(estimateScreenCornerRadius({ left: 59, right: 59, bottom: 20 }, 40), 40);
+  assert.equal(estimateScreenCornerRadius({ top: 20, bottom: 0 }, 40), 0, 'tela reta não inventa curva');
+  assert.equal(estimateScreenCornerRadius({}, 40), 0);
+  assert.equal(estimateScreenCornerRadius({ top: 59 }, 0), 0, 'aproximação zero desliga');
+  const css = read('packages/components/src/cerne.css');
+  // contrato: variáveis, desligar, utilitários com respiro concêntrico
+  for (const trecho of [
+    '--ds-screen-radius-resolved: var(--ds-screen-radius);',
+    "html[data-ds-screen-corners='off']",
+    '--ds-edge-radius-top-left: max(0px, calc(var(--ds-screen-radius-top-left, var(--ds-screen-radius-resolved)) - var(--ds-edge-gap)));',
+    '.ds-edge-top { border-radius: var(--ds-edge-radius-top-left) var(--ds-edge-radius-top-right) 0 0; }',
+    '.ds-edge-bottom { border-radius: 0 0 var(--ds-edge-radius-bottom-right) var(--ds-edge-radius-bottom-left); }',
+    '.ds-edge-fullscreen {',
+  ]) assert.ok(css.includes(trecho), `contrato de borda ausente: ${trecho}`);
+  // componentes de borda consomem: canto encostado = tela, livre = marca
+  assert.ok(css.includes('border-radius: var(--ds-screen-radius-top-left, var(--ds-screen-radius-resolved)) var(--ds-screen-radius-top-right, var(--ds-screen-radius-resolved)) 0 0;'), 'Header sem curva da tela');
+  assert.ok(css.includes('border-radius: 0 0 var(--ds-screen-radius-bottom-right, var(--ds-screen-radius-resolved)) var(--ds-screen-radius-bottom-left, var(--ds-screen-radius-resolved));'), 'Footer sem curva da tela');
+  assert.ok(css.includes('border-radius: var(--ds-component-drawer-radius) var(--ds-screen-radius-top-right, var(--ds-screen-radius-resolved)) var(--ds-screen-radius-bottom-right, var(--ds-screen-radius-resolved)) var(--ds-component-drawer-radius);'), 'Drawer sem curva no lado encostado');
+  const reactCss = read('packages/react/src/react.css');
+  assert.ok(reactCss.includes('--ds-screen-radius-bottom-right'), 'React sem paridade de borda');
+  // runtime registra a origem e respeita desligado/declarado
+  const js = read('packages/components/src/cerne.js');
+  for (const origem of ["'declarado'", "'aproximado'", "'desconhecido'", "'desligado'"]) {
+    assert.ok(js.includes(origem), `origem ${origem} não registrada`);
+  }
+  // marca declara a realização; schema e validador conhecem o enum
+  assert.ok(read('schemas/brand.schema.json').includes('"cantosDaTela"'), 'schema sem cantosDaTela');
+  assert.ok(read('tools/validate-brand.mjs').includes("cantosDaTela: ['adaptativo', 'fixo']"), 'validador sem cantosDaTela');
+  const fundamentos = read('apps/docs/src/pages/fundamentos.astro');
+  assert.ok(fundamentos.includes('Cantos da tela') && fundamentos.includes('não expõe o'), 'fundamentos sem o contrato/limite honesto');
 });
