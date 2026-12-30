@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import {
   repoRoot, loadSources, buildManifest, manifestText, buildLlmsTxt,
   verifyContent, validateException, buildContext, listExamples, getExample,
-  findHistoryInAgentContext,
+  findHistoryInAgentContext, CONTEXTO_PUBLICADO, compararAtualidade,
 } from '../tools/lib/cerne-core.mjs';
 import { runEvals } from '../tools/run-evals.mjs';
 
@@ -268,4 +268,41 @@ test('contexto do agente sem histórico de decisões nem bugs conhecidos', () =>
     teste: 'Decisões tomadas em 18/12/2026\nBug conhecido: ver changelog',
   });
   assert.equal(hits.length, 2);
+});
+
+test('contexto publicado: skill instalável, MCP sem clonar e atualidade por hash', () => {
+  // Ponto 6 AI-ready: quem consome de outro repositório instala a skill
+  // com um comando, conecta o MCP da versão publicada e sabe se a cópia
+  // local está velha — sem depender de cópia que envelhece calada.
+  const manifest = buildManifest(sources);
+  assert.equal(manifest.contextoPublicado.manifesto, CONTEXTO_PUBLICADO.manifesto);
+  assert.match(manifest.comandos.instalarSkill, /npx skills add arthuraef\/cerne-design-system/);
+  assert.match(manifest.comandos.conectarMcpSemClonar, /cerne-mcp/);
+  // Arquivos gerados servidos junto das docs, em dia com as fontes.
+  assert.equal(read('apps/docs/public/cerne.manifest.json'), manifestText(sources),
+    'manifesto publicado desatualizado — rode npm run manifest');
+  assert.equal(read('apps/docs/public/skills/cerne-consumidor/SKILL.md'),
+    read('skills/cerne-consumidor/SKILL.md'), 'skill publicada divergente da fonte');
+  // Skill aponta para a fonte publicada e manda conferir a atualidade.
+  const skill = read('skills/cerne-consumidor/SKILL.md');
+  for (const trecho of ['npx skills add arthuraef/cerne-design-system', CONTEXTO_PUBLICADO.manifesto,
+    CONTEXTO_PUBLICADO.llmsTxt, 'cerne_atualidade', 'cerne-mcp']) {
+    assert.ok(skill.includes(trecho), `skill sem: ${trecho}`);
+  }
+  assert.ok(buildLlmsTxt(sources).includes('Instalar e conectar'));
+  assert.ok(buildContext({}, sources).includes('cerne atualidade'));
+  // Pacote carrega o bin do MCP e as fontes que ele lê, para o npx do
+  // repositório funcionar fora do clone.
+  const pkg = JSON.parse(read('package.json'));
+  assert.equal(pkg.bin['cerne-mcp'], 'tools/mcp-server.mjs');
+  for (const f of ['apps/docs/src/content', 'apps/docs/src/lib/registry.json', 'packages/tokens/scripts/build.mjs', 'skills', 'tools']) {
+    assert.ok(pkg.files.includes(f), `package.json files sem ${f}: MCP/CLI quebrariam fora do clone`);
+  }
+  // Atualidade: estados puros, sem rede.
+  const local = { versao: '0.1.0', hashDasFontes: 'abc' };
+  assert.equal(compararAtualidade(local, { versao: '0.1.0', hashDasFontes: 'abc' }).estado, 'atual');
+  assert.equal(compararAtualidade(local, { versao: '0.2.0', hashDasFontes: 'xyz' }).estado, 'defasado');
+  assert.equal(compararAtualidade(local, { versao: '0.1.0', hashDasFontes: 'xyz' }).estado, 'divergente');
+  assert.equal(compararAtualidade(local, null).estado, 'indisponivel');
+  assert.match(compararAtualidade(local, { versao: '0.2.0', hashDasFontes: 'xyz' }).aviso, /velho/);
 });

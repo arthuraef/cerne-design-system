@@ -12,10 +12,55 @@ existe depois de verificada pela CLI ou pelo MCP, com o resultado citado.
 
 ## Instalar esta skill
 
-Copie a pasta `skills/cerne-consumidor/` para o diretório de skills do
-seu agente (ex.: `.claude/skills/` no projeto consumidor). Ela não traz
-código: aponta para o repositório do Cerne, que precisa estar acessível
-localmente ou como dependência do projeto.
+Um comando, no projeto consumidor:
+
+```bash
+npx skills add arthuraef/cerne-design-system --skill cerne-consumidor
+```
+
+Sem o instalador de skills, baixe o arquivo publicado para o diretório
+de skills do seu agente (`.claude/skills/cerne-consumidor/SKILL.md` ou
+`.agents/skills/cerne-consumidor/SKILL.md`):
+
+```bash
+mkdir -p .claude/skills/cerne-consumidor
+curl -fsSL https://arthuraef.github.io/cerne-design-system/skills/cerne-consumidor/SKILL.md \
+  -o .claude/skills/cerne-consumidor/SKILL.md
+```
+
+A skill é um ponteiro fino: o contexto vivo fica na fonte publicada,
+gerada das fontes a cada deploy — manifesto
+https://arthuraef.github.io/cerne-design-system/cerne.manifest.json e
+resumo https://arthuraef.github.io/cerne-design-system/llms.txt.
+Cópia local envelhece; a fonte publicada, não.
+
+## Conectar CLI e MCP sem clonar
+
+```bash
+# MCP (stdio) sempre da versão publicada do repositório:
+npx -y --package=github:arthuraef/cerne-design-system cerne-mcp
+# CLI, idem:
+npx -y --package=github:arthuraef/cerne-design-system cerne component dialog
+```
+
+Configuração MCP típica do projeto consumidor:
+
+```json
+{
+  "mcpServers": {
+    "cerne": {
+      "command": "npx",
+      "args": ["-y", "--package=github:arthuraef/cerne-design-system", "cerne-mcp"]
+    }
+  }
+}
+```
+
+Antes de confiar no contexto servido, confira a atualidade: tool MCP
+`cerne_atualidade` ou CLI `cerne atualidade` comparam o hash das
+fontes desta cópia com o manifesto publicado. Estado diferente de
+`atual` significa contexto possivelmente velho: avise e atualize
+(reinstale a skill / rode o npx de novo) em vez de construir sobre ele.
 
 ## Consumir tokens e componentes
 
@@ -62,7 +107,7 @@ localmente ou como dependência do projeto.
 
 1. Antes de afirmar "está conforme o Cerne", rode a verificação sobre o
    conteúdo final:
-   - CLI: `npm run cerne -- verify <arquivo>` (no repo do Cerne), ou
+   - CLI: `cerne verify <arquivo>` (instalada ou via npx do repositório), ou
    - MCP: tool `cerne_verify` com o conteúdo.
 2. Cite o resultado (ok/problemas com códigos) na resposta. Sem
    verificação executada, diga "não verificado" — nunca presuma.
@@ -93,6 +138,6 @@ auditoria; vencida ou incompleta bloqueia.
 
 Versão 0.1.0 experimental: fixe a versão que consome; contratos e APIs
 podem mudar em minor 0.x.
-MCP testado com o SDK oficial via stdio (`docs/mcp.md`); clientes
-específicos não foram executados. Acessibilidade AA garantida nos pares
+MCP testado com o SDK oficial via stdio; clientes específicos não
+foram executados neste ambiente. Acessibilidade AA garantida nos pares
 declarados e regras testadas, não conformidade global.

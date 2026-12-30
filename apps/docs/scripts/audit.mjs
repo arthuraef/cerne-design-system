@@ -228,6 +228,8 @@ try {
   const generated = [
     ['cerne.manifest.json', manifestText(sources)],
     ['apps/docs/public/llms.txt', buildLlmsTxt(sources)],
+    ['apps/docs/public/cerne.manifest.json', manifestText(sources)],
+    ['apps/docs/public/skills/cerne-consumidor/SKILL.md', readFileSync(path.join(repoRoot, 'skills/cerne-consumidor/SKILL.md'), 'utf8')],
     ['exports/elyx/tokens.json', buildElyxExport(sources).tokensJson],
     ['exports/elyx/tokens.css', buildElyxExport(sources).css],
   ];

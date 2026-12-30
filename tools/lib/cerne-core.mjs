@@ -20,6 +20,73 @@ export const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)
 const read = (p) => readFileSync(path.join(repoRoot, p), 'utf8');
 const readJson = (p) => JSON.parse(read(p));
 
+// ---------- contexto publicado (ponto 6 AI-ready) ----------
+// Quem consome de outro repositório não pode depender de cópia local que
+// envelhece: manifesto, llms.txt e a skill de consumo são gerados das
+// fontes e servidos junto das docs a cada deploy (arquivos gerados em
+// apps/docs/public/, com gate de drift no auditor). O hashDasFontes do
+// manifesto publicado é a referência de atualidade: a cópia local
+// compara o próprio hash com ele (CLI `cerne atualidade`, MCP
+// `cerne_atualidade`) e avisa em vez de servir contexto velho calado.
+export const CONTEXTO_PUBLICADO = {
+  documentacao: 'https://arthuraef.github.io/cerne-design-system/',
+  paginaParaAgentes: 'https://arthuraef.github.io/cerne-design-system/agentes/',
+  manifesto: 'https://arthuraef.github.io/cerne-design-system/cerne.manifest.json',
+  llmsTxt: 'https://arthuraef.github.io/cerne-design-system/llms.txt',
+  skill: 'https://arthuraef.github.io/cerne-design-system/skills/cerne-consumidor/SKILL.md',
+  repositorio: 'https://github.com/arthuraef/cerne-design-system',
+  instalarSkill: 'npx skills add arthuraef/cerne-design-system --skill cerne-consumidor',
+  conectarMcp: 'npx -y --package=github:arthuraef/cerne-design-system cerne-mcp',
+  cliSemClonar: 'npx -y --package=github:arthuraef/cerne-design-system cerne <comando>',
+};
+
+function compararVersao(a, b) {
+  const pa = String(a ?? '0').split('.').map((n) => Number.parseInt(n, 10) || 0);
+  const pb = String(b ?? '0').split('.').map((n) => Number.parseInt(n, 10) || 0);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i += 1) {
+    if ((pa[i] ?? 0) !== (pb[i] ?? 0)) return (pa[i] ?? 0) < (pb[i] ?? 0) ? -1 : 1;
+  }
+  return 0;
+}
+
+/**
+ * Compara a cópia local com o manifesto publicado. Função pura: quem
+ * busca a rede é a CLI/MCP. Estados: atual | defasado (versão local
+ * menor) | divergente (mesma versão, hash diferente: cópia velha ou
+ * trabalho ainda não publicado) | indisponivel (sem manifesto legível).
+ */
+export function compararAtualidade(local, publicado) {
+  const base = {
+    versaoLocal: local?.versao ?? null,
+    hashLocal: local?.hashDasFontes ?? null,
+    versaoPublicada: publicado?.versao ?? null,
+    hashPublicado: publicado?.hashDasFontes ?? null,
+    manifestoPublicado: CONTEXTO_PUBLICADO.manifesto,
+  };
+  if (!publicado?.hashDasFontes) {
+    return { ...base, estado: 'indisponivel', aviso: 'Não foi possível ler o manifesto publicado; a atualidade desta cópia não foi confirmada. Continue sem presumir que ela é a mais recente.' };
+  }
+  if (local?.hashDasFontes === publicado.hashDasFontes) {
+    return { ...base, estado: 'atual', aviso: 'Esta cópia corresponde ao contexto publicado.' };
+  }
+  if (compararVersao(local?.versao, publicado.versao) < 0) {
+    return { ...base, estado: 'defasado', aviso: `Esta cópia é da versão ${base.versaoLocal} e a publicada é ${base.versaoPublicada}: o contexto servido pode estar velho. Atualize antes de confiar nele (skill: ${CONTEXTO_PUBLICADO.instalarSkill}; MCP/CLI sem clonar: ${CONTEXTO_PUBLICADO.conectarMcp}).` };
+  }
+  return { ...base, estado: 'divergente', aviso: 'O hash desta cópia difere do manifesto publicado na mesma versão: ou a cópia é antiga, ou há trabalho local ainda não publicado. Não presuma que o contexto é o atual; confira a página para agentes.' };
+}
+
+/** Busca o manifesto publicado e compara com as fontes locais. */
+export async function verificarAtualidade(sources = loadSources(), { url = CONTEXTO_PUBLICADO.manifesto, timeoutMs = 5000 } = {}) {
+  const local = { versao: sources.pkg.version, hashDasFontes: sourcesHash() };
+  try {
+    const resposta = await fetch(url, { signal: AbortSignal.timeout(timeoutMs), headers: { accept: 'application/json' } });
+    if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
+    return compararAtualidade(local, await resposta.json());
+  } catch (error) {
+    return { ...compararAtualidade(local, null), erro: String(error?.message ?? error) };
+  }
+}
+
 export function cssVarName(tokenPath) {
   return `--ds-${tokenPath.replace(/[A-Z]/g, (l) => `-${l.toLowerCase()}`).replaceAll('.', '-')}`;
 }
@@ -381,6 +448,10 @@ export function buildManifest(sources = loadSources()) {
     idioma: 'pt-BR',
     geradoDe: 'fontes reais do repositório (tokens JSON, páginas de componente, registro, CSS) via tools/generate-manifest.mjs — não editar à mão',
     hashDasFontes: sourcesHash(),
+    contextoPublicado: {
+      ...CONTEXTO_PUBLICADO,
+      comoSaberSeEstaAtual: 'Compare o hashDasFontes desta cópia com o do manifesto publicado (CLI: cerne atualidade; MCP: cerne_atualidade). Hash igual = contexto atual; diferente = aviso explícito, nunca silêncio.',
+    },
     principios: [
       'Decisões explícitas: resolvida, delegável, julgamento e exceção são categorias visíveis.',
       'Marca escolhe valores dentro da superfície configurável; não redefine semântica, comportamento ou acessibilidade.',
@@ -393,7 +464,7 @@ export function buildManifest(sources = loadSources()) {
       'Versão 0.1.0 experimental: contratos e APIs podem mudar em minor 0.x; fixe a versão que consome.',
       'Núcleo CSS/HTML + JS, com camada React sobre os mesmos contratos; a intenção e os limites são do núcleo, a realização visual é da marca.',
       'Acessibilidade: contraste validado nos pares declarados e regras determinísticas testadas; não alegue conformidade global nem revisão manual com tecnologia assistiva.',
-      'MCP local de leitura/validação; não aprova exceção, não altera contrato, não publica.',
+      'MCP de leitura/validação (local ou via npx do repositório); não aprova exceção, não altera contrato, não publica. Contexto de cópia antiga não é atual: confira com cerne atualidade.',
     ],
     marcas: brands.map((b) => ({
       id: b.brandId, nome: b.metadata.name, tipo: b.metadata.kind, status: b.metadata.status,
@@ -471,14 +542,20 @@ export function buildManifest(sources = loadSources()) {
     comandos: {
       ci: 'npm run ci',
       auditoria: 'npm run audit',
-      cli: 'npm run cerne -- <comando> (audit | components | component <slug> | examples [termo] | example <slug> | presets | tokens | token <caminho> | context | verify <arquivo> | evals | exceptions | manifest)',
+      cli: 'npm run cerne -- <comando> (audit | components | component <slug> | examples [termo] | example <slug> | presets | tokens | token <caminho> | context | verify <arquivo> | evals | exceptions | manifest | atualidade)',
       mcp: 'npm run mcp (stdio, JSON-RPC; somente leitura/validação)',
+      instalarSkill: CONTEXTO_PUBLICADO.instalarSkill,
+      conectarMcpSemClonar: CONTEXTO_PUBLICADO.conectarMcp,
+      cliSemClonar: CONTEXTO_PUBLICADO.cliSemClonar,
+      verificarAtualidade: 'cerne atualidade (CLI) ou cerne_atualidade (MCP): compara o hashDasFontes local com o manifesto publicado',
       evals: 'npm run evals',
       manifesto: 'npm run manifest (regenera) / npm run manifest:check (falha se desatualizado)',
     },
     interfacesParaAgentes: {
-      manifesto: 'cerne.manifest.json',
-      llmsTxt: 'apps/docs/public/llms.txt (servido como /llms.txt no site de docs)',
+      manifesto: CONTEXTO_PUBLICADO.manifesto,
+      llmsTxt: CONTEXTO_PUBLICADO.llmsTxt,
+      skillDeConsumo: CONTEXTO_PUBLICADO.skill,
+      paginaParaAgentes: CONTEXTO_PUBLICADO.paginaParaAgentes,
       cli: 'tools/cerne.mjs',
       mcp: 'tools/mcp-server.mjs',
       schemas: 'schemas/',
@@ -536,14 +613,22 @@ export function buildLlmsTxt(sources = loadSources()) {
     '',
     ...m.tokens.semanticos.map((t) => `- \`${t.caminho}\` (${t.variavelCss}): ${t.descricao}`),
     '',
+    '## Instalar e conectar (projeto consumidor, sem clonar)',
+    '',
+    `- Skill de consumo (um comando): \`${CONTEXTO_PUBLICADO.instalarSkill}\``,
+    `- MCP sempre da versão publicada do repositório: \`${CONTEXTO_PUBLICADO.conectarMcp}\``,
+    `- CLI sem clonar: \`${CONTEXTO_PUBLICADO.cliSemClonar}\``,
+    `- Manifesto publicado (gerado das fontes a cada deploy): ${CONTEXTO_PUBLICADO.manifesto}`,
+    `- Skill publicada: ${CONTEXTO_PUBLICADO.skill}`,
+    '- Atualidade: compare o hashDasFontes da sua cópia com o do manifesto publicado (CLI `cerne atualidade`, MCP `cerne_atualidade`). Diferente = contexto possivelmente velho; atualize em vez de confiar.',
+    '',
     '## Como verificar (sem login, sem MCP obrigatório)',
     '',
     `- Auditoria completa: \`${m.comandos.ci}\``,
     `- CLI: \`${m.comandos.cli}\``,
     `- MCP local (opcional, leitura/validação): \`${m.comandos.mcp}\``,
     `- Evals determinísticas: \`${m.comandos.evals}\``,
-    '- Manifesto legível por máquina: cerne.manifest.json',
-    '- Página para agentes: /agentes/',
+    `- Página para agentes: ${CONTEXTO_PUBLICADO.paginaParaAgentes}`,
     '',
     '## Limites',
     '',
@@ -590,7 +675,8 @@ export function buildContext({ component = null } = {}, sources = loadSources())
   const lines = [
     '# Contexto Cerne para agente',
     '',
-    `Status: ${m.status}, licença ${m.licenca}, versão ${m.versao}.`,
+    `Status: ${m.status}, licença ${m.licenca}, versão ${m.versao}. Hash das fontes: ${m.hashDasFontes}.`,
+    `Contexto publicado: manifesto ${CONTEXTO_PUBLICADO.manifesto} · llms.txt ${CONTEXTO_PUBLICADO.llmsTxt} · skill ${CONTEXTO_PUBLICADO.skill}. Se o hash desta cópia diferir do manifesto publicado, ela pode estar velha: rode \`cerne atualidade\` (CLI) ou \`cerne_atualidade\` (MCP) e atualize antes de confiar.`,
     '',
     '## Regras obrigatórias',
     '',

@@ -6,7 +6,7 @@ import { writeFileSync } from 'node:fs';
 import path from 'node:path';
 import {
   repoRoot, loadSources, listComponents, getComponent, listTokens, getToken,
-  buildContext, listScreenPresets, ADAPTIVE_CONTEXTS, verifyFile, auditProject, loadExceptions, loadDeprecations, manifestText, listExamples, getExample,
+  buildContext, listScreenPresets, ADAPTIVE_CONTEXTS, verifyFile, auditProject, loadExceptions, loadDeprecations, manifestText, listExamples, getExample, verificarAtualidade,
 } from './lib/cerne-core.mjs';
 import { runEvals } from './run-evals.mjs';
 
@@ -41,6 +41,7 @@ const HELP = `Cerne — CLI local (leitura e validação; nada é publicado)
   npm run cerne -- exceptions                lista exceções registradas e validade
   npm run cerne -- deprecations              lista deprecações e versão de remoção
   npm run cerne -- manifest                  imprime o manifesto (JSON)
+  npm run cerne -- atualidade                compara esta cópia com o manifesto publicado (hash das fontes)
 
   --json em qualquer comando para saída legível por máquina.`;
 
@@ -179,6 +180,18 @@ try {
     case 'manifest':
       console.log(manifestText(sources).trimEnd());
       break;
+    case 'atualidade': {
+      const r = await verificarAtualidade(sources);
+      out(r, [
+        `Estado: ${r.estado} (local ${r.versaoLocal} · publicado ${r.versaoPublicada ?? '?'})`,
+        r.aviso,
+        `Manifesto publicado: ${r.manifestoPublicado}`,
+      ].join('\n'));
+      // Indisponível (sem rede) não bloqueia o trabalho offline; defasado
+      // ou divergente sai com erro para o agente não confiar calado.
+      if (r.estado === 'defasado' || r.estado === 'divergente') process.exit(1);
+      break;
+    }
     default:
       console.error(`comando desconhecido: ${command}\n\n${HELP}`);
       process.exit(2);

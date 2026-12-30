@@ -7,7 +7,19 @@
   "licenca": "MIT",
   "idioma": "pt-BR",
   "geradoDe": "fontes reais do repositório (tokens JSON, páginas de componente, registro, CSS) via tools/generate-manifest.mjs — não editar à mão",
-  "hashDasFontes": "0673c458e07c59b392ba7aadd32dbdfbeec5594d2f9bfe5ccf5a92a274ece9a5",
+  "hashDasFontes": "84b9556fe95ba90b6859a065dbd4fc77c69fbcb75c01e60f873d3ea4685956c7",
+  "contextoPublicado": {
+    "documentacao": "https://arthuraef.github.io/cerne-design-system/",
+    "paginaParaAgentes": "https://arthuraef.github.io/cerne-design-system/agentes/",
+    "manifesto": "https://arthuraef.github.io/cerne-design-system/cerne.manifest.json",
+    "llmsTxt": "https://arthuraef.github.io/cerne-design-system/llms.txt",
+    "skill": "https://arthuraef.github.io/cerne-design-system/skills/cerne-consumidor/SKILL.md",
+    "repositorio": "https://github.com/arthuraef/cerne-design-system",
+    "instalarSkill": "npx skills add arthuraef/cerne-design-system --skill cerne-consumidor",
+    "conectarMcp": "npx -y --package=github:arthuraef/cerne-design-system cerne-mcp",
+    "cliSemClonar": "npx -y --package=github:arthuraef/cerne-design-system cerne <comando>",
+    "comoSaberSeEstaAtual": "Compare o hashDasFontes desta cópia com o do manifesto publicado (CLI: cerne atualidade; MCP: cerne_atualidade). Hash igual = contexto atual; diferente = aviso explícito, nunca silêncio."
+  },
   "principios": [
     "Decisões explícitas: resolvida, delegável, julgamento e exceção são categorias visíveis.",
     "Marca escolhe valores dentro da superfície configurável; não redefine semântica, comportamento ou acessibilidade.",
@@ -20,7 +32,7 @@
     "Versão 0.1.0 experimental: contratos e APIs podem mudar em minor 0.x; fixe a versão que consome.",
     "Núcleo CSS/HTML + JS, com camada React sobre os mesmos contratos; a intenção e os limites são do núcleo, a realização visual é da marca.",
     "Acessibilidade: contraste validado nos pares declarados e regras determinísticas testadas; não alegue conformidade global nem revisão manual com tecnologia assistiva.",
-    "MCP local de leitura/validação; não aprova exceção, não altera contrato, não publica."
+    "MCP de leitura/validação (local ou via npx do repositório); não aprova exceção, não altera contrato, não publica. Contexto de cópia antiga não é atual: confira com cerne atualidade."
   ],
   "marcas": [
     {
@@ -19323,14 +19335,20 @@
   "comandos": {
     "ci": "npm run ci",
     "auditoria": "npm run audit",
-    "cli": "npm run cerne -- <comando> (audit | components | component <slug> | examples [termo] | example <slug> | presets | tokens | token <caminho> | context | verify <arquivo> | evals | exceptions | manifest)",
+    "cli": "npm run cerne -- <comando> (audit | components | component <slug> | examples [termo] | example <slug> | presets | tokens | token <caminho> | context | verify <arquivo> | evals | exceptions | manifest | atualidade)",
     "mcp": "npm run mcp (stdio, JSON-RPC; somente leitura/validação)",
+    "instalarSkill": "npx skills add arthuraef/cerne-design-system --skill cerne-consumidor",
+    "conectarMcpSemClonar": "npx -y --package=github:arthuraef/cerne-design-system cerne-mcp",
+    "cliSemClonar": "npx -y --package=github:arthuraef/cerne-design-system cerne <comando>",
+    "verificarAtualidade": "cerne atualidade (CLI) ou cerne_atualidade (MCP): compara o hashDasFontes local com o manifesto publicado",
     "evals": "npm run evals",
     "manifesto": "npm run manifest (regenera) / npm run manifest:check (falha se desatualizado)"
   },
   "interfacesParaAgentes": {
-    "manifesto": "cerne.manifest.json",
-    "llmsTxt": "apps/docs/public/llms.txt (servido como /llms.txt no site de docs)",
+    "manifesto": "https://arthuraef.github.io/cerne-design-system/cerne.manifest.json",
+    "llmsTxt": "https://arthuraef.github.io/cerne-design-system/llms.txt",
+    "skillDeConsumo": "https://arthuraef.github.io/cerne-design-system/skills/cerne-consumidor/SKILL.md",
+    "paginaParaAgentes": "https://arthuraef.github.io/cerne-design-system/agentes/",
     "cli": "tools/cerne.mjs",
     "mcp": "tools/mcp-server.mjs",
     "schemas": "schemas/",

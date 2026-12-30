@@ -239,18 +239,26 @@
 - `border.width.strong` (--ds-border-width-strong): Borda forte: foco, seleção e estado que precisa saltar (2px). Não usar como divisória comum.
 - `border.width.emphasis` (--ds-border-width-emphasis): Ênfase máxima de borda (3px): indicador ativo e destaque raro. Uso frequente achata a hierarquia — padrão é standard.
 
+## Instalar e conectar (projeto consumidor, sem clonar)
+
+- Skill de consumo (um comando): `npx skills add arthuraef/cerne-design-system --skill cerne-consumidor`
+- MCP sempre da versão publicada do repositório: `npx -y --package=github:arthuraef/cerne-design-system cerne-mcp`
+- CLI sem clonar: `npx -y --package=github:arthuraef/cerne-design-system cerne <comando>`
+- Manifesto publicado (gerado das fontes a cada deploy): https://arthuraef.github.io/cerne-design-system/cerne.manifest.json
+- Skill publicada: https://arthuraef.github.io/cerne-design-system/skills/cerne-consumidor/SKILL.md
+- Atualidade: compare o hashDasFontes da sua cópia com o do manifesto publicado (CLI `cerne atualidade`, MCP `cerne_atualidade`). Diferente = contexto possivelmente velho; atualize em vez de confiar.
+
 ## Como verificar (sem login, sem MCP obrigatório)
 
 - Auditoria completa: `npm run ci`
-- CLI: `npm run cerne -- <comando> (audit | components | component <slug> | examples [termo] | example <slug> | presets | tokens | token <caminho> | context | verify <arquivo> | evals | exceptions | manifest)`
+- CLI: `npm run cerne -- <comando> (audit | components | component <slug> | examples [termo] | example <slug> | presets | tokens | token <caminho> | context | verify <arquivo> | evals | exceptions | manifest | atualidade)`
 - MCP local (opcional, leitura/validação): `npm run mcp (stdio, JSON-RPC; somente leitura/validação)`
 - Evals determinísticas: `npm run evals`
-- Manifesto legível por máquina: cerne.manifest.json
-- Página para agentes: /agentes/
+- Página para agentes: https://arthuraef.github.io/cerne-design-system/agentes/
 
 ## Limites
 
 - Versão 0.1.0 experimental: contratos e APIs podem mudar em minor 0.x; fixe a versão que consome.
 - Núcleo CSS/HTML + JS, com camada React sobre os mesmos contratos; a intenção e os limites são do núcleo, a realização visual é da marca.
 - Acessibilidade: contraste validado nos pares declarados e regras determinísticas testadas; não alegue conformidade global nem revisão manual com tecnologia assistiva.
-- MCP local de leitura/validação; não aprova exceção, não altera contrato, não publica.
+- MCP de leitura/validação (local ou via npx do repositório); não aprova exceção, não altera contrato, não publica. Contexto de cópia antiga não é atual: confira com cerne atualidade.

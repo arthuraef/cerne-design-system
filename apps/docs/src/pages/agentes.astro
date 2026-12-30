@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Para agentes" current="/agentes/" description="Como humanos e agentes consultam e verificam o Cerne: manifesto, llms.txt, CLI, MCP local e evals.">
+<Base title="Para agentes" current="/agentes/" description="Como instalar a skill de consumo, conectar o MCP sem clonar, consultar o contexto publicado e verificar o Cerne.">
   <p class="kicker">Para agentes</p>
   <h1 class="page">Contexto sem login, verificação sem achismo.</h1>
   <p class="lede">
@@ -10,34 +10,53 @@ import Base from '../layouts/Base.astro';
     verificada por comando, com erro acionável.
   </p>
 
-  <h2>Comece pelo contexto</h2>
+  <h2>Instale a skill no seu projeto</h2>
+  <p>
+    Um comando instala a skill de consumo no projeto que usa o Cerne.
+    Ela é um ponteiro fino: o contexto vivo fica na fonte publicada,
+    gerada das fontes a cada deploy — cópia local envelhece, a fonte
+    publicada não.
+  </p>
   <ul class="clean">
-    <li><a href="/llms.txt"><code>/llms.txt</code></a> — resumo público para agentes: regras, componentes, tokens, comandos e limites. Gerado das fontes; se as fontes mudam e ele não, a auditoria falha.</li>
-    <li><code>cerne.manifest.json</code> — manifesto legível por máquina com princípios, marcas, componentes, exemplos e tokens por marca/modo.</li>
-    <li><code>npm run cerne -- context</code> — pacote de contexto em markdown para colar num agente (aceita <code>--component button</code> para focar).</li>
+    <li><code>npx skills add arthuraef/cerne-design-system --skill cerne-consumidor</code></li>
+    <li>Sem o instalador de skills, baixe <a href="/skills/cerne-consumidor/SKILL.md">a skill publicada</a> para <code>.claude/skills/cerne-consumidor/SKILL.md</code> (ou <code>.agents/skills/…</code>) do seu projeto.</li>
+  </ul>
+
+  <h2>Contexto publicado, sempre da versão atual</h2>
+  <ul class="clean">
+    <li><a href="/cerne.manifest.json"><code>/cerne.manifest.json</code></a> — manifesto legível por máquina: princípios, marcas, componentes com quando usar/não usar e faça/não faça, exemplos e tokens. Gerado das fontes e servido junto destas docs a cada deploy.</li>
+    <li><a href="/llms.txt"><code>/llms.txt</code></a> — resumo público para agentes: regras, componentes, exemplos, tokens, comandos e limites. Se as fontes mudam e ele não, a auditoria falha.</li>
+    <li><code>cerne atualidade</code> (CLI) ou <code>cerne_atualidade</code> (MCP) — compara o hash das fontes da sua cópia com o manifesto publicado. Diferente de <em>atual</em> é aviso explícito de contexto possivelmente velho, nunca silêncio.</li>
+  </ul>
+
+  <h2>Conecte o MCP sem clonar</h2>
+  <p>
+    O servidor MCP é de leitura e validação, com as mesmas consultas da
+    CLI — listar e obter componentes, exemplos de composição e tokens,
+    manifesto, contexto, verificação, atualidade e auditoria. Rodando
+    via npx do repositório, ele serve sempre a versão publicada:
+  </p>
+  <ul class="clean">
+    <li><code>npx -y --package=github:arthuraef/cerne-design-system cerne-mcp</code></li>
+    <li>Na configuração MCP do projeto consumidor, o comando é <code>npx</code> com argumentos <code>-y</code>, <code>--package=github:arthuraef/cerne-design-system</code> e <code>cerne-mcp</code>.</li>
+    <li>O servidor não aprova exceção, não altera contrato e não publica nada; julgamento e exceção continuam escalados ao mantenedor.</li>
   </ul>
 
   <h2>Consulte e verifique pela CLI</h2>
   <p>
     A CLI é a camada de enforcement independente de ferramenta ou modelo:
-    quem não tem MCP não perde nenhuma garantia.
+    quem não tem MCP não perde nenhuma garantia. Sem clonar:
+    <code>npx -y --package=github:arthuraef/cerne-design-system cerne &lt;comando&gt;</code>.
+    Dentro do repositório, os mesmos comandos são <code>npm run cerne -- &lt;comando&gt;</code>.
   </p>
   <ul class="clean">
-    <li><code>npm run cerne -- components</code> e <code>component &lt;slug&gt;</code> — contratos estruturados, com quando usar/não usar e faça/não faça.</li>
-    <li><code>npm run cerne -- examples [termo]</code> e <code>example &lt;slug&gt;</code> — <a href="/exemplos/">exemplos de composição</a> em tela real, com nome de uso+estado e código copiável. Procure um antes de montar uma tela do zero.</li>
-    <li><code>npm run cerne -- tokens semantic</code> e <code>token &lt;caminho&gt;</code> — tokens com valores por marca.</li>
-    <li><code>npm run cerne -- verify &lt;arquivo&gt;</code> — verifica HTML/CSS consumidor: cor ou raio bruto, classe ou token inventado, Button de navegação, duas ações primárias, campo sem rótulo.</li>
-    <li><code>npm run cerne -- audit</code> e <code>npm run ci</code> — auditoria de drift e pipeline completo, com código de saída correto para CI.</li>
+    <li><code>cerne components</code> e <code>component &lt;slug&gt;</code> — contratos estruturados, com quando usar/não usar e faça/não faça.</li>
+    <li><code>cerne examples [termo]</code> e <code>example &lt;slug&gt;</code> — <a href="/exemplos/">exemplos de composição</a> em tela real, com nome de uso+estado e código copiável. Procure um antes de montar uma tela do zero.</li>
+    <li><code>cerne tokens semantic</code> e <code>token &lt;caminho&gt;</code> — tokens com valores por marca.</li>
+    <li><code>cerne verify &lt;arquivo&gt;</code> — verifica HTML/CSS consumidor: cor ou raio bruto, classe ou token inventado, Button de navegação, duas ações primárias, campo sem rótulo.</li>
+    <li><code>cerne context</code> — pacote de contexto em markdown para colar num agente (aceita <code>--component button</code> para focar).</li>
+    <li><code>cerne audit</code> — auditoria de drift, com código de saída correto para CI.</li>
   </ul>
-
-  <h2>MCP local, opcional</h2>
-  <p>
-    <code>npm run mcp</code> sobe um servidor MCP local (stdio) de leitura e
-    validação com as mesmas consultas da CLI — listar e obter componentes,
-    exemplos de composição e tokens, manifesto, contexto, verificação e auditoria. É a mesma lógica,
-    sem regra paralela. O servidor não aprova exceção, não altera contrato e
-    não publica nada; julgamento e exceção continuam escalados ao mantenedor.
-  </p>
 
   <h2>Evals honestas</h2>
   <p>

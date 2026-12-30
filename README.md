@@ -48,6 +48,18 @@ npm run cerne -- context --component button   # contexto para colar num agente
 npm run mcp       # servidor MCP local (stdio, leitura/validação)
 ```
 
+## Consumir de outro projeto (agente)
+
+```bash
+npx skills add arthuraef/cerne-design-system --skill cerne-consumidor
+npx -y --package=github:arthuraef/cerne-design-system cerne-mcp   # MCP da versão publicada
+npx -y --package=github:arthuraef/cerne-design-system cerne atualidade
+```
+
+O contexto publicado (manifesto e llms.txt gerados das fontes a cada
+deploy) vive junto das docs:
+https://arthuraef.github.io/cerne-design-system/agentes/
+
 Site de documentação local: `npm --prefix apps/docs run dev` (ou `build` +
 `preview`). Exemplo consumidor fora do site:
 [examples/cabecalho-de-artigo/](examples/cabecalho-de-artigo/index.html).

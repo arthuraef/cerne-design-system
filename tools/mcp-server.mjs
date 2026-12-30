@@ -7,7 +7,7 @@
 import { createInterface } from 'node:readline';
 import {
   loadSources, listComponents, getComponent, listTokens, getToken,
-  buildContext, verifyContent, auditProject, buildManifest, listExamples, getExample,
+  buildContext, verifyContent, auditProject, buildManifest, listExamples, getExample, verificarAtualidade,
 } from './lib/cerne-core.mjs';
 
 const sources = loadSources();
@@ -72,6 +72,12 @@ const TOOLS = [
     run: ({ content, filename = 'conteudo.html' }) => verifyContent(content, filename, sources),
   },
   {
+    name: 'cerne_atualidade',
+    description: 'Compara esta cópia do Cerne com o manifesto publicado (hash das fontes): atual, defasado, divergente ou indisponivel. Rode antes de confiar no contexto servido; se não estiver atual, avise e atualize em vez de usar contexto velho.',
+    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+    run: () => verificarAtualidade(sources),
+  },
+  {
     name: 'cerne_audit',
     description: 'Roda o auditor de drift do projeto (doc ↔ registro ↔ tokens ↔ manifesto ↔ llms.txt) e devolve o relatório.',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
@@ -83,7 +89,7 @@ function send(message) {
   process.stdout.write(`${JSON.stringify(message)}\n`);
 }
 
-function handle(request) {
+async function handle(request) {
   const { id, method, params = {} } = request;
   const reply = (result) => { if (id !== undefined) send({ jsonrpc: '2.0', id, result }); };
   const replyError = (code, message) => { if (id !== undefined) send({ jsonrpc: '2.0', id, error: { code, message } }); };
@@ -94,7 +100,7 @@ function handle(request) {
         protocolVersion: params.protocolVersion ?? '2024-11-05',
         capabilities: { tools: {} },
         serverInfo: { name: 'cerne', version: sources.pkg.version },
-        instructions: 'Cerne local e experimental. Use as tools para consultar componentes/tokens e verificar código consumidor. Julgamento e exceção devem ser escalados ao mantenedor; este servidor não aprova exceções nem publica.',
+        instructions: 'Cerne experimental, somente leitura/validação. Antes de confiar no contexto, rode cerne_atualidade: se esta cópia estiver defasada ou divergente do manifesto publicado, avise e atualize. Use as tools para consultar componentes, exemplos e tokens e verificar código consumidor. Julgamento e exceção devem ser escalados ao mantenedor; este servidor não aprova exceções nem publica.',
       });
       break;
     case 'notifications/initialized':
@@ -110,7 +116,7 @@ function handle(request) {
       const tool = TOOLS.find((t) => t.name === params.name);
       if (!tool) { replyError(-32602, `tool desconhecida: ${params.name}`); break; }
       try {
-        const result = tool.run(params.arguments ?? {});
+        const result = await tool.run(params.arguments ?? {});
         reply({ content: [{ type: 'text', text: JSON.stringify(result, null, 2) }], isError: false });
       } catch (error) {
         reply({ content: [{ type: 'text', text: error.message }], isError: true });
@@ -125,6 +131,7 @@ function handle(request) {
 // Teto de entrada: mensagem gigante não derruba o servidor nem estoura a
 // memória do cliente; devolve erro acionável e segue vivo (resiliencia.md).
 const MAX_LINHA_BYTES = 1_000_000;
+let fila = Promise.resolve();
 const rl = createInterface({ input: process.stdin });
 rl.on('line', (line) => {
   if (!line.trim()) return;
@@ -139,5 +146,7 @@ rl.on('line', (line) => {
     send({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'JSON inválido' } });
     return;
   }
-  handle(request);
+  // Fila sequencial: a tool de atualidade faz rede e não pode responder
+  // fora de ordem nem travar as seguintes além do próprio timeout.
+  fila = fila.then(() => handle(request)).catch(() => {});
 });

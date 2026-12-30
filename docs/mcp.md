@@ -12,7 +12,8 @@ em `tests/mcp-client.test.mjs`, rodando no CI (`npm run test:mcp`).
 Provado nesse teste:
 
 - handshake `initialize` (servidor se anuncia como `cerne`);
-- `tools/list` com as 8 tools e seus `inputSchema`;
+- `tools/list` com as tools e seus `inputSchema` (hoje 11, incluindo
+  exemplos de composição e atualidade);
 - `tools/call` em `cerne_list_components`, `cerne_get_component`,
   `cerne_context` e `cerne_verify` (conteúdo válido aprova; cor bruta
   reprova com `RAW_COLOR`);
@@ -37,17 +38,34 @@ ponto de partida, não como garantia.
 | `cerne_context` | pacote de contexto em markdown (opcionalmente por componente) |
 | `cerne_verify` | verifica HTML/CSS consumidor e devolve problemas acionáveis |
 | `cerne_audit` | auditor de drift do projeto |
+| `cerne_atualidade` | compara esta cópia com o manifesto publicado (hash das fontes) |
 
 ## Conectar
 
-Pré-requisito: este repositório clonado localmente e Node ≥ 22.11.
-O comando do servidor é `node <caminho-do-repo>/tools/mcp-server.mjs`
-(ou `npm run mcp` dentro do repo).
+Sem clonar, sempre da versão publicada do repositório (Node ≥ 22.11):
+
+```bash
+npx -y --package=github:arthuraef/cerne-design-system cerne-mcp
+```
+
+Na configuração MCP do projeto consumidor, o comando é `npx` com
+argumentos `-y`, `--package=github:arthuraef/cerne-design-system` e
+`cerne-mcp`. A skill de consumo instala com
+`npx skills add arthuraef/cerne-design-system --skill cerne-consumidor`
+e aponta para o contexto publicado junto das docs (manifesto e
+llms.txt gerados das fontes a cada deploy). Antes de confiar no
+contexto servido, rode `cerne_atualidade`: ela compara o hash das
+fontes desta cópia com o manifesto publicado e avisa se estiver
+defasada ou divergente, em vez de servir contexto velho calada.
+
+Com o repositório clonado, o comando do servidor é
+`node <caminho-do-repo>/tools/mcp-server.mjs` (ou `npm run mcp`
+dentro do repo).
 
 ### Claude Code
 
 ```bash
-claude mcp add cerne -- node /caminho/para/design-system-ai-native/tools/mcp-server.mjs
+claude mcp add cerne -- npx -y --package=github:arthuraef/cerne-design-system cerne-mcp
 ```
 
 ### Cursor (`.muse/mcp.json` do projeto consumidor)
@@ -56,8 +74,8 @@ claude mcp add cerne -- node /caminho/para/design-system-ai-native/tools/mcp-ser
 {
   "mcpServers": {
     "cerne": {
-      "command": "node",
-      "args": ["/caminho/para/design-system-ai-native/tools/mcp-server.mjs"]
+      "command": "npx",
+      "args": ["-y", "--package=github:arthuraef/cerne-design-system", "cerne-mcp"]
     }
   }
 }
@@ -65,8 +83,9 @@ claude mcp add cerne -- node /caminho/para/design-system-ai-native/tools/mcp-ser
 
 ### Qualquer cliente MCP stdio
 
-Mesmo formato `mcpServers` acima, ajustando o caminho absoluto. Sem rede,
-sem login, sem chave: o servidor lê só os arquivos deste repositório.
+Mesmo formato `mcpServers` acima. Sem login nem chave: o servidor lê
+só os arquivos do pacote e, na tool de atualidade, o manifesto
+publicado.
 
 ## Regra de uso para agentes
 

@@ -40,7 +40,7 @@ test('MCP cliente real: handshake, tools/list e calls provadas', async () => {
     const { tools } = await client.listTools();
     const names = tools.map((t) => t.name).sort();
     assert.deepEqual(names, [
-      'cerne_audit', 'cerne_context', 'cerne_get_component', 'cerne_get_example',
+      'cerne_atualidade', 'cerne_audit', 'cerne_context', 'cerne_get_component', 'cerne_get_example',
       'cerne_get_token', 'cerne_list_components', 'cerne_list_examples',
       'cerne_list_tokens', 'cerne_manifest', 'cerne_verify',
     ]);

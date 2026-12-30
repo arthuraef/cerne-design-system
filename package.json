@@ -76,9 +76,13 @@
     "schemas",
     "skills",
     "tools",
-    "exports/penpot"
+    "exports/penpot",
+    "apps/docs/src/content",
+    "apps/docs/src/lib/registry.json",
+    "packages/tokens/scripts/build.mjs"
   ],
   "bin": {
-    "cerne": "tools/cerne.mjs"
+    "cerne": "tools/cerne.mjs",
+    "cerne-mcp": "tools/mcp-server.mjs"
   }
 }
