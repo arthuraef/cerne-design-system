@@ -34,6 +34,7 @@ ADRs marcados como proposta não são decisões aprovadas.
 ```bash
 npm run ci            # tokens + site + testes + evals + CLI + auditor
 npm run test:changed  # só o que mudou (+ dependentes), saída compacta p/ agente
+npm run revisao-visual # revisão visual agrupada da rodada em /revisao/ (ponto 7)
 npm run cerne -- <comando>   # audit|components|component|tokens|token|context|verify|evals|exceptions|manifest
 npm run mcp           # MCP local stdio, leitura/validação, mesma lógica da CLI
 npm run evals         # mede o verificador, não um modelo
@@ -61,3 +62,13 @@ desde o HEAD; aceita `--desde <ref>` ou arquivos explícitos). Corrija só
 as falhas introduzidas pela sua mudança — ignore falhas pré-existentes e
 não relacionadas — e repita até verde antes de entregar para revisão
 humana. `npm run ci` continua sendo o gate completo antes de publicar.
+
+## Revisão visual agrupada (fim de rodada)
+
+Testes verdes garantem funcionamento, não aparência. Ao fim de qualquer
+rodada de mudança visual, depois do `npm run test:changed` verde, rode
+`npm run revisao-visual` (mesma detecção de superfícies; `--nota`,
+`--tipo` e `--grupo` registram o que mudou e por quê), confira a página
+`/revisao/` renderizada e entregue o link para aprovação humana antes de
+publicar — nada de screenshots soltos. A rotina diária inclui o link da
+revisão no reporte do dia.

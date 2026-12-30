@@ -58,6 +58,17 @@ import Base from '../layouts/Base.astro';
     <li><code>cerne audit</code> — auditoria de drift, com código de saída correto para CI.</li>
   </ul>
 
+  <h2>Revisão visual agrupada</h2>
+  <p>
+    Teste verde prova funcionamento, não aparência. Ao fim de uma rodada
+    de mudança visual no repositório, <code>npm run revisao-visual</code>
+    detecta as superfícies afetadas (mesma detecção do
+    <code>test:changed</code>) e gera a <a href="/revisao/">revisão da
+    rodada</a>: componentes, exemplos e páginas ao vivo, agrupados por
+    tipo de mudança, com marca, claro/escuro e largura mobile/desktop
+    para aprovar olhando antes de publicar.
+  </p>
+
   <h2>Evals honestas</h2>
   <p>
     <code>npm run evals</code> pontua o verificador contra composições válidas

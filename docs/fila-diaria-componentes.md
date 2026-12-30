@@ -1,6 +1,6 @@
 # Fila diária de componentes do Cerne
 
-Rotina pedida por Arthur em 23/12/2026: todos os dias às 8h30 (America/Recife), atualizar 2 a 5 componentes — variantes novas e correções. Cada item feito sai da fila com data; itens novos entram no fim. Publicar no main com CI verde e avisar Arthur no chat com resumo do dia.
+Rotina pedida por Arthur em 23/12/2026: todos os dias às 8h30 (America/Recife), atualizar 2 a 5 componentes — variantes novas e correções. Cada item feito sai da fila com data; itens novos entram no fim. Publicar no main com CI verde e avisar Arthur no chat com resumo do dia. Ao fim da rodada, gerar a revisão visual agrupada (`npm run revisao-visual`, depois do `test:changed` verde) e incluir o link `/revisao/` no reporte para aprovação olhando.
 
 ## Correções (prioridade)
 - [ ] Checkbox/Radio: sem hover (Switch ganhou em 28/12) e disabled só apaga a caixa/círculo, não o conjunto; alvo abaixo dos 44px da casa sem ajuda (achado da auditoria de 30/12 ao corrigir a ajuda)

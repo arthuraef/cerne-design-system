@@ -1,0 +1,144 @@
+---
+import Base from '../layouts/Base.astro';
+import Preview from '../components/Preview.astro';
+import { previews } from '../lib/previews';
+import { brands } from '../lib/tokens';
+import { getCollection } from 'astro:content';
+import revisao from '../data/revisao.json';
+
+// Revisão visual agrupada (ponto 7 AI-ready): o manifesto da rodada é
+// gerado por `npm run revisao-visual` a partir do que mudou; esta página
+// renderiza as superfícies ao vivo — o mesmo preview da página do
+// componente — agrupadas por tipo de mudança, para aprovar olhando.
+const exemplos = await getCollection('exemplos');
+const htmlDoExemplo = Object.fromEntries(exemplos.map((e) => [
+  e.id, (e.body ?? '').match(/```html\n([\s\S]*?)```/)?.[1]?.trim() ?? null,
+]));
+const rotuloTipo = { componente: 'Componente', exemplo: 'Exemplo', pagina: 'Página' };
+---
+<Base title="Revisão visual" current="/revisao/" description="Superfícies da rodada agrupadas por tipo de mudança, para aprovação visual antes de publicar.">
+  <p class="kicker">Revisão visual · {revisao.geradaEm}</p>
+  <h1 class="page">{revisao.titulo}</h1>
+  <p class="lede">{revisao.explicacao}</p>
+
+  <div class="revisao-controles" role="group" aria-label="Inspecionar todas as superfícies">
+    <div class="revisao-grupo" role="group" aria-label="Marca de todas as superfícies">
+      {brands.map((b, i) => (
+        <button type="button" data-revisao-brand={b.id} aria-pressed={i === 0 ? 'true' : 'false'}>{b.name}</button>
+      ))}
+    </div>
+    <div class="revisao-grupo" role="group" aria-label="Modo de todas as superfícies">
+      <button type="button" data-revisao-mode="light" aria-pressed="true">Claro</button>
+      <button type="button" data-revisao-mode="dark" aria-pressed="false">Escuro</button>
+    </div>
+    <div class="revisao-grupo" role="group" aria-label="Largura das superfícies">
+      <button type="button" data-revisao-largura="desktop" aria-pressed="true">Desktop</button>
+      <button type="button" data-revisao-largura="mobile" aria-pressed="false">Mobile</button>
+    </div>
+  </div>
+
+  {revisao.grupos.length === 0 && (
+    <p>Nenhuma rodada aguardando revisão. Gere uma com <code>npm run revisao-visual</code> depois do <code>npm run test:changed</code> verde.</p>
+  )}
+
+  {revisao.grupos.map((grupo) => (
+    <section class="revisao-secao" aria-label={grupo.titulo}>
+      <h2>{grupo.titulo}</h2>
+      <p class="revisao-explicacao">{grupo.explicacao}</p>
+      {grupo.superficies.map((s) => {
+        const PreviewComponent = s.tipo === 'componente' ? previews[s.slug] : null;
+        const html = s.tipo === 'exemplo' ? htmlDoExemplo[s.slug] : null;
+        return (
+          <article class="superficie">
+            <header class="superficie-cabeca">
+              <h3>{s.nome} <span class="superficie-tipo">{rotuloTipo[s.tipo]}</span></h3>
+              <a href={s.href}>Abrir a página</a>
+            </header>
+            {s.nota && <p class="superficie-nota">{s.nota}</p>}
+            <div class="superficie-corpo" data-superficie-corpo>
+              {PreviewComponent && <PreviewComponent />}
+              {html && (
+                <Preview label={s.nome}>
+                  <div style="width:100%;min-width:0;max-width:100%" set:html={html} />
+                </Preview>
+              )}
+              {s.tipo === 'pagina' && (
+                <iframe class="superficie-frame" src={s.href} title={`Página ${s.nome}`} loading="lazy"></iframe>
+              )}
+              {!PreviewComponent && !html && s.tipo !== 'pagina' && (
+                <p>Sem preview vivo para esta superfície — abra a página para inspecionar.</p>
+              )}
+            </div>
+          </article>
+        );
+      })}
+    </section>
+  ))}
+
+  <p class="revisao-rodape">
+    Gerada de {revisao.arquivos.length} arquivo(s) ({revisao.base}) por
+    <code>npm run revisao-visual</code>. Testes verdes garantem
+    funcionamento; esta página é para aprovar a aparência antes de publicar.
+  </p>
+</Base>
+
+<script>
+  // Controles globais: aplicam marca/modo a todos os palcos de preview da
+  // rodada de uma vez (os controles de cada preview continuam valendo
+  // para ajuste fino) e alternam a largura desktop/mobile das superfícies.
+  const sincronizar = (seletor, valor) => {
+    document.querySelectorAll(seletor).forEach((b) =>
+      b.setAttribute('aria-pressed', b.getAttribute(seletor.slice(1, -1)) === valor ? 'true' : 'false'));
+  };
+  const aplicar = (attr, valor, seletorGlobal, seletorLocal) => {
+    document.querySelectorAll('[data-preview-stage]').forEach((stage) =>
+      stage.setAttribute(attr, valor));
+    sincronizar(seletorGlobal, valor);
+    sincronizar(seletorLocal, valor);
+  };
+  document.querySelectorAll('[data-revisao-brand]').forEach((btn) =>
+    btn.addEventListener('click', () =>
+      aplicar('data-brand', btn.getAttribute('data-revisao-brand'), '[data-revisao-brand]', '[data-set-brand]')));
+  document.querySelectorAll('[data-revisao-mode]').forEach((btn) =>
+    btn.addEventListener('click', () =>
+      aplicar('data-mode', btn.getAttribute('data-revisao-mode'), '[data-revisao-mode]', '[data-set-mode]')));
+  document.querySelectorAll('[data-revisao-largura]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const mobile = btn.getAttribute('data-revisao-largura') === 'mobile';
+      document.querySelectorAll('[data-superficie-corpo]').forEach((corpo) =>
+        corpo.classList.toggle('superficie-corpo--mobile', mobile));
+      sincronizar('[data-revisao-largura]', btn.getAttribute('data-revisao-largura'));
+    }));
+</script>
+
+<style>
+  .revisao-controles {
+    position: sticky; top: 0; z-index: 60; display: flex; flex-wrap: wrap; gap: 10px;
+    padding: 12px 0; background: var(--bg);
+  }
+  .revisao-grupo { display: flex; gap: 6px; }
+  .revisao-grupo button {
+    font: inherit; font-size: .88rem; padding: 6px 14px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--surface); cursor: pointer; color: var(--muted);
+    min-height: 44px;
+  }
+  .revisao-grupo button[aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .revisao-secao { margin-top: 48px; }
+  .revisao-explicacao { color: var(--muted); max-width: 42rem; }
+  .superficie { margin-top: 32px; }
+  .superficie-cabeca { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .superficie-cabeca h3 { margin: 0; }
+  .superficie-tipo {
+    font-size: .72rem; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--muted); font-weight: 700; margin-left: 8px;
+  }
+  .superficie-nota { color: var(--muted); max-width: 42rem; }
+  .superficie-corpo { transition: max-width var(--ds-motion-duration-base) var(--ds-motion-easing-standard); }
+  .superficie-corpo--mobile { max-width: 390px; margin-inline: auto; }
+  .superficie-frame {
+    width: 100%; height: 640px; border: 1px solid var(--line);
+    border-radius: 16px; background: var(--surface);
+  }
+  .revisao-rodape { color: var(--muted); margin-top: 64px; font-size: .9rem; }
+  @media (prefers-reduced-motion: reduce) { .superficie-corpo { transition: none; } }
+</style>

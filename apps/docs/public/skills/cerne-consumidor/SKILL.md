@@ -116,9 +116,15 @@ fontes desta cópia com o manifesto publicado. Estado diferente de
    com acessibilidade das páginas afetadas e saída compacta). Corrija só
    as falhas da sua mudança e repita até verde antes de entregar para
    revisão humana; `npm run ci` é o gate completo antes de publicar.
-4. Contexto (`cerne context`, `llms.txt`, manifesto) orienta a escrita;
+4. Mudança visual no repositório do Cerne termina em revisão agrupada:
+   rode `npm run revisao-visual` (superfícies afetadas agrupadas por tipo
+   de mudança, com `--nota`/`--grupo` explicando o que mudou e por quê),
+   confira `/revisao/` renderizada e entregue o link para aprovação
+   humana antes de publicar. Teste verde prova funcionamento; a revisão
+   prova a aparência.
+5. Contexto (`cerne context`, `llms.txt`, manifesto) orienta a escrita;
    quem prova é o verificador. Iterar até `ok: true` é o fluxo esperado.
-5. Não invente métricas, compatibilidade, benchmark ou garantia de
+6. Não invente métricas, compatibilidade, benchmark ou garantia de
    acessibilidade além dos pares de contraste declarados e dos testes
    existentes.
 

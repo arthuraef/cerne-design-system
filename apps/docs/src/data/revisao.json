@@ -1,0 +1,87 @@
+{
+  "titulo": "Cantos da tela — prova da revisão agrupada",
+  "explicacao": "Rodada real já publicada (contrato de cantos da tela) usada como caso de prova do ponto 7: superfícies de borda agrupadas por tipo de mudança, para aprovar olhando marca, claro/escuro e largura.",
+  "geradaEm": "2026-12-30",
+  "base": "arquivos explícitos",
+  "arquivos": [
+    "apps/docs/src/content/componentes/header.md",
+    "apps/docs/src/content/componentes/footer.md",
+    "apps/docs/src/content/componentes/drawer.md",
+    "apps/docs/src/content/componentes/dialog.md",
+    "apps/docs/src/content/componentes/menu.md",
+    "apps/docs/src/content/componentes/command-palette.md",
+    "apps/docs/src/pages/fundamentos.astro"
+  ],
+  "grupos": [
+    {
+      "tipo": "ajuste-visual",
+      "titulo": "Ajuste visual",
+      "explicacao": "Cada celular tem uma curva de tela diferente: a superfície encostada na borda herda essa curva (declarada, aproximada ou zero — nunca inventada), e a afastada usa raio da tela menos o respiro.",
+      "superficies": [
+        {
+          "tipo": "componente",
+          "slug": "command-palette",
+          "nome": "CommandPalette",
+          "href": "/componentes/command-palette/",
+          "nota": "Em tela cheia, cantos acompanham a tela."
+        },
+        {
+          "tipo": "componente",
+          "slug": "dialog",
+          "nome": "Dialog",
+          "href": "/componentes/dialog/",
+          "nota": "Em tela cheia no mobile, os cantos acompanham a tela; fora dela, raio da marca."
+        },
+        {
+          "tipo": "componente",
+          "slug": "drawer",
+          "nome": "Drawer",
+          "href": "/componentes/drawer/",
+          "nota": "Folha encostada herda a curva da tela menos o respiro (cantos concêntricos até a borda)."
+        },
+        {
+          "tipo": "componente",
+          "slug": "footer",
+          "nome": "Footer",
+          "href": "/componentes/footer/",
+          "nota": "Mesma regra do header, na borda inferior, com respiro de safe-area no conteúdo."
+        },
+        {
+          "tipo": "componente",
+          "slug": "header",
+          "nome": "Header",
+          "href": "/componentes/header/",
+          "nota": "Canto encostado na borda segue a curva da tela; canto livre mantém o raio da marca."
+        },
+        {
+          "tipo": "componente",
+          "slug": "menu",
+          "nome": "Menu",
+          "href": "/componentes/menu/",
+          "nota": "Folha inferior adaptativa segue a curva da borda inferior."
+        },
+        {
+          "tipo": "exemplo",
+          "slug": "confirmacao-destrutiva-excluir-projeto",
+          "nome": "Confirmação destrutiva para excluir projeto",
+          "href": "/exemplos/confirmacao-destrutiva-excluir-projeto/",
+          "nota": "Dependente: compõe com Dialog, que mudou nesta rodada."
+        }
+      ]
+    },
+    {
+      "tipo": "documentacao",
+      "titulo": "Documentação",
+      "explicacao": "A seção Cantos da tela dos fundamentos explica o que a plataforma expõe de verdade e a estratégia em três degraus.",
+      "superficies": [
+        {
+          "tipo": "pagina",
+          "slug": "fundamentos",
+          "nome": "Fundamentos",
+          "href": "/fundamentos/",
+          "nota": ""
+        }
+      ]
+    }
+  ]
+}

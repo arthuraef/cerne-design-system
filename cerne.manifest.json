@@ -7,7 +7,7 @@
   "licenca": "MIT",
   "idioma": "pt-BR",
   "geradoDe": "fontes reais do repositório (tokens JSON, páginas de componente, registro, CSS) via tools/generate-manifest.mjs — não editar à mão",
-  "hashDasFontes": "84b9556fe95ba90b6859a065dbd4fc77c69fbcb75c01e60f873d3ea4685956c7",
+  "hashDasFontes": "95fda349b18ec60b827533572a9abd040b24fc90e616437ad91b391459a5cbcc",
   "contextoPublicado": {
     "documentacao": "https://arthuraef.github.io/cerne-design-system/",
     "paginaParaAgentes": "https://arthuraef.github.io/cerne-design-system/agentes/",
