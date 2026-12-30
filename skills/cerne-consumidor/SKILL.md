@@ -37,6 +37,12 @@ localmente ou como dependência do projeto.
   `cerne token <caminho>` ou as tools MCP equivalentes).
 - Componente consome token semântico ou de componente, nunca valor bruto
   (hex, px solto de raio/espaçamento fora da escala).
+- Antes de montar uma tela do zero, procure um **exemplo de composição**
+  (MCP `cerne_list_examples` com `busca`/`componente`, depois
+  `cerne_get_example`; ou CLI `cerne examples [termo]` /
+  `cerne example <slug>`): são fluxos completos com nome de uso+estado e
+  código copiável. Adapte o exemplo mais próximo em vez de inventar a
+  composição.
 - Antes de escolher um componente, consulte a orientação de escolha dele
   (`cerne component <slug>` ou MCP `cerne_get_component`): **quando usar**,
   **quando não usar** (com o componente que resolve no lugar) e

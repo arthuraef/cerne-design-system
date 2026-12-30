@@ -7,7 +7,7 @@
 import { createInterface } from 'node:readline';
 import {
   loadSources, listComponents, getComponent, listTokens, getToken,
-  buildContext, verifyContent, auditProject, buildManifest,
+  buildContext, verifyContent, auditProject, buildManifest, listExamples, getExample,
 } from './lib/cerne-core.mjs';
 
 const sources = loadSources();
@@ -24,6 +24,18 @@ const TOOLS = [
     description: 'Contrato estruturado de um componente: quando usar, quando não usar (com a alternativa), relacionados, anatomia, variantes, estados, acessibilidade, tokens, faça/não faça.',
     inputSchema: { type: 'object', properties: { slug: { type: 'string' } }, required: ['slug'] },
     run: ({ slug }) => getComponent(slug, sources),
+  },
+  {
+    name: 'cerne_list_examples',
+    description: 'Lista exemplos de composição em tela real (nome descritivo de uso+estado, resumo, componentes). Filtre por busca (nome/tema) e/ou componente (slug). Procure um exemplo antes de montar uma tela do zero.',
+    inputSchema: { type: 'object', properties: { busca: { type: 'string' }, componente: { type: 'string' } } },
+    run: ({ busca = null, componente = null }) => listExamples({ busca, componente }, sources),
+  },
+  {
+    name: 'cerne_get_example',
+    description: 'Um exemplo de composição pelo slug ou termo de busca, com o código HTML copiável (e React quando houver), resumo de quando serve e componentes usados.',
+    inputSchema: { type: 'object', properties: { slug: { type: 'string' } }, required: ['slug'] },
+    run: ({ slug }) => getExample(slug, sources),
   },
   {
     name: 'cerne_list_tokens',

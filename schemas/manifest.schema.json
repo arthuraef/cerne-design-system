@@ -18,6 +18,7 @@
     "marcas",
     "identidade",
     "componentes",
+    "exemplos",
     "tokens",
     "comandos",
     "presetsDeTela",
@@ -90,6 +91,40 @@
           "realizacoes",
           "invariantes"
         ]
+      }
+    },
+    "exemplos": {
+      "type": "array",
+      "description": "Exemplos de composição em tela real (nome de uso+estado); código via MCP cerne_get_example / CLI cerne example.",
+      "items": {
+        "type": "object",
+        "required": [
+          "slug",
+          "nome",
+          "resumo",
+          "componentes",
+          "pagina"
+        ],
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "resumo": {
+            "type": "string"
+          },
+          "componentes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "pagina": {
+            "type": "string"
+          }
+        }
       }
     }
   }

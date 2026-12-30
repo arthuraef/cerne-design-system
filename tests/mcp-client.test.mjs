@@ -40,8 +40,9 @@ test('MCP cliente real: handshake, tools/list e calls provadas', async () => {
     const { tools } = await client.listTools();
     const names = tools.map((t) => t.name).sort();
     assert.deepEqual(names, [
-      'cerne_audit', 'cerne_context', 'cerne_get_component', 'cerne_get_token',
-      'cerne_list_components', 'cerne_list_tokens', 'cerne_manifest', 'cerne_verify',
+      'cerne_audit', 'cerne_context', 'cerne_get_component', 'cerne_get_example',
+      'cerne_get_token', 'cerne_list_components', 'cerne_list_examples',
+      'cerne_list_tokens', 'cerne_manifest', 'cerne_verify',
     ]);
     for (const tool of tools) assert.ok(tool.inputSchema, `${tool.name} sem inputSchema`);
 
@@ -50,6 +51,12 @@ test('MCP cliente real: handshake, tools/list e calls provadas', async () => {
 
     const button = JSON.parse(texto(await client.callTool({ name: 'cerne_get_component', arguments: { slug: 'button' } })));
     assert.ok(JSON.stringify(button).toLowerCase().includes('button'));
+
+    const exemplos = JSON.parse(texto(await client.callTool({ name: 'cerne_list_examples', arguments: { busca: 'checkout' } })));
+    assert.ok(exemplos.length >= 1 && exemplos[0].slug === 'checkout-com-resumo-do-pedido', JSON.stringify(exemplos).slice(0, 300));
+
+    const exemplo = JSON.parse(texto(await client.callTool({ name: 'cerne_get_example', arguments: { slug: 'login' } })));
+    assert.ok(exemplo.html.includes('ds-') && exemplo.componentes.includes('input'), JSON.stringify(exemplo).slice(0, 300));
 
     const contexto = JSON.parse(texto(await client.callTool({ name: 'cerne_context', arguments: { component: 'button' } })));
     assert.ok(typeof contexto.contexto === 'string' && contexto.contexto.length > 200);

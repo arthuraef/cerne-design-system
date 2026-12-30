@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import Preview from '../../components/Preview.astro';
+import Icon from '../../components/Icon.astro';
+import { getCollection } from 'astro:content';
+import registry from '../../lib/registry.json';
+
+export async function getStaticPaths() {
+  const exemplos = await getCollection('exemplos');
+  return exemplos.map((e) => ({ params: { slug: e.id }, props: { exemplo: e } }));
+}
+
+const { exemplo } = Astro.props;
+const { titulo, resumo, componentes } = exemplo.data;
+const body = exemplo.body ?? '';
+const fence = (lang: string) =>
+  body.match(new RegExp('```' + lang + '\\n([\\s\\S]*?)```'))?.[1]?.trim() ?? null;
+const html = fence('html');
+const react = fence('tsx');
+const nomeDe = (slug: string) => registry.find((c) => c.slug === slug)?.nome ?? slug;
+---
+<Base title={titulo} current="/exemplos/" description={resumo}>
+  <p class="kicker"><a href="/exemplos/">Exemplos</a></p>
+  <h1 class="page">{titulo}</h1>
+  <p class="lede">{resumo}</p>
+  <p>
+    Componentes:
+    {componentes.map((slug, i) => (
+      <>{i > 0 && ' · '}<a href={`/componentes/${slug}/`}>{nomeDe(slug)}</a></>
+    ))}
+  </p>
+
+  {html && (
+    <Preview label={titulo}>
+      <div style="width:100%;min-width:0;max-width:100%" set:html={html} />
+    </Preview>
+  )}
+
+  {html && (
+    <>
+      <h2>Código HTML</h2>
+      <p>
+        Copie e adapte o conteúdo. O comportamento (dialog, tabs, limpar
+        busca) vem do <code>cerne.js</code> via <code>initCerne(document)</code>.
+        Para agente: <code>cerne example {exemplo.id}</code> ou MCP
+        <code>cerne_get_example</code>.
+      </p>
+      <div class="ds-code-block" style="width:100%">
+        <div class="ds-code-block__bar">
+          <span>HTML</span>
+          <span style="display:inline-flex;align-items:center;gap:8px">
+            <span data-ds-copy-feedback aria-live="polite"></span>
+            <button class="ds-icon-button ds-icon-button--sm" type="button" aria-label="Copiar código HTML" data-ds-copy-target="exemplo-html"><Icon name="copy" size="sm" /></button>
+          </span>
+        </div>
+        <pre><code id="exemplo-html">{html}</code></pre>
+      </div>
+    </>
+  )}
+
+  {react && (
+    <>
+      <h2>Código React</h2>
+      <div class="ds-code-block" style="width:100%">
+        <div class="ds-code-block__bar">
+          <span>React</span>
+          <span style="display:inline-flex;align-items:center;gap:8px">
+            <span data-ds-copy-feedback aria-live="polite"></span>
+            <button class="ds-icon-button ds-icon-button--sm" type="button" aria-label="Copiar código React" data-ds-copy-target="exemplo-react"><Icon name="copy" size="sm" /></button>
+          </span>
+        </div>
+        <pre><code id="exemplo-react">{react}</code></pre>
+      </div>
+    </>
+  )}
+</Base>

@@ -10,7 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   repoRoot, loadSources, buildManifest, manifestText, buildLlmsTxt,
-  verifyContent, validateException, buildContext,
+  verifyContent, validateException, buildContext, listExamples, getExample,
 } from '../tools/lib/cerne-core.mjs';
 import { runEvals } from '../tools/run-evals.mjs';
 
@@ -24,6 +24,8 @@ test('manifesto gerado das fontes, em dia e conforme o schema', () => {
   assert.equal(manifest.publicado, false);
   assert.equal(manifest.componentes.length, 48);
   assert.equal(manifest.padroes.length, 7);
+  assert.ok(manifest.exemplos.length >= 8, 'exemplos de composição no manifesto');
+  for (const e of manifest.exemplos) assert.ok(e.slug && e.nome && e.componentes.length >= 2 && e.pagina.startsWith('/exemplos/'));
   assert.deepEqual(manifest.presetsDeTela.map((p) => p.id),
     ['painel-unico', 'lista-detalhe', 'painel-de-apoio', 'tela-dividida']);
   for (const preset of manifest.presetsDeTela) {
@@ -99,6 +101,10 @@ test('CLI: comandos válidos exit 0, inválidos exit != 0', () => {
   assert.equal(run(['components']).status, 0);
   assert.equal(run(['component', 'button']).status, 0);
   assert.equal(run(['component', 'inexistente']).status, 1);
+  assert.equal(run(['examples']).status, 0);
+  assert.equal(run(['examples', 'checkout']).status, 0);
+  assert.equal(run(['example', 'checkout-com-resumo-do-pedido']).status, 0);
+  assert.equal(run(['example', 'nao-existe']).status, 1);
   assert.equal(run(['token', 'color.action.primary.background']).status, 0);
   assert.equal(run(['verify', 'examples/cabecalho-de-artigo/index.html']).status, 0);
   assert.equal(run(['verify', 'evals/fixtures/invalido-cor-bruta.html']).status, 1);
@@ -219,4 +225,29 @@ test('MCP: initialize, tools/list e tools/call via stdio', async () => {
   assert.equal(verify.ok, false);
   assert.ok(byId[5].error, 'tool desconhecida deveria dar erro JSON-RPC');
   assert.ok(byId[6].error, 'método desconhecido deveria dar erro JSON-RPC');
+});
+
+
+test('exemplos de composição: nome descritivo, busca e código verificável', () => {
+  const todos = listExamples({}, sources);
+  assert.ok(todos.length >= 8, `esperava >=8 exemplos, tem ${todos.length}`);
+  const nomes = new Set(todos.map((e) => e.nome));
+  assert.equal(nomes.size, todos.length, 'nomes de exemplo repetidos');
+  for (const e of todos) {
+    assert.ok(e.nome.split(/\s+/).length >= 3, `${e.slug}: nome pouco descritivo`);
+    const completo = getExample(e.slug, sources);
+    assert.ok(completo.html && completo.html.includes('ds-'), `${e.slug}: sem HTML copiável`);
+    assert.equal(verifyContent(completo.html, completo.fonte, sources).ok, true,
+      `${e.slug} viola o verificador: ${JSON.stringify(verifyContent(completo.html, completo.fonte, sources).problems)}`);
+  }
+  // Busca por tema, por componente e por termo com acento.
+  assert.equal(listExamples({ busca: 'checkout' }, sources)[0].slug, 'checkout-com-resumo-do-pedido');
+  assert.ok(listExamples({ busca: 'validação' }, sources).some((e) => e.slug.includes('validacao')));
+  assert.ok(listExamples({ componente: 'dialog' }, sources).every((e) => e.componentes.includes('dialog')));
+  assert.ok(listExamples({ componente: 'dialog' }, sources).length >= 1);
+  assert.equal(getExample('login', sources).slug, 'login-com-erro-de-credencial');
+  assert.throws(() => getExample('xyzzy-inexistente', sources), /exemplo não encontrado/);
+  // Contexto manda procurar exemplo antes de montar do zero.
+  assert.ok(buildContext({}, sources).includes('cerne_list_examples'));
+  assert.ok(buildLlmsTxt(sources).includes('Exemplos de composição'));
 });

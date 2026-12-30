@@ -23,7 +23,8 @@ import Base from '../layouts/Base.astro';
     quem não tem MCP não perde nenhuma garantia.
   </p>
   <ul class="clean">
-    <li><code>npm run cerne -- components</code> e <code>component &lt;slug&gt;</code> — contratos estruturados.</li>
+    <li><code>npm run cerne -- components</code> e <code>component &lt;slug&gt;</code> — contratos estruturados, com quando usar/não usar e faça/não faça.</li>
+    <li><code>npm run cerne -- examples [termo]</code> e <code>example &lt;slug&gt;</code> — <a href="/exemplos/">exemplos de composição</a> em tela real, com nome de uso+estado e código copiável. Procure um antes de montar uma tela do zero.</li>
     <li><code>npm run cerne -- tokens semantic</code> e <code>token &lt;caminho&gt;</code> — tokens com valores por marca.</li>
     <li><code>npm run cerne -- verify &lt;arquivo&gt;</code> — verifica HTML/CSS consumidor: cor ou raio bruto, classe ou token inventado, Button de navegação, duas ações primárias, campo sem rótulo.</li>
     <li><code>npm run cerne -- audit</code> e <code>npm run ci</code> — auditoria de drift e pipeline completo, com código de saída correto para CI.</li>
@@ -32,8 +33,8 @@ import Base from '../layouts/Base.astro';
   <h2>MCP local, opcional</h2>
   <p>
     <code>npm run mcp</code> sobe um servidor MCP local (stdio) de leitura e
-    validação com as mesmas consultas da CLI — listar e obter componentes e
-    tokens, manifesto, contexto, verificação e auditoria. É a mesma lógica,
+    validação com as mesmas consultas da CLI — listar e obter componentes,
+    exemplos de composição e tokens, manifesto, contexto, verificação e auditoria. É a mesma lógica,
     sem regra paralela. O servidor não aprova exceção, não altera contrato e
     não publica nada; julgamento e exceção continuam escalados ao mantenedor.
   </p>

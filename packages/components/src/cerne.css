@@ -374,6 +374,7 @@
    mesmos estados, mesmo teclado — a marca escolhe a apresentação
    padrão no arquivo dela (realizacoes.navegacaoSecundaria); a classe
    ds-tabs--segmented no conjunto força a apresentação segmentada. */
+.ds-tabs { display: block; }
 .ds-tabs__list {
   position: relative;
   display: flex;

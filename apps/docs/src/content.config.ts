@@ -32,4 +32,18 @@ const componentes = defineCollection({
   }),
 });
 
-export const collections = { componentes };
+// Exemplos de composição (ponto 3 da análise AI-ready, 30/12/2026):
+// tela real com nome descritivo (uso + estado), código HTML copiável na
+// cerca do corpo (React opcional em cerca tsx). A mesma fonte renderiza
+// vivo em /exemplos/ e é servida ao agente via MCP/CLI/manifesto.
+const exemplos = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/exemplos' }),
+  schema: z.object({
+    titulo: z.string().min(12),
+    resumo: z.string().min(20),
+    ordem: z.coerce.number().int().positive(),
+    componentes: z.array(z.string().regex(/^[a-z-]+$/)).min(2),
+  }),
+});
+
+export const collections = { componentes, exemplos };

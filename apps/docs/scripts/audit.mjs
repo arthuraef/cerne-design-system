@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 import { flattenTokens, REQUIRED_TOKENS, BRAND_TOKENS, FOUNDATION_TOKENS, validateComponentTokens } from '../../../packages/tokens/scripts/build.mjs';
 import {
   loadSources, manifestText, buildLlmsTxt, buildElyxExport,
-  verifyFile, loadExceptions,
+  verifyFile, loadExceptions, verifyContent,
 } from '../../../tools/lib/cerne-core.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -245,6 +245,42 @@ try {
   for (const w of exceptions.warnings) warnings.push(w);
 } catch (error) {
   errors.push(`falha ao verificar artefatos da fase 3: ${error.message}`);
+}
+
+// 12: exemplos de composição (ponto 3 AI-ready): nome descritivo único,
+// componentes declarados reais e presentes na marcação, HTML copiável
+// que passa no verificador do próprio Cerne, sem lorem ipsum.
+{
+  const sources = loadSources();
+  const exemplos = sources.exemplos ?? [];
+  if (exemplos.length < 8) {
+    errors.push(`exemplos de composição insuficientes: ${exemplos.length} (mínimo 8 fluxos)`);
+  }
+  const nomes = new Map();
+  const ordens = new Map();
+  for (const e of exemplos) {
+    if (!e.nome || e.nome.split(/\s+/).length < 3) {
+      errors.push(`exemplo ${e.slug}: nome pouco descritivo (uso + estado): "${e.nome}"`);
+    }
+    if (nomes.has(e.nome)) errors.push(`exemplo ${e.slug}: nome repetido de ${nomes.get(e.nome)}: "${e.nome}"`);
+    nomes.set(e.nome, e.slug);
+    if (ordens.has(e.ordem)) errors.push(`exemplo ${e.slug}: ordem repetida (${e.ordem}) com ${ordens.get(e.ordem)}`);
+    ordens.set(e.ordem, e.slug);
+    if (!e.resumo || e.resumo.length < 20) errors.push(`exemplo ${e.slug}: resumo de quando serve ausente/curto`);
+    if (!e.html) { errors.push(`exemplo ${e.slug}: sem cerca html copiável`); continue; }
+    if (/lorem ipsum/i.test(e.html)) errors.push(`exemplo ${e.slug}: lorem ipsum no código`);
+    for (const slug of e.componentes) {
+      if (!registry.some((c) => c.slug === slug)) {
+        errors.push(`exemplo ${e.slug}: componente declarado inexistente: ${slug}`);
+      } else if (!e.html.includes(`ds-${slug}`) && !e.html.includes('ds-field')) {
+        errors.push(`exemplo ${e.slug}: componente declarado sem marcação no HTML: ${slug}`);
+      }
+    }
+    const result = verifyContent(e.html, e.fonte, sources);
+    for (const problem of result.problems) {
+      errors.push(`exemplo ${e.slug} viola o verificador [${problem.code}] linha ${problem.line ?? '?'}: ${problem.message}`);
+    }
+  }
 }
 
 // --- relatório ---

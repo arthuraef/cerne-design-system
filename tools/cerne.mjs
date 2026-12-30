@@ -6,7 +6,7 @@ import { writeFileSync } from 'node:fs';
 import path from 'node:path';
 import {
   repoRoot, loadSources, listComponents, getComponent, listTokens, getToken,
-  buildContext, listScreenPresets, ADAPTIVE_CONTEXTS, verifyFile, auditProject, loadExceptions, loadDeprecations, manifestText,
+  buildContext, listScreenPresets, ADAPTIVE_CONTEXTS, verifyFile, auditProject, loadExceptions, loadDeprecations, manifestText, listExamples, getExample,
 } from './lib/cerne-core.mjs';
 import { runEvals } from './run-evals.mjs';
 
@@ -30,6 +30,8 @@ const HELP = `Cerne — CLI local (leitura e validação; nada é publicado)
   npm run cerne -- audit                     auditoria de drift do projeto
   npm run cerne -- components                lista os componentes
   npm run cerne -- component <slug>          contrato estruturado de um componente
+  npm run cerne -- examples [termo]          exemplos de composição (busca por nome/tema/componente)
+  npm run cerne -- example <slug>            um exemplo com o código HTML copiável (e React quando houver)
   npm run cerne -- presets                   presets de tela e adaptativos por contexto (dado do manifesto)
   npm run cerne -- tokens [camada]           tokens (primitive|semantic|component|all)
   npm run cerne -- token <caminho>           um token, com valores por marca
@@ -75,6 +77,27 @@ try {
         'Faça:', ...c.faca.map((v) => `  - ${v}`),
         'Não faça:', ...c.naoFaca.map((v) => `  - ${v}`),
         `Tokens: ${c.tokens.join(', ')}`,
+      ].join('\n'));
+      break;
+    }
+    case 'examples': {
+      const componenteIdx = args.indexOf('--component');
+      const componente = componenteIdx >= 0 ? args[componenteIdx + 1] : null;
+      const busca = rest.filter((a) => !a.startsWith('--') && a !== componente).join(' ') || null;
+      const list = listExamples({ busca, componente }, sources);
+      out(list, list.length === 0
+        ? 'Nenhum exemplo encontrado para esse termo/componente.'
+        : list.map((e) => `${e.slug} — ${e.nome}: ${e.resumo} [${e.componentes.join(', ')}]`).join('\n'));
+      break;
+    }
+    case 'example': {
+      if (!rest[0]) fail('uso: cerne example <slug>', 2);
+      const e = getExample(rest.join(' '), sources);
+      out(e, [
+        `${e.nome} (${e.slug})`, e.resumo, '',
+        `Componentes: ${e.componentes.join(', ')}`, `Página: ${e.pagina}`, '',
+        'HTML:', e.html ?? '(sem código HTML)',
+        ...(e.react ? ['', 'React:', e.react] : []),
       ].join('\n'));
       break;
     }

@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import registry from '../../lib/registry.json';
+
+const exemplos = (await getCollection('exemplos')).sort((a, b) => a.data.ordem - b.data.ordem);
+const nomeDe = (slug: string) => registry.find((c) => c.slug === slug)?.nome ?? slug;
+---
+<Base title="Exemplos" current="/exemplos/" description="Exemplos de composição em tela real com os componentes do Cerne: nome descritivo, preview vivo e código copiável.">
+  <p class="kicker">Exemplos</p>
+  <h1 class="page">Telas reais, montadas só com o Cerne.</h1>
+  <p class="lede">
+    Cada exemplo é um fluxo completo — formulário com erro, checkout,
+    configurações — com nome que diz o uso e o estado, preview vivo e o
+    código copiável. Agentes buscam os mesmos exemplos pelo MCP
+    (<code>cerne_list_examples</code>) ou pela CLI (<code>cerne examples</code>)
+    antes de montar uma tela do zero.
+  </p>
+  <div>
+    {exemplos.map((e) => (
+      <a class="ds-list-row" href={`/exemplos/${e.id}/`}>
+        <span class="ds-list-row__number">{String(e.data.ordem).padStart(2, '0')}</span>
+        <span>
+          <h2 class="ds-list-row__title">{e.data.titulo}</h2>
+          <p class="ds-list-row__description">{e.data.resumo}</p>
+          <p class="ds-list-row__description">{e.data.componentes.map(nomeDe).join(' · ')}</p>
+        </span>
+        <span class="ds-list-row__meta">Ver →</span>
+      </a>
+    ))}
+  </div>
+</Base>

@@ -9,7 +9,7 @@
   "publicado": false,
   "idioma": "pt-BR",
   "geradoDe": "fontes reais do repositório (tokens JSON, páginas de componente, registro, CSS) via tools/generate-manifest.mjs — não editar à mão",
-  "hashDasFontes": "f8e77dd862aacb306d3af7456a0ce12e6565a0695d8f7e7fae75b84620c60a19",
+  "hashDasFontes": "b4fdf5457971cb008be1dd5151ecd36d1b475437832da9c3b13c83f55f957fb3",
   "principios": [
     "Decisões explícitas: resolvida, delegável, julgamento e exceção são categorias visíveis.",
     "Marca escolhe valores dentro da superfície configurável; não redefine semântica, comportamento ou acessibilidade.",
@@ -764,6 +764,7 @@
         "Não crie opção que executa ação em vez de mostrar painel"
       ],
       "classes": [
+        "ds-tabs",
         "ds-tabs--segmented",
         "ds-tabs__list",
         "ds-tabs__panel",
@@ -3936,6 +3937,140 @@
       "nome": "Índice editorial",
       "pagina": "/padroes/",
       "resumo": "ListRow para domínios e índice A–Z, com seção vazia explicada."
+    }
+  ],
+  "exemplos": [
+    {
+      "slug": "formulario-cadastro-com-erro-de-validacao",
+      "nome": "Formulário de cadastro com erro de validação",
+      "resumo": "Quando serve: cadastro enviado com campos inválidos, sem perder o que já foi preenchido. O que demonstra: erro em texto junto de cada campo, ligado por aria-describedby, com o campo válido preservado.",
+      "componentes": [
+        "input",
+        "checkbox",
+        "button",
+        "link"
+      ],
+      "pagina": "/exemplos/formulario-cadastro-com-erro-de-validacao/",
+      "comoBuscar": "cerne example formulario-cadastro-com-erro-de-validacao ou MCP cerne_get_example (código HTML copiável; React quando houver)"
+    },
+    {
+      "slug": "login-com-erro-de-credencial",
+      "nome": "Login com erro de credencial e recuperação de senha",
+      "resumo": "Quando serve: tentativa de entrada recusada sem revelar qual dado falhou. O que demonstra: Callout nomeando o problema, e-mail preservado e recuperação de senha como link ao lado do campo.",
+      "componentes": [
+        "callout",
+        "input",
+        "checkbox",
+        "button",
+        "link"
+      ],
+      "pagina": "/exemplos/login-com-erro-de-credencial/",
+      "comoBuscar": "cerne example login-com-erro-de-credencial ou MCP cerne_get_example (código HTML copiável; React quando houver)"
+    },
+    {
+      "slug": "confirmacao-destrutiva-excluir-projeto",
+      "nome": "Confirmação destrutiva para excluir projeto",
+      "resumo": "Quando serve: ação irreversível pedida a partir do item que será apagado. O que demonstra: Dialog nomeando a consequência, foco inicial na ação segura, confirmação danger com o verbo da consequência e região de toast para o resultado.",
+      "componentes": [
+        "card",
+        "dialog",
+        "button",
+        "toast"
+      ],
+      "pagina": "/exemplos/confirmacao-destrutiva-excluir-projeto/",
+      "comoBuscar": "cerne example confirmacao-destrutiva-excluir-projeto ou MCP cerne_get_example (código HTML copiável; React quando houver)"
+    },
+    {
+      "slug": "estado-vazio-busca-sem-resultados",
+      "nome": "Estado vazio de busca sem resultados com saída",
+      "resumo": "Quando serve: busca ou filtro que não encontra nada no catálogo. O que demonstra: termo preservado no campo com botão limpar e EmptyState explicando o vazio com duas saídas, limpar filtros ou ver tudo.",
+      "componentes": [
+        "search-field",
+        "empty-state",
+        "button",
+        "link"
+      ],
+      "pagina": "/exemplos/estado-vazio-busca-sem-resultados/",
+      "comoBuscar": "cerne example estado-vazio-busca-sem-resultados ou MCP cerne_get_example (código HTML copiável; React quando houver)"
+    },
+    {
+      "slug": "lista-de-artigos-com-busca-e-filtros",
+      "nome": "Lista de artigos com busca e filtros por tema",
+      "resumo": "Quando serve: índice editorial em que a pessoa procura um artigo por termo ou tema. O que demonstra: SearchField rotulado, Tags de filtro com estado pressionado e ListRows navegáveis com contagem de resultados em texto.",
+      "componentes": [
+        "search-field",
+        "tag",
+        "list-row"
+      ],
+      "pagina": "/exemplos/lista-de-artigos-com-busca-e-filtros/",
+      "comoBuscar": "cerne example lista-de-artigos-com-busca-e-filtros ou MCP cerne_get_example (código HTML copiável; React quando houver)"
+    },
+    {
+      "slug": "detalhe-de-curso-com-abas",
+      "nome": "Detalhe de curso com abas de conteúdo e avaliações",
+      "resumo": "Quando serve: página de um curso em que a pessoa decide se matricula. O que demonstra: Breadcrumb, Badge de nível, DescriptionList de metadados, Tabs com três painéis reais e um único botão primário de matrícula.",
+      "componentes": [
+        "breadcrumb",
+        "badge",
+        "description-list",
+        "tabs",
+        "button"
+      ],
+      "pagina": "/exemplos/detalhe-de-curso-com-abas/",
+      "comoBuscar": "cerne example detalhe-de-curso-com-abas ou MCP cerne_get_example (código HTML copiável; React quando houver)"
+    },
+    {
+      "slug": "tabela-de-pedidos-com-paginacao",
+      "nome": "Tabela de pedidos com status e paginação",
+      "resumo": "Quando serve: lista operacional de pedidos em que status e valor precisam ser comparados linha a linha. O que demonstra: Table com caption e escopos, Badges de status em palavras e Pagination com destinos nomeados.",
+      "componentes": [
+        "table",
+        "badge",
+        "pagination"
+      ],
+      "pagina": "/exemplos/tabela-de-pedidos-com-paginacao/",
+      "comoBuscar": "cerne example tabela-de-pedidos-com-paginacao ou MCP cerne_get_example (código HTML copiável; React quando houver)"
+    },
+    {
+      "slug": "checkout-com-resumo-do-pedido",
+      "nome": "Checkout com resumo do pedido ao lado",
+      "resumo": "Quando serve: compra em etapas em que a pessoa decide o pagamento sem perder o total de vista. O que demonstra: preset de painel de apoio com stepper, radio de pagamento e cupom no principal; a única ação primária fica no resumo, junto do total, para pagar vendo o valor final.",
+      "componentes": [
+        "stepper",
+        "radio",
+        "input",
+        "card",
+        "description-list",
+        "button"
+      ],
+      "pagina": "/exemplos/checkout-com-resumo-do-pedido/",
+      "comoBuscar": "cerne example checkout-com-resumo-do-pedido ou MCP cerne_get_example (código HTML copiável; React quando houver)"
+    },
+    {
+      "slug": "configuracoes-de-notificacao-com-switches",
+      "nome": "Configurações de notificação com efeito imediato",
+      "resumo": "Quando serve: preferências que valem na hora, sem botão de salvar. O que demonstra: switches ligado, desligado e desabilitado com motivo, divider separando o idioma e toast confirmando a mudança.",
+      "componentes": [
+        "switch",
+        "divider",
+        "select",
+        "toast"
+      ],
+      "pagina": "/exemplos/configuracoes-de-notificacao-com-switches/",
+      "comoBuscar": "cerne example configuracoes-de-notificacao-com-switches ou MCP cerne_get_example (código HTML copiável; React quando houver)"
+    },
+    {
+      "slug": "painel-da-loja-com-indicadores",
+      "nome": "Painel da loja com indicadores e carregamento",
+      "resumo": "Quando serve: visão rápida do dia numa loja, com a meta do mês e uma lista ainda carregando. O que demonstra: linha de stats com valores que fecham entre si, card com progress rotulado e skeleton anunciado por status, sem fingir conteúdo.",
+      "componentes": [
+        "stat",
+        "card",
+        "progress",
+        "skeleton"
+      ],
+      "pagina": "/exemplos/painel-da-loja-com-indicadores/",
+      "comoBuscar": "cerne example painel-da-loja-com-indicadores ou MCP cerne_get_example (código HTML copiável; React quando houver)"
     }
   ],
   "presetsDeTela": [
@@ -19231,7 +19366,7 @@
   "comandos": {
     "ci": "npm run ci",
     "auditoria": "npm run audit",
-    "cli": "npm run cerne -- <comando> (audit | components | component <slug> | presets | tokens | token <caminho> | context | verify <arquivo> | evals | exceptions | manifest)",
+    "cli": "npm run cerne -- <comando> (audit | components | component <slug> | examples [termo] | example <slug> | presets | tokens | token <caminho> | context | verify <arquivo> | evals | exceptions | manifest)",
     "mcp": "npm run mcp (stdio, JSON-RPC; somente leitura/validação)",
     "evals": "npm run evals",
     "manifesto": "npm run manifest (regenera) / npm run manifest:check (falha se desatualizado)"

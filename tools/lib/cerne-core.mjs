@@ -75,6 +75,100 @@ const CLASS_PREFIXES = {
   rating: ['ds-rating'], 'tree-view': ['ds-tree-view'], drawer: ['ds-drawer'],
 };
 
+
+// ---------- exemplos de composição (ponto 3 da análise AI-ready) ----------
+//
+// Exemplos de tela real com nome descritivo (uso + estado), código
+// copiável e busca por nome/tema/componente. Fonte única:
+// apps/docs/src/content/exemplos/*.md (frontmatter + cerca html +
+// cerca tsx opcional). O mesmo arquivo renderiza vivo nas docs e é
+// servido ao agente via MCP/CLI/manifesto — sem cópia divergente.
+export function loadExamples() {
+  const dir = path.join(repoRoot, 'apps/docs/src/content/exemplos');
+  if (!existsSync(dir)) return [];
+  const exemplos = [];
+  for (const file of readdirSync(dir).sort()) {
+    if (!file.endsWith('.md')) continue;
+    const slug = file.replace(/\.md$/, '');
+    const raw = read(`apps/docs/src/content/exemplos/${file}`);
+    const match = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+    const fields = {};
+    const lists = {};
+    if (match) {
+      let currentList = null;
+      for (const line of match[1].split('\n')) {
+        const key = line.match(/^([a-zA-Z]+):\s*(.*)$/);
+        const item = line.match(/^\s+-\s+"?([^"]*)"?\s*$/);
+        if (key) {
+          currentList = key[2] === '' ? key[1] : null;
+          if (currentList) lists[currentList] = [];
+          else fields[key[1]] = key[2].replace(/^"|"$/g, '');
+        } else if (item && currentList) {
+          lists[currentList].push(item[1]);
+        }
+      }
+    }
+    const body = match ? match[2] : raw;
+    const fence = (lang) => body.match(new RegExp('```' + lang + '\\n([\\s\\S]*?)```'))?.[1]?.trim() ?? null;
+    exemplos.push({
+      slug,
+      nome: fields.titulo ?? slug,
+      resumo: fields.resumo ?? '',
+      ordem: Number(fields.ordem ?? 999),
+      componentes: lists.componentes ?? [],
+      pagina: `/exemplos/${slug}/`,
+      fonte: `apps/docs/src/content/exemplos/${file}`,
+      html: fence('html'),
+      react: fence('tsx'),
+    });
+  }
+  return exemplos.sort((a, b) => a.ordem - b.ordem || a.slug.localeCompare(b.slug));
+}
+
+const semAcento = (t) => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+/** Lista exemplos, opcionalmente filtrando por termo e/ou componente. */
+export function listExamples({ busca = null, componente = null } = {}, sources = loadSources()) {
+  let lista = sources.exemplos ?? loadExamples();
+  if (componente) {
+    const alvo = semAcento(componente);
+    lista = lista.filter((e) => e.componentes.some((c) => semAcento(c) === alvo));
+  }
+  if (busca) {
+    const termos = semAcento(busca).split(/\s+/).filter(Boolean);
+    const pontua = (e) => {
+      const nome = semAcento(e.nome);
+      const slug = semAcento(e.slug.replaceAll('-', ' '));
+      const resumo = semAcento(e.resumo);
+      const comps = e.componentes.map(semAcento).join(' ');
+      let pontos = 0;
+      for (const t of termos) {
+        if (nome.includes(t)) pontos += 4;
+        if (slug.includes(t)) pontos += 3;
+        if (comps.includes(t)) pontos += 2;
+        if (resumo.includes(t)) pontos += 1;
+      }
+      return pontos;
+    };
+    lista = lista.map((e) => ({ e, pontos: pontua(e) }))
+      .filter(({ pontos }) => pontos > 0)
+      .sort((a, b) => b.pontos - a.pontos || a.e.ordem - b.e.ordem)
+      .map(({ e }) => e);
+  }
+  return lista.map(({ slug, nome, resumo, componentes, pagina }) => ({ slug, nome, resumo, componentes, pagina }));
+}
+
+/** Um exemplo pelo slug exato ou pelo melhor termo de busca, com o código. */
+export function getExample(slugOuTermo, sources = loadSources()) {
+  const exemplos = sources.exemplos ?? loadExamples();
+  const exato = exemplos.find((e) => e.slug === slugOuTermo
+    || semAcento(e.nome) === semAcento(slugOuTermo));
+  if (exato) return exato;
+  const [melhor] = listExamples({ busca: slugOuTermo }, sources);
+  if (melhor) return exemplos.find((e) => e.slug === melhor.slug);
+  throw new Error(`exemplo não encontrado: ${slugOuTermo}. Disponíveis: ${exemplos.map((e) => e.slug).join(', ')}`);
+}
+
 export function loadSources() {
   const pkg = readJson('package.json');
   const registry = readJson('apps/docs/src/lib/registry.json');
@@ -126,7 +220,7 @@ export function loadSources() {
     };
   });
 
-  return { pkg, registry, primitiveTokens, foundationTokens, componentTokens, brands, components, classes, deprecations };
+  return { pkg, registry, primitiveTokens, foundationTokens, componentTokens, brands, components, classes, deprecations, exemplos: loadExamples() };
 }
 
 // ---------- manifesto legível por máquina (MVP-401) ----------
@@ -147,6 +241,12 @@ export function sourcesHash() {
   }
   for (const f of readdirSync(path.join(repoRoot, 'apps/docs/src/content/componentes')).sort()) {
     if (f.endsWith('.md')) files.push(`apps/docs/src/content/componentes/${f}`);
+  }
+  const exemplosDir = path.join(repoRoot, 'apps/docs/src/content/exemplos');
+  if (existsSync(exemplosDir)) {
+    for (const f of readdirSync(exemplosDir).sort()) {
+      if (f.endsWith('.md')) files.push(`apps/docs/src/content/exemplos/${f}`);
+    }
   }
   for (const f of files) { hash.update(f); hash.update(read(f)); }
   return hash.digest('hex');
@@ -359,6 +459,10 @@ export function buildManifest(sources = loadSources()) {
       { nome: 'Página 404', pagina: '/padroes/', resumo: 'Erro nomeado com busca, links de saída e Callout — nunca beco sem saída.' },
       { nome: 'Índice editorial', pagina: '/padroes/', resumo: 'ListRow para domínios e índice A–Z, com seção vazia explicada.' },
     ],
+    exemplos: (sources.exemplos ?? []).map(({ slug, nome, resumo, componentes, pagina }) => ({
+      slug, nome, resumo, componentes, pagina,
+      comoBuscar: `cerne example ${slug} ou MCP cerne_get_example (código HTML copiável; React quando houver)`,
+    })),
     presetsDeTela: SCREEN_PRESETS,
     adaptativosPorContexto: ADAPTIVE_CONTEXTS,
     tokens: {
@@ -382,7 +486,7 @@ export function buildManifest(sources = loadSources()) {
     comandos: {
       ci: 'npm run ci',
       auditoria: 'npm run audit',
-      cli: 'npm run cerne -- <comando> (audit | components | component <slug> | presets | tokens | token <caminho> | context | verify <arquivo> | evals | exceptions | manifest)',
+      cli: 'npm run cerne -- <comando> (audit | components | component <slug> | examples [termo] | example <slug> | presets | tokens | token <caminho> | context | verify <arquivo> | evals | exceptions | manifest)',
       mcp: 'npm run mcp (stdio, JSON-RPC; somente leitura/validação)',
       evals: 'npm run evals',
       manifesto: 'npm run manifest (regenera) / npm run manifest:check (falha se desatualizado)',
@@ -425,6 +529,10 @@ export function buildLlmsTxt(sources = loadSources()) {
     '## Padrões',
     '',
     ...m.padroes.map((p) => `- [${p.nome}](${p.pagina}): ${p.resumo}`),
+    '',
+    '## Exemplos de composição (procure um antes de montar tela do zero)',
+    '',
+    ...m.exemplos.map((e) => `- [${e.nome}](${e.pagina}): ${e.resumo} Componentes: ${e.componentes.join(', ')}. Código: ${e.comoBuscar}.`),
     '',
     '## Presets de tela e adaptativos por contexto',
     '',
@@ -506,6 +614,7 @@ export function buildContext({ component = null } = {}, sources = loadSources())
     '- Use apenas classes ds-* e variáveis --ds-* existentes; não invente variante, token ou classe.',
     '- Antes de entregar, rode `npm run cerne -- verify <arquivo>` e `npm run ci`.',
     '- Julgamento e exceção: escale para o mantenedor; não improvise padrão novo.',
+    '- Antes de montar uma tela do zero, procure um exemplo de composição (MCP cerne_list_examples / cerne_get_example, CLI cerne examples [termo] / cerne example <slug>) e adapte o código dele.',
     '',
     '## Marcas',
     '',
@@ -518,6 +627,18 @@ export function buildContext({ component = null } = {}, sources = loadSources())
     ...m.adaptativosPorContexto.map((a) => `- Adaptativo ${a.nome} (\`${a.classe}\`): compacto = ${a.realizacoes.compacto}; demais faixas = ${a.realizacoes.medioEExpandido}.`),
     '',
   ];
+  const exemplosContexto = component
+    ? (sources.exemplos ?? []).filter((e) => e.componentes.includes(comps[0].slug))
+    : (sources.exemplos ?? []);
+  if (exemplosContexto.length > 0) {
+    lines.push(
+      '## Exemplos de composição', '',
+      ...(component ? [`Exemplos que usam ${comps[0].nome}:`] : ['Telas reais montadas só com componentes do Cerne; busque o código pelo slug:']),
+      '',
+      ...exemplosContexto.map((e) => `- ${e.nome} (${e.slug}): ${e.resumo} Componentes: ${e.componentes.join(', ')}.`),
+      '',
+    );
+  }
   for (const c of comps) {
     lines.push(
       `## ${c.nome} (${c.slug}, ${c.status})`, '', c.resumo, '',
