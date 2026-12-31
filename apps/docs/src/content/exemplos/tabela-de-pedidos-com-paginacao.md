@@ -9,7 +9,7 @@ componentes:
 ---
 
 ```html
-<section aria-labelledby="pedidos-titulo">
+<section class="ds-stack" aria-labelledby="pedidos-titulo">
   <h2 id="pedidos-titulo">Pedidos recentes</h2>
   <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Pedidos recentes, tabela rolável" style="width:100%">
     <table class="ds-table ds-table--zebra">

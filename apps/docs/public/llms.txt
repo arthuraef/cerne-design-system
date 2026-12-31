@@ -35,7 +35,7 @@
 - [Tag](/componentes/tag/) (experimental): Categoria ou filtro em cápsula; diferente de Badge, pode ser interativa. Classes: ds-tag, ds-tag__remove.
 - [Kbd](/componentes/kbd/) (experimental): Tecla ou atalho em chip mono, para ensinar o caminho rápido. Classes: ds-kbd.
 - [Divider](/componentes/divider/) (experimental): Linha que separa grupos sem virar estrutura. Classes: ds-divider, ds-divider--strong.
-- [Callout](/componentes/callout/) (experimental): Destaque ou citação que interrompe a prosa com intenção. Classes: ds-blockquote, ds-callout, ds-callout--warning, ds-callout__title.
+- [Callout](/componentes/callout/) (experimental): Destaque ou citação que interrompe a prosa com intenção. Classes: ds-blockquote, ds-callout, ds-callout--warning, ds-callout__icon, ds-callout__title.
 - [CodeBlock](/componentes/code-block/) (experimental): Código ou diagrama em bloco invertido, com copiar opcional. Classes: ds-code-block, ds-code-block__bar.
 - [Figure](/componentes/figure/) (experimental): Mídia com legenda que explica o que olhar. Classes: ds-figure, ds-figure-gallery, ds-figure__caption.
 - [Slider](/componentes/slider/) (experimental): Valor contínuo ou em passos, com leitura ao vivo em texto. Classes: ds-slider, ds-slider__bounds, ds-slider__input, ds-slider__label, ds-slider__readout.
@@ -97,7 +97,7 @@
 
 ## Tokens
 
-- 120 primitivos, 132 semânticos obrigatórios, 400 de componente (com justificativa).
+- 120 primitivos, 137 semânticos obrigatórios, 400 de componente (com justificativa).
 - Marcas: Cerne ([data-brand="cerne"], modos light/dark/contrast); Demo Terracota ([data-brand="demo-terracota"], modos light/dark); Demo Floresta ([data-brand="demo-floresta"], modos light/dark). Demos não são marcas reais; alto contraste (data-mode="contrast", AAA para texto) existe só na marca-mãe.
 - Densidade: data-density="compact" aperta altura/padding de controles, campos, busca, lista e tabela; sem atributo = confortável (padrão). Camadas de superfície: ds-layer-01/02/03 sobre a página, sem pular nem repetir a camada adjacente.
 - Fontes próprias: Sora (display), Gabarito (UI, brasileira), Chivo Mono (mono). Ícones Lucide. Motion via tokens, com prefers-reduced-motion.
@@ -233,6 +233,11 @@
 - `layout.surface.controlWide` (--ds-layout-surface-control-wide): Largura de controle largo: busca, slider e progress. Campo comum é layout.surface.field (mais estreito).
 - `layout.surface.reading` (--ds-layout-surface-reading): Coluna de leitura longa (~65–75 caracteres por linha). Não usar como container de página (layout.container.maxWidth).
 - `layout.surface.headerHeight` (--ds-layout-surface-header-height): Altura mínima do header. Não usar como altura de controle (density.control.minHeight).
+- `layout.stack.fieldGap` (--ds-layout-stack-field-gap): Distância interna do campo entre rótulo, ajuda, controle e erro. Não usar entre campos — isso é layout.stack.gap.
+- `layout.stack.gapTight` (--ds-layout-stack-gap-tight): Distância entre elementos fortemente relacionados empilhados ou agrupados (ações, tags, itens correlatos). Não usar entre campos ou seções.
+- `layout.stack.gap` (--ds-layout-stack-gap): Distância padrão entre elementos empilhados na página: campos, avisos, controles e blocos correlatos. É o respiro de ds-stack.
+- `layout.stack.gapLoose` (--ds-layout-stack-gap-loose): Distância entre grupos de uma mesma tarefa (título, formulário, resumo). É o respiro de ds-stack--loose e das regiões de tela.
+- `layout.stack.gapSection` (--ds-layout-stack-gap-section): Distância entre seções independentes da página. É o respiro de ds-stack--section e do Divider.
 - `border.width.hairline` (--ds-border-width-hairline): Divisória fina intencional (0,5px: retina mostra hairline, tela comum arredonda para 1px). Linha garantida em qualquer tela é border.width.subtle.
 - `border.width.subtle` (--ds-border-width-subtle): Linha padrão garantida (1px): divisória e contorno comum. Ênfase de controle/seleção usa standard/strong.
 - `border.width.standard` (--ds-border-width-standard): Peso padrão de borda de controle (1,5px), um degrau acima de subtle. Foco/seleção forte usa border.width.strong.

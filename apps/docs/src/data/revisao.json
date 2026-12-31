@@ -5,12 +5,11 @@
   "base": "arquivos explícitos",
   "arquivos": [
     "packages/components/src/cerne.css",
-    "packages/react/src/react.css",
-    "apps/docs/src/content/componentes/checkbox.md",
-    "apps/docs/src/content/componentes/radio.md",
-    "apps/docs/src/content/componentes/tabs.md",
-    "apps/docs/src/content/componentes/toast.md",
-    "apps/docs/src/content/componentes/accordion.md"
+    "packages/tokens/src/component.tokens.json",
+    "apps/docs/src/content/exemplos/checkout-com-resumo-do-pedido.md",
+    "apps/docs/src/content/exemplos/login-com-erro-de-credencial.md",
+    "apps/docs/src/content/exemplos/formulario-cadastro-com-erro-de-validacao.md",
+    "apps/docs/src/content/exemplos/configuracoes-de-notificacao-com-switches.md"
   ],
   "grupos": [
     {
@@ -20,80 +19,66 @@
       "superficies": [
         {
           "tipo": "componente",
-          "slug": "accordion",
-          "nome": "Accordion",
-          "href": "/componentes/accordion/",
-          "nota": ""
+          "slug": "button",
+          "nome": "Button",
+          "href": "/componentes/button/",
+          "nota": "Superfície representativa: o núcleo (CSS/JS ou tokens) mudou e ela mostra o efeito."
         },
         {
           "tipo": "componente",
-          "slug": "checkbox",
-          "nome": "Checkbox",
-          "href": "/componentes/checkbox/",
-          "nota": ""
-        },
-        {
-          "tipo": "componente",
-          "slug": "radio",
-          "nome": "Radio",
-          "href": "/componentes/radio/",
-          "nota": ""
+          "slug": "menu",
+          "nome": "Menu",
+          "href": "/componentes/menu/",
+          "nota": "Superfície representativa: o núcleo (CSS/JS ou tokens) mudou e ela mostra o efeito."
         },
         {
           "tipo": "componente",
           "slug": "tabs",
           "nome": "Tabs",
           "href": "/componentes/tabs/",
-          "nota": ""
-        },
-        {
-          "tipo": "componente",
-          "slug": "toast",
-          "nome": "Toast",
-          "href": "/componentes/toast/",
-          "nota": ""
+          "nota": "Superfície representativa: o núcleo (CSS/JS ou tokens) mudou e ela mostra o efeito."
         },
         {
           "tipo": "exemplo",
           "slug": "checkout-com-resumo-do-pedido",
           "nome": "Checkout com resumo do pedido ao lado",
           "href": "/exemplos/checkout-com-resumo-do-pedido/",
-          "nota": "Dependente: compõe com Radio, que mudou nesta rodada."
+          "nota": ""
         },
         {
           "tipo": "exemplo",
           "slug": "configuracoes-de-notificacao-com-switches",
           "nome": "Configurações de notificação com efeito imediato",
           "href": "/exemplos/configuracoes-de-notificacao-com-switches/",
-          "nota": "Dependente: compõe com Toast, que mudou nesta rodada."
-        },
-        {
-          "tipo": "exemplo",
-          "slug": "confirmacao-destrutiva-excluir-projeto",
-          "nome": "Confirmação destrutiva para excluir projeto",
-          "href": "/exemplos/confirmacao-destrutiva-excluir-projeto/",
-          "nota": "Dependente: compõe com Toast, que mudou nesta rodada."
-        },
-        {
-          "tipo": "exemplo",
-          "slug": "detalhe-de-curso-com-abas",
-          "nome": "Detalhe de curso com abas de conteúdo e avaliações",
-          "href": "/exemplos/detalhe-de-curso-com-abas/",
-          "nota": "Dependente: compõe com Tabs, que mudou nesta rodada."
+          "nota": ""
         },
         {
           "tipo": "exemplo",
           "slug": "formulario-cadastro-com-erro-de-validacao",
           "nome": "Formulário de cadastro com erro de validação",
           "href": "/exemplos/formulario-cadastro-com-erro-de-validacao/",
-          "nota": "Dependente: compõe com Checkbox, que mudou nesta rodada."
+          "nota": ""
         },
         {
           "tipo": "exemplo",
           "slug": "login-com-erro-de-credencial",
           "nome": "Login com erro de credencial e recuperação de senha",
           "href": "/exemplos/login-com-erro-de-credencial/",
-          "nota": "Dependente: compõe com Checkbox, que mudou nesta rodada."
+          "nota": ""
+        }
+      ]
+    },
+    {
+      "tipo": "documentacao",
+      "titulo": "Documentação",
+      "explicacao": "Texto ou página de docs mudou: confira se a explicação continua verdadeira diante do componente renderizado ao lado.",
+      "superficies": [
+        {
+          "tipo": "pagina",
+          "slug": "tokens",
+          "nome": "Tokens",
+          "href": "/tokens/",
+          "nota": ""
         }
       ]
     }

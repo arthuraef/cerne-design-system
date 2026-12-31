@@ -11,7 +11,7 @@ componentes:
 ---
 
 ```html
-<article aria-labelledby="curso-titulo">
+<article class="ds-stack" aria-labelledby="curso-titulo">
   <nav aria-label="Trilha de navegação">
     <ol class="ds-breadcrumb__list">
       <li class="ds-breadcrumb__item">

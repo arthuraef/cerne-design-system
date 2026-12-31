@@ -9,7 +9,7 @@ componentes:
 ---
 
 ```html
-<section aria-labelledby="artigos-titulo">
+<section class="ds-stack" aria-labelledby="artigos-titulo">
   <h2 id="artigos-titulo">Artigos</h2>
   <form class="ds-search-field" role="search" style="width:100%">
     <label class="ds-search-field__label" for="artigos-busca">Buscar artigos</label>
@@ -17,7 +17,7 @@ componentes:
       <input class="ds-search-field__input" id="artigos-busca" name="busca" type="search" placeholder="Ex.: carga cognitiva" autocomplete="off" />
     </div>
   </form>
-  <div role="group" aria-label="Filtrar por tema">
+  <div class="ds-cluster" role="group" aria-label="Filtrar por tema">
     <button class="ds-tag" type="button" aria-pressed="false" data-ds-toggle>Todos os temas</button>
     <button class="ds-tag" type="button" aria-pressed="true" data-ds-toggle>Psicologia Cognitiva</button>
     <button class="ds-tag" type="button" aria-pressed="false" data-ds-toggle>Design Systems</button>

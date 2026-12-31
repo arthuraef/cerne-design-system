@@ -10,7 +10,8 @@ componentes:
 ---
 
 ```html
-<h2>Produtos da loja</h2>
+<div class="ds-stack">
+  <h2>Produtos da loja</h2>
 <form class="ds-search-field" role="search" style="width:100%">
   <label class="ds-search-field__label" for="ex-busca-termo">Buscar produtos</label>
   <div class="ds-search-field__control">
@@ -23,5 +24,6 @@ componentes:
   <p class="ds-empty-state__text">Nada no catálogo combina com esse termo e os filtros atuais. Limpe os filtros para ampliar a busca ou veja o catálogo completo.</p>
   <button class="ds-button ds-button--primary" type="button">Limpar filtros</button>
   <a class="ds-link" href="#">Ver todos os produtos</a>
+</div>
 </div>
 ```

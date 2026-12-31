@@ -11,8 +11,9 @@ componentes:
 ---
 
 ```html
-<h2>Entrar na sua conta</h2>
-<form novalidate>
+<div class="ds-stack">
+  <h2>Entrar na sua conta</h2>
+  <form class="ds-stack" novalidate>
   <aside class="ds-callout ds-callout--warning">
     <p class="ds-callout__title">E-mail ou senha incorretos</p>
     <p>Confira os dados e tente de novo. Se não lembrar a senha, recupere o acesso pelo link “Esqueci minha senha”.</p>
@@ -33,6 +34,7 @@ componentes:
   <p><a class="ds-link" href="#">Esqueci minha senha</a></p>
   <button class="ds-button ds-button--primary" type="submit">Entrar</button>
 </form>
+</div>
 ```
 
 ```tsx

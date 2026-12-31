@@ -7,7 +7,7 @@
   "licenca": "MIT",
   "idioma": "pt-BR",
   "geradoDe": "fontes reais do repositório (tokens JSON, páginas de componente, registro, CSS) via tools/generate-manifest.mjs — não editar à mão",
-  "hashDasFontes": "9223f5fe9e59c055f62f975d3575dd6e2253df9d0cac5d91e5987ffabb34a182",
+  "hashDasFontes": "17eff85bbff8994e9c37e902873094eebe94f9343819440974e2a5977f525814",
   "contextoPublicado": {
     "documentacao": "https://arthuraef.github.io/cerne-design-system/",
     "paginaParaAgentes": "https://arthuraef.github.io/cerne-design-system/agentes/",
@@ -1914,6 +1914,7 @@
         "ds-blockquote",
         "ds-callout",
         "ds-callout--warning",
+        "ds-callout__icon",
         "ds-callout__title"
       ],
       "documentacao": "apps/docs/src/content/componentes/callout.md",
@@ -8048,6 +8049,131 @@
           "demo-floresta": {
             "light": "64px",
             "dark": "64px"
+          }
+        }
+      },
+      {
+        "caminho": "layout.stack.fieldGap",
+        "variavelCss": "--ds-layout-stack-field-gap",
+        "descricao": "Distância interna do campo entre rótulo, ajuda, controle e erro. Não usar entre campos — isso é layout.stack.gap.",
+        "valoresPorMarca": {
+          "cerne": "6px",
+          "demo-terracota": "6px",
+          "demo-floresta": "6px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "6px",
+            "dark": "6px",
+            "contrast": "6px"
+          },
+          "demo-terracota": {
+            "light": "6px",
+            "dark": "6px"
+          },
+          "demo-floresta": {
+            "light": "6px",
+            "dark": "6px"
+          }
+        }
+      },
+      {
+        "caminho": "layout.stack.gapTight",
+        "variavelCss": "--ds-layout-stack-gap-tight",
+        "descricao": "Distância entre elementos fortemente relacionados empilhados ou agrupados (ações, tags, itens correlatos). Não usar entre campos ou seções.",
+        "valoresPorMarca": {
+          "cerne": "8px",
+          "demo-terracota": "8px",
+          "demo-floresta": "8px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "8px",
+            "dark": "8px",
+            "contrast": "8px"
+          },
+          "demo-terracota": {
+            "light": "8px",
+            "dark": "8px"
+          },
+          "demo-floresta": {
+            "light": "8px",
+            "dark": "8px"
+          }
+        }
+      },
+      {
+        "caminho": "layout.stack.gap",
+        "variavelCss": "--ds-layout-stack-gap",
+        "descricao": "Distância padrão entre elementos empilhados na página: campos, avisos, controles e blocos correlatos. É o respiro de ds-stack.",
+        "valoresPorMarca": {
+          "cerne": "16px",
+          "demo-terracota": "16px",
+          "demo-floresta": "16px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "16px",
+            "dark": "16px",
+            "contrast": "16px"
+          },
+          "demo-terracota": {
+            "light": "16px",
+            "dark": "16px"
+          },
+          "demo-floresta": {
+            "light": "16px",
+            "dark": "16px"
+          }
+        }
+      },
+      {
+        "caminho": "layout.stack.gapLoose",
+        "variavelCss": "--ds-layout-stack-gap-loose",
+        "descricao": "Distância entre grupos de uma mesma tarefa (título, formulário, resumo). É o respiro de ds-stack--loose e das regiões de tela.",
+        "valoresPorMarca": {
+          "cerne": "24px",
+          "demo-terracota": "24px",
+          "demo-floresta": "24px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "24px",
+            "dark": "24px",
+            "contrast": "24px"
+          },
+          "demo-terracota": {
+            "light": "24px",
+            "dark": "24px"
+          },
+          "demo-floresta": {
+            "light": "24px",
+            "dark": "24px"
+          }
+        }
+      },
+      {
+        "caminho": "layout.stack.gapSection",
+        "variavelCss": "--ds-layout-stack-gap-section",
+        "descricao": "Distância entre seções independentes da página. É o respiro de ds-stack--section e do Divider.",
+        "valoresPorMarca": {
+          "cerne": "32px",
+          "demo-terracota": "32px",
+          "demo-floresta": "32px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "32px",
+            "dark": "32px",
+            "contrast": "32px"
+          },
+          "demo-terracota": {
+            "light": "32px",
+            "dark": "32px"
+          },
+          "demo-floresta": {
+            "light": "32px",
+            "dark": "32px"
           }
         }
       },
@@ -17064,54 +17190,54 @@
       {
         "caminho": "component.switch.thumb.background",
         "variavelCss": "--ds-component-switch-thumb-background",
-        "alias": "{color.surface.raised}",
+        "alias": "{color.text.secondary}",
         "tipo": "color",
-        "justificativa": "Polegar elevado sobre o trilho desligado, par validado.",
+        "justificativa": "Polegar desligado escuro sobre o trilho neutro claro, par validado; no ligado o polegar inverte para o texto da ação.",
         "valoresPorMarca": {
-          "cerne": "#FFFFFF",
-          "demo-terracota": "#FFFFFF",
-          "demo-floresta": "#FFFFFF"
+          "cerne": "#5C554A",
+          "demo-terracota": "#4B5563",
+          "demo-floresta": "#166534"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#FFFFFF",
-            "dark": "#211D18",
-            "contrast": "#FFFFFF"
+            "light": "#5C554A",
+            "dark": "#C9BFAE",
+            "contrast": "#111827"
           },
           "demo-terracota": {
-            "light": "#FFFFFF",
-            "dark": "#3A2417"
+            "light": "#4B5563",
+            "dark": "#C9BFAE"
           },
           "demo-floresta": {
-            "light": "#FFFFFF",
-            "dark": "#1B3324"
+            "light": "#166534",
+            "dark": "#C9BFAE"
           }
         }
       },
       {
         "caminho": "component.switch.track.background",
         "variavelCss": "--ds-component-switch-track-background",
-        "alias": "{color.border.strong}",
+        "alias": "{color.action.secondary.background}",
         "tipo": "color",
-        "justificativa": "Trilho desligado visível sem fingir estado ativo.",
+        "justificativa": "Trilho desligado neutro e claro, inconfundível com o ligado na cor de ação.",
         "valoresPorMarca": {
-          "cerne": "#776752",
-          "demo-terracota": "#C2410C",
-          "demo-floresta": "#15803D"
+          "cerne": "#F0E8DA",
+          "demo-terracota": "#FDEBD3",
+          "demo-floresta": "#D8F8E3"
         },
         "valoresPorMarcaModo": {
           "cerne": {
-            "light": "#776752",
-            "dark": "#A79C8C",
-            "contrast": "#000000"
+            "light": "#F0E8DA",
+            "dark": "#2E2820",
+            "contrast": "#FFFFFF"
           },
           "demo-terracota": {
-            "light": "#C2410C",
-            "dark": "#A79C8C"
+            "light": "#FDEBD3",
+            "dark": "#482C1B"
           },
           "demo-floresta": {
-            "light": "#15803D",
-            "dark": "#A79C8C"
+            "light": "#D8F8E3",
+            "dark": "#223E2C"
           }
         }
       },
@@ -19192,10 +19318,16 @@
       "rotulo": "marcador de Radio e Switch sobre superfície elevada"
     },
     {
-      "texto": "color.surface.raised",
-      "fundo": "color.border.strong",
+      "texto": "color.text.secondary",
+      "fundo": "color.action.secondary.background",
       "minimo": 3,
-      "rotulo": "polegar do Switch desligado sobre o trilho"
+      "rotulo": "polegar do Switch desligado sobre o trilho neutro"
+    },
+    {
+      "texto": "color.action.primary.background",
+      "fundo": "color.action.secondary.background",
+      "minimo": 3,
+      "rotulo": "trilho ligado distinto do desligado neutro"
     },
     {
       "texto": "color.disabled.text",

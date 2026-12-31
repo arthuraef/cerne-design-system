@@ -488,6 +488,48 @@
         "$type": "dimension",
         "$description": "Altura mínima do header. Não usar como altura de controle (density.control.minHeight)."
       }
+    },
+    "stack": {
+      "fieldGap": {
+        "$value": {
+          "value": 6,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Distância interna do campo entre rótulo, ajuda, controle e erro. Não usar entre campos — isso é layout.stack.gap."
+      },
+      "gapTight": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Distância entre elementos fortemente relacionados empilhados ou agrupados (ações, tags, itens correlatos). Não usar entre campos ou seções."
+      },
+      "gap": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Distância padrão entre elementos empilhados na página: campos, avisos, controles e blocos correlatos. É o respiro de ds-stack."
+      },
+      "gapLoose": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Distância entre grupos de uma mesma tarefa (título, formulário, resumo). É o respiro de ds-stack--loose e das regiões de tela."
+      },
+      "gapSection": {
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Distância entre seções independentes da página. É o respiro de ds-stack--section e do Divider."
+      }
     }
   },
   "border": {

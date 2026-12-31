@@ -10,7 +10,7 @@ componentes:
 ---
 
 ```html
-<section style="width:100%">
+<section class="ds-stack" style="width:100%">
   <h2>Painel da loja — hoje</h2>
   <div class="ds-stat-row">
     <div class="ds-stat"><span class="ds-stat__value">48</span><span class="ds-stat__label">pedidos fechados hoje</span></div>

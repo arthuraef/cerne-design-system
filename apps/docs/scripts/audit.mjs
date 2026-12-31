@@ -280,6 +280,17 @@ try {
         errors.push(`exemplo ${e.slug}: componente declarado sem marcação no HTML: ${slug}`);
       }
     }
+    // ritmo vertical (31/12/2026): a raiz do exemplo empilha pela regra
+    // (ds-stack/ds-screen/ds-card) — elemento solto encosta no vizinho.
+    const raiz = e.html.trim().match(/^<(\w+)([^>]*)>/);
+    if (!raiz || !/class="[^"]*\bds-(stack|screen|card)\b/.test(raiz[2])) {
+      errors.push(`exemplo ${e.slug}: raiz sem ds-stack/ds-screen/ds-card — respiro entre elementos não garantido`);
+    }
+    for (const m of e.html.matchAll(/<form([^>]*)>/g)) {
+      if (!/class="[^"]*\bds-(stack|screen|search-field)\b/.test(m[1])) {
+        errors.push(`exemplo ${e.slug}: <form> sem ds-stack — campos encostam um no outro`);
+      }
+    }
     const result = verifyContent(e.html, e.fonte, sources);
     for (const problem of result.problems) {
       errors.push(`exemplo ${e.slug} viola o verificador [${problem.code}] linha ${problem.line ?? '?'}: ${problem.message}`);

@@ -130,6 +130,11 @@
   --ds-layout-surface-control-wide: 32rem; /** Largura de controle largo: busca, slider e progress. Campo comum é layout.surface.field (mais estreito). */
   --ds-layout-surface-reading: 42rem; /** Coluna de leitura longa (~65–75 caracteres por linha). Não usar como container de página (layout.container.maxWidth). */
   --ds-layout-surface-header-height: 64px; /** Altura mínima do header. Não usar como altura de controle (density.control.minHeight). */
+  --ds-layout-stack-field-gap: 6px; /** Distância interna do campo entre rótulo, ajuda, controle e erro. Não usar entre campos — isso é layout.stack.gap. */
+  --ds-layout-stack-gap-tight: 8px; /** Distância entre elementos fortemente relacionados empilhados ou agrupados (ações, tags, itens correlatos). Não usar entre campos ou seções. */
+  --ds-layout-stack-gap: 16px; /** Distância padrão entre elementos empilhados na página: campos, avisos, controles e blocos correlatos. É o respiro de ds-stack. */
+  --ds-layout-stack-gap-loose: 24px; /** Distância entre grupos de uma mesma tarefa (título, formulário, resumo). É o respiro de ds-stack--loose e das regiões de tela. */
+  --ds-layout-stack-gap-section: 32px; /** Distância entre seções independentes da página. É o respiro de ds-stack--section e do Divider. */
   --ds-border-width-hairline: 0.5px; /** Divisória fina intencional (0,5px: retina mostra hairline, tela comum arredonda para 1px). Linha garantida em qualquer tela é border.width.subtle. */
   --ds-border-width-subtle: 1px; /** Linha padrão garantida (1px): divisória e contorno comum. Ênfase de controle/seleção usa standard/strong. */
   --ds-border-width-standard: 1.5px; /** Peso padrão de borda de controle (1,5px), um degrau acima de subtle. Foco/seleção forte usa border.width.strong. */
@@ -231,9 +236,9 @@
   --ds-component-radio-help: #C9BFAE; /** Ajuda da opção ou do grupo, subordinada e legível. */
   --ds-component-radio-error-text: #F5B8AE; /** Erro do grupo em texto, nunca só cor no círculo. */
   --ds-component-radio-radius: 999px; /** Círculo é forma, não raio de controle da marca. */
-  --ds-component-switch-track-background: #A79C8C; /** Trilho desligado visível sem fingir estado ativo. */
+  --ds-component-switch-track-background: #223E2C; /** Trilho desligado neutro e claro, inconfundível com o ligado na cor de ação. */
   --ds-component-switch-track-border: #A79C8C; /** Delimitação essencial do trilho (mínimo 3:1). */
-  --ds-component-switch-thumb-background: #1B3324; /** Polegar elevado sobre o trilho desligado, par validado. */
+  --ds-component-switch-thumb-background: #C9BFAE; /** Polegar desligado escuro sobre o trilho neutro claro, par validado; no ligado o polegar inverte para o texto da ação. */
   --ds-component-switch-checked-background: #9CCB9B; /** Ligado usa o papel de ação da marca. */
   --ds-component-switch-checked-thumb: #12241A; /** Polegar sobre o trilho ligado, par do Button primário. */
   --ds-component-switch-checked-hover-background: #BFE0BE; /** Hover do trilho ligado segue o hover do Button primário. */

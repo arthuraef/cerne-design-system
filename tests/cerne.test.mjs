@@ -220,7 +220,7 @@ test('Checkbox/Radio/Tabs/Toast/Accordion 31/12/2026: hover, disabled no conjunt
   assert.ok(css.includes('--ds-component-tabs-tab-hover-background'), 'hover do segmentado ausente');
   // Toast: dispensar com hover e alvo sem inflar o aviso
   assert.ok(css.includes('.ds-toast__dismiss:hover { text-decoration: underline;'), 'hover do dispensar ausente');
-  assert.ok(css.includes('margin-block: -10px;'), 'alvo do dispensar infla o toast');
+  assert.ok(css.includes('margin-block: calc((1em * var(--ds-font-line-height-body) - 44px) / 2);'), 'alvo do dispensar infla o toast');
   // Accordion: hover com raio concêntrico, base reta quando aberto
   assert.ok(css.includes('.ds-accordion__summary:hover { background: var(--ds-component-accordion-hover-background); }'), 'hover do Accordion ausente');
   assert.ok(css.includes(".ds-accordion__item[open] > .ds-accordion__summary { border-bottom-left-radius: 0;"), 'hover aberto com raio na base');
@@ -563,7 +563,7 @@ test('camadas de superfície: tokens, classes e contraste de texto', () => {
 test('layout: tokens existem, CSS consome e media queries espelham breakpoints', () => {
   const foundation = flattenTokens(readJson('packages/tokens/src/foundation.tokens.json'));
   const layout = [...foundation.keys()].filter((k) => k.startsWith('layout.'));
-  assert.equal(layout.length, 26, `esperava 26 tokens de layout, há ${layout.length}`);
+  assert.equal(layout.length, 31, `esperava 31 tokens de layout, há ${layout.length}`);
   for (const p of layout) assert.ok(REQUIRED_TOKENS.includes(p), `${p} fora dos obrigatórios`);
   const css = read('packages/components/src/cerne.css');
   for (const v of ['--ds-layout-surface-dialog', '--ds-layout-surface-drawer',
@@ -578,6 +578,35 @@ test('layout: tokens existem, CSS consome e media queries espelham breakpoints',
   }
   const themes = read('packages/tokens/dist/themes.css');
   assert.ok(themes.includes('--ds-layout-container-max-width: 1180px'));
+});
+
+test('ritmo vertical, primeira linha e Switch neutro 31/12/2026', () => {
+  const foundation = flattenTokens(readJson('packages/tokens/src/foundation.tokens.json'));
+  const v = (k) => foundation.get(`layout.stack.${k}`).$value.value;
+  assert.ok(v('fieldGap') < v('gapTight') && v('gapTight') < v('gap')
+    && v('gap') < v('gapLoose') && v('gapLoose') < v('gapSection'),
+    'relação do ritmo vertical quebrada (campo < correlatos < padrão < grupo < seção)');
+  const css = read('packages/components/src/cerne.css');
+  for (const s of ['.ds-stack { display: grid; gap: var(--ds-layout-stack-gap);',
+    '.ds-stack > * { margin-block: 0; }', '.ds-cluster {',
+    'gap: var(--ds-layout-stack-gap-loose);', '.ds-first-line {',
+    '.ds-toast__icon { display: inline-flex; align-items: center; flex: none; height: calc(1em * var(--ds-font-line-height-body)); }',
+    'margin-block: calc((1em * var(--ds-font-line-height-body) - 44px) / 2);']) {
+    assert.ok(css.includes(s), `regra ausente no CSS: ${s}`);
+  }
+  // Switch desligado neutro/claro, ligado na ação; pares no gate de contraste
+  const comp = flattenTokens(readJson('packages/tokens/src/component.tokens.json'));
+  assert.equal(comp.get('component.switch.track.background').$value, '{color.action.secondary.background}');
+  assert.equal(comp.get('component.switch.thumb.background').$value, '{color.text.secondary}');
+  assert.equal(comp.get('component.switch.checked.background').$value, '{color.action.primary.background}');
+  const pares = CONTRAST_PAIRS.map(([f, b]) => `${f}|${b}`);
+  for (const par of ['color.text.secondary|color.action.secondary.background',
+    'color.action.primary.background|color.action.secondary.background']) {
+    assert.ok(pares.includes(par), `par de contraste do Switch fora do gate: ${par}`);
+  }
+  // Checkbox/Radio desmarcados: caixa clara, marcado na ação (inconfundível)
+  assert.equal(comp.get('component.checkbox.box.background').$value, '{color.surface.raised}');
+  assert.equal(comp.get('component.radio.box.background').$value, '{color.surface.raised}');
 });
 
 // ---------- fila diária 30/12/2026 ----------

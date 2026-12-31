@@ -544,9 +544,9 @@
     "switch": {
       "track": {
         "background": {
-          "$value": "{color.border.strong}",
+          "$value": "{color.action.secondary.background}",
           "$type": "color",
-          "$description": "Trilho desligado visível sem fingir estado ativo."
+          "$description": "Trilho desligado neutro e claro, inconfundível com o ligado na cor de ação."
         },
         "border": {
           "$value": "{color.border.strong}",
@@ -556,9 +556,9 @@
       },
       "thumb": {
         "background": {
-          "$value": "{color.surface.raised}",
+          "$value": "{color.text.secondary}",
           "$type": "color",
-          "$description": "Polegar elevado sobre o trilho desligado, par validado."
+          "$description": "Polegar desligado escuro sobre o trilho neutro claro, par validado; no ligado o polegar inverte para o texto da ação."
         }
       },
       "checked": {

@@ -10,8 +10,9 @@ componentes:
 ---
 
 ```html
-<h2>Criar conta</h2>
-<form novalidate>
+<div class="ds-stack">
+  <h2>Criar conta</h2>
+  <form class="ds-stack" novalidate>
   <div class="ds-field ds-field--input">
     <label class="ds-field__label" for="ex-cadastro-nome">Nome completo</label>
     <p class="ds-field__help" id="ex-cadastro-nome-help">Como aparece no seu documento.</p>
@@ -37,4 +38,5 @@ componentes:
   <button class="ds-button ds-button--primary" type="submit">Criar conta</button>
   <p>Já tem uma conta? <a class="ds-link" href="#">Entrar</a></p>
 </form>
+</div>
 ```

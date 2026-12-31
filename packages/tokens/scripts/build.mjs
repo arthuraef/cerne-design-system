@@ -47,6 +47,8 @@ export const FOUNDATION_TOKENS = [
   'layout.surface.drawer', 'layout.surface.sidebar', 'layout.surface.menu',
   'layout.surface.field', 'layout.surface.controlWide', 'layout.surface.reading',
   'layout.surface.headerHeight',
+  'layout.stack.fieldGap', 'layout.stack.gapTight', 'layout.stack.gap',
+  'layout.stack.gapLoose', 'layout.stack.gapSection',
   'border.width.hairline', 'border.width.subtle', 'border.width.standard',
   'border.width.strong', 'border.width.emphasis',
 ];
@@ -122,7 +124,8 @@ export const CONTRAST_PAIRS = [
   ['color.text.secondary', 'color.action.secondary.background', 4.5, 'texto secundário sobre fundo secundário (linha zebra de Table)'],
   ['color.action.primary.background', 'color.surface.default', 3, 'trilho/ponto marcados de Radio e Switch sobre superfície'],
   ['color.action.primary.background', 'color.surface.raised', 3, 'marcador de Radio e Switch sobre superfície elevada'],
-  ['color.surface.raised', 'color.border.strong', 3, 'polegar do Switch desligado sobre o trilho'],
+  ['color.text.secondary', 'color.action.secondary.background', 3, 'polegar do Switch desligado sobre o trilho neutro'],
+  ['color.action.primary.background', 'color.action.secondary.background', 3, 'trilho ligado distinto do desligado neutro'],
   ['color.disabled.text', 'color.surface.default', 3, 'ponto de presença offline sobre superfície'],
   ['color.text.inverse', 'color.surface.inverse', 4.5, 'texto invertido sobre superfície invertida (destaque, código)'],
   // Camadas de superfície (modelo Carbon): texto legível em qualquer camada.

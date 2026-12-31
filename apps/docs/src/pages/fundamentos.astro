@@ -35,6 +35,29 @@ import { lucideIcons } from '../lib/icons';
   <code>data-density="comfortable"</code> reseta um trecho aninhado. Compacto não
   substitui alvo de toque em ação primária móvel.</p>
 
+  <h2>Ritmo vertical e primeira linha</h2>
+  <p>Elemento empilhado nunca encosta no vizinho. A distância é regra do
+  núcleo, com valores que a marca ajusta em <code>layout.stack.*</code>:
+  <strong>6px</strong> dentro do campo (rótulo, ajuda, controle e erro —
+  <code>fieldGap</code>), <strong>16px</strong> entre elementos empilhados
+  (<code>gap</code>, o padrão), <strong>8px</strong> entre correlatos
+  (<code>gapTight</code>), <strong>24px</strong> entre grupos da mesma
+  tarefa (<code>gapLoose</code>) e <strong>32px</strong> entre seções
+  (<code>gapSection</code>). Quem aplica é o utilitário
+  <code>ds-stack</code> (e as variantes <code>--tight</code>,
+  <code>--loose</code>, <code>--section</code>; <code>ds-cluster</code>
+  para agrupar na horizontal): ele zera as margens de documento dos filhos
+  e o respiro passa a ser o <code>gap</code> — margem de título ou
+  parágrafo da página hospedeira não entra na conta. Regiões de tela
+  (<code>ds-screen__main</code> e afins), Card, Dialog, Drawer e Callout
+  já empilham com essa regra por dentro.</p>
+  <p>Ícone ou controle ao lado de texto alinha pelo <strong>centro óptico
+  da primeira linha</strong> — não pelo topo da caixa, não pelo centro do
+  bloco. É o que <code>ds-first-line</code> faz (caixa com a altura de uma
+  linha, ícone centrado nela) e o que Toast, Callout, Checkbox, Radio,
+  Switch, ListRow e Stepper já aplicam: com uma ou várias linhas, o ícone
+  acompanha a primeira.</p>
+
   <h2>Camadas de superfície</h2>
   <p>Empilhamento no modelo Carbon: a página vive em <code>color.surface.default</code> e
   cada nível aninhado sobe uma camada — <code>ds-layer-01</code> (o mesmo papel de

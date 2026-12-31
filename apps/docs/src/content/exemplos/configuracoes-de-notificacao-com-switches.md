@@ -10,7 +10,7 @@ componentes:
 ---
 
 ```html
-<section style="width:100%">
+<section class="ds-stack" style="width:100%">
   <h2>Notificações</h2>
   <p>Cada mudança vale na hora, sem precisar salvar. O aviso de confirmação aparece no fim da tela.</p>
   <div class="ds-switch">
