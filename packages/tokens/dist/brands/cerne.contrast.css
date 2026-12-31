@@ -184,6 +184,7 @@
   --ds-component-checkbox-box-border: #000000; /** Contorno essencial da caixa (mínimo 3:1). */
   --ds-component-checkbox-checked-background: #000000; /** Marcado usa o papel de ação da marca. */
   --ds-component-checkbox-checked-mark: #FFFFFF; /** Marca de verificação sobre o fundo marcado, par validado. */
+  --ds-component-checkbox-checked-hover-background: #111827; /** Hover da caixa marcada segue o hover do Button primário; marca segue no par validado. */
   --ds-component-checkbox-label: #000000; /** Rótulo clicável com contraste principal. */
   --ds-component-checkbox-help: #111827; /** Ajuda subordinada e legível. */
   --ds-component-checkbox-radius: 10px; /** Raio de controle aplicado à caixa. */
@@ -200,6 +201,7 @@
   --ds-component-dialog-radius: 16px; /** Raio de superfície da marca. */
   --ds-component-tabs-tab-text: #111827; /** Aba não selecionada subordinada, ainda legível. */
   --ds-component-tabs-tab-selected-text: #000000; /** Aba ativa com contraste principal. */
+  --ds-component-tabs-tab-hover-background: #F3F4F6; /** Hover do segmento não ativo no segmentado; nas abas o hover é só o texto, sem fundo. */
   --ds-component-tabs-indicator: #000000; /** Indicador da aba ativa: borda de seleção validada sobre a superfície. */
   --ds-component-tabs-border: #4B5563; /** Linha base que organiza o conjunto de abas; no segmentado, delimita o trilho e o segmento ativo. */
   --ds-component-tabs-track-background: #F3F4F6; /** Trilho recuado da apresentação segmentada: camada interna sobre a superfície, sem elevação. */
@@ -224,6 +226,7 @@
   --ds-component-radio-box-border: #000000; /** Contorno essencial do círculo (mínimo 3:1). */
   --ds-component-radio-checked-border: #000000; /** Marcado assume o papel de ação da marca no contorno. */
   --ds-component-radio-checked-dot: #000000; /** Ponto central marcado; forma além da cor sinaliza a escolha. */
+  --ds-component-radio-checked-hover-border: #111827; /** Hover da opção marcada escurece contorno e ponto um degrau, como o hover da ação primária. */
   --ds-component-radio-label: #000000; /** Rótulo clicável com contraste principal. */
   --ds-component-radio-help: #111827; /** Ajuda da opção ou do grupo, subordinada e legível. */
   --ds-component-radio-error-text: #7F1D1D; /** Erro do grupo em texto, nunca só cor no círculo. */
@@ -291,6 +294,7 @@
   --ds-component-accordion-text: #111827; /** Painel subordinado e legível. */
   --ds-component-accordion-icon: #000000; /** Chevron no papel de ação de baixa ênfase. */
   --ds-component-accordion-radius: 16px; /** Raio de superfície da marca. */
+  --ds-component-accordion-hover-background: #F3F4F6; /** Hover do título do disclosure, fundo ghost suave com título principal validado sobre ele. */
   --ds-component-breadcrumb-link: #000000; /** Ancestral navegável no papel de ação de baixa ênfase. */
   --ds-component-breadcrumb-current: #000000; /** Página atual com contraste principal e sem link. */
   --ds-component-breadcrumb-separator: #111827; /** Separador decorativo subordinado; some para leitor de tela. */

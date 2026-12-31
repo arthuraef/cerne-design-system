@@ -7,7 +7,7 @@
   "licenca": "MIT",
   "idioma": "pt-BR",
   "geradoDe": "fontes reais do repositório (tokens JSON, páginas de componente, registro, CSS) via tools/generate-manifest.mjs — não editar à mão",
-  "hashDasFontes": "95fda349b18ec60b827533572a9abd040b24fc90e616437ad91b391459a5cbcc",
+  "hashDasFontes": "9223f5fe9e59c055f62f975d3575dd6e2253df9d0cac5d91e5987ffabb34a182",
   "contextoPublicado": {
     "documentacao": "https://arthuraef.github.io/cerne-design-system/",
     "paginaParaAgentes": "https://arthuraef.github.io/cerne-design-system/agentes/",
@@ -476,13 +476,14 @@
         "grupo — várias escolhas independentes sob um título comum"
       ],
       "tamanhos": [
-        "único — caixa de 24px com alvo total do rótulo"
+        "único — caixa de 24px, alvo total mínimo de 44px mesmo sem ajuda"
       ],
       "estados": [
         "unchecked",
         "checked — fundo no papel de ação com marca de verificação",
         "focus-visible — anel de foco de 3px",
-        "disabled — indisponível com motivo em texto"
+        "hover — contorno no papel de ação; marcada escurece um degrau",
+        "disabled — conjunto inteiro esmaecido, com motivo em texto"
       ],
       "acessibilidade": [
         "Input nativo: Espaço alterna, estado anunciado pela plataforma",
@@ -495,6 +496,7 @@
         "component.checkbox.box.border",
         "component.checkbox.checked.background",
         "component.checkbox.checked.mark",
+        "component.checkbox.checked.hoverBackground",
         "component.checkbox.label",
         "component.checkbox.help",
         "component.checkbox.radius"
@@ -695,12 +697,14 @@
         "a marca define a apresentação padrão no arquivo dela; a escolha local pode divergir"
       ],
       "tamanhos": [
-        "único — alvo confortável nas duas; segmentado um pouco mais compacto na altura"
+        "único — alvo mínimo de 44px nas duas apresentações"
       ],
       "estados": [
         "selected — texto principal e indicador (sublinhado ou pílula) na opção ativa",
         "unselected — texto secundário legível, sem indicador",
-        "focus-visible — anel de foco visível na opção focada, igual nas duas"
+        "hover — texto principal; no segmentado, fundo ghost suave no não ativo",
+        "focus-visible — anel de foco visível na opção focada, igual nas duas",
+        "disabled — opção esmaecida e fora da seleção, com motivo no painel ou texto próximo"
       ],
       "acessibilidade": [
         "Setas esquerda/direita movem e selecionam; Home/End vão aos extremos",
@@ -711,6 +715,7 @@
       "tokens": [
         "component.tabs.tab.text",
         "component.tabs.tab.selectedText",
+        "component.tabs.tab.hoverBackground",
         "component.tabs.indicator",
         "component.tabs.border",
         "component.tabs.track.background",
@@ -776,7 +781,8 @@
       ],
       "estados": [
         "visível — anunciado por role=status ou role=alert no erro",
-        "dispensado — removido pelo usuário, sem sumir sozinho"
+        "dispensado — removido pelo usuário, sem sumir sozinho",
+        "hover no dispensar — sublinhado, alvo mínimo de 44px"
       ],
       "acessibilidade": [
         "role=status para sucesso/aviso/info; role=alert só para erro",
@@ -855,13 +861,14 @@
         "com erro — grupo obrigatório sem escolha, erro no grupo e não em cada opção"
       ],
       "tamanhos": [
-        "único — círculo de 24px com alvo total do rótulo"
+        "único — círculo de 24px, alvo total mínimo de 44px mesmo sem ajuda"
       ],
       "estados": [
         "unchecked",
         "checked — contorno e ponto no papel de ação",
         "focus-visible — anel de foco de 3px",
-        "disabled — opção indisponível com motivo em texto"
+        "hover — contorno no papel de ação; marcada escurece contorno e ponto",
+        "disabled — conjunto inteiro esmaecido, com motivo em texto"
       ],
       "acessibilidade": [
         "Inputs nativos com o mesmo name: setas movem e selecionam, Tab entra uma vez no grupo",
@@ -875,6 +882,7 @@
         "component.radio.box.border",
         "component.radio.checked.border",
         "component.radio.checked.dot",
+        "component.radio.checked.hoverBorder",
         "component.radio.label",
         "component.radio.help",
         "component.radio.errorText",
@@ -1302,6 +1310,7 @@
       "estados": [
         "fechado — chevron apontando para baixo",
         "aberto — chevron girado com motion token",
+        "hover — fundo ghost suave no título, raio concêntrico ao item",
         "focus-visible — anel de foco no summary"
       ],
       "acessibilidade": [
@@ -1316,6 +1325,7 @@
         "component.accordion.title",
         "component.accordion.text",
         "component.accordion.icon",
+        "component.accordion.hoverBackground",
         "component.accordion.radius"
       ],
       "quandoUsar": [
@@ -8223,6 +8233,33 @@
         }
       },
       {
+        "caminho": "component.accordion.hoverBackground",
+        "variavelCss": "--ds-component-accordion-hover-background",
+        "alias": "{color.action.ghost.backgroundHover}",
+        "tipo": "color",
+        "justificativa": "Hover do título do disclosure, fundo ghost suave com título principal validado sobre ele.",
+        "valoresPorMarca": {
+          "cerne": "#F0E8DA",
+          "demo-terracota": "#FDEBD3",
+          "demo-floresta": "#D8F8E3"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#F0E8DA",
+            "dark": "#2E2820",
+            "contrast": "#F3F4F6"
+          },
+          "demo-terracota": {
+            "light": "#FDEBD3",
+            "dark": "#482C1B"
+          },
+          "demo-floresta": {
+            "light": "#D8F8E3",
+            "dark": "#223E2C"
+          }
+        }
+      },
+      {
         "caminho": "component.accordion.icon",
         "variavelCss": "--ds-component-accordion-icon",
         "alias": "{color.action.ghost.text}",
@@ -10892,6 +10929,33 @@
           "demo-floresta": {
             "light": "#166534",
             "dark": "#9CCB9B"
+          }
+        }
+      },
+      {
+        "caminho": "component.checkbox.checked.hoverBackground",
+        "variavelCss": "--ds-component-checkbox-checked-hover-background",
+        "alias": "{color.action.primary.backgroundHover}",
+        "tipo": "color",
+        "justificativa": "Hover da caixa marcada segue o hover do Button primário; marca segue no par validado.",
+        "valoresPorMarca": {
+          "cerne": "#463625",
+          "demo-terracota": "#7C2D12",
+          "demo-floresta": "#14532D"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#463625",
+            "dark": "#E6D2AE",
+            "contrast": "#111827"
+          },
+          "demo-terracota": {
+            "light": "#7C2D12",
+            "dark": "#F2BE9E"
+          },
+          "demo-floresta": {
+            "light": "#14532D",
+            "dark": "#BFE0BE"
           }
         }
       },
@@ -15054,6 +15118,33 @@
         }
       },
       {
+        "caminho": "component.radio.checked.hoverBorder",
+        "variavelCss": "--ds-component-radio-checked-hover-border",
+        "alias": "{color.action.primary.backgroundHover}",
+        "tipo": "color",
+        "justificativa": "Hover da opção marcada escurece contorno e ponto um degrau, como o hover da ação primária.",
+        "valoresPorMarca": {
+          "cerne": "#463625",
+          "demo-terracota": "#7C2D12",
+          "demo-floresta": "#14532D"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#463625",
+            "dark": "#E6D2AE",
+            "contrast": "#111827"
+          },
+          "demo-terracota": {
+            "light": "#7C2D12",
+            "dark": "#F2BE9E"
+          },
+          "demo-floresta": {
+            "light": "#14532D",
+            "dark": "#BFE0BE"
+          }
+        }
+      },
+      {
         "caminho": "component.radio.errorText",
         "variavelCss": "--ds-component-radio-error-text",
         "alias": "{color.feedback.error.text}",
@@ -17538,6 +17629,33 @@
         }
       },
       {
+        "caminho": "component.tabs.tab.hoverBackground",
+        "variavelCss": "--ds-component-tabs-tab-hover-background",
+        "alias": "{color.action.ghost.backgroundHover}",
+        "tipo": "color",
+        "justificativa": "Hover do segmento não ativo no segmentado; nas abas o hover é só o texto, sem fundo.",
+        "valoresPorMarca": {
+          "cerne": "#F0E8DA",
+          "demo-terracota": "#FDEBD3",
+          "demo-floresta": "#D8F8E3"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#F0E8DA",
+            "dark": "#2E2820",
+            "contrast": "#F3F4F6"
+          },
+          "demo-terracota": {
+            "light": "#FDEBD3",
+            "dark": "#482C1B"
+          },
+          "demo-floresta": {
+            "light": "#D8F8E3",
+            "dark": "#223E2C"
+          }
+        }
+      },
+      {
         "caminho": "component.tabs.tab.selectedText",
         "variavelCss": "--ds-component-tabs-tab-selected-text",
         "alias": "{color.text.primary}",
@@ -19330,6 +19448,30 @@
       "fundo": "color.identity.08",
       "minimo": 4.5,
       "rotulo": "iniciais de Avatar sobre identidade 08"
+    },
+    {
+      "texto": "color.action.primary.backgroundHover",
+      "fundo": "color.surface.default",
+      "minimo": 3,
+      "rotulo": "contorno/ponto de Radio marcado em hover sobre superfície"
+    },
+    {
+      "texto": "color.action.primary.backgroundHover",
+      "fundo": "color.surface.raised",
+      "minimo": 3,
+      "rotulo": "contorno/ponto de Radio marcado em hover sobre superfície elevada"
+    },
+    {
+      "texto": "color.text.primary",
+      "fundo": "color.action.ghost.backgroundHover",
+      "minimo": 4.5,
+      "rotulo": "título de Accordion em hover"
+    },
+    {
+      "texto": "color.text.secondary",
+      "fundo": "color.action.ghost.backgroundHover",
+      "minimo": 4.5,
+      "rotulo": "segmento não ativo de Tabs em hover"
     }
   ],
   "comandos": {

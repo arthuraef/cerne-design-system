@@ -10,12 +10,13 @@ variantes:
   - "única — uma decisão binária"
   - "grupo — várias escolhas independentes sob um título comum"
 tamanhos:
-  - "único — caixa de 24px com alvo total do rótulo"
+  - "único — caixa de 24px, alvo total mínimo de 44px mesmo sem ajuda"
 estados:
   - "unchecked"
   - "checked — fundo no papel de ação com marca de verificação"
   - "focus-visible — anel de foco de 3px"
-  - "disabled — indisponível com motivo em texto"
+  - "hover — contorno no papel de ação; marcada escurece um degrau"
+  - "disabled — conjunto inteiro esmaecido, com motivo em texto"
 acessibilidade:
   - "Input nativo: Espaço alterna, estado anunciado pela plataforma"
   - "Rótulo descreve o que acontece ao marcar, não o mecanismo"
@@ -26,6 +27,7 @@ tokens:
   - "component.checkbox.box.border"
   - "component.checkbox.checked.background"
   - "component.checkbox.checked.mark"
+  - "component.checkbox.checked.hoverBackground"
   - "component.checkbox.label"
   - "component.checkbox.help"
   - "component.checkbox.radius"
@@ -66,7 +68,9 @@ com título comum e, quando fizer sentido, estado indeterminado no pai.
 ## Estados
 
 Checked usa o papel de ação da marca com a marca de verificação em contraste
-validado. Disabled exige motivo em texto próximo.
+validado; o hover segue o mesmo desenho do Switch (contorno na ação quando
+desmarcada, um degrau mais escuro quando marcada). Disabled apaga o conjunto
+inteiro — caixa, rótulo e ajuda — e exige motivo em texto próximo.
 
 ## Acessibilidade
 

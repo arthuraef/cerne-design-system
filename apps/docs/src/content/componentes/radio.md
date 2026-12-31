@@ -13,12 +13,13 @@ variantes:
   - "com ajuda por opção — quando a consequência difere entre opções"
   - "com erro — grupo obrigatório sem escolha, erro no grupo e não em cada opção"
 tamanhos:
-  - "único — círculo de 24px com alvo total do rótulo"
+  - "único — círculo de 24px, alvo total mínimo de 44px mesmo sem ajuda"
 estados:
   - "unchecked"
   - "checked — contorno e ponto no papel de ação"
   - "focus-visible — anel de foco de 3px"
-  - "disabled — opção indisponível com motivo em texto"
+  - "hover — contorno no papel de ação; marcada escurece contorno e ponto"
+  - "disabled — conjunto inteiro esmaecido, com motivo em texto"
 acessibilidade:
   - "Inputs nativos com o mesmo name: setas movem e selecionam, Tab entra uma vez no grupo"
   - "fieldset/legend nomeiam a pergunta para leitor de tela e para todos"
@@ -30,6 +31,7 @@ tokens:
   - "component.radio.box.border"
   - "component.radio.checked.border"
   - "component.radio.checked.dot"
+  - "component.radio.checked.hoverBorder"
   - "component.radio.label"
   - "component.radio.help"
   - "component.radio.errorText"
@@ -72,8 +74,9 @@ Ajuda por opção entra quando a consequência muda de uma para outra.
 
 ## Estados
 
-Checked usa contorno e ponto no papel de ação — forma e cor juntas.
-Disabled exige motivo em texto próximo, não só esmaecimento.
+Checked usa contorno e ponto no papel de ação — forma e cor juntas; o hover
+segue o desenho do Switch. Disabled apaga o conjunto inteiro — círculo,
+rótulo e ajuda — e exige motivo em texto próximo, não só esmaecimento.
 
 ## Acessibilidade
 

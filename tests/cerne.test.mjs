@@ -23,7 +23,7 @@ const readJson = (p) => JSON.parse(read(p));
 // ---------- tokens de componente (MVP-104) ----------
 test('tokens de componente: justificativa e referência semântica obrigatórias', () => {
   const componentTokens = flattenTokens(readJson('packages/tokens/src/component.tokens.json'));
-  assert.equal(componentTokens.size, 396, `esperava 396 tokens de componente, há ${componentTokens.size}`);
+  assert.equal(componentTokens.size, 400, `esperava 400 tokens de componente, há ${componentTokens.size}`);
   assert.deepEqual(validateComponentTokens(componentTokens), []);
   // caminho de falha: sem justificativa e apontando para primitivo
   const broken = new Map(componentTokens);
@@ -191,6 +191,42 @@ test('Slider/Switch/Pagination 29/12/2026: unidade anunciada, alvo 44, limites, 
   assert.ok(css.includes('@media (forced-colors: active)'), 'forced-colors ausente no núcleo');
   assert.ok(css.includes('.ds-switch__track:checked { background: Highlight;'), 'Switch ligado sem Highlight no forced-colors');
   assert.ok(reactCss.includes('@media (forced-colors: active)'), 'forced-colors ausente no React');
+});
+
+test('Checkbox/Radio/Tabs/Toast/Accordion 31/12/2026: hover, disabled no conjunto, alvo 44', () => {
+  const css = read('packages/components/src/cerne.css');
+  const reactCss = read('packages/react/src/react.css');
+  // Checkbox/Radio: hover nos dois estados, disabled apaga o conjunto
+  assert.ok(css.includes('.ds-checkbox:hover .ds-checkbox__box:not(:checked):not(:indeterminate):not(:disabled)'), 'hover do Checkbox desmarcado ausente');
+  assert.ok(css.includes('--ds-component-checkbox-checked-hover-background'), 'hover do Checkbox marcado ausente');
+  assert.ok(css.includes('.ds-checkbox:has(.ds-checkbox__box:disabled) { cursor: not-allowed; opacity: .55; }'), 'disabled do Checkbox não apaga o conjunto');
+  assert.ok(css.includes('.ds-radio:hover .ds-radio__circle:not(:checked):not(:disabled)'), 'hover do Radio desmarcado ausente');
+  assert.ok(css.includes('--ds-component-radio-checked-hover-border'), 'hover do Radio marcado ausente');
+  assert.ok(css.includes('.ds-radio:has(.ds-radio__circle:disabled) { cursor: not-allowed; opacity: .55; }'), 'disabled do Radio não apaga o conjunto');
+  assert.ok(!css.includes('.ds-checkbox__box:disabled { cursor: not-allowed; opacity'), 'opacity dupla no Checkbox disabled');
+  assert.ok(!css.includes('.ds-radio__circle:disabled { cursor: not-allowed; opacity'), 'opacity dupla no Radio disabled');
+  // Alvo de 44px sem ajuda (núcleo + botões do React)
+  for (const sel of ['.ds-checkbox {', '.ds-radio {', '.ds-tabs__tab {', '.ds-toast__dismiss {']) {
+    const start = css.indexOf(sel);
+    assert.ok(start >= 0 && css.slice(start, start + 700).includes('min-height: 44px'), `${sel} sem alvo de 44px`);
+  }
+  assert.ok(reactCss.includes('.ds-checkbox__button[data-hovered]'), 'hover do Checkbox React ausente');
+  assert.ok(reactCss.includes('.ds-radio__button[data-hovered]'), 'hover do Radio React ausente');
+  const reactBtn = reactCss.indexOf('.ds-checkbox__button, .ds-radio__button {');
+  assert.ok(reactCss.slice(reactBtn, reactBtn + 500).includes('min-height: 44px'), 'botões React sem alvo de 44px');
+  // Tabs: hover e disabled nas duas apresentações
+  assert.ok(css.includes(".ds-tabs__tab:hover:not(:disabled):not([data-disabled])"), 'hover de Tabs ausente');
+  assert.ok(css.includes('.ds-tabs__tab:disabled, .ds-tabs__tab[data-disabled] { cursor: not-allowed; opacity: .55; }'), 'disabled de Tabs ausente');
+  assert.ok(css.includes('--ds-component-tabs-tab-hover-background'), 'hover do segmentado ausente');
+  // Toast: dispensar com hover e alvo sem inflar o aviso
+  assert.ok(css.includes('.ds-toast__dismiss:hover { text-decoration: underline;'), 'hover do dispensar ausente');
+  assert.ok(css.includes('margin-block: -10px;'), 'alvo do dispensar infla o toast');
+  // Accordion: hover com raio concêntrico, base reta quando aberto
+  assert.ok(css.includes('.ds-accordion__summary:hover { background: var(--ds-component-accordion-hover-background); }'), 'hover do Accordion ausente');
+  assert.ok(css.includes(".ds-accordion__item[open] > .ds-accordion__summary { border-bottom-left-radius: 0;"), 'hover aberto com raio na base');
+  // Pares de contraste dos hovers novos
+  assert.ok(CONTRAST_PAIRS.some(([fg, bg]) => fg === 'color.text.primary' && bg === 'color.action.ghost.backgroundHover'), 'par do hover do Accordion ausente');
+  assert.ok(CONTRAST_PAIRS.some(([fg, bg]) => fg === 'color.text.secondary' && bg === 'color.action.ghost.backgroundHover'), 'par do hover de Tabs ausente');
 });
 
 test('variantes de layout do Input 25/12/2026: filled, underlined, label-left', () => {

@@ -13,11 +13,13 @@ variantes:
   - "segmentado — trilho com pílula no ativo; classe ds-tabs--segmented, variant segmented no React"
   - "a marca define a apresentação padrão no arquivo dela; a escolha local pode divergir"
 tamanhos:
-  - "único — alvo confortável nas duas; segmentado um pouco mais compacto na altura"
+  - "único — alvo mínimo de 44px nas duas apresentações"
 estados:
   - "selected — texto principal e indicador (sublinhado ou pílula) na opção ativa"
   - "unselected — texto secundário legível, sem indicador"
+  - "hover — texto principal; no segmentado, fundo ghost suave no não ativo"
   - "focus-visible — anel de foco visível na opção focada, igual nas duas"
+  - "disabled — opção esmaecida e fora da seleção, com motivo no painel ou texto próximo"
 acessibilidade:
   - "Setas esquerda/direita movem e selecionam; Home/End vão aos extremos"
   - "Só a opção selecionada entra na ordem de Tab (roving tabindex)"
@@ -26,6 +28,7 @@ acessibilidade:
 tokens:
   - "component.tabs.tab.text"
   - "component.tabs.tab.selectedText"
+  - "component.tabs.tab.hoverBackground"
   - "component.tabs.indicator"
   - "component.tabs.border"
   - "component.tabs.track.background"
@@ -130,7 +133,7 @@ apresentações ao mesmo tempo. Não há motion próprio do segmentado.
 | Foco | Anel visível na opção focada, seleção acompanha o foco | Idêntico |
 | Estados | Ativo, inativo, foco — mesmos nomes e regras | Idênticos |
 | Seleção | Uma vista por vez, painel troca na hora | Idêntica |
-| Área de toque | Altura confortável, largura do rótulo | Altura um pouco menor, mas o trilho inteiro lê como alvo |
+| Área de toque | Mínimo de 44px de altura, largura do rótulo | Mínimo de 44px de altura dentro do trilho |
 | Percepção | Seções de um documento, ancoradas ao conteúdo | Um controle fechado de alternância, mais "botão" |
 
 A única diferença de interação é de percepção: o segmentado parece um

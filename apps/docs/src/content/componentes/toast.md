@@ -15,6 +15,7 @@ tamanhos:
 estados:
   - "visível — anunciado por role=status ou role=alert no erro"
   - "dispensado — removido pelo usuário, sem sumir sozinho"
+  - "hover no dispensar — sublinhado, alvo mínimo de 44px"
 acessibilidade:
   - "role=status para sucesso/aviso/info; role=alert só para erro"
   - "Nunca rouba o foco; anúncio é pela região aria-live"
@@ -73,7 +74,8 @@ varia, e erro que desaparece vira mistério.
 ## Acessibilidade
 
 Região `aria-live` educada para status e `role=alert` para erro. O foco
-nunca é roubado; dispensar é ação do usuário com nome acessível próprio.
+nunca é roubado; dispensar é ação do usuário com nome acessível próprio e
+alvo de 44px, sem inflar a altura do aviso.
 
 ## Tokens
 

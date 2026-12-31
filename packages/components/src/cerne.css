@@ -316,6 +316,10 @@ html[data-ds-screen-corners='off'] {
   grid-template-columns: auto 1fr;
   column-gap: 12px;
   align-items: start;
+  align-content: center;
+  box-sizing: border-box;
+  /* Alvo da casa: 44px mesmo sem ajuda (caixa de 24 não bastava). */
+  min-height: 44px;
   max-width: var(--ds-layout-surface-field);
   cursor: pointer;
 }
@@ -360,11 +364,20 @@ html[data-ds-screen-corners='off'] {
   border-radius: var(--ds-radius-pill);
   transform: translate(-50%, -50%) scale(1);
 }
+.ds-checkbox:hover .ds-checkbox__box:not(:checked):not(:indeterminate):not(:disabled) { border-color: var(--ds-component-checkbox-checked-background); }
+.ds-checkbox:hover .ds-checkbox__box:checked:not(:disabled),
+.ds-checkbox:hover .ds-checkbox__box:indeterminate:not(:disabled) {
+  background: var(--ds-component-checkbox-checked-hover-background);
+  border-color: var(--ds-component-checkbox-checked-hover-background);
+}
 .ds-checkbox__box:focus-visible {
   outline: var(--ds-border-width-emphasis) solid var(--ds-color-focus-ring);
   outline-offset: 3px;
 }
-.ds-checkbox__box:disabled { cursor: not-allowed; opacity: .55; }
+.ds-checkbox__box:disabled { cursor: not-allowed; }
+/* Disabled apaga o conjunto (caixa, rótulo e ajuda), como no Switch. */
+.ds-checkbox:has(.ds-checkbox__box:disabled) { cursor: not-allowed; opacity: .55; }
+.ds-checkbox:has(.ds-checkbox__box:disabled) > .ds-checkbox__label { cursor: not-allowed; }
 .ds-checkbox__label { font-weight: 700; color: var(--ds-component-checkbox-label); }
 .ds-checkbox__help { font-size: .9rem; color: var(--ds-component-checkbox-help); }
 
@@ -475,6 +488,9 @@ html[data-ds-screen-corners='off'] {
   font: inherit;
   font-weight: 700;
   padding: 10px 16px;
+  /* Alvo da casa: 44px nas duas apresentações. */
+  min-height: 44px;
+  box-sizing: border-box;
   border: 0;
   border-bottom: var(--ds-border-width-emphasis) solid transparent;
   background: transparent;
@@ -486,6 +502,8 @@ html[data-ds-screen-corners='off'] {
   color: var(--ds-component-tabs-tab-selected-text);
   border-bottom-color: var(--ds-component-tabs-indicator);
 }
+.ds-tabs__tab:hover:not(:disabled):not([data-disabled]) { color: var(--ds-component-tabs-tab-selected-text); }
+.ds-tabs__tab:disabled, .ds-tabs__tab[data-disabled] { cursor: not-allowed; opacity: .55; }
 .ds-tabs__tab:focus-visible {
   outline: var(--ds-border-width-emphasis) solid var(--ds-color-focus-ring);
   outline-offset: -3px;
@@ -513,6 +531,7 @@ html[data-ds-screen-corners='off'] {
 }
 .ds-tabs--segmented .ds-tabs__tab {
   padding: 8px 16px;
+  min-height: 44px;
   border-bottom: 0;
   /* Raio concêntrico: canto do trilho menos o respiro interno. */
   border-radius: max(0px, calc(var(--ds-component-tabs-track-radius) - 4px));
@@ -522,6 +541,7 @@ html[data-ds-screen-corners='off'] {
   background: var(--ds-component-tabs-selected-background);
   box-shadow: inset 0 0 0 var(--ds-border-width-subtle) var(--ds-component-tabs-border);
 }
+.ds-tabs--segmented .ds-tabs__tab:hover:not(:disabled):not([data-disabled]):not([aria-selected='true']) { background: var(--ds-component-tabs-tab-hover-background); }
 /* Pílula deslizante do segmentado: mesma medição, mesmo motion do
    sublinhado — só a forma do indicador muda. */
 .ds-tabs--segmented .ds-tabs__list[data-ds-indicator]::after { content: none; }
@@ -574,14 +594,22 @@ html[data-ds-screen-corners='off'] {
   font: inherit;
   font-weight: var(--ds-font-weight-bold);
   border: 0;
+  border-radius: var(--ds-radius-control);
   background: transparent;
   color: inherit;
   cursor: pointer;
-  padding: 2px 6px;
+  /* Alvo da casa: 44px; margem negativa absorve no respiro do toast
+     (16px) para o alvo não inflar a altura do aviso. */
+  min-height: 44px;
+  box-sizing: border-box;
+  margin-block: -10px;
+  margin-inline-end: -8px;
+  padding: 2px 10px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
 }
+.ds-toast__dismiss:hover { text-decoration: underline; text-underline-offset: 3px; }
 .ds-toast__icon { display: inline-flex; align-items: center; }
 .ds-toast__dismiss:focus-visible {
   outline: var(--ds-border-width-emphasis) solid var(--ds-color-focus-ring);
@@ -643,6 +671,10 @@ html[data-ds-screen-corners='off'] {
   grid-template-columns: auto 1fr;
   column-gap: 12px;
   align-items: start;
+  align-content: center;
+  box-sizing: border-box;
+  /* Alvo da casa: 44px mesmo sem ajuda (círculo de 24 não bastava). */
+  min-height: 44px;
   cursor: pointer;
   padding-block: 4px;
 }
@@ -674,8 +706,14 @@ html[data-ds-screen-corners='off'] {
 }
 .ds-radio__circle:checked { border-color: var(--ds-component-radio-checked-border); }
 .ds-radio__circle:checked::before { transform: translate(-50%, -50%) scale(1); }
+.ds-radio:hover .ds-radio__circle:not(:checked):not(:disabled) { border-color: var(--ds-component-radio-checked-border); }
+.ds-radio:hover .ds-radio__circle:checked:not(:disabled) { border-color: var(--ds-component-radio-checked-hover-border); }
+.ds-radio:hover .ds-radio__circle:checked:not(:disabled)::before { background: var(--ds-component-radio-checked-hover-border); }
 .ds-radio__circle:focus-visible { outline: var(--ds-border-width-emphasis) solid var(--ds-color-focus-ring); outline-offset: 3px; }
-.ds-radio__circle:disabled { cursor: not-allowed; opacity: .55; }
+.ds-radio__circle:disabled { cursor: not-allowed; }
+/* Disabled apaga o conjunto (círculo, rótulo e ajuda), como no Switch. */
+.ds-radio:has(.ds-radio__circle:disabled) { cursor: not-allowed; opacity: .55; }
+.ds-radio:has(.ds-radio__circle:disabled) > .ds-radio__label { cursor: not-allowed; }
 .ds-radio__label { font-weight: 700; color: var(--ds-component-radio-label); }
 .ds-radio__help { font-size: .9rem; color: var(--ds-component-radio-help); }
 
@@ -870,7 +908,13 @@ html[data-ds-screen-corners='off'] {
   list-style: none;
   font-weight: var(--ds-font-weight-bold);
   color: var(--ds-component-accordion-title);
+  /* Raio concêntrico: canto do item menos a borda; aberto, a base
+     encosta no painel e perde o raio de baixo. */
+  border-radius: max(0px, calc(var(--ds-component-accordion-radius) - var(--ds-border-width-subtle)));
+  transition: background-color var(--ds-motion-duration-fast) var(--ds-motion-easing-standard);
 }
+.ds-accordion__item[open] > .ds-accordion__summary { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.ds-accordion__summary:hover { background: var(--ds-component-accordion-hover-background); }
 .ds-accordion__summary::-webkit-details-marker { display: none; }
 .ds-accordion__summary:focus-visible { outline: var(--ds-border-width-emphasis) solid var(--ds-color-focus-ring); outline-offset: -3px; }
 .ds-accordion__icon {

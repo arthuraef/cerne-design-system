@@ -273,6 +273,11 @@
           "$value": "{color.action.primary.text}",
           "$type": "color",
           "$description": "Marca de verificação sobre o fundo marcado, par validado."
+        },
+        "hoverBackground": {
+          "$value": "{color.action.primary.backgroundHover}",
+          "$type": "color",
+          "$description": "Hover da caixa marcada segue o hover do Button primário; marca segue no par validado."
         }
       },
       "label": {
@@ -361,6 +366,11 @@
           "$value": "{color.text.primary}",
           "$type": "color",
           "$description": "Aba ativa com contraste principal."
+        },
+        "hoverBackground": {
+          "$value": "{color.action.ghost.backgroundHover}",
+          "$type": "color",
+          "$description": "Hover do segmento não ativo no segmentado; nas abas o hover é só o texto, sem fundo."
         }
       },
       "indicator": {
@@ -503,6 +513,11 @@
           "$value": "{color.action.primary.background}",
           "$type": "color",
           "$description": "Ponto central marcado; forma além da cor sinaliza a escolha."
+        },
+        "hoverBorder": {
+          "$value": "{color.action.primary.backgroundHover}",
+          "$type": "color",
+          "$description": "Hover da opção marcada escurece contorno e ponto um degrau, como o hover da ação primária."
         }
       },
       "label": {
@@ -873,6 +888,11 @@
         "$value": "{radius.surface}",
         "$type": "dimension",
         "$description": "Raio de superfície da marca."
+      },
+      "hoverBackground": {
+        "$value": "{color.action.ghost.backgroundHover}",
+        "$type": "color",
+        "$description": "Hover do título do disclosure, fundo ghost suave com título principal validado sobre ele."
       }
     },
     "breadcrumb": {

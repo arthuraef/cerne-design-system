@@ -3,9 +3,12 @@
 Rotina pedida por Arthur em 23/12/2026: todos os dias às 8h30 (America/Recife), atualizar 2 a 5 componentes — variantes novas e correções. Cada item feito sai da fila com data; itens novos entram no fim. Publicar no main com CI verde e avisar Arthur no chat com resumo do dia. Ao fim da rodada, gerar a revisão visual agrupada (`npm run revisao-visual`, depois do `test:changed` verde) e incluir o link `/revisao/` no reporte para aprovação olhando.
 
 ## Correções (prioridade)
-- [ ] Checkbox/Radio: sem hover (Switch ganhou em 28/12) e disabled só apaga a caixa/círculo, não o conjunto; alvo abaixo dos 44px da casa sem ajuda (achado da auditoria de 30/12 ao corrigir a ajuda)
 
 ## Feitos
+- [x] 31/12/2026 Checkbox/Radio: hover nos dois estados (tokens novos `checked.hoverBackground`/`checked.hoverBorder`), disabled apaga o conjunto, alvo de 44px sem ajuda (núcleo + React `data-hovered`)
+- [x] 31/12/2026 Tabs: hover (texto; fundo ghost no segmentado não ativo), disabled esmaecido (núcleo + `data-disabled` do Aria) e alvo de 44px nas duas apresentações (auditoria: sem hover/disabled, segmentado abaixo de 44px)
+- [x] 31/12/2026 Toast: dispensar com alvo de 44px sem inflar o aviso (margem negativa no respiro) e hover sublinhado (auditoria: alvo ~28px, sem hover)
+- [x] 31/12/2026 Accordion: hover no título com fundo ghost e raio concêntrico ao item, base reta quando aberto (auditoria: summary sem hover)
 - [x] 30/12/2026 Cantos concêntricos: regra nos fundamentos (raio interno = contêiner − respiro, piso zero), contêineres publicam `--ds-nested-radius` (Card, Dialog, Drawer, Figure, Menu, Autocomplete, CommandPalette), item/opção/mídia consomem, MediaCard encostado recorta pelo overflow, teste renderizado medindo raio/respiro
 - [x] 30/12/2026 Checkbox/Radio: ajuda fora do rótulo como descrição (`aria-describedby` no núcleo; CheckboxField/RadioField no React), previews/padrões/marca/exemplos corrigidos, verificador ganha `HELP_IN_ACCESSIBLE_NAME`
 - [x] 29/12/2026 Slider React: `formatOptions` exposto ao React Aria (unidade no valor anunciado; readout padrão usa o mesmo formato)

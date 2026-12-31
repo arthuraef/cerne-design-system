@@ -14,6 +14,7 @@ tamanhos:
 estados:
   - "fechado — chevron apontando para baixo"
   - "aberto — chevron girado com motion token"
+  - "hover — fundo ghost suave no título, raio concêntrico ao item"
   - "focus-visible — anel de foco no summary"
 acessibilidade:
   - "details/summary nativos: estado expandido anunciado pela plataforma, sem JS para o básico"
@@ -26,6 +27,7 @@ tokens:
   - "component.accordion.title"
   - "component.accordion.text"
   - "component.accordion.icon"
+  - "component.accordion.hoverBackground"
   - "component.accordion.radius"
 quandoUsar:
   - "Seções de conteúdo que abrem e fecham no fluxo da página: perguntas frequentes, detalhes, especificações"
@@ -63,7 +65,9 @@ Vários abertos por padrão. Um por vez é opt-in declarativo
 ## Estados
 
 Aberto gira o chevron com token de motion; movimento reduzido desliga a
-transição. Foco visível no summary inteiro.
+transição. Hover pinta o título com fundo ghost suave, acompanhando o raio
+do item (aberto, a base do título encosta no painel sem raio). Foco visível
+no summary inteiro.
 
 ## Acessibilidade
 

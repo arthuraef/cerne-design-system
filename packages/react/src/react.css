@@ -53,6 +53,10 @@
   grid-template-columns: auto 1fr;
   column-gap: 12px;
   align-items: start;
+  align-content: center;
+  /* Alvo da casa: 44px mesmo sem ajuda, igual ao núcleo. */
+  min-height: 44px;
+  box-sizing: border-box;
   grid-column: 1 / -1;
   cursor: pointer;
 }
@@ -106,6 +110,16 @@
   outline: 3px solid var(--ds-color-focus-ring);
   outline-offset: 3px;
 }
+/* Hover do Aria (data-hovered no botão) com os mesmos tokens do núcleo. */
+.ds-checkbox__button[data-hovered]:not([data-disabled]):not([data-selected]):not([data-indeterminate]) .ds-checkbox__box { border-color: var(--ds-component-checkbox-checked-background); }
+.ds-checkbox__button[data-hovered]:not([data-disabled])[data-selected] .ds-checkbox__box,
+.ds-checkbox__button[data-hovered]:not([data-disabled])[data-indeterminate] .ds-checkbox__box {
+  background: var(--ds-component-checkbox-checked-hover-background);
+  border-color: var(--ds-component-checkbox-checked-hover-background);
+}
+.ds-radio__button[data-hovered]:not([data-disabled]):not([data-selected]) .ds-radio__circle { border-color: var(--ds-component-radio-checked-border); }
+.ds-radio__button[data-hovered]:not([data-disabled])[data-selected] .ds-radio__circle { border-color: var(--ds-component-radio-checked-hover-border); }
+.ds-radio__button[data-hovered]:not([data-disabled])[data-selected] .ds-radio__circle::before { background: var(--ds-component-radio-checked-hover-border); }
 .ds-checkbox[data-disabled],
 .ds-radio[data-disabled],
 .ds-switch[data-disabled] {

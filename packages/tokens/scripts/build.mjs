@@ -163,6 +163,11 @@ export const CONTRAST_PAIRS = [
   ...['01', '02', '03', '04', '05', '06', '07', '08'].map((n) => [
     'color.identity.text', `color.identity.${n}`, 4.5, `iniciais de Avatar sobre identidade ${n}`,
   ]),
+  // Rotina 31/12/2026: hover de Checkbox/Radio/Tabs/Accordion.
+  ['color.action.primary.backgroundHover', 'color.surface.default', 3, 'contorno/ponto de Radio marcado em hover sobre superfície'],
+  ['color.action.primary.backgroundHover', 'color.surface.raised', 3, 'contorno/ponto de Radio marcado em hover sobre superfície elevada'],
+  ['color.text.primary', 'color.action.ghost.backgroundHover', 4.5, 'título de Accordion em hover'],
+  ['color.text.secondary', 'color.action.ghost.backgroundHover', 4.5, 'segmento não ativo de Tabs em hover'],
 ];
 
 /** No modo contrast o mínimo sobe: texto AAA (7:1), não-texto 4,5:1. */
