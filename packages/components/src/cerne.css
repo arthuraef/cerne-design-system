@@ -191,9 +191,11 @@ html[data-ds-screen-corners='off'] {
 
 /* ---------- Campo (Input / Select) ---------- */
 .ds-field { display: grid; gap: var(--ds-layout-stack-field-gap); max-width: var(--ds-layout-surface-field); }
-.ds-field__label { font-weight: 700; }
-.ds-field__help { font-size: .9rem; }
-.ds-field__error { font-size: .9rem; font-weight: 700; }
+/* margem de documento (p de ajuda/erro) não soma ao respiro do campo */
+.ds-field > * { margin-block: 0; }
+.ds-field__label { font-weight: 700; line-height: var(--ds-font-line-height-body); }
+.ds-field__help { font-size: .9rem; line-height: var(--ds-font-line-height-body); }
+.ds-field__error { font-size: .9rem; font-weight: 700; line-height: var(--ds-font-line-height-body); }
 .ds-field__counter { font-size: .85rem; text-align: right; font-variant-numeric: tabular-nums; }
 .ds-input, .ds-select {
   min-height: var(--ds-component-input-min-height, 44px);
@@ -350,6 +352,10 @@ html[data-ds-screen-corners='off'] {
 .ds-checkbox > .ds-checkbox__label { grid-column: 2; cursor: pointer; }
 .ds-checkbox > .ds-checkbox__help { grid-column: 2; }
 .ds-checkbox__box {
+  /* font herdada: o 1em da margem de primeira linha é o tamanho do
+     rótulo; sem isto o input usa a fonte padrão do navegador (~13px)
+     e o controle nasce ~2px acima do centro da linha. */
+  font: inherit;
   appearance: none;
   width: 24px;
   height: 24px;
@@ -403,7 +409,7 @@ html[data-ds-screen-corners='off'] {
 .ds-checkbox:has(.ds-checkbox__box:disabled) { cursor: not-allowed; opacity: .55; }
 .ds-checkbox:has(.ds-checkbox__box:disabled) > .ds-checkbox__label { cursor: not-allowed; }
 .ds-checkbox__label { font-weight: 700; line-height: var(--ds-font-line-height-body); color: var(--ds-component-checkbox-label); }
-.ds-checkbox__help { font-size: .9rem; line-height: var(--ds-font-line-height-body); color: var(--ds-component-checkbox-help); }
+.ds-checkbox__help { margin: 0; font-size: .9rem; line-height: var(--ds-font-line-height-body); color: var(--ds-component-checkbox-help); }
 
 /* ---------- Card ---------- */
 .ds-card {
@@ -712,6 +718,10 @@ html[data-ds-screen-corners='off'] {
 .ds-radio > .ds-radio__label { grid-column: 2; cursor: pointer; }
 .ds-radio > .ds-radio__help { grid-column: 2; }
 .ds-radio__circle {
+  /* font herdada: o 1em da margem de primeira linha é o tamanho do
+     rótulo; sem isto o input usa a fonte padrão do navegador (~13px)
+     e o controle nasce ~2px acima do centro da linha. */
+  font: inherit;
   appearance: none;
   width: 24px;
   height: 24px;
@@ -745,7 +755,7 @@ html[data-ds-screen-corners='off'] {
 .ds-radio:has(.ds-radio__circle:disabled) { cursor: not-allowed; opacity: .55; }
 .ds-radio:has(.ds-radio__circle:disabled) > .ds-radio__label { cursor: not-allowed; }
 .ds-radio__label { font-weight: 700; line-height: var(--ds-font-line-height-body); color: var(--ds-component-radio-label); }
-.ds-radio__help { font-size: .9rem; line-height: var(--ds-font-line-height-body); color: var(--ds-component-radio-help); }
+.ds-radio__help { margin: 0; font-size: .9rem; line-height: var(--ds-font-line-height-body); color: var(--ds-component-radio-help); }
 
 /* ---------- Switch ---------- */
 /* Estrutura: input + <label for> + ajuda com id ligada por aria-describedby.
@@ -768,6 +778,10 @@ html[data-ds-screen-corners='off'] {
 .ds-switch > .ds-switch__label { grid-column: 2; cursor: pointer; }
 .ds-switch > .ds-switch__help { grid-column: 2; }
 .ds-switch__track {
+  /* font herdada: o 1em da margem de primeira linha é o tamanho do
+     rótulo; sem isto o input usa a fonte padrão do navegador (~13px)
+     e o controle nasce ~2px acima do centro da linha. */
+  font: inherit;
   appearance: none;
   box-sizing: border-box;
   width: 52px;
@@ -800,7 +814,7 @@ html[data-ds-screen-corners='off'] {
 .ds-switch__track:disabled { cursor: not-allowed; }
 .ds-switch:has(.ds-switch__track:disabled) { cursor: not-allowed; opacity: .55; }
 .ds-switch__label { font-weight: 700; line-height: var(--ds-font-line-height-body); color: var(--ds-component-switch-label); }
-.ds-switch__help { font-size: .9rem; line-height: var(--ds-font-line-height-body); color: var(--ds-component-switch-help); }
+.ds-switch__help { margin: 0; font-size: .9rem; line-height: var(--ds-font-line-height-body); color: var(--ds-component-switch-help); }
 
 /* ---------- Textarea ---------- */
 .ds-textarea {

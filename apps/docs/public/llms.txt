@@ -233,7 +233,7 @@
 - `layout.surface.controlWide` (--ds-layout-surface-control-wide): Largura de controle largo: busca, slider e progress. Campo comum é layout.surface.field (mais estreito).
 - `layout.surface.reading` (--ds-layout-surface-reading): Coluna de leitura longa (~65–75 caracteres por linha). Não usar como container de página (layout.container.maxWidth).
 - `layout.surface.headerHeight` (--ds-layout-surface-header-height): Altura mínima do header. Não usar como altura de controle (density.control.minHeight).
-- `layout.stack.fieldGap` (--ds-layout-stack-field-gap): Distância interna do campo entre rótulo, ajuda, controle e erro. Não usar entre campos — isso é layout.stack.gap.
+- `layout.stack.fieldGap` (--ds-layout-stack-field-gap): Distância interna do campo: rótulo para ajuda, ajuda para controle e controle para erro. Não usar entre campos — entre um campo e outro é layout.stack.gap.
 - `layout.stack.gapTight` (--ds-layout-stack-gap-tight): Distância entre elementos fortemente relacionados empilhados ou agrupados (ações, tags, itens correlatos). Não usar entre campos ou seções.
 - `layout.stack.gap` (--ds-layout-stack-gap): Distância padrão entre elementos empilhados na página: campos, avisos, controles e blocos correlatos. É o respiro de ds-stack.
 - `layout.stack.gapLoose` (--ds-layout-stack-gap-loose): Distância entre grupos de uma mesma tarefa (título, formulário, resumo). É o respiro de ds-stack--loose e das regiões de tela.

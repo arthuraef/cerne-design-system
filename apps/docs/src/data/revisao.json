@@ -5,11 +5,9 @@
   "base": "arquivos explícitos",
   "arquivos": [
     "packages/components/src/cerne.css",
-    "packages/tokens/src/component.tokens.json",
-    "apps/docs/src/content/exemplos/checkout-com-resumo-do-pedido.md",
-    "apps/docs/src/content/exemplos/login-com-erro-de-credencial.md",
-    "apps/docs/src/content/exemplos/formulario-cadastro-com-erro-de-validacao.md",
-    "apps/docs/src/content/exemplos/configuracoes-de-notificacao-com-switches.md"
+    "packages/tokens/src/foundation.tokens.json",
+    "apps/docs/src/styles/global.css",
+    "apps/docs/src/pages/fundamentos.astro"
   ],
   "grupos": [
     {
@@ -37,34 +35,6 @@
           "nome": "Tabs",
           "href": "/componentes/tabs/",
           "nota": "Superfície representativa: o núcleo (CSS/JS ou tokens) mudou e ela mostra o efeito."
-        },
-        {
-          "tipo": "exemplo",
-          "slug": "checkout-com-resumo-do-pedido",
-          "nome": "Checkout com resumo do pedido ao lado",
-          "href": "/exemplos/checkout-com-resumo-do-pedido/",
-          "nota": ""
-        },
-        {
-          "tipo": "exemplo",
-          "slug": "configuracoes-de-notificacao-com-switches",
-          "nome": "Configurações de notificação com efeito imediato",
-          "href": "/exemplos/configuracoes-de-notificacao-com-switches/",
-          "nota": ""
-        },
-        {
-          "tipo": "exemplo",
-          "slug": "formulario-cadastro-com-erro-de-validacao",
-          "nome": "Formulário de cadastro com erro de validação",
-          "href": "/exemplos/formulario-cadastro-com-erro-de-validacao/",
-          "nota": ""
-        },
-        {
-          "tipo": "exemplo",
-          "slug": "login-com-erro-de-credencial",
-          "nome": "Login com erro de credencial e recuperação de senha",
-          "href": "/exemplos/login-com-erro-de-credencial/",
-          "nota": ""
         }
       ]
     },
@@ -73,6 +43,20 @@
       "titulo": "Documentação",
       "explicacao": "Texto ou página de docs mudou: confira se a explicação continua verdadeira diante do componente renderizado ao lado.",
       "superficies": [
+        {
+          "tipo": "pagina",
+          "slug": "fundamentos",
+          "nome": "Fundamentos",
+          "href": "/fundamentos/",
+          "nota": ""
+        },
+        {
+          "tipo": "pagina",
+          "slug": "index",
+          "nome": "Visão geral",
+          "href": "/",
+          "nota": ""
+        },
         {
           "tipo": "pagina",
           "slug": "tokens",

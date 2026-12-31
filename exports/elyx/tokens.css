@@ -127,7 +127,7 @@
   --ds-layout-surface-control-wide: 32rem;
   --ds-layout-surface-reading: 42rem;
   --ds-layout-surface-header-height: 64px;
-  --ds-layout-stack-field-gap: 6px;
+  --ds-layout-stack-field-gap: 4px;
   --ds-layout-stack-gap-tight: 8px;
   --ds-layout-stack-gap: 16px;
   --ds-layout-stack-gap-loose: 24px;
@@ -668,7 +668,7 @@
   --ds-layout-surface-control-wide: 32rem;
   --ds-layout-surface-reading: 42rem;
   --ds-layout-surface-header-height: 64px;
-  --ds-layout-stack-field-gap: 6px;
+  --ds-layout-stack-field-gap: 4px;
   --ds-layout-stack-gap-tight: 8px;
   --ds-layout-stack-gap: 16px;
   --ds-layout-stack-gap-loose: 24px;
@@ -1209,7 +1209,7 @@
   --ds-layout-surface-control-wide: 32rem;
   --ds-layout-surface-reading: 42rem;
   --ds-layout-surface-header-height: 64px;
-  --ds-layout-stack-field-gap: 6px;
+  --ds-layout-stack-field-gap: 4px;
   --ds-layout-stack-gap-tight: 8px;
   --ds-layout-stack-gap: 16px;
   --ds-layout-stack-gap-loose: 24px;
@@ -1750,7 +1750,7 @@
   --ds-layout-surface-control-wide: 32rem;
   --ds-layout-surface-reading: 42rem;
   --ds-layout-surface-header-height: 64px;
-  --ds-layout-stack-field-gap: 6px;
+  --ds-layout-stack-field-gap: 4px;
   --ds-layout-stack-gap-tight: 8px;
   --ds-layout-stack-gap: 16px;
   --ds-layout-stack-gap-loose: 24px;
@@ -2291,7 +2291,7 @@
   --ds-layout-surface-control-wide: 32rem;
   --ds-layout-surface-reading: 42rem;
   --ds-layout-surface-header-height: 64px;
-  --ds-layout-stack-field-gap: 6px;
+  --ds-layout-stack-field-gap: 4px;
   --ds-layout-stack-gap-tight: 8px;
   --ds-layout-stack-gap: 16px;
   --ds-layout-stack-gap-loose: 24px;
@@ -2832,7 +2832,7 @@
   --ds-layout-surface-control-wide: 32rem;
   --ds-layout-surface-reading: 42rem;
   --ds-layout-surface-header-height: 64px;
-  --ds-layout-stack-field-gap: 6px;
+  --ds-layout-stack-field-gap: 4px;
   --ds-layout-stack-gap-tight: 8px;
   --ds-layout-stack-gap: 16px;
   --ds-layout-stack-gap-loose: 24px;

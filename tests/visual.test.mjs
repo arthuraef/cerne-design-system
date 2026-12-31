@@ -216,3 +216,35 @@ test('cantos da tela: raio derivado = tela − respiro, piso zero', async () => 
   assert.equal(medidas.piso, 0, 'respiro maior que a curva tem piso zero');
   assert.ok(Math.abs(medidas.header - 48) < 0.6, `header deveria seguir a tela, veio ${medidas.header}`);
 });
+
+test('ritmo medido: 4px dentro do campo, 16px entre campos, controle no centro da primeira linha', async () => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto(base + '/exemplos/formulario-cadastro-com-erro-de-validacao/', { waitUntil: 'networkidle' });
+  const cadastro = await page.evaluate(() => {
+    const gaps = (el) => {
+      const kids = [...el.children].map((c) => c.getBoundingClientRect());
+      return kids.slice(1).map((b, i) => +(b.top - kids[i].bottom).toFixed(2));
+    };
+    const campos = [...document.querySelectorAll('.ds-field')];
+    const form = document.querySelector('form.ds-stack');
+    const blocos = [...form.children].map((c) => c.getBoundingClientRect());
+    return {
+      internos: campos.flatMap(gaps),
+      entreCampos: blocos.slice(1, 3).map((b, i) => +(b.top - blocos[i].bottom).toFixed(2)),
+    };
+  });
+  for (const g of cadastro.internos) assert.ok(Math.abs(g - 4) < 0.6, `dentro do campo deveria ser 4px, veio ${g}`);
+  for (const g of cadastro.entreCampos) assert.ok(Math.abs(g - 16) < 0.6, `entre campos deveria ser 16px, veio ${g}`);
+
+  await page.goto(base + '/exemplos/configuracoes-de-notificacao-com-switches/', { waitUntil: 'networkidle' });
+  const desvios = await page.evaluate(() => [...document.querySelectorAll('.ds-switch')].map((w) => {
+    const t = w.querySelector('.ds-switch__track').getBoundingClientRect();
+    const l = w.querySelector('.ds-switch__label');
+    const lr = l.getBoundingClientRect();
+    const centroLinha = lr.top + parseFloat(getComputedStyle(l).lineHeight) / 2;
+    return +((t.top + t.height / 2) - centroLinha).toFixed(2);
+  }));
+  assert.ok(desvios.length >= 3, 'exemplo de configurações sem switches para medir');
+  for (const d of desvios) assert.ok(Math.abs(d) < 0.6, `centro do toggle fora do centro da primeira linha: ${d}px`);
+  await page.setViewportSize({ width: 1280, height: 800 });
+});

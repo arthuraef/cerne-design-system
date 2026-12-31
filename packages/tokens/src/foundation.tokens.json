@@ -492,11 +492,11 @@
     "stack": {
       "fieldGap": {
         "$value": {
-          "value": 6,
+          "value": 4,
           "unit": "px"
         },
         "$type": "dimension",
-        "$description": "Distância interna do campo entre rótulo, ajuda, controle e erro. Não usar entre campos — isso é layout.stack.gap."
+        "$description": "Distância interna do campo: rótulo para ajuda, ajuda para controle e controle para erro. Não usar entre campos — entre um campo e outro é layout.stack.gap."
       },
       "gapTight": {
         "$value": {

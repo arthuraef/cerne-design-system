@@ -133,7 +133,7 @@
   --ds-layout-surface-control-wide: 32rem; /** Largura de controle largo: busca, slider e progress. Campo comum é layout.surface.field (mais estreito). */
   --ds-layout-surface-reading: 42rem; /** Coluna de leitura longa (~65–75 caracteres por linha). Não usar como container de página (layout.container.maxWidth). */
   --ds-layout-surface-header-height: 64px; /** Altura mínima do header. Não usar como altura de controle (density.control.minHeight). */
-  --ds-layout-stack-field-gap: 6px; /** Distância interna do campo entre rótulo, ajuda, controle e erro. Não usar entre campos — isso é layout.stack.gap. */
+  --ds-layout-stack-field-gap: 4px; /** Distância interna do campo: rótulo para ajuda, ajuda para controle e controle para erro. Não usar entre campos — entre um campo e outro é layout.stack.gap. */
   --ds-layout-stack-gap-tight: 8px; /** Distância entre elementos fortemente relacionados empilhados ou agrupados (ações, tags, itens correlatos). Não usar entre campos ou seções. */
   --ds-layout-stack-gap: 16px; /** Distância padrão entre elementos empilhados na página: campos, avisos, controles e blocos correlatos. É o respiro de ds-stack. */
   --ds-layout-stack-gap-loose: 24px; /** Distância entre grupos de uma mesma tarefa (título, formulário, resumo). É o respiro de ds-stack--loose e das regiões de tela. */
@@ -677,7 +677,7 @@
   --ds-layout-surface-control-wide: 32rem; /** Largura de controle largo: busca, slider e progress. Campo comum é layout.surface.field (mais estreito). */
   --ds-layout-surface-reading: 42rem; /** Coluna de leitura longa (~65–75 caracteres por linha). Não usar como container de página (layout.container.maxWidth). */
   --ds-layout-surface-header-height: 64px; /** Altura mínima do header. Não usar como altura de controle (density.control.minHeight). */
-  --ds-layout-stack-field-gap: 6px; /** Distância interna do campo entre rótulo, ajuda, controle e erro. Não usar entre campos — isso é layout.stack.gap. */
+  --ds-layout-stack-field-gap: 4px; /** Distância interna do campo: rótulo para ajuda, ajuda para controle e controle para erro. Não usar entre campos — entre um campo e outro é layout.stack.gap. */
   --ds-layout-stack-gap-tight: 8px; /** Distância entre elementos fortemente relacionados empilhados ou agrupados (ações, tags, itens correlatos). Não usar entre campos ou seções. */
   --ds-layout-stack-gap: 16px; /** Distância padrão entre elementos empilhados na página: campos, avisos, controles e blocos correlatos. É o respiro de ds-stack. */
   --ds-layout-stack-gap-loose: 24px; /** Distância entre grupos de uma mesma tarefa (título, formulário, resumo). É o respiro de ds-stack--loose e das regiões de tela. */
@@ -1222,7 +1222,7 @@
   --ds-layout-surface-control-wide: 32rem; /** Largura de controle largo: busca, slider e progress. Campo comum é layout.surface.field (mais estreito). */
   --ds-layout-surface-reading: 42rem; /** Coluna de leitura longa (~65–75 caracteres por linha). Não usar como container de página (layout.container.maxWidth). */
   --ds-layout-surface-header-height: 64px; /** Altura mínima do header. Não usar como altura de controle (density.control.minHeight). */
-  --ds-layout-stack-field-gap: 6px; /** Distância interna do campo entre rótulo, ajuda, controle e erro. Não usar entre campos — isso é layout.stack.gap. */
+  --ds-layout-stack-field-gap: 4px; /** Distância interna do campo: rótulo para ajuda, ajuda para controle e controle para erro. Não usar entre campos — entre um campo e outro é layout.stack.gap. */
   --ds-layout-stack-gap-tight: 8px; /** Distância entre elementos fortemente relacionados empilhados ou agrupados (ações, tags, itens correlatos). Não usar entre campos ou seções. */
   --ds-layout-stack-gap: 16px; /** Distância padrão entre elementos empilhados na página: campos, avisos, controles e blocos correlatos. É o respiro de ds-stack. */
   --ds-layout-stack-gap-loose: 24px; /** Distância entre grupos de uma mesma tarefa (título, formulário, resumo). É o respiro de ds-stack--loose e das regiões de tela. */
@@ -1767,7 +1767,7 @@
   --ds-layout-surface-control-wide: 32rem; /** Largura de controle largo: busca, slider e progress. Campo comum é layout.surface.field (mais estreito). */
   --ds-layout-surface-reading: 42rem; /** Coluna de leitura longa (~65–75 caracteres por linha). Não usar como container de página (layout.container.maxWidth). */
   --ds-layout-surface-header-height: 64px; /** Altura mínima do header. Não usar como altura de controle (density.control.minHeight). */
-  --ds-layout-stack-field-gap: 6px; /** Distância interna do campo entre rótulo, ajuda, controle e erro. Não usar entre campos — isso é layout.stack.gap. */
+  --ds-layout-stack-field-gap: 4px; /** Distância interna do campo: rótulo para ajuda, ajuda para controle e controle para erro. Não usar entre campos — entre um campo e outro é layout.stack.gap. */
   --ds-layout-stack-gap-tight: 8px; /** Distância entre elementos fortemente relacionados empilhados ou agrupados (ações, tags, itens correlatos). Não usar entre campos ou seções. */
   --ds-layout-stack-gap: 16px; /** Distância padrão entre elementos empilhados na página: campos, avisos, controles e blocos correlatos. É o respiro de ds-stack. */
   --ds-layout-stack-gap-loose: 24px; /** Distância entre grupos de uma mesma tarefa (título, formulário, resumo). É o respiro de ds-stack--loose e das regiões de tela. */
@@ -2311,7 +2311,7 @@
   --ds-layout-surface-control-wide: 32rem; /** Largura de controle largo: busca, slider e progress. Campo comum é layout.surface.field (mais estreito). */
   --ds-layout-surface-reading: 42rem; /** Coluna de leitura longa (~65–75 caracteres por linha). Não usar como container de página (layout.container.maxWidth). */
   --ds-layout-surface-header-height: 64px; /** Altura mínima do header. Não usar como altura de controle (density.control.minHeight). */
-  --ds-layout-stack-field-gap: 6px; /** Distância interna do campo entre rótulo, ajuda, controle e erro. Não usar entre campos — isso é layout.stack.gap. */
+  --ds-layout-stack-field-gap: 4px; /** Distância interna do campo: rótulo para ajuda, ajuda para controle e controle para erro. Não usar entre campos — entre um campo e outro é layout.stack.gap. */
   --ds-layout-stack-gap-tight: 8px; /** Distância entre elementos fortemente relacionados empilhados ou agrupados (ações, tags, itens correlatos). Não usar entre campos ou seções. */
   --ds-layout-stack-gap: 16px; /** Distância padrão entre elementos empilhados na página: campos, avisos, controles e blocos correlatos. É o respiro de ds-stack. */
   --ds-layout-stack-gap-loose: 24px; /** Distância entre grupos de uma mesma tarefa (título, formulário, resumo). É o respiro de ds-stack--loose e das regiões de tela. */
@@ -2855,7 +2855,7 @@
   --ds-layout-surface-control-wide: 32rem; /** Largura de controle largo: busca, slider e progress. Campo comum é layout.surface.field (mais estreito). */
   --ds-layout-surface-reading: 42rem; /** Coluna de leitura longa (~65–75 caracteres por linha). Não usar como container de página (layout.container.maxWidth). */
   --ds-layout-surface-header-height: 64px; /** Altura mínima do header. Não usar como altura de controle (density.control.minHeight). */
-  --ds-layout-stack-field-gap: 6px; /** Distância interna do campo entre rótulo, ajuda, controle e erro. Não usar entre campos — isso é layout.stack.gap. */
+  --ds-layout-stack-field-gap: 4px; /** Distância interna do campo: rótulo para ajuda, ajuda para controle e controle para erro. Não usar entre campos — entre um campo e outro é layout.stack.gap. */
   --ds-layout-stack-gap-tight: 8px; /** Distância entre elementos fortemente relacionados empilhados ou agrupados (ações, tags, itens correlatos). Não usar entre campos ou seções. */
   --ds-layout-stack-gap: 16px; /** Distância padrão entre elementos empilhados na página: campos, avisos, controles e blocos correlatos. É o respiro de ds-stack. */
   --ds-layout-stack-gap-loose: 24px; /** Distância entre grupos de uma mesma tarefa (título, formulário, resumo). É o respiro de ds-stack--loose e das regiões de tela. */
@@ -3400,7 +3400,7 @@
   --ds-layout-surface-control-wide: 32rem; /** Largura de controle largo: busca, slider e progress. Campo comum é layout.surface.field (mais estreito). */
   --ds-layout-surface-reading: 42rem; /** Coluna de leitura longa (~65–75 caracteres por linha). Não usar como container de página (layout.container.maxWidth). */
   --ds-layout-surface-header-height: 64px; /** Altura mínima do header. Não usar como altura de controle (density.control.minHeight). */
-  --ds-layout-stack-field-gap: 6px; /** Distância interna do campo entre rótulo, ajuda, controle e erro. Não usar entre campos — isso é layout.stack.gap. */
+  --ds-layout-stack-field-gap: 4px; /** Distância interna do campo: rótulo para ajuda, ajuda para controle e controle para erro. Não usar entre campos — entre um campo e outro é layout.stack.gap. */
   --ds-layout-stack-gap-tight: 8px; /** Distância entre elementos fortemente relacionados empilhados ou agrupados (ações, tags, itens correlatos). Não usar entre campos ou seções. */
   --ds-layout-stack-gap: 16px; /** Distância padrão entre elementos empilhados na página: campos, avisos, controles e blocos correlatos. É o respiro de ds-stack. */
   --ds-layout-stack-gap-loose: 24px; /** Distância entre grupos de uma mesma tarefa (título, formulário, resumo). É o respiro de ds-stack--loose e das regiões de tela. */
@@ -3945,7 +3945,7 @@
   --ds-layout-surface-control-wide: 32rem; /** Largura de controle largo: busca, slider e progress. Campo comum é layout.surface.field (mais estreito). */
   --ds-layout-surface-reading: 42rem; /** Coluna de leitura longa (~65–75 caracteres por linha). Não usar como container de página (layout.container.maxWidth). */
   --ds-layout-surface-header-height: 64px; /** Altura mínima do header. Não usar como altura de controle (density.control.minHeight). */
-  --ds-layout-stack-field-gap: 6px; /** Distância interna do campo entre rótulo, ajuda, controle e erro. Não usar entre campos — isso é layout.stack.gap. */
+  --ds-layout-stack-field-gap: 4px; /** Distância interna do campo: rótulo para ajuda, ajuda para controle e controle para erro. Não usar entre campos — entre um campo e outro é layout.stack.gap. */
   --ds-layout-stack-gap-tight: 8px; /** Distância entre elementos fortemente relacionados empilhados ou agrupados (ações, tags, itens correlatos). Não usar entre campos ou seções. */
   --ds-layout-stack-gap: 16px; /** Distância padrão entre elementos empilhados na página: campos, avisos, controles e blocos correlatos. É o respiro de ds-stack. */
   --ds-layout-stack-gap-loose: 24px; /** Distância entre grupos de uma mesma tarefa (título, formulário, resumo). É o respiro de ds-stack--loose e das regiões de tela. */
@@ -4489,7 +4489,7 @@
   --ds-layout-surface-control-wide: 32rem; /** Largura de controle largo: busca, slider e progress. Campo comum é layout.surface.field (mais estreito). */
   --ds-layout-surface-reading: 42rem; /** Coluna de leitura longa (~65–75 caracteres por linha). Não usar como container de página (layout.container.maxWidth). */
   --ds-layout-surface-header-height: 64px; /** Altura mínima do header. Não usar como altura de controle (density.control.minHeight). */
-  --ds-layout-stack-field-gap: 6px; /** Distância interna do campo entre rótulo, ajuda, controle e erro. Não usar entre campos — isso é layout.stack.gap. */
+  --ds-layout-stack-field-gap: 4px; /** Distância interna do campo: rótulo para ajuda, ajuda para controle e controle para erro. Não usar entre campos — entre um campo e outro é layout.stack.gap. */
   --ds-layout-stack-gap-tight: 8px; /** Distância entre elementos fortemente relacionados empilhados ou agrupados (ações, tags, itens correlatos). Não usar entre campos ou seções. */
   --ds-layout-stack-gap: 16px; /** Distância padrão entre elementos empilhados na página: campos, avisos, controles e blocos correlatos. É o respiro de ds-stack. */
   --ds-layout-stack-gap-loose: 24px; /** Distância entre grupos de uma mesma tarefa (título, formulário, resumo). É o respiro de ds-stack--loose e das regiões de tela. */
@@ -5034,7 +5034,7 @@
   --ds-layout-surface-control-wide: 32rem; /** Largura de controle largo: busca, slider e progress. Campo comum é layout.surface.field (mais estreito). */
   --ds-layout-surface-reading: 42rem; /** Coluna de leitura longa (~65–75 caracteres por linha). Não usar como container de página (layout.container.maxWidth). */
   --ds-layout-surface-header-height: 64px; /** Altura mínima do header. Não usar como altura de controle (density.control.minHeight). */
-  --ds-layout-stack-field-gap: 6px; /** Distância interna do campo entre rótulo, ajuda, controle e erro. Não usar entre campos — isso é layout.stack.gap. */
+  --ds-layout-stack-field-gap: 4px; /** Distância interna do campo: rótulo para ajuda, ajuda para controle e controle para erro. Não usar entre campos — entre um campo e outro é layout.stack.gap. */
   --ds-layout-stack-gap-tight: 8px; /** Distância entre elementos fortemente relacionados empilhados ou agrupados (ações, tags, itens correlatos). Não usar entre campos ou seções. */
   --ds-layout-stack-gap: 16px; /** Distância padrão entre elementos empilhados na página: campos, avisos, controles e blocos correlatos. É o respiro de ds-stack. */
   --ds-layout-stack-gap-loose: 24px; /** Distância entre grupos de uma mesma tarefa (título, formulário, resumo). É o respiro de ds-stack--loose e das regiões de tela. */

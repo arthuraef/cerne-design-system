@@ -152,7 +152,7 @@ test('Slider/Switch/Pagination 28/12/2026: preenchimento, disabled, pressed', ()
   // Switch: hover e disabled no conjunto, sem cursor de clique
   assert.ok(css.includes('.ds-switch:hover .ds-switch__track:checked:not(:disabled)'), 'hover do Switch ligado ausente');
   assert.ok(css.includes('.ds-switch:has(.ds-switch__track:disabled) { cursor: not-allowed; opacity: .55; }'), 'disabled do Switch não apaga o conjunto');
-  assert.ok(css.includes('.ds-switch__track {\n  appearance: none;\n  box-sizing: border-box;'), 'trilho do Switch sem box-sizing');
+  assert.ok(/\.ds-switch__track \{[^}]*box-sizing: border-box;/.test(css), 'trilho do Switch sem box-sizing');
   // Pagination: pressed e spacer que some no mobile; rel nos dois lados
   assert.ok(css.includes('.ds-pagination__link:active { background: var(--ds-component-pagination-pressed-background); }'), 'pressed da Pagination ausente');
   assert.ok(css.includes('.ds-pagination__spacer { display: none; }'), 'spacer visível no mobile');
@@ -586,6 +586,10 @@ test('ritmo vertical, primeira linha e Switch neutro 31/12/2026', () => {
   assert.ok(v('fieldGap') < v('gapTight') && v('gapTight') < v('gap')
     && v('gap') < v('gapLoose') && v('gapLoose') < v('gapSection'),
     'relação do ritmo vertical quebrada (campo < correlatos < padrão < grupo < seção)');
+  // números do mantenedor (31/12/2026): 4px dentro do campo
+  // (rótulo→ajuda→controle→erro), 16px entre um campo e outro
+  assert.equal(v('fieldGap'), 4, 'dentro do campo deveria ser 4px');
+  assert.equal(v('gap'), 16, 'entre um campo e outro deveria ser 16px');
   const css = read('packages/components/src/cerne.css');
   for (const s of ['.ds-stack { display: grid; gap: var(--ds-layout-stack-gap);',
     '.ds-stack > * { margin-block: 0; }', '.ds-cluster {',
@@ -604,6 +608,16 @@ test('ritmo vertical, primeira linha e Switch neutro 31/12/2026', () => {
     'color.action.primary.background|color.action.secondary.background']) {
     assert.ok(pares.includes(par), `par de contraste do Switch fora do gate: ${par}`);
   }
+  // primeira linha: o 1em da margem do controle é o tamanho do rótulo —
+  // sem font herdada o input usa ~13px do navegador e nasce ~2px alto
+  for (const cls of ['.ds-checkbox__box', '.ds-radio__circle', '.ds-switch__track']) {
+    const def = css.slice(css.indexOf(cls + ' {\n  /* font herdada'));
+    assert.ok(def.slice(0, 400).includes('font: inherit;'), `${cls} sem font herdada (centro da primeira linha quebra)`);
+  }
+  // docs consomem o ritmo do núcleo, não sobrescrevem o campo
+  const globalCss = read('apps/docs/src/styles/global.css');
+  assert.ok(!globalCss.includes('--docs-gap'), 'docs voltaram a sobrescrever o ritmo do núcleo');
+  assert.ok(!/\.ds-field \{ gap:/.test(globalCss), 'docs sobrescrevendo o gap do ds-field');
   // Checkbox/Radio desmarcados: caixa clara, marcado na ação (inconfundível)
   assert.equal(comp.get('component.checkbox.box.background').$value, '{color.surface.raised}');
   assert.equal(comp.get('component.radio.box.background').$value, '{color.surface.raised}');
