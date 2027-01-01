@@ -1,13 +1,17 @@
 {
-  "titulo": "Revisão visual da rodada",
-  "explicacao": "Superfícies afetadas pela mudança, agrupadas por tipo. Aprove olhando: alterne marca, claro/escuro e largura antes de publicar.",
-  "geradaEm": "2026-12-31",
+  "titulo": "Rotina diária 01/01/2027",
+  "explicacao": "Auditoria de componentes não revisados: hover que apagava o selecionado (Tag e DatePicker), disabled declarado sem código (Select e DatePicker), hover prometendo interação (Rating disabled/somente leitura, preenchimento invertido no React) e alvos abaixo de 44px (Breadcrumb, Tag, dia do calendário, estrela).",
+  "geradaEm": "2027-01-01",
   "base": "arquivos explícitos",
   "arquivos": [
     "packages/components/src/cerne.css",
-    "packages/tokens/src/foundation.tokens.json",
-    "apps/docs/src/styles/global.css",
-    "apps/docs/src/pages/fundamentos.astro"
+    "packages/react/src/react.css",
+    "packages/tokens/src/component.tokens.json",
+    "apps/docs/src/content/componentes/breadcrumb.md",
+    "apps/docs/src/content/componentes/tag.md",
+    "apps/docs/src/content/componentes/rating.md",
+    "apps/docs/src/content/componentes/date-picker.md",
+    "apps/docs/src/content/componentes/select.md"
   ],
   "grupos": [
     {
@@ -17,24 +21,59 @@
       "superficies": [
         {
           "tipo": "componente",
-          "slug": "button",
-          "nome": "Button",
-          "href": "/componentes/button/",
-          "nota": "Superfície representativa: o núcleo (CSS/JS ou tokens) mudou e ela mostra o efeito."
+          "slug": "breadcrumb",
+          "nome": "Breadcrumb",
+          "href": "/componentes/breadcrumb/",
+          "nota": "hover ghost e alvo de 44px sem inflar a trilha"
         },
         {
           "tipo": "componente",
-          "slug": "menu",
-          "nome": "Menu",
-          "href": "/componentes/menu/",
-          "nota": "Superfície representativa: o núcleo (CSS/JS ou tokens) mudou e ela mostra o efeito."
+          "slug": "date-picker",
+          "nome": "DatePicker",
+          "href": "/componentes/date-picker/",
+          "nota": "dia com 44px exato, hover do selecionado legível, campo disabled"
         },
         {
           "tipo": "componente",
-          "slug": "tabs",
-          "nome": "Tabs",
-          "href": "/componentes/tabs/",
-          "nota": "Superfície representativa: o núcleo (CSS/JS ou tokens) mudou e ela mostra o efeito."
+          "slug": "rating",
+          "nome": "Rating",
+          "href": "/componentes/rating/",
+          "nota": "hover só no editável habilitado, estrela com alvo de 44px, React enche os valores menores"
+        },
+        {
+          "tipo": "componente",
+          "slug": "select",
+          "nome": "Select",
+          "href": "/componentes/select/",
+          "nota": "disabled no vocabulário dos campos"
+        },
+        {
+          "tipo": "componente",
+          "slug": "tag",
+          "nome": "Tag",
+          "href": "/componentes/tag/",
+          "nota": "hover do filtro ativo legível, disabled, alvo de 44px na interativa e no remover"
+        },
+        {
+          "tipo": "exemplo",
+          "slug": "configuracoes-de-notificacao-com-switches",
+          "nome": "Configurações de notificação com efeito imediato",
+          "href": "/exemplos/configuracoes-de-notificacao-com-switches/",
+          "nota": "Dependente: compõe com Select, que mudou nesta rodada."
+        },
+        {
+          "tipo": "exemplo",
+          "slug": "detalhe-de-curso-com-abas",
+          "nome": "Detalhe de curso com abas de conteúdo e avaliações",
+          "href": "/exemplos/detalhe-de-curso-com-abas/",
+          "nota": "Dependente: compõe com Breadcrumb, que mudou nesta rodada."
+        },
+        {
+          "tipo": "exemplo",
+          "slug": "lista-de-artigos-com-busca-e-filtros",
+          "nome": "Lista de artigos com busca e filtros por tema",
+          "href": "/exemplos/lista-de-artigos-com-busca-e-filtros/",
+          "nota": "Dependente: compõe com Tag, que mudou nesta rodada."
         }
       ]
     },
@@ -43,20 +82,6 @@
       "titulo": "Documentação",
       "explicacao": "Texto ou página de docs mudou: confira se a explicação continua verdadeira diante do componente renderizado ao lado.",
       "superficies": [
-        {
-          "tipo": "pagina",
-          "slug": "fundamentos",
-          "nome": "Fundamentos",
-          "href": "/fundamentos/",
-          "nota": ""
-        },
-        {
-          "tipo": "pagina",
-          "slug": "index",
-          "nome": "Visão geral",
-          "href": "/",
-          "nota": ""
-        },
         {
           "tipo": "pagina",
           "slug": "tokens",

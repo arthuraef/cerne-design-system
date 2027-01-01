@@ -14,7 +14,7 @@ variantes:
 tamanhos:
   - "único — texto de interface alinhado ao conteúdo"
 estados:
-  - "ancestral — link com foco visível"
+  - "ancestral — link com hover, foco visível e alvo de 44px sem inflar a trilha"
   - "atual — destaque tipográfico, sem interação"
 acessibilidade:
   - "nav com aria-label nomeando a trilha"
@@ -25,6 +25,7 @@ tokens:
   - "component.breadcrumb.link"
   - "component.breadcrumb.current"
   - "component.breadcrumb.separator"
+  - "component.breadcrumb.linkHoverBackground"
 quandoUsar:
   - "Mostrar o caminho de ancestrais até a página atual numa hierarquia profunda"
   - "Permitir voltar a um nível acima sem depender do botão voltar do navegador"

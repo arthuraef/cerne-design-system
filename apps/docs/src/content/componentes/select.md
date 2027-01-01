@@ -28,6 +28,8 @@ tokens:
   - "component.select.border"
   - "component.select.borderError"
   - "component.select.errorText"
+  - "component.select.disabled.background"
+  - "component.select.disabled.text"
   - "component.select.radius"
   - "component.select.minHeight"
   - "component.select.paddingBlock"

@@ -14,7 +14,8 @@ tamanhos:
 estados:
   - "vazio — sem avaliação"
   - "preenchido — até a estrela escolhida"
-  - "hover — prévia sob cursor"
+  - "hover — prévia sob cursor só no editável habilitado; disabled e somente leitura não pintam"
+  - "alvo — estrela editável com 44px de toque, ícone segue 24px"
   - "disabled — indisponível com motivo"
 acessibilidade:
   - "Radio de verdade: setas mudam, leitor anuncia “3 de 5” pelo rótulo de cada opção"

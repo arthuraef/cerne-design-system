@@ -23,7 +23,7 @@ const readJson = (p) => JSON.parse(read(p));
 // ---------- tokens de componente (MVP-104) ----------
 test('tokens de componente: justificativa e referência semântica obrigatórias', () => {
   const componentTokens = flattenTokens(readJson('packages/tokens/src/component.tokens.json'));
-  assert.equal(componentTokens.size, 400, `esperava 400 tokens de componente, há ${componentTokens.size}`);
+  assert.equal(componentTokens.size, 408, `esperava 408 tokens de componente, há ${componentTokens.size}`);
   assert.deepEqual(validateComponentTokens(componentTokens), []);
   // caminho de falha: sem justificativa e apontando para primitivo
   const broken = new Map(componentTokens);
@@ -227,6 +227,39 @@ test('Checkbox/Radio/Tabs/Toast/Accordion 31/12/2026: hover, disabled no conjunt
   // Pares de contraste dos hovers novos
   assert.ok(CONTRAST_PAIRS.some(([fg, bg]) => fg === 'color.text.primary' && bg === 'color.action.ghost.backgroundHover'), 'par do hover do Accordion ausente');
   assert.ok(CONTRAST_PAIRS.some(([fg, bg]) => fg === 'color.text.secondary' && bg === 'color.action.ghost.backgroundHover'), 'par do hover de Tabs ausente');
+});
+
+test('Breadcrumb/Tag/DatePicker/Rating/Select 01/01/2027: hover que não apaga, disabled declarado, alvo 44', () => {
+  const css = read('packages/components/src/cerne.css');
+  const reactCss = read('packages/react/src/react.css');
+  // Breadcrumb: hover + alvo sem inflar a trilha
+  assert.ok(css.includes('.ds-breadcrumb__link:hover { background: var(--ds-component-breadcrumb-link-hover-background);'), 'hover do Breadcrumb ausente');
+  const bc = css.indexOf('.ds-breadcrumb__link {');
+  assert.ok(css.slice(bc, bc + 500).includes('min-height: 44px'), 'ancestral sem alvo de 44px');
+  // Tag: hover do selecionado não apaga o texto, disabled sem hover, alvo só na interativa
+  assert.ok(css.includes("button.ds-tag[aria-pressed='true']:hover:not(:disabled)"), 'hover do filtro ativo ausente');
+  assert.ok(css.includes('--ds-component-tag-selected-hover-background'), 'token do hover selecionado ausente');
+  assert.ok(css.includes('button.ds-tag:disabled { cursor: not-allowed; opacity: .55; }'), 'disabled da Tag ausente');
+  assert.ok(css.includes('button.ds-tag, a.ds-tag { cursor: pointer; min-height: 44px;'), 'Tag interativa sem alvo de 44px');
+  assert.ok(css.includes('button.ds-tag__remove {'), 'remover da Tag sem alvo próprio');
+  // DatePicker: dia 44 exato, hover do selecionado, campo disabled
+  assert.ok(css.includes('width: 2.75rem; height: 2.75rem;'), 'dia sem alvo de 44px exato');
+  assert.ok(css.includes(".ds-date-picker__day[aria-selected='true']:hover:not(:disabled)"), 'hover do dia selecionado ausente (núcleo)');
+  assert.ok(reactCss.includes('.ds-date-picker__day[data-selected]:hover:not([data-disabled])'), 'hover do dia selecionado ausente (React)');
+  assert.ok(css.includes('.ds-date-picker__input:disabled {'), 'disabled do DatePicker ausente');
+  // Rating: hover só editável habilitado, alvo 44, React enche os menores
+  assert.ok(css.includes('.ds-rating:not(.ds-rating--readonly) .ds-rating__input:not(:disabled) + .ds-rating__star:hover'), 'hover do Rating sem trava de disabled/readonly');
+  assert.ok(!css.includes('.ds-rating__star:hover, .ds-rating__star:hover ~'), 'hover antigo do Rating voltou');
+  assert.ok(css.includes('.ds-rating:not(.ds-rating--readonly) .ds-rating__star { min-width: 44px; min-height: 44px;'), 'estrela editável sem alvo de 44px');
+  assert.ok(reactCss.includes('.ds-rating__radio[data-selected] ~ .ds-rating__radio .ds-rating__star'), 'React não enche os valores menores');
+  assert.ok(!reactCss.includes(':has(~ .ds-rating__radio[data-selected])'), 'preenchimento invertido do Rating React voltou');
+  assert.ok(reactCss.includes('.ds-rating__radio[data-hovered]:not([data-disabled]) ~ .ds-rating__radio .ds-rating__star'), 'prévia de hover do Rating React incompleta');
+  // Select: disabled declarado no verbete agora existe no código
+  assert.ok(css.includes('.ds-select:disabled {'), 'disabled do Select ausente');
+  assert.ok(css.includes('--ds-component-select-disabled-background'), 'token disabled do Select ausente');
+  // Pares de contraste dos hovers novos já validados no build
+  assert.ok(CONTRAST_PAIRS.some(([fg, bg]) => fg === 'color.action.ghost.text' && bg === 'color.action.ghost.backgroundHover'), 'par do hover do Breadcrumb ausente');
+  assert.ok(CONTRAST_PAIRS.some(([fg, bg]) => fg === 'color.action.primary.text' && bg === 'color.action.primary.backgroundHover'), 'par do hover selecionado ausente');
 });
 
 test('variantes de layout do Input 25/12/2026: filled, underlined, label-left', () => {

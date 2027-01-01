@@ -273,11 +273,15 @@ a.ds-icon-button {
 .ds-progress__track { height: var(--ds-component-progress-height); background: var(--ds-component-progress-track); border-radius: var(--ds-component-progress-radius); overflow: hidden; }
 .ds-progress__fill { height: 100%; background: var(--ds-component-progress-fill); border-radius: var(--ds-component-progress-radius); transition: width var(--ds-motion-duration-base) var(--ds-motion-easing-standard); }
 .ds-progress[data-indeterminate] .ds-progress__fill { width: 40%; animation: ds-progress-indeterminate 1.4s var(--ds-motion-easing-standard) infinite; }
-.ds-rating__radio { cursor: pointer; border-radius: var(--ds-component-rating-radius); }
+.ds-rating__radio { cursor: pointer; border-radius: var(--ds-component-rating-radius); min-width: 44px; min-height: 44px; display: inline-grid; place-items: center; }
 .ds-rating__radio .ds-rating__star { font-size: var(--ds-component-rating-size); line-height: 1; }
+/* DOM desce 5..1 (row-reverse): enche o escolhido/hover e os SEGUINTES no
+   DOM, que são os valores menores (01/01/2027: o :has(~) anterior enchia os
+   maiores — nota 3 acendia 5,4,3; e o hover não tinha prévia das menores). */
 .ds-rating__radio[data-selected] .ds-rating__star,
-.ds-rating__stars:has(.ds-rating__radio[data-selected]) .ds-rating__radio:has(~ .ds-rating__radio[data-selected]) .ds-rating__star { color: var(--ds-component-rating-star-filled); }
-.ds-rating__radio[data-hovered] .ds-rating__star { color: var(--ds-component-rating-star-hover); }
+.ds-rating__radio[data-selected] ~ .ds-rating__radio .ds-rating__star { color: var(--ds-component-rating-star-filled); }
+.ds-rating__radio[data-hovered]:not([data-disabled]) .ds-rating__star,
+.ds-rating__radio[data-hovered]:not([data-disabled]) ~ .ds-rating__radio .ds-rating__star { color: var(--ds-component-rating-star-hover); }
 .ds-rating__radio[data-focus-visible] { outline: 3px solid var(--ds-color-focus-ring); outline-offset: 3px; }
 .ds-rating__radio[data-disabled] { cursor: not-allowed; opacity: .55; }
 .ds-tree-view [role='treeitem'] { outline: none; }
@@ -290,6 +294,7 @@ a.ds-icon-button {
 .ds-date-picker__segment[data-focused] { background: var(--ds-component-date-picker-day-selected-background); color: var(--ds-component-date-picker-day-selected-text); outline: none; }
 .ds-date-picker__calendar { outline: none; }
 .ds-date-picker__day[data-selected] { background: var(--ds-component-date-picker-day-selected-background); color: var(--ds-component-date-picker-day-selected-text); font-weight: var(--ds-font-weight-bold); }
+.ds-date-picker__day[data-selected]:hover:not([data-disabled]) { background: var(--ds-component-date-picker-day-selected-hover-background); }
 .ds-date-picker__day[data-focused] { outline: 3px solid var(--ds-color-focus-ring); outline-offset: 1px; }
 .ds-date-picker__day[data-outside-month] { color: var(--ds-component-date-picker-day-outside-text); }
 .ds-date-picker__day[data-disabled] { cursor: not-allowed; opacity: .55; }

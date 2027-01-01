@@ -178,6 +178,8 @@
   --ds-component-select-border: #776752;
   --ds-component-select-border-error: #DC2626;
   --ds-component-select-error-text: #991B1B;
+  --ds-component-select-disabled-background: #F0E8DA;
+  --ds-component-select-disabled-text: #5C554A;
   --ds-component-select-radius: 10px;
   --ds-component-select-min-height: 44px;
   --ds-component-select-padding-block: 10px;
@@ -300,6 +302,7 @@
   --ds-component-breadcrumb-link: #5B4632;
   --ds-component-breadcrumb-current: #211D16;
   --ds-component-breadcrumb-separator: #5C554A;
+  --ds-component-breadcrumb-link-hover-background: #F0E8DA;
   --ds-component-table-background: #FFFFFF;
   --ds-component-table-header-background: #F0E8DA;
   --ds-component-table-header-text: #211D16;
@@ -328,6 +331,8 @@
   --ds-component-tag-border: #776752;
   --ds-component-tag-selected-background: #5B4632;
   --ds-component-tag-selected-text: #FFFFFF;
+  --ds-component-tag-hover-background: #F0E8DA;
+  --ds-component-tag-selected-hover-background: #463625;
   --ds-component-tag-radius: 999px;
   --ds-component-kbd-background: #FFFFFF;
   --ds-component-kbd-text: #211D16;
@@ -507,6 +512,9 @@
   --ds-component-date-picker-day-hover-background: #F0E8DA;
   --ds-component-date-picker-day-selected-background: #5B4632;
   --ds-component-date-picker-day-selected-text: #FFFFFF;
+  --ds-component-date-picker-day-selected-hover-background: #463625;
+  --ds-component-date-picker-disabled-background: #F0E8DA;
+  --ds-component-date-picker-disabled-text: #5C554A;
   --ds-component-date-picker-day-today-border: #5B4632;
   --ds-component-date-picker-day-outside-text: #5C554A;
   --ds-component-date-picker-weekday-text: #5C554A;
@@ -719,6 +727,8 @@
   --ds-component-select-border: #A79C8C;
   --ds-component-select-border-error: #D9654F;
   --ds-component-select-error-text: #F5B8AE;
+  --ds-component-select-disabled-background: #2A251F;
+  --ds-component-select-disabled-text: #A79C8C;
   --ds-component-select-radius: 10px;
   --ds-component-select-min-height: 44px;
   --ds-component-select-padding-block: 10px;
@@ -841,6 +851,7 @@
   --ds-component-breadcrumb-link: #D8BE96;
   --ds-component-breadcrumb-current: #F3EEE6;
   --ds-component-breadcrumb-separator: #C9BFAE;
+  --ds-component-breadcrumb-link-hover-background: #2E2820;
   --ds-component-table-background: #211D18;
   --ds-component-table-header-background: #2E2820;
   --ds-component-table-header-text: #F3EEE6;
@@ -869,6 +880,8 @@
   --ds-component-tag-border: #A79C8C;
   --ds-component-tag-selected-background: #D8BE96;
   --ds-component-tag-selected-text: #211D16;
+  --ds-component-tag-hover-background: #2E2820;
+  --ds-component-tag-selected-hover-background: #E6D2AE;
   --ds-component-tag-radius: 999px;
   --ds-component-kbd-background: #211D18;
   --ds-component-kbd-text: #F3EEE6;
@@ -1048,6 +1061,9 @@
   --ds-component-date-picker-day-hover-background: #2E2820;
   --ds-component-date-picker-day-selected-background: #D8BE96;
   --ds-component-date-picker-day-selected-text: #211D16;
+  --ds-component-date-picker-day-selected-hover-background: #E6D2AE;
+  --ds-component-date-picker-disabled-background: #2A251F;
+  --ds-component-date-picker-disabled-text: #A79C8C;
   --ds-component-date-picker-day-today-border: #D8BE96;
   --ds-component-date-picker-day-outside-text: #A79C8C;
   --ds-component-date-picker-weekday-text: #C9BFAE;
@@ -1260,6 +1276,8 @@
   --ds-component-select-border: #C2410C;
   --ds-component-select-border-error: #DC2626;
   --ds-component-select-error-text: #991B1B;
+  --ds-component-select-disabled-background: #F3F4F6;
+  --ds-component-select-disabled-text: #4B5563;
   --ds-component-select-radius: 4px;
   --ds-component-select-min-height: 44px;
   --ds-component-select-padding-block: 10px;
@@ -1382,6 +1400,7 @@
   --ds-component-breadcrumb-link: #9A3412;
   --ds-component-breadcrumb-current: #13100E;
   --ds-component-breadcrumb-separator: #4B5563;
+  --ds-component-breadcrumb-link-hover-background: #FDEBD3;
   --ds-component-table-background: #FFFFFF;
   --ds-component-table-header-background: #FDEBD3;
   --ds-component-table-header-text: #13100E;
@@ -1410,6 +1429,8 @@
   --ds-component-tag-border: #C2410C;
   --ds-component-tag-selected-background: #9A3412;
   --ds-component-tag-selected-text: #FFFFFF;
+  --ds-component-tag-hover-background: #FDEBD3;
+  --ds-component-tag-selected-hover-background: #7C2D12;
   --ds-component-tag-radius: 999px;
   --ds-component-kbd-background: #FFFFFF;
   --ds-component-kbd-text: #13100E;
@@ -1589,6 +1610,9 @@
   --ds-component-date-picker-day-hover-background: #FDEBD3;
   --ds-component-date-picker-day-selected-background: #9A3412;
   --ds-component-date-picker-day-selected-text: #FFFFFF;
+  --ds-component-date-picker-day-selected-hover-background: #7C2D12;
+  --ds-component-date-picker-disabled-background: #F3F4F6;
+  --ds-component-date-picker-disabled-text: #4B5563;
   --ds-component-date-picker-day-today-border: #9A3412;
   --ds-component-date-picker-day-outside-text: #4B5563;
   --ds-component-date-picker-weekday-text: #4B5563;
@@ -1801,6 +1825,8 @@
   --ds-component-select-border: #A79C8C;
   --ds-component-select-border-error: #D9654F;
   --ds-component-select-error-text: #F5B8AE;
+  --ds-component-select-disabled-background: #533420;
+  --ds-component-select-disabled-text: #A79C8C;
   --ds-component-select-radius: 4px;
   --ds-component-select-min-height: 44px;
   --ds-component-select-padding-block: 10px;
@@ -1923,6 +1949,7 @@
   --ds-component-breadcrumb-link: #E8A37C;
   --ds-component-breadcrumb-current: #F3EEE6;
   --ds-component-breadcrumb-separator: #C9BFAE;
+  --ds-component-breadcrumb-link-hover-background: #482C1B;
   --ds-component-table-background: #3A2417;
   --ds-component-table-header-background: #482C1B;
   --ds-component-table-header-text: #F3EEE6;
@@ -1951,6 +1978,8 @@
   --ds-component-tag-border: #A79C8C;
   --ds-component-tag-selected-background: #E8A37C;
   --ds-component-tag-selected-text: #2A1B12;
+  --ds-component-tag-hover-background: #482C1B;
+  --ds-component-tag-selected-hover-background: #F2BE9E;
   --ds-component-tag-radius: 999px;
   --ds-component-kbd-background: #3A2417;
   --ds-component-kbd-text: #F3EEE6;
@@ -2130,6 +2159,9 @@
   --ds-component-date-picker-day-hover-background: #482C1B;
   --ds-component-date-picker-day-selected-background: #E8A37C;
   --ds-component-date-picker-day-selected-text: #2A1B12;
+  --ds-component-date-picker-day-selected-hover-background: #F2BE9E;
+  --ds-component-date-picker-disabled-background: #533420;
+  --ds-component-date-picker-disabled-text: #A79C8C;
   --ds-component-date-picker-day-today-border: #E8A37C;
   --ds-component-date-picker-day-outside-text: #A79C8C;
   --ds-component-date-picker-weekday-text: #C9BFAE;
@@ -2342,6 +2374,8 @@
   --ds-component-select-border: #15803D;
   --ds-component-select-border-error: #DC2626;
   --ds-component-select-error-text: #991B1B;
+  --ds-component-select-disabled-background: #F3F4F6;
+  --ds-component-select-disabled-text: #4B5563;
   --ds-component-select-radius: 999px;
   --ds-component-select-min-height: 44px;
   --ds-component-select-padding-block: 10px;
@@ -2464,6 +2498,7 @@
   --ds-component-breadcrumb-link: #166534;
   --ds-component-breadcrumb-current: #14532D;
   --ds-component-breadcrumb-separator: #166534;
+  --ds-component-breadcrumb-link-hover-background: #D8F8E3;
   --ds-component-table-background: #FFFFFF;
   --ds-component-table-header-background: #D8F8E3;
   --ds-component-table-header-text: #14532D;
@@ -2492,6 +2527,8 @@
   --ds-component-tag-border: #15803D;
   --ds-component-tag-selected-background: #166534;
   --ds-component-tag-selected-text: #FFFFFF;
+  --ds-component-tag-hover-background: #D8F8E3;
+  --ds-component-tag-selected-hover-background: #14532D;
   --ds-component-tag-radius: 999px;
   --ds-component-kbd-background: #FFFFFF;
   --ds-component-kbd-text: #14532D;
@@ -2671,6 +2708,9 @@
   --ds-component-date-picker-day-hover-background: #D8F8E3;
   --ds-component-date-picker-day-selected-background: #166534;
   --ds-component-date-picker-day-selected-text: #FFFFFF;
+  --ds-component-date-picker-day-selected-hover-background: #14532D;
+  --ds-component-date-picker-disabled-background: #F3F4F6;
+  --ds-component-date-picker-disabled-text: #4B5563;
   --ds-component-date-picker-day-today-border: #166534;
   --ds-component-date-picker-day-outside-text: #4B5563;
   --ds-component-date-picker-weekday-text: #166534;
@@ -2883,6 +2923,8 @@
   --ds-component-select-border: #A79C8C;
   --ds-component-select-border-error: #D9654F;
   --ds-component-select-error-text: #F5B8AE;
+  --ds-component-select-disabled-background: #294738;
+  --ds-component-select-disabled-text: #A79C8C;
   --ds-component-select-radius: 999px;
   --ds-component-select-min-height: 44px;
   --ds-component-select-padding-block: 10px;
@@ -3005,6 +3047,7 @@
   --ds-component-breadcrumb-link: #9CCB9B;
   --ds-component-breadcrumb-current: #F3EEE6;
   --ds-component-breadcrumb-separator: #C9BFAE;
+  --ds-component-breadcrumb-link-hover-background: #223E2C;
   --ds-component-table-background: #1B3324;
   --ds-component-table-header-background: #223E2C;
   --ds-component-table-header-text: #F3EEE6;
@@ -3033,6 +3076,8 @@
   --ds-component-tag-border: #A79C8C;
   --ds-component-tag-selected-background: #9CCB9B;
   --ds-component-tag-selected-text: #12241A;
+  --ds-component-tag-hover-background: #223E2C;
+  --ds-component-tag-selected-hover-background: #BFE0BE;
   --ds-component-tag-radius: 999px;
   --ds-component-kbd-background: #1B3324;
   --ds-component-kbd-text: #F3EEE6;
@@ -3212,6 +3257,9 @@
   --ds-component-date-picker-day-hover-background: #223E2C;
   --ds-component-date-picker-day-selected-background: #9CCB9B;
   --ds-component-date-picker-day-selected-text: #12241A;
+  --ds-component-date-picker-day-selected-hover-background: #BFE0BE;
+  --ds-component-date-picker-disabled-background: #294738;
+  --ds-component-date-picker-disabled-text: #A79C8C;
   --ds-component-date-picker-day-today-border: #9CCB9B;
   --ds-component-date-picker-day-outside-text: #A79C8C;
   --ds-component-date-picker-weekday-text: #C9BFAE;

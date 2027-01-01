@@ -3,8 +3,16 @@
 Rotina pedida por Arthur em 23/12/2026: todos os dias às 8h30 (America/Recife), atualizar 2 a 5 componentes — variantes novas e correções. Cada item feito sai da fila com data; itens novos entram no fim. Publicar no main com CI verde e avisar Arthur no chat com resumo do dia. Ao fim da rodada, gerar a revisão visual agrupada (`npm run revisao-visual`, depois do `test:changed` verde) e incluir o link `/revisao/` no reporte para aprovação olhando.
 
 ## Correções (prioridade)
+- [ ] Menu: item disabled no núcleo sem estilo e preso na navegação por setas (o React já tem `data-disabled`); auditar também pressed
+- [ ] TreeView: linha com ~37px de alvo (padding 20/3) e raio sem `--ds-nested-radius` do painel
+- [ ] IconButton/Header/Sidebar: hover pinta disabled (IconButton) e alvos abaixo de 44px (link do Header ~36px, item da Sidebar ~40px)
 
 ## Feitos
+- [x] 01/01/2027 Breadcrumb: hover ghost + alvo de 44px sem inflar a trilha (margem negativa, medido: link 44px, trilha 26px) — auditoria: sem hover, alvo só da linha de texto
+- [x] 01/01/2027 Tag: hover do filtro ativo legível (antes o hover claro apagava o texto claro), disabled sem hover, alvo de 44px na interativa e no remover sem inflar a cápsula; estática segue compacta
+- [x] 01/01/2027 DatePicker: dia com 44px exato (era 41,6px), hover do dia selecionado legível (núcleo + React), campo disabled, cabeçalho de semana sem quebrar e mês em pt-BR sem "De" maiúsculo
+- [x] 01/01/2027 Rating: hover só no editável habilitado (pintava disabled e somente leitura), estrela com alvo de 44px; React preenchia invertido (nota 3 acendia 5,4,3) e o hover não tinha prévia — corrigidos
+- [x] 01/01/2027 Select: disabled declarado no verbete e ausente no código — tokens `select.disabled.*` + CSS no vocabulário do Input (8 tokens novos, 408 no total)
 - [x] 31/12/2026 Checkbox/Radio: hover nos dois estados (tokens novos `checked.hoverBackground`/`checked.hoverBorder`), disabled apaga o conjunto, alvo de 44px sem ajuda (núcleo + React `data-hovered`)
 - [x] 31/12/2026 Tabs: hover (texto; fundo ghost no segmentado não ativo), disabled esmaecido (núcleo + `data-disabled` do Aria) e alvo de 44px nas duas apresentações (auditoria: sem hover/disabled, segmentado abaixo de 44px)
 - [x] 31/12/2026 Toast: dispensar com alvo de 44px sem inflar o aviso (margem negativa no respiro) e hover sublinhado (auditoria: alvo ~28px, sem hover)

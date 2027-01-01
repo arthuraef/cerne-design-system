@@ -20,5 +20,12 @@ import Preview from '../Preview.astro';
     </select>
     <p class="ds-field__error" id="select-cidade-error">Escolha uma cidade para continuar.</p>
   </div>
+  <div class="ds-field ds-field--select">
+    <label class="ds-field__label" for="select-indisponivel">Plano atual</label>
+    <p class="ds-field__help" id="select-indisponivel-help">Troca indisponível durante a fatura aberta.</p>
+    <select class="ds-select" id="select-indisponivel" name="plano-atual" disabled aria-describedby="select-indisponivel-help">
+      <option value="profissional" selected>Profissional</option>
+    </select>
+  </div>
   <p class="preview-hint">Select nativo: teclado, busca por letra e leitor de tela vêm da plataforma.</p>
 </Preview>

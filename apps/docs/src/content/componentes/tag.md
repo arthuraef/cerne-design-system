@@ -17,6 +17,8 @@ estados:
   - "hover nas variantes interativas"
   - "selecionada — filtro ativo com aria-pressed=true"
   - "focus-visible"
+  - "disabled — filtro indisponível esmaecido, sem hover"
+  - "alvo — interativa com 44px; estática segue compacta; remover com 44px sem inflar a cápsula"
 acessibilidade:
   - "Filtro anuncia pressionado; estática não recebe foco"
   - "Remover tem nome acessível com a categoria"
@@ -27,6 +29,8 @@ tokens:
   - "component.tag.border"
   - "component.tag.selectedBackground"
   - "component.tag.selectedText"
+  - "component.tag.hoverBackground"
+  - "component.tag.selectedHoverBackground"
   - "component.tag.radius"
 quandoUsar:
   - "Categoria, filtro ou tema em cápsula, que pode ser tocada, selecionada ou removida"

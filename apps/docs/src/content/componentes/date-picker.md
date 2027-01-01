@@ -11,13 +11,15 @@ anatomia:
 variantes:
   - "única — uma data por campo; período pede dois campos"
 tamanhos:
-  - "único — altura de campo pela densidade; dia com alvo de 44px aproximado"
+  - "único — altura de campo pela densidade; dia com alvo de 44px exato"
 estados:
   - "fechado"
   - "aberto — calendário com foco no dia atual ou escolhido"
   - "hoje — aria-current=date e contorno"
   - "selecionado — aria-selected na célula"
   - "invalid — formato ou fora do intervalo, em texto"
+  - "disabled — campo indisponível no vocabulário dos campos"
+  - "hover do selecionado — fundo primário de hover, número continua legível"
 acessibilidade:
   - "Setas movem por dia/semana; Home/End vão às pontas da semana; PageUp/PageDown trocam o mês (Shift: ano); Esc fecha e devolve o foco"
   - "Digitar continua possível: calendário é ajuda, não prisão"
@@ -36,6 +38,9 @@ tokens:
   - "component.datePicker.dayHoverBackground"
   - "component.datePicker.daySelectedBackground"
   - "component.datePicker.daySelectedText"
+  - "component.datePicker.daySelectedHoverBackground"
+  - "component.datePicker.disabled.background"
+  - "component.datePicker.disabled.text"
   - "component.datePicker.dayTodayBorder"
   - "component.datePicker.dayOutsideText"
   - "component.datePicker.weekdayText"

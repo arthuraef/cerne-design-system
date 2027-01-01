@@ -230,6 +230,13 @@ html[data-ds-screen-corners='off'] {
 /* máscaras (telefone/moeda/documento): dígitos alinhados, sem pulo de largura */
 .ds-input[data-ds-format] { font-variant-numeric: tabular-nums; }
 .ds-select[aria-invalid='true'] { border-color: var(--ds-component-select-border-error); }
+/* Disabled (01/01/2027): o verbete declarava o estado e só Input/Textarea
+   tinham — Select indisponível parecia editável. Mesmo vocabulário. */
+.ds-select:disabled {
+  background: var(--ds-component-select-disabled-background);
+  color: var(--ds-component-select-disabled-text);
+  cursor: not-allowed;
+}
 .ds-input:focus-visible, .ds-select:focus-visible {
   outline: var(--ds-border-width-emphasis) solid var(--ds-color-focus-ring);
   outline-offset: 2px;
@@ -986,7 +993,20 @@ html[data-ds-screen-corners='off'] {
   list-style: none;
 }
 .ds-breadcrumb__item { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
-.ds-breadcrumb__link { color: var(--ds-component-breadcrumb-link); text-underline-offset: 3px; }
+/* Ancestral com hover e alvo de 44px sem inflar a trilha (01/01/2027):
+   margem negativa devolve o respiro, como o dispensar do Toast. */
+.ds-breadcrumb__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: calc((1em * var(--ds-font-line-height-body) - 44px) / 2);
+  padding-inline: 4px;
+  margin-inline: -4px;
+  border-radius: var(--ds-radius-control);
+  color: var(--ds-component-breadcrumb-link);
+  text-underline-offset: 3px;
+}
+.ds-breadcrumb__link:hover { background: var(--ds-component-breadcrumb-link-hover-background); text-decoration-thickness: 2px; }
 .ds-breadcrumb__link:focus-visible { outline: var(--ds-border-width-emphasis) solid var(--ds-color-focus-ring); outline-offset: 3px; }
 .ds-breadcrumb__current {
   color: var(--ds-component-breadcrumb-current);
@@ -1140,8 +1160,13 @@ th.ds-table__numeric, td.ds-table__numeric { text-align: right; }
   font-size: .88rem;
   text-decoration: none;
 }
-button.ds-tag, a.ds-tag { cursor: pointer; transition: background-color var(--ds-motion-duration-fast) var(--ds-motion-easing-standard); }
-button.ds-tag:hover, a.ds-tag:hover { background: var(--ds-color-action-secondary-background); }
+/* Interativa tem alvo de 44px; estática segue cápsula compacta (01/01/2027). */
+button.ds-tag, a.ds-tag { cursor: pointer; min-height: 44px; transition: background-color var(--ds-motion-duration-fast) var(--ds-motion-easing-standard); }
+button.ds-tag:hover:not(:disabled), a.ds-tag:hover { background: var(--ds-component-tag-hover-background); }
+/* Hover do filtro ativo (01/01/2027): o hover claro vencia o fundo do
+   selecionado e apagava o texto claro — mesmo erro do MediaCard featured. */
+button.ds-tag[aria-pressed='true']:hover:not(:disabled), a.ds-tag[aria-pressed='true']:hover { background: var(--ds-component-tag-selected-hover-background); }
+button.ds-tag:disabled { cursor: not-allowed; opacity: .55; }
 .ds-tag[aria-pressed='true'] {
   background: var(--ds-component-tag-selected-background);
   color: var(--ds-component-tag-selected-text);
@@ -1149,6 +1174,17 @@ button.ds-tag:hover, a.ds-tag:hover { background: var(--ds-color-action-secondar
 }
 .ds-tag:focus-visible { outline: var(--ds-border-width-emphasis) solid var(--ds-color-focus-ring); outline-offset: 3px; }
 .ds-tag__remove { display: inline-flex; }
+/* Remover com alvo de 44px sem inflar a cápsula (01/01/2027). */
+button.ds-tag__remove {
+  min-width: 44px; min-height: 44px;
+  display: inline-grid; place-items: center;
+  margin-block: calc((1em * var(--ds-font-line-height-body) - 44px) / 2);
+  margin-inline: -6px;
+  border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer;
+  border-radius: var(--ds-component-tag-radius);
+}
+button.ds-tag__remove:hover { background: var(--ds-component-tag-hover-background); }
+button.ds-tag__remove:focus-visible { outline: var(--ds-border-width-emphasis) solid var(--ds-color-focus-ring); outline-offset: 2px; }
 
 /* ---------- Kbd ---------- */
 .ds-kbd {
@@ -1955,6 +1991,11 @@ a.ds-media-card:focus-visible { outline: var(--ds-border-width-emphasis) solid v
   font-variant-numeric: tabular-nums;
 }
 .ds-date-picker__input[aria-invalid='true'] { border-color: var(--ds-component-date-picker-border-error); }
+.ds-date-picker__input:disabled {
+  background: var(--ds-component-date-picker-disabled-background);
+  color: var(--ds-component-date-picker-disabled-text);
+  cursor: not-allowed;
+}
 .ds-date-picker__input:focus-visible { outline: var(--ds-border-width-emphasis) solid var(--ds-color-focus-ring); outline-offset: 2px; }
 .ds-date-picker__calendar {
   position: absolute;
@@ -1970,11 +2011,15 @@ a.ds-media-card:focus-visible { outline: var(--ds-border-width-emphasis) solid v
 }
 .ds-date-picker__calendar[hidden] { display: none; }
 .ds-date-picker__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
-.ds-date-picker__month { font-family: var(--ds-font-family-display); font-weight: var(--ds-font-weight-bold); text-transform: capitalize; }
+/* Sem capitalize: em pt-BR é "janeiro de 2027", não "Janeiro De 2027";
+   o núcleo já entrega o mês com inicial maiúscula (01/01/2027). */
+.ds-date-picker__month { font-family: var(--ds-font-family-display); font-weight: var(--ds-font-weight-bold); }
 .ds-date-picker__grid { border-collapse: collapse; }
-.ds-date-picker__weekday { color: var(--ds-component-date-picker-weekday-text); font-size: .8rem; font-weight: var(--ds-font-weight-bold); padding: 6px; text-align: center; }
+.ds-date-picker__weekday { color: var(--ds-component-date-picker-weekday-text); font-size: .8rem; font-weight: var(--ds-font-weight-bold); padding: 6px; text-align: center; white-space: nowrap; }
 .ds-date-picker__day {
-  width: 2.6rem; height: 2.6rem;
+  /* alvo de 44px exato (01/01/2027): 2.6rem eram 41,6px, o verbete já
+     prometia 44 aproximado — agora é o número, não a aproximação */
+  width: 2.75rem; height: 2.75rem;
   border: var(--ds-border-width-standard) solid transparent;
   border-radius: var(--ds-component-date-picker-radius);
   background: transparent;
@@ -1987,6 +2032,9 @@ a.ds-media-card:focus-visible { outline: var(--ds-border-width-emphasis) solid v
 .ds-date-picker__day:focus-visible { outline: var(--ds-border-width-emphasis) solid var(--ds-color-focus-ring); outline-offset: 1px; }
 .ds-date-picker__day[aria-current='date'] { border-color: var(--ds-component-date-picker-day-today-border); }
 .ds-date-picker__day[aria-selected='true'] { background: var(--ds-component-date-picker-day-selected-background); color: var(--ds-component-date-picker-day-selected-text); font-weight: var(--ds-font-weight-bold); }
+/* Hover do dia escolhido (01/01/2027): o hover claro tinha especificidade
+   maior que o selecionado e apagava o número claro. */
+.ds-date-picker__day[aria-selected='true']:hover:not(:disabled) { background: var(--ds-component-date-picker-day-selected-hover-background); }
 .ds-date-picker__day--outside { color: var(--ds-component-date-picker-day-outside-text); }
 .ds-date-picker__day:disabled { cursor: not-allowed; opacity: .55; }
 
@@ -1997,7 +2045,13 @@ a.ds-media-card:focus-visible { outline: var(--ds-border-width-emphasis) solid v
 .ds-rating__input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .ds-rating__star { display: inline-flex; cursor: pointer; color: var(--ds-component-rating-star-empty); border-radius: var(--ds-component-rating-radius); }
 .ds-rating__star .ds-icon { width: var(--ds-component-rating-size); height: var(--ds-component-rating-size); }
-.ds-rating__star:hover, .ds-rating__star:hover ~ .ds-rating__star { color: var(--ds-component-rating-star-hover); }
+/* Alvo de 44px na estrela editável (01/01/2027): o ícone segue 24px,
+   quem cresce é a área de toque; somente leitura não é alvo e fica compacta. */
+.ds-rating:not(.ds-rating--readonly) .ds-rating__star { min-width: 44px; min-height: 44px; display: inline-grid; place-items: center; }
+/* Hover só no editável e habilitado (01/01/2027): antes pintava estrela
+   disabled e a média somente leitura, prometendo interação que não existe. */
+.ds-rating:not(.ds-rating--readonly) .ds-rating__input:not(:disabled) + .ds-rating__star:hover,
+.ds-rating:not(.ds-rating--readonly) .ds-rating__input:not(:disabled) + .ds-rating__star:hover ~ .ds-rating__star { color: var(--ds-component-rating-star-hover); }
 .ds-rating__input:checked ~ .ds-rating__star { color: var(--ds-component-rating-star-filled); }
 .ds-rating__input:checked ~ .ds-rating__star .ds-icon { fill: currentColor; }
 .ds-rating__input:focus-visible + .ds-rating__star { outline: var(--ds-border-width-emphasis) solid var(--ds-color-focus-ring); outline-offset: 3px; }

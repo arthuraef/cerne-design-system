@@ -7,7 +7,7 @@
   "licenca": "MIT",
   "idioma": "pt-BR",
   "geradoDe": "fontes reais do repositório (tokens JSON, páginas de componente, registro, CSS) via tools/generate-manifest.mjs — não editar à mão",
-  "hashDasFontes": "3922864fb70218cad0b2f10c44e4c04e4eed30e7f8bf6c4d08f0d22c096ad78b",
+  "hashDasFontes": "e2b782d333f2ae2dae034dcd06aade69863e88a2e8ab3d17a97fb5d45590c413",
   "contextoPublicado": {
     "documentacao": "https://arthuraef.github.io/cerne-design-system/",
     "paginaParaAgentes": "https://arthuraef.github.io/cerne-design-system/agentes/",
@@ -414,6 +414,8 @@
         "component.select.border",
         "component.select.borderError",
         "component.select.errorText",
+        "component.select.disabled.background",
+        "component.select.disabled.text",
         "component.select.radius",
         "component.select.minHeight",
         "component.select.paddingBlock",
@@ -1383,7 +1385,7 @@
         "único — texto de interface alinhado ao conteúdo"
       ],
       "estados": [
-        "ancestral — link com foco visível",
+        "ancestral — link com hover, foco visível e alvo de 44px sem inflar a trilha",
         "atual — destaque tipográfico, sem interação"
       ],
       "acessibilidade": [
@@ -1395,7 +1397,8 @@
       "tokens": [
         "component.breadcrumb.link",
         "component.breadcrumb.current",
-        "component.breadcrumb.separator"
+        "component.breadcrumb.separator",
+        "component.breadcrumb.linkHoverBackground"
       ],
       "quandoUsar": [
         "Mostrar o caminho de ancestrais até a página atual numa hierarquia profunda",
@@ -1683,7 +1686,9 @@
         "default",
         "hover nas variantes interativas",
         "selecionada — filtro ativo com aria-pressed=true",
-        "focus-visible"
+        "focus-visible",
+        "disabled — filtro indisponível esmaecido, sem hover",
+        "alvo — interativa com 44px; estática segue compacta; remover com 44px sem inflar a cápsula"
       ],
       "acessibilidade": [
         "Filtro anuncia pressionado; estática não recebe foco",
@@ -1696,6 +1701,8 @@
         "component.tag.border",
         "component.tag.selectedBackground",
         "component.tag.selectedText",
+        "component.tag.hoverBackground",
+        "component.tag.selectedHoverBackground",
         "component.tag.radius"
       ],
       "quandoUsar": [
@@ -3553,14 +3560,16 @@
         "única — uma data por campo; período pede dois campos"
       ],
       "tamanhos": [
-        "único — altura de campo pela densidade; dia com alvo de 44px aproximado"
+        "único — altura de campo pela densidade; dia com alvo de 44px exato"
       ],
       "estados": [
         "fechado",
         "aberto — calendário com foco no dia atual ou escolhido",
         "hoje — aria-current=date e contorno",
         "selecionado — aria-selected na célula",
-        "invalid — formato ou fora do intervalo, em texto"
+        "invalid — formato ou fora do intervalo, em texto",
+        "disabled — campo indisponível no vocabulário dos campos",
+        "hover do selecionado — fundo primário de hover, número continua legível"
       ],
       "acessibilidade": [
         "Setas movem por dia/semana; Home/End vão às pontas da semana; PageUp/PageDown trocam o mês (Shift: ano); Esc fecha e devolve o foco",
@@ -3581,6 +3590,9 @@
         "component.datePicker.dayHoverBackground",
         "component.datePicker.daySelectedBackground",
         "component.datePicker.daySelectedText",
+        "component.datePicker.daySelectedHoverBackground",
+        "component.datePicker.disabled.background",
+        "component.datePicker.disabled.text",
         "component.datePicker.dayTodayBorder",
         "component.datePicker.dayOutsideText",
         "component.datePicker.weekdayText",
@@ -3651,7 +3663,8 @@
       "estados": [
         "vazio — sem avaliação",
         "preenchido — até a estrela escolhida",
-        "hover — prévia sob cursor",
+        "hover — prévia sob cursor só no editável habilitado; disabled e somente leitura não pintam",
+        "alvo — estrela editável com 44px de toque, ícone segue 24px",
         "disabled — indisponível com motivo"
       ],
       "acessibilidade": [
@@ -10006,6 +10019,33 @@
         }
       },
       {
+        "caminho": "component.breadcrumb.linkHoverBackground",
+        "variavelCss": "--ds-component-breadcrumb-link-hover-background",
+        "alias": "{color.action.ghost.backgroundHover}",
+        "tipo": "color",
+        "justificativa": "Hover do ancestral no mesmo fundo ghost do Link; par texto ghost × fundo validado.",
+        "valoresPorMarca": {
+          "cerne": "#F0E8DA",
+          "demo-terracota": "#FDEBD3",
+          "demo-floresta": "#D8F8E3"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#F0E8DA",
+            "dark": "#2E2820",
+            "contrast": "#F3F4F6"
+          },
+          "demo-terracota": {
+            "light": "#FDEBD3",
+            "dark": "#482C1B"
+          },
+          "demo-floresta": {
+            "light": "#D8F8E3",
+            "dark": "#223E2C"
+          }
+        }
+      },
+      {
         "caminho": "component.breadcrumb.separator",
         "variavelCss": "--ds-component-breadcrumb-separator",
         "alias": "{color.text.secondary}",
@@ -12085,6 +12125,33 @@
         }
       },
       {
+        "caminho": "component.datePicker.daySelectedHoverBackground",
+        "variavelCss": "--ds-component-date-picker-day-selected-hover-background",
+        "alias": "{color.action.primary.backgroundHover}",
+        "tipo": "color",
+        "justificativa": "Hover do dia escolhido sobre o fundo primário de hover; número continua legível, par validado.",
+        "valoresPorMarca": {
+          "cerne": "#463625",
+          "demo-terracota": "#7C2D12",
+          "demo-floresta": "#14532D"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#463625",
+            "dark": "#E6D2AE",
+            "contrast": "#111827"
+          },
+          "demo-terracota": {
+            "light": "#7C2D12",
+            "dark": "#F2BE9E"
+          },
+          "demo-floresta": {
+            "light": "#14532D",
+            "dark": "#BFE0BE"
+          }
+        }
+      },
+      {
         "caminho": "component.datePicker.daySelectedText",
         "variavelCss": "--ds-component-date-picker-day-selected-text",
         "alias": "{color.action.primary.text}",
@@ -12162,6 +12229,60 @@
           "demo-floresta": {
             "light": "#166534",
             "dark": "#9CCB9B"
+          }
+        }
+      },
+      {
+        "caminho": "component.datePicker.disabled.background",
+        "variavelCss": "--ds-component-date-picker-disabled-background",
+        "alias": "{color.disabled.background}",
+        "tipo": "color",
+        "justificativa": "Campo de data indisponível no mesmo vocabulário do Input.",
+        "valoresPorMarca": {
+          "cerne": "#F0E8DA",
+          "demo-terracota": "#F3F4F6",
+          "demo-floresta": "#F3F4F6"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#F0E8DA",
+            "dark": "#2A251F",
+            "contrast": "#F3F4F6"
+          },
+          "demo-terracota": {
+            "light": "#F3F4F6",
+            "dark": "#533420"
+          },
+          "demo-floresta": {
+            "light": "#F3F4F6",
+            "dark": "#294738"
+          }
+        }
+      },
+      {
+        "caminho": "component.datePicker.disabled.text",
+        "variavelCss": "--ds-component-date-picker-disabled-text",
+        "alias": "{color.disabled.text}",
+        "tipo": "color",
+        "justificativa": "Data indisponível sem fingir edição possível.",
+        "valoresPorMarca": {
+          "cerne": "#5C554A",
+          "demo-terracota": "#4B5563",
+          "demo-floresta": "#4B5563"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#5C554A",
+            "dark": "#A79C8C",
+            "contrast": "#111827"
+          },
+          "demo-terracota": {
+            "light": "#4B5563",
+            "dark": "#A79C8C"
+          },
+          "demo-floresta": {
+            "light": "#4B5563",
+            "dark": "#A79C8C"
           }
         }
       },
@@ -15838,6 +15959,60 @@
         }
       },
       {
+        "caminho": "component.select.disabled.background",
+        "variavelCss": "--ds-component-select-disabled-background",
+        "alias": "{color.disabled.background}",
+        "tipo": "color",
+        "justificativa": "Escolha indisponível no mesmo vocabulário do Input.",
+        "valoresPorMarca": {
+          "cerne": "#F0E8DA",
+          "demo-terracota": "#F3F4F6",
+          "demo-floresta": "#F3F4F6"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#F0E8DA",
+            "dark": "#2A251F",
+            "contrast": "#F3F4F6"
+          },
+          "demo-terracota": {
+            "light": "#F3F4F6",
+            "dark": "#533420"
+          },
+          "demo-floresta": {
+            "light": "#F3F4F6",
+            "dark": "#294738"
+          }
+        }
+      },
+      {
+        "caminho": "component.select.disabled.text",
+        "variavelCss": "--ds-component-select-disabled-text",
+        "alias": "{color.disabled.text}",
+        "tipo": "color",
+        "justificativa": "Valor indisponível sem fingir escolha possível.",
+        "valoresPorMarca": {
+          "cerne": "#5C554A",
+          "demo-terracota": "#4B5563",
+          "demo-floresta": "#4B5563"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#5C554A",
+            "dark": "#A79C8C",
+            "contrast": "#111827"
+          },
+          "demo-terracota": {
+            "light": "#4B5563",
+            "dark": "#A79C8C"
+          },
+          "demo-floresta": {
+            "light": "#4B5563",
+            "dark": "#A79C8C"
+          }
+        }
+      },
+      {
         "caminho": "component.select.errorText",
         "variavelCss": "--ds-component-select-error-text",
         "alias": "{color.feedback.error.text}",
@@ -17944,6 +18119,33 @@
         }
       },
       {
+        "caminho": "component.tag.hoverBackground",
+        "variavelCss": "--ds-component-tag-hover-background",
+        "alias": "{color.action.secondary.background}",
+        "tipo": "color",
+        "justificativa": "Hover da Tag interativa; só a interativa muda de fundo sob o cursor.",
+        "valoresPorMarca": {
+          "cerne": "#F0E8DA",
+          "demo-terracota": "#FDEBD3",
+          "demo-floresta": "#D8F8E3"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#F0E8DA",
+            "dark": "#2E2820",
+            "contrast": "#FFFFFF"
+          },
+          "demo-terracota": {
+            "light": "#FDEBD3",
+            "dark": "#482C1B"
+          },
+          "demo-floresta": {
+            "light": "#D8F8E3",
+            "dark": "#223E2C"
+          }
+        }
+      },
+      {
         "caminho": "component.tag.radius",
         "variavelCss": "--ds-component-tag-radius",
         "alias": "{radius.pill}",
@@ -17994,6 +18196,33 @@
           "demo-floresta": {
             "light": "#166534",
             "dark": "#9CCB9B"
+          }
+        }
+      },
+      {
+        "caminho": "component.tag.selectedHoverBackground",
+        "variavelCss": "--ds-component-tag-selected-hover-background",
+        "alias": "{color.action.primary.backgroundHover}",
+        "tipo": "color",
+        "justificativa": "Hover do filtro ativo sobre o fundo primário de hover; texto claro continua legível, par validado.",
+        "valoresPorMarca": {
+          "cerne": "#463625",
+          "demo-terracota": "#7C2D12",
+          "demo-floresta": "#14532D"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#463625",
+            "dark": "#E6D2AE",
+            "contrast": "#111827"
+          },
+          "demo-terracota": {
+            "light": "#7C2D12",
+            "dark": "#F2BE9E"
+          },
+          "demo-floresta": {
+            "light": "#14532D",
+            "dark": "#BFE0BE"
           }
         }
       },

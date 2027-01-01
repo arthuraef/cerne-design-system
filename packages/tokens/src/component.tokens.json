@@ -229,6 +229,18 @@
         "$type": "color",
         "$description": "Mensagem de erro legível."
       },
+      "disabled": {
+        "background": {
+          "$value": "{color.disabled.background}",
+          "$type": "color",
+          "$description": "Escolha indisponível no mesmo vocabulário do Input."
+        },
+        "text": {
+          "$value": "{color.disabled.text}",
+          "$type": "color",
+          "$description": "Valor indisponível sem fingir escolha possível."
+        }
+      },
       "radius": {
         "$value": "{radius.control}",
         "$type": "dimension",
@@ -910,6 +922,11 @@
         "$value": "{color.text.secondary}",
         "$type": "color",
         "$description": "Separador decorativo subordinado; some para leitor de tela."
+      },
+      "linkHoverBackground": {
+        "$value": "{color.action.ghost.backgroundHover}",
+        "$type": "color",
+        "$description": "Hover do ancestral no mesmo fundo ghost do Link; par texto ghost × fundo validado."
       }
     },
     "table": {
@@ -1064,6 +1081,16 @@
         "$value": "{color.action.primary.text}",
         "$type": "color",
         "$description": "Texto do filtro ativo, par validado."
+      },
+      "hoverBackground": {
+        "$value": "{color.action.secondary.background}",
+        "$type": "color",
+        "$description": "Hover da Tag interativa; só a interativa muda de fundo sob o cursor."
+      },
+      "selectedHoverBackground": {
+        "$value": "{color.action.primary.backgroundHover}",
+        "$type": "color",
+        "$description": "Hover do filtro ativo sobre o fundo primário de hover; texto claro continua legível, par validado."
       },
       "radius": {
         "$value": "{radius.pill}",
@@ -2011,6 +2038,23 @@
         "$value": "{color.action.primary.text}",
         "$type": "color",
         "$description": "Número do dia escolhido, par validado."
+      },
+      "daySelectedHoverBackground": {
+        "$value": "{color.action.primary.backgroundHover}",
+        "$type": "color",
+        "$description": "Hover do dia escolhido sobre o fundo primário de hover; número continua legível, par validado."
+      },
+      "disabled": {
+        "background": {
+          "$value": "{color.disabled.background}",
+          "$type": "color",
+          "$description": "Campo de data indisponível no mesmo vocabulário do Input."
+        },
+        "text": {
+          "$value": "{color.disabled.text}",
+          "$type": "color",
+          "$description": "Data indisponível sem fingir edição possível."
+        }
       },
       "dayTodayBorder": {
         "$value": "{color.action.ghost.text}",

@@ -181,6 +181,8 @@
   --ds-component-select-border: #C2410C; /** Borda essencial (mínimo 3:1). */
   --ds-component-select-border-error: #DC2626; /** Erro na borda acompanhado de texto. */
   --ds-component-select-error-text: #991B1B; /** Mensagem de erro legível. */
+  --ds-component-select-disabled-background: #F3F4F6; /** Escolha indisponível no mesmo vocabulário do Input. */
+  --ds-component-select-disabled-text: #4B5563; /** Valor indisponível sem fingir escolha possível. */
   --ds-component-select-radius: 4px; /** Raio de controle da marca. */
   --ds-component-select-min-height: 44px; /** Altura mínima do campo segue a densidade; confortável mantém alvo de 44px. */
   --ds-component-select-padding-block: 10px; /** Respiro vertical do campo segue a densidade do contexto. */
@@ -303,6 +305,7 @@
   --ds-component-breadcrumb-link: #9A3412; /** Ancestral navegável no papel de ação de baixa ênfase. */
   --ds-component-breadcrumb-current: #13100E; /** Página atual com contraste principal e sem link. */
   --ds-component-breadcrumb-separator: #4B5563; /** Separador decorativo subordinado; some para leitor de tela. */
+  --ds-component-breadcrumb-link-hover-background: #FDEBD3; /** Hover do ancestral no mesmo fundo ghost do Link; par texto ghost × fundo validado. */
   --ds-component-table-background: #FFFFFF; /** Superfície dos dados elevada sobre a página. */
   --ds-component-table-header-background: #FDEBD3; /** Cabeçalho distinguível sem virar ação primária. */
   --ds-component-table-header-text: #13100E; /** Rótulo de coluna com contraste principal sobre o cabeçalho. */
@@ -331,6 +334,8 @@
   --ds-component-tag-border: #C2410C; /** Delimitação essencial da Tag (mínimo 3:1). */
   --ds-component-tag-selected-background: #9A3412; /** Filtro ativo no papel de ação. */
   --ds-component-tag-selected-text: #FFFFFF; /** Texto do filtro ativo, par validado. */
+  --ds-component-tag-hover-background: #FDEBD3; /** Hover da Tag interativa; só a interativa muda de fundo sob o cursor. */
+  --ds-component-tag-selected-hover-background: #7C2D12; /** Hover do filtro ativo sobre o fundo primário de hover; texto claro continua legível, par validado. */
   --ds-component-tag-radius: 999px; /** Tag é cápsula por forma. */
   --ds-component-kbd-background: #FFFFFF; /** Tecla elevada como objeto físico discreto. */
   --ds-component-kbd-text: #13100E; /** Símbolo da tecla legível. */
@@ -510,6 +515,9 @@
   --ds-component-date-picker-day-hover-background: #FDEBD3; /** Dia sob cursor/teclado sem competir com a seleção. */
   --ds-component-date-picker-day-selected-background: #9A3412; /** Dia escolhido com papel primário. */
   --ds-component-date-picker-day-selected-text: #FFFFFF; /** Número do dia escolhido, par validado. */
+  --ds-component-date-picker-day-selected-hover-background: #7C2D12; /** Hover do dia escolhido sobre o fundo primário de hover; número continua legível, par validado. */
+  --ds-component-date-picker-disabled-background: #F3F4F6; /** Campo de data indisponível no mesmo vocabulário do Input. */
+  --ds-component-date-picker-disabled-text: #4B5563; /** Data indisponível sem fingir edição possível. */
   --ds-component-date-picker-day-today-border: #9A3412; /** Hoje marcado por contorno, além de aria-current. */
   --ds-component-date-picker-day-outside-text: #4B5563; /** Dia de outro mês subordinado, fora da escolha. */
   --ds-component-date-picker-weekday-text: #4B5563; /** Cabeçalho de dia da semana subordinado e legível. */
