@@ -301,7 +301,7 @@ const { slug } = Astro.props;
   {slug === 'select' && (
     <div class="ds-field ds-field--select w">
       <span class="ds-field__label">Plano</span>
-      <select class="ds-select" tabindex="-1"><option>Essencial</option><option selected>Profissional</option><option>Equipe</option></select>
+      <select class="ds-select" tabindex="-1" aria-hidden="true"><option>Essencial</option><option selected>Profissional</option><option>Equipe</option></select>
       <p class="ds-field__help">Você pode trocar quando quiser.</p>
     </div>
   )}

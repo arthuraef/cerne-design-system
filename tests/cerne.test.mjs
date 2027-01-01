@@ -23,7 +23,7 @@ const readJson = (p) => JSON.parse(read(p));
 // ---------- tokens de componente (MVP-104) ----------
 test('tokens de componente: justificativa e referência semântica obrigatórias', () => {
   const componentTokens = flattenTokens(readJson('packages/tokens/src/component.tokens.json'));
-  assert.equal(componentTokens.size, 408, `esperava 408 tokens de componente, há ${componentTokens.size}`);
+  assert.equal(componentTokens.size, 415, `esperava 415 tokens de componente, há ${componentTokens.size}`);
   assert.deepEqual(validateComponentTokens(componentTokens), []);
   // caminho de falha: sem justificativa e apontando para primitivo
   const broken = new Map(componentTokens);
@@ -244,7 +244,8 @@ test('Breadcrumb/Tag/DatePicker/Rating/Select 01/01/2027: hover que não apaga, 
   assert.ok(css.includes('button.ds-tag__remove {'), 'remover da Tag sem alvo próprio');
   // DatePicker: dia 44 exato, hover do selecionado, campo disabled
   assert.ok(css.includes('width: 2.75rem; height: 2.75rem;'), 'dia sem alvo de 44px exato');
-  assert.ok(css.includes(".ds-date-picker__day[aria-selected='true']:hover:not(:disabled)"), 'hover do dia selecionado ausente (núcleo)');
+  assert.ok(css.includes(".ds-date-picker__grid [aria-selected='true'] > .ds-date-picker__day:hover:not(:disabled)"), 'hover do dia selecionado ausente (núcleo)');
+  assert.ok(!css.includes(".ds-date-picker__day[aria-selected='true']"), 'seletor antigo no botão voltou: aria-selected mora na célula');
   assert.ok(reactCss.includes('.ds-date-picker__day[data-selected]:hover:not([data-disabled])'), 'hover do dia selecionado ausente (React)');
   assert.ok(css.includes('.ds-date-picker__input:disabled {'), 'disabled do DatePicker ausente');
   // Rating: hover só editável habilitado, alvo 44, React enche os menores
@@ -260,6 +261,43 @@ test('Breadcrumb/Tag/DatePicker/Rating/Select 01/01/2027: hover que não apaga, 
   // Pares de contraste dos hovers novos já validados no build
   assert.ok(CONTRAST_PAIRS.some(([fg, bg]) => fg === 'color.action.ghost.text' && bg === 'color.action.ghost.backgroundHover'), 'par do hover do Breadcrumb ausente');
   assert.ok(CONTRAST_PAIRS.some(([fg, bg]) => fg === 'color.action.primary.text' && bg === 'color.action.primary.backgroundHover'), 'par do hover selecionado ausente');
+});
+
+test('quatro defeitos 01/01/2027: seleção única, dia escolhido, Select próprio, contenção', () => {
+  const css = read('packages/components/src/cerne.css');
+  const js = read('packages/components/src/cerne.js');
+  const reactSelect = read('packages/react/src/Select.tsx');
+  // 1) sem dupla caixa: seleção de texto na cor da marca e tap sem caixa do sistema
+  assert.ok(css.includes('::selection { background: var(--ds-color-action-secondary-background);'), '::selection fora da marca (caixa branca no Breadcrumb)');
+  for (const cls of ['.ds-breadcrumb__link', '.ds-sidebar__item', '.ds-header__link', '.ds-menu__item']) {
+    assert.ok(css.includes(cls), `${cls} fora da regra de tap-highlight`);
+  }
+  assert.ok(css.includes('-webkit-tap-highlight-color: transparent;'), 'tap-highlight do sistema continua pintando caixa');
+  // 2) dia escolhido pinta a partir da célula selecionada
+  assert.ok(css.includes(".ds-date-picker__grid [aria-selected='true'] > .ds-date-picker__day { background: var(--ds-component-date-picker-day-selected-background);"), 'dia selecionado não pinta');
+  // 3) Select abre painel do Cerne, não o menu do sistema
+  for (const s of ['.ds-select__listbox {', '.ds-select__option {', "min-height: 44px; padding: 10px 12px;",
+    '--ds-component-select-list-background', '--ds-component-select-panel-radius',
+    '--ds-screen-radius-bottom-right']) {
+    assert.ok(css.includes(s), `painel do Select ausente no CSS: ${s}`);
+  }
+  for (const s of ['function initSelects(scope)', "setAttribute('role', 'combobox')", "setAttribute('role', 'listbox')",
+    "setAttribute('aria-activedescendant'", "dispatchEvent(new Event('change', { bubbles: true }))",
+    'data-ds-select-native']) {
+    assert.ok(js.includes(s), `comportamento do Select ausente no JS: ${s}`);
+  }
+  assert.ok(reactSelect.includes('ListBox') && reactSelect.includes('ds-select__listbox'), 'React sem painel próprio do Select');
+  assert.ok(!reactSelect.includes('<select'), 'React voltou ao select nativo');
+  const selectPage = read('apps/docs/src/content/componentes/select.md');
+  assert.ok(!selectPage.includes('Select nativo:'), 'página do Select ainda promete menu do sistema');
+  // 4) contenção na raiz: stack/cluster/list-row/tabs não vazam no compacto
+  for (const s of ['grid-template-columns: minmax(0, 1fr); gap: var(--ds-layout-stack-gap);',
+    '.ds-cluster > * { min-width: 0; max-width: 100%; }',
+    'grid-template-columns: auto minmax(0, 1fr) auto;',
+    '.ds-list-row__meta { grid-column: 2; white-space: normal;',
+    '.ds-tabs__list {', 'overflow-x: auto;']) {
+    assert.ok(css.includes(s), `contenção ausente: ${s}`);
+  }
 });
 
 test('variantes de layout do Input 25/12/2026: filled, underlined, label-left', () => {
@@ -624,8 +662,8 @@ test('ritmo vertical, primeira linha e Switch neutro 31/12/2026', () => {
   assert.equal(v('fieldGap'), 4, 'dentro do campo deveria ser 4px');
   assert.equal(v('gap'), 16, 'entre um campo e outro deveria ser 16px');
   const css = read('packages/components/src/cerne.css');
-  for (const s of ['.ds-stack { display: grid; gap: var(--ds-layout-stack-gap);',
-    '.ds-stack > * { margin-block: 0; }', '.ds-cluster {',
+  for (const s of ['.ds-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ds-layout-stack-gap);',
+    '.ds-stack > * { margin-block: 0; min-width: 0; }', '.ds-cluster {',
     'gap: var(--ds-layout-stack-gap-loose);', '.ds-first-line {',
     '.ds-toast__icon { display: inline-flex; align-items: center; flex: none; height: calc(1em * var(--ds-font-line-height-body)); }',
     'margin-block: calc((1em * var(--ds-font-line-height-body) - 44px) / 2);']) {

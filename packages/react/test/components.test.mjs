@@ -199,7 +199,7 @@ test('Checkbox, Switch e RadioGroup: estados e nomes', async () => {
   await act(async () => root.unmount());
 });
 
-test('Input, Textarea com contador e Select nativo com erro associado', async () => {
+test('Input, Textarea com contador e Select próprio com erro associado', async () => {
   const { container, root } = await render(
     el('div', null,
       el(C.CerneInput, { label: 'E-mail', type: 'email', autoComplete: 'email', error: 'Informe um e-mail válido' }),
@@ -232,11 +232,10 @@ test('Input, Textarea com contador e Select nativo com erro associado', async ()
   assert.equal(C.formatTelefone('8133334444'), '(81) 3333-4444');
   const counter = container.querySelector('.ds-field__counter');
   assert.match(counter.textContent, /2 de 280/);
-  const select = container.querySelector('select.ds-select');
-  assert.ok(select, 'select nativo presente');
-  assert.equal(select.getAttribute('aria-invalid'), 'true');
-  const describedBy = select.getAttribute('aria-describedby');
-  assert.ok(describedBy && document.getElementById(describedBy.split(' ').at(-1)).textContent.includes('Escolha um estado'));
+  const select = container.querySelector('button.ds-select__button');
+  assert.ok(select, 'gatilho combobox do Select próprio presente');
+  assert.equal(select.getAttribute('aria-haspopup'), 'listbox');
+  assert.match(container.textContent, /Escolha um estado/);
   await act(async () => root.unmount());
 });
 

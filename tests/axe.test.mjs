@@ -35,6 +35,8 @@ const PAGES = [
   ['página TreeView', 'componentes/tree-view/index.html'],
   ['página Rating', 'componentes/rating/index.html'],
   ['página Drawer', 'componentes/drawer/index.html'],
+  ['página Select', 'componentes/select/index.html'],
+  ['exemplo artigos', 'exemplos/lista-de-artigos-com-busca-e-filtros/index.html'],
 ];
 
 function loadPage(rel, { runCerneJs = false } = {}) {
@@ -207,4 +209,47 @@ test('DataGrid: seleção, selecionar página e paginação atualizam em texto',
   selectAll.checked = true;
   selectAll.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
   assert.match(status.textContent, /4 itens selecionados/);
+});
+
+test('teclado: Select abre painel próprio, setas/busca por letra escolhem, Esc devolve foco', () => {
+  const dom = loadPage('componentes/select/index.html', { runCerneJs: true });
+  const doc = dom.window.document;
+  const native = doc.querySelector('#select-cidade');
+  const button = native.closest('.ds-select-wrap').querySelector('.ds-select__button');
+  assert.ok(button, 'gatilho combobox não foi criado');
+  assert.equal(button.getAttribute('role'), 'combobox');
+  assert.equal(native.getAttribute('aria-hidden'), 'true');
+  button.focus();
+  keydown(dom, button, 'ArrowDown');
+  const list = doc.querySelector('#select-cidade-listbox');
+  assert.equal(list.hidden, false, 'painel próprio não abriu');
+  assert.equal(button.getAttribute('aria-expanded'), 'true');
+  assert.ok(button.getAttribute('aria-activedescendant'), 'sem opção ativa anunciada');
+  keydown(dom, button, 'ArrowDown');
+  keydown(dom, button, 'Enter');
+  assert.equal(native.value, 'recife', 'Enter não gravou no select nativo');
+  assert.equal(list.hidden, true);
+  assert.equal(doc.activeElement, button, 'foco não voltou ao gatilho');
+  const selected = list.querySelector('[aria-selected="true"]');
+  assert.match(selected.textContent, /Recife/, 'opção escolhida sem marca');
+  // busca por letra com painel fechado troca o valor, como o nativo
+  keydown(dom, button, 'o');
+  assert.equal(native.value, 'olinda', 'typeahead não escolheu Olinda');
+  // Esc fecha sem trocar
+  keydown(dom, button, 'ArrowDown');
+  keydown(dom, button, 'ArrowDown');
+  keydown(dom, button, 'Escape');
+  assert.equal(list.hidden, true);
+  assert.equal(native.value, 'olinda', 'Esc trocou o valor');
+});
+
+test('DatePicker: reabrir com valor preenchido marca o dia escolhido na célula', () => {
+  const dom = loadPage('componentes/date-picker/index.html', { runCerneJs: true });
+  const doc = dom.window.document;
+  const input = doc.querySelector('.ds-date-picker__input');
+  input.value = '08/01/2027';
+  doc.querySelector('[data-ds-datepicker-toggle]').click();
+  const cell = doc.querySelector('.ds-date-picker__grid [aria-selected="true"]');
+  assert.ok(cell, 'nenhuma célula selecionada');
+  assert.equal(cell.querySelector('.ds-date-picker__day').dataset.date, '08/01/2027');
 });

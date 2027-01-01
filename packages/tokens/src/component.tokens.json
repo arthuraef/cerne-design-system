@@ -241,6 +241,41 @@
           "$description": "Valor indisponível sem fingir escolha possível."
         }
       },
+      "listBackground": {
+        "$value": "{color.surface.raised}",
+        "$type": "color",
+        "$description": "Painel de opções próprio do Cerne, elevado sobre a página."
+      },
+      "listBorder": {
+        "$value": "{color.border.default}",
+        "$type": "color",
+        "$description": "Contorno discreto do painel de opções."
+      },
+      "optionText": {
+        "$value": "{color.text.primary}",
+        "$type": "color",
+        "$description": "Opção legível com contraste principal."
+      },
+      "optionActiveBackground": {
+        "$value": "{color.action.secondary.background}",
+        "$type": "color",
+        "$description": "Opção ativa por teclado/cursor, sem competir com a seleção."
+      },
+      "optionSelectedText": {
+        "$value": "{color.action.ghost.text}",
+        "$type": "color",
+        "$description": "Valor já escolhido marcado com check e texto, não só cor."
+      },
+      "placeholderText": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Opção vazia inicial subordinada e legível."
+      },
+      "panelRadius": {
+        "$value": "{radius.surface}",
+        "$type": "dimension",
+        "$description": "Raio do painel de opções (listbox): superfície, nunca o raio de controle."
+      },
       "radius": {
         "$value": "{radius.control}",
         "$type": "dimension",

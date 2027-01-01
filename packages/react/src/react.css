@@ -388,3 +388,32 @@ a.ds-icon-button {
   }
   .ds-menu__list--adaptive .ds-menu__item { min-height: 48px; padding: 12px; }
 }
+
+/* Select próprio (React Aria): o Popover é o painel; a listbox dentro é
+   estática. No compacto vira folha na base, como no núcleo. */
+.ds-select__popover {
+  z-index: 60;
+  width: var(--trigger-width);
+  background: var(--ds-component-select-list-background);
+  border: var(--ds-border-width-subtle) solid var(--ds-component-select-list-border);
+  border-radius: var(--ds-component-select-panel-radius);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--ds-color-overlay-background) 18%, transparent);
+  overflow: hidden;
+}
+.ds-select__popover .ds-select__listbox {
+  position: static; border: 0; box-shadow: none; outline: none;
+  max-height: min(16rem, 60dvh);
+}
+.ds-select__option[data-focused] { background: var(--ds-component-select-option-active-background); outline: none; }
+.ds-select__option[data-selected] { color: var(--ds-component-select-option-selected-text); font-weight: var(--ds-font-weight-bold); }
+.ds-select__option[data-disabled] { opacity: .55; cursor: not-allowed; }
+.ds-select__button[data-disabled] { background: var(--ds-component-select-disabled-background); color: var(--ds-component-select-disabled-text); cursor: not-allowed; }
+.ds-select__button[data-invalid] { border-color: var(--ds-component-select-border-error); }
+@media (max-width: 639px) {
+  .ds-select__popover {
+    position: fixed; inset: auto 0 0 0; width: auto;
+    border-inline: 0; border-bottom: 0;
+    border-radius: var(--ds-component-select-panel-radius) var(--ds-component-select-panel-radius) var(--ds-screen-radius-bottom-right, var(--ds-screen-radius-resolved)) var(--ds-screen-radius-bottom-left, var(--ds-screen-radius-resolved));
+  }
+  .ds-select__popover .ds-select__listbox { max-height: min(70dvh, 32rem); }
+}

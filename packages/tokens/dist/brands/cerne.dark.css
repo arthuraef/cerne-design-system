@@ -183,6 +183,13 @@
   --ds-component-select-error-text: #F5B8AE; /** Mensagem de erro legível. */
   --ds-component-select-disabled-background: #2A251F; /** Escolha indisponível no mesmo vocabulário do Input. */
   --ds-component-select-disabled-text: #A79C8C; /** Valor indisponível sem fingir escolha possível. */
+  --ds-component-select-list-background: #211D18; /** Painel de opções próprio do Cerne, elevado sobre a página. */
+  --ds-component-select-list-border: #3D362C; /** Contorno discreto do painel de opções. */
+  --ds-component-select-option-text: #F3EEE6; /** Opção legível com contraste principal. */
+  --ds-component-select-option-active-background: #2E2820; /** Opção ativa por teclado/cursor, sem competir com a seleção. */
+  --ds-component-select-option-selected-text: #D8BE96; /** Valor já escolhido marcado com check e texto, não só cor. */
+  --ds-component-select-placeholder-text: #C9BFAE; /** Opção vazia inicial subordinada e legível. */
+  --ds-component-select-panel-radius: 16px; /** Raio do painel de opções (listbox): superfície, nunca o raio de controle. */
   --ds-component-select-radius: 10px; /** Raio de controle da marca. */
   --ds-component-select-min-height: 44px; /** Altura mínima do campo segue a densidade; confortável mantém alvo de 44px. */
   --ds-component-select-padding-block: 10px; /** Respiro vertical do campo segue a densidade do contexto. */

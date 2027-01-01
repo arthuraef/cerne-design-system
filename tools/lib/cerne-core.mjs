@@ -413,7 +413,7 @@ export const ADAPTIVE_CONTEXTS = [
       compacto: 'folha ancorada na base da tela, título visível, itens com alvo de 48px',
       medioEExpandido: 'menu ancorado ao botão que abriu',
     },
-    invariantes: 'Setas percorrem, Esc fecha e devolve o foco, selecionado anunciado com aria-checked — em qualquer faixa. Escolha em formulário continua sendo Select nativo (a plataforma já abre a folha dela).',
+    invariantes: 'Setas percorrem, Esc fecha e devolve o foco, selecionado anunciado com aria-checked — em qualquer faixa. Escolha em formulário é o Select, com painel próprio do Cerne (folha na base no compacto).',
   },
 ];
 

@@ -248,3 +248,20 @@ test('ritmo medido: 4px dentro do campo, 16px entre campos, controle no centro d
   for (const d of desvios) assert.ok(Math.abs(d) < 0.6, `centro do toggle fora do centro da primeira linha: ${d}px`);
   await page.setViewportSize({ width: 1280, height: 800 });
 });
+
+test('contenção: nenhum exemplo vaza horizontalmente em 390px (claro e escuro)', async () => {
+  const exemplos = (await readdir(join(dist, 'exemplos')))
+    .filter((x) => existsSync(join(dist, 'exemplos', x, 'index.html')));
+  assert.ok(exemplos.length >= 10, 'exemplos não encontrados no dist');
+  const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  try {
+    for (const mode of ['light', 'dark']) {
+      for (const ex of exemplos) {
+        await mobile.goto(`${base}/exemplos/${ex}/`, { waitUntil: 'networkidle' });
+        await mobile.evaluate((m) => { document.documentElement.dataset.mode = m; }, mode);
+        const scrollWidth = await mobile.evaluate(() => document.documentElement.scrollWidth);
+        assert.ok(scrollWidth <= 390, `${ex} (${mode}) vaza: scrollWidth ${scrollWidth} > 390`);
+      }
+    }
+  } finally { await mobile.close(); }
+});

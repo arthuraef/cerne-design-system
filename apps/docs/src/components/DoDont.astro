@@ -80,8 +80,8 @@ const SPECIMENS: Record<string, [string, string]> = {
     '<label class="ds-switch"><input type="checkbox" role="switch" tabindex="-1" /><span class="ds-switch__track"></span><span class="ds-switch__label">Salvar alterações</span></label>',
   ],
   select: [
-    '<div class="ds-field ds-field--select"><span class="ds-field__label">Estado</span><select class="ds-select" tabindex="-1"><option>Pernambuco</option></select></div>',
-    '<div class="ds-field ds-field--select"><select class="ds-select" tabindex="-1"><option>Selecione…</option></select></div>',
+    '<div class="ds-field ds-field--select"><span class="ds-field__label">Estado</span><select class="ds-select" tabindex="-1" aria-hidden="true"><option>Pernambuco</option></select></div>',
+    '<div class="ds-field ds-field--select"><select class="ds-select" tabindex="-1" aria-hidden="true"><option>Selecione…</option></select></div>',
   ],
   textarea: [
     '<div class="ds-field ds-field--textarea"><span class="ds-field__label">Resumo</span><textarea class="ds-textarea" tabindex="-1">Texto com espaço para respirar.</textarea></div>',

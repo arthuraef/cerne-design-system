@@ -1,11 +1,12 @@
 ---
 titulo: "Select"
-resumo: "Escolha de uma opção em lista fechada, com o select nativo da plataforma."
+resumo: "Escolha de uma opção em lista fechada, com painel de opções próprio do Cerne."
 status: "experimental"
 anatomia:
   - "label — rótulo visível obrigatório"
   - "help — ajuda opcional associada"
-  - "control — select nativo com opções reais"
+  - "control — botão combobox que abre o painel de opções do Cerne"
+  - "listbox — opções com check na escolhida; no celular, folha na base da tela"
   - "error — mensagem em texto associada"
 variantes:
   - "única — escolha de uma opção; múltipla seleção pede outro componente"
@@ -17,7 +18,8 @@ estados:
   - "invalid — aria-invalid=true com mensagem em texto"
   - "disabled — indisponível, com motivo em texto próximo"
 acessibilidade:
-  - "Select nativo: teclado, busca por letra e leitor de tela da plataforma"
+  - "Painel próprio: setas, busca por letra, Enter escolhe, Esc fecha e devolve o foco"
+  - "Combobox/listbox com aria-expanded, aria-activedescendant e aria-selected"
   - "Opção vazia inicial só quando não há padrão honesto"
   - "Erro em texto associado, nunca só cor"
 tokens:
@@ -30,6 +32,13 @@ tokens:
   - "component.select.errorText"
   - "component.select.disabled.background"
   - "component.select.disabled.text"
+  - "component.select.listBackground"
+  - "component.select.listBorder"
+  - "component.select.optionText"
+  - "component.select.optionActiveBackground"
+  - "component.select.optionSelectedText"
+  - "component.select.placeholderText"
+  - "component.select.panelRadius"
   - "component.select.radius"
   - "component.select.minHeight"
   - "component.select.paddingBlock"
@@ -53,14 +62,15 @@ faca:
 naoFaca:
   - "Não use Select para duas ou três opções visíveis — Radio, ou Tabs na apresentação segmentada, comunica melhor"
   - "Não esconda ação destrutiva dentro de uma opção"
-  - "Não recrie dropdown customizado sem necessidade comprovada"
+  - "Não use o menu do sistema operacional — o painel é do Cerne, na marca e no tema"
 ---
 
 ## Anatomia
 
-Rótulo, ajuda opcional, select nativo e erro opcional. A lista aberta é da
-plataforma — o Cerne não redesenha o que o sistema operacional já resolve
-com teclado e tecnologia assistiva.
+Rótulo, ajuda opcional, botão combobox, painel de opções e erro opcional.
+A marcação continua sendo o `<select>` nativo — valor, formulário e
+fallback sem JavaScript — mas quem abre é o painel do Cerne, não o menu
+do sistema: mesma marca, mesmo tema, folha na base no celular.
 
 ## Variantes
 
@@ -74,8 +84,11 @@ A opção vazia "Selecione" só existe quando nenhum padrão é honesto.
 
 ## Acessibilidade
 
-O comportamento vem do elemento nativo. O trabalho do Cerne é rótulo,
-ajuda, erro e contraste validados.
+Setas percorrem, Home/End vão às pontas, digitar busca por letra, Enter
+escolhe, Esc fecha sem trocar e devolve o foco ao botão. Opção escolhida
+leva check e `aria-selected`; opção indisponível é pulada pelo teclado.
+Select é escolha em campo; Autocomplete é quando digitar filtra a lista;
+Menu é quando a escolha dispara uma ação.
 
 ## Tokens
 

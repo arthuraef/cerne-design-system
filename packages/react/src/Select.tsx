@@ -1,10 +1,12 @@
-import { useId } from 'react';
+import { Button, Label, ListBox, ListBoxItem, Popover, Select, SelectValue, Text } from 'react-aria-components';
 
 /**
  * Select do Cerne (contrato: componentes/select.md).
- * O pagina manda o select NATIVO da plataforma e proíbe recriar dropdown
- * customizado sem necessidade comprovada — por isso não usa o Select do
- * Aria. Rótulo visível, ajuda e erro em texto associados.
+ * Painel de opções próprio (01/01/2027, ordem do mantenedor): nada de menu
+ * do sistema. Comportamento do Select do React Aria — setas, busca por
+ * letra, Enter/Esc, clique fora, foco devolvido ao gatilho — com as
+ * classes ds-select__* e os tokens do núcleo. Rótulo visível, ajuda e
+ * erro em texto associados; no compacto o painel vira folha na base.
  */
 export interface CerneSelectOption {
   value: string;
@@ -40,44 +42,61 @@ export function CerneSelect({
   isRequired = false,
   name,
 }: CerneSelectProps) {
-  const id = useId();
-  const helpId = help ? `${id}-help` : undefined;
-  const errorId = error ? `${id}-error` : undefined;
-  const describedBy = [helpId, errorId].filter(Boolean).join(' ') || undefined;
+  const allOptions: CerneSelectOption[] = placeholder
+    ? [{ value: '', label: placeholder }, ...options]
+    : options;
   return (
-    <div className="ds-field ds-field--select">
-      <label className="ds-field__label" htmlFor={id}>
-        {label}
-      </label>
-      <select
-        id={id}
-        className="ds-select"
-        value={value}
-        defaultValue={defaultValue}
-        onChange={(e) => onChange?.(e.target.value)}
-        disabled={isDisabled}
-        required={isRequired}
-        name={name}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={describedBy}
-      >
-        {placeholder ? <option value="">{placeholder}</option> : null}
-        {options.map((option) => (
-          <option key={option.value} value={option.value} disabled={option.isDisabled}>
-            {option.label}
-          </option>
-        ))}
-      </select>
-      {help ? (
-        <span id={helpId} className="ds-field__help">
-          {help}
+    <Select
+      className="ds-field ds-field--select"
+      selectedKey={value}
+      defaultSelectedKey={defaultValue}
+      onSelectionChange={(key) => onChange?.(key == null ? '' : String(key))}
+      isDisabled={isDisabled}
+      isRequired={isRequired}
+      isInvalid={Boolean(error)}
+      name={name}
+      placeholder={placeholder}
+    >
+      <Label className="ds-field__label">{label}</Label>
+      <Button className="ds-select ds-select__button">
+        <SelectValue className="ds-select__value">
+          {({ selectedText, isPlaceholder }) => (
+            <span className={isPlaceholder ? 'ds-select__value--placeholder' : undefined}>
+              {selectedText ?? placeholder}
+            </span>
+          )}
+        </SelectValue>
+        <span className="ds-select__chevron" aria-hidden="true">
+          <svg className="ds-icon ds-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
         </span>
-      ) : null}
-      {error ? (
-        <span id={errorId} className="ds-field__error">
-          {error}
-        </span>
-      ) : null}
-    </div>
+      </Button>
+      {help ? <Text slot="description" className="ds-field__help">{help}</Text> : null}
+      {error ? <Text slot="errorMessage" className="ds-field__error">{error}</Text> : null}
+      <Popover className="ds-select__popover">
+        <span className="ds-select__title" aria-hidden="true">{label}</span>
+        <ListBox className="ds-select__listbox">
+          {allOptions.map((option) => (
+            <ListBoxItem
+              key={option.value || '__placeholder'}
+              id={option.value}
+              textValue={option.label}
+              isDisabled={option.isDisabled}
+              className="ds-select__option"
+            >
+              {({ isSelected }) => (
+                <>
+                  <span className="ds-select__check" aria-hidden="true">
+                    {isSelected ? (
+                      <svg className="ds-icon ds-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+                    ) : null}
+                  </span>
+                  <span>{option.label}</span>
+                </>
+              )}
+            </ListBoxItem>
+          ))}
+        </ListBox>
+      </Popover>
+    </Select>
   );
 }

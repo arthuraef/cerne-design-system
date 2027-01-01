@@ -7,7 +7,7 @@
   "licenca": "MIT",
   "idioma": "pt-BR",
   "geradoDe": "fontes reais do repositório (tokens JSON, páginas de componente, registro, CSS) via tools/generate-manifest.mjs — não editar à mão",
-  "hashDasFontes": "e2b782d333f2ae2dae034dcd06aade69863e88a2e8ab3d17a97fb5d45590c413",
+  "hashDasFontes": "b7d1d75c5bdba73518c4c8d77805f9d4a0ddbe8864dcd1bfada4f962fec5da72",
   "contextoPublicado": {
     "documentacao": "https://arthuraef.github.io/cerne-design-system/",
     "paginaParaAgentes": "https://arthuraef.github.io/cerne-design-system/agentes/",
@@ -382,11 +382,12 @@
       "slug": "select",
       "nome": "Select",
       "status": "experimental",
-      "resumo": "Escolha de uma opção em lista fechada, com o select nativo da plataforma.",
+      "resumo": "Escolha de uma opção em lista fechada, com painel de opções próprio do Cerne.",
       "anatomia": [
         "label — rótulo visível obrigatório",
         "help — ajuda opcional associada",
-        "control — select nativo com opções reais",
+        "control — botão combobox que abre o painel de opções do Cerne",
+        "listbox — opções com check na escolhida; no celular, folha na base da tela",
         "error — mensagem em texto associada"
       ],
       "variantes": [
@@ -402,7 +403,8 @@
         "disabled — indisponível, com motivo em texto próximo"
       ],
       "acessibilidade": [
-        "Select nativo: teclado, busca por letra e leitor de tela da plataforma",
+        "Painel próprio: setas, busca por letra, Enter escolhe, Esc fecha e devolve o foco",
+        "Combobox/listbox com aria-expanded, aria-activedescendant e aria-selected",
         "Opção vazia inicial só quando não há padrão honesto",
         "Erro em texto associado, nunca só cor"
       ],
@@ -416,6 +418,13 @@
         "component.select.errorText",
         "component.select.disabled.background",
         "component.select.disabled.text",
+        "component.select.listBackground",
+        "component.select.listBorder",
+        "component.select.optionText",
+        "component.select.optionActiveBackground",
+        "component.select.optionSelectedText",
+        "component.select.placeholderText",
+        "component.select.panelRadius",
         "component.select.radius",
         "component.select.minHeight",
         "component.select.paddingBlock",
@@ -444,7 +453,7 @@
       "naoFaca": [
         "Não use Select para duas ou três opções visíveis — Radio, ou Tabs na apresentação segmentada, comunica melhor",
         "Não esconda ação destrutiva dentro de uma opção",
-        "Não recrie dropdown customizado sem necessidade comprovada"
+        "Não use o menu do sistema operacional — o painel é do Cerne, na marca e no tema"
       ],
       "classes": [
         "ds-field",
@@ -458,7 +467,17 @@
         "ds-field__error",
         "ds-field__help",
         "ds-field__label",
-        "ds-select"
+        "ds-select",
+        "ds-select-wrap",
+        "ds-select__button",
+        "ds-select__check",
+        "ds-select__chevron",
+        "ds-select__listbox",
+        "ds-select__option",
+        "ds-select__option--active",
+        "ds-select__title",
+        "ds-select__value",
+        "ds-select__value--placeholder"
       ],
       "documentacao": "apps/docs/src/content/componentes/select.md",
       "pagina": "/componentes/select/"
@@ -4163,7 +4182,7 @@
         "compacto": "folha ancorada na base da tela, título visível, itens com alvo de 48px",
         "medioEExpandido": "menu ancorado ao botão que abriu"
       },
-      "invariantes": "Setas percorrem, Esc fecha e devolve o foco, selecionado anunciado com aria-checked — em qualquer faixa. Escolha em formulário continua sendo Select nativo (a plataforma já abre a folha dela)."
+      "invariantes": "Setas percorrem, Esc fecha e devolve o foco, selecionado anunciado com aria-checked — em qualquer faixa. Escolha em formulário é o Select, com painel próprio do Cerne (folha na base no compacto)."
     }
   ],
   "tokens": {
@@ -16094,6 +16113,60 @@
         }
       },
       {
+        "caminho": "component.select.listBackground",
+        "variavelCss": "--ds-component-select-list-background",
+        "alias": "{color.surface.raised}",
+        "tipo": "color",
+        "justificativa": "Painel de opções próprio do Cerne, elevado sobre a página.",
+        "valoresPorMarca": {
+          "cerne": "#FFFFFF",
+          "demo-terracota": "#FFFFFF",
+          "demo-floresta": "#FFFFFF"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#FFFFFF",
+            "dark": "#211D18",
+            "contrast": "#FFFFFF"
+          },
+          "demo-terracota": {
+            "light": "#FFFFFF",
+            "dark": "#3A2417"
+          },
+          "demo-floresta": {
+            "light": "#FFFFFF",
+            "dark": "#1B3324"
+          }
+        }
+      },
+      {
+        "caminho": "component.select.listBorder",
+        "variavelCss": "--ds-component-select-list-border",
+        "alias": "{color.border.default}",
+        "tipo": "color",
+        "justificativa": "Contorno discreto do painel de opções.",
+        "valoresPorMarca": {
+          "cerne": "#D8CEBD",
+          "demo-terracota": "#D1D5DB",
+          "demo-floresta": "#86EFAC"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#D8CEBD",
+            "dark": "#3D362C",
+            "contrast": "#4B5563"
+          },
+          "demo-terracota": {
+            "light": "#D1D5DB",
+            "dark": "#603D27"
+          },
+          "demo-floresta": {
+            "light": "#86EFAC",
+            "dark": "#32533B"
+          }
+        }
+      },
+      {
         "caminho": "component.select.minHeight",
         "variavelCss": "--ds-component-select-min-height",
         "alias": "{density.field.minHeight}",
@@ -16117,6 +16190,87 @@
           "demo-floresta": {
             "light": "44px",
             "dark": "44px"
+          }
+        }
+      },
+      {
+        "caminho": "component.select.optionActiveBackground",
+        "variavelCss": "--ds-component-select-option-active-background",
+        "alias": "{color.action.secondary.background}",
+        "tipo": "color",
+        "justificativa": "Opção ativa por teclado/cursor, sem competir com a seleção.",
+        "valoresPorMarca": {
+          "cerne": "#F0E8DA",
+          "demo-terracota": "#FDEBD3",
+          "demo-floresta": "#D8F8E3"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#F0E8DA",
+            "dark": "#2E2820",
+            "contrast": "#FFFFFF"
+          },
+          "demo-terracota": {
+            "light": "#FDEBD3",
+            "dark": "#482C1B"
+          },
+          "demo-floresta": {
+            "light": "#D8F8E3",
+            "dark": "#223E2C"
+          }
+        }
+      },
+      {
+        "caminho": "component.select.optionSelectedText",
+        "variavelCss": "--ds-component-select-option-selected-text",
+        "alias": "{color.action.ghost.text}",
+        "tipo": "color",
+        "justificativa": "Valor já escolhido marcado com check e texto, não só cor.",
+        "valoresPorMarca": {
+          "cerne": "#5B4632",
+          "demo-terracota": "#9A3412",
+          "demo-floresta": "#166534"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#5B4632",
+            "dark": "#D8BE96",
+            "contrast": "#000000"
+          },
+          "demo-terracota": {
+            "light": "#9A3412",
+            "dark": "#E8A37C"
+          },
+          "demo-floresta": {
+            "light": "#166534",
+            "dark": "#9CCB9B"
+          }
+        }
+      },
+      {
+        "caminho": "component.select.optionText",
+        "variavelCss": "--ds-component-select-option-text",
+        "alias": "{color.text.primary}",
+        "tipo": "color",
+        "justificativa": "Opção legível com contraste principal.",
+        "valoresPorMarca": {
+          "cerne": "#211D16",
+          "demo-terracota": "#13100E",
+          "demo-floresta": "#14532D"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#211D16",
+            "dark": "#F3EEE6",
+            "contrast": "#000000"
+          },
+          "demo-terracota": {
+            "light": "#13100E",
+            "dark": "#F3EEE6"
+          },
+          "demo-floresta": {
+            "light": "#14532D",
+            "dark": "#F3EEE6"
           }
         }
       },
@@ -16171,6 +16325,60 @@
           "demo-floresta": {
             "light": "14px",
             "dark": "14px"
+          }
+        }
+      },
+      {
+        "caminho": "component.select.panelRadius",
+        "variavelCss": "--ds-component-select-panel-radius",
+        "alias": "{radius.surface}",
+        "tipo": "dimension",
+        "justificativa": "Raio do painel de opções (listbox): superfície, nunca o raio de controle.",
+        "valoresPorMarca": {
+          "cerne": "16px",
+          "demo-terracota": "4px",
+          "demo-floresta": "16px"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "16px",
+            "dark": "16px",
+            "contrast": "16px"
+          },
+          "demo-terracota": {
+            "light": "4px",
+            "dark": "4px"
+          },
+          "demo-floresta": {
+            "light": "16px",
+            "dark": "16px"
+          }
+        }
+      },
+      {
+        "caminho": "component.select.placeholderText",
+        "variavelCss": "--ds-component-select-placeholder-text",
+        "alias": "{color.text.secondary}",
+        "tipo": "color",
+        "justificativa": "Opção vazia inicial subordinada e legível.",
+        "valoresPorMarca": {
+          "cerne": "#5C554A",
+          "demo-terracota": "#4B5563",
+          "demo-floresta": "#166534"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#5C554A",
+            "dark": "#C9BFAE",
+            "contrast": "#111827"
+          },
+          "demo-terracota": {
+            "light": "#4B5563",
+            "dark": "#C9BFAE"
+          },
+          "demo-floresta": {
+            "light": "#166534",
+            "dark": "#C9BFAE"
           }
         }
       },

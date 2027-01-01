@@ -58,7 +58,7 @@ HTML/CSS real nas três marcas, claro e escuro.
 
 ## Variantes
 
-ações — executar e fechar; escolha — menuitemradio com selecionado marcado; idioma — código, nome e marca no ativo. Adaptativo por contexto (`ds-menu--adaptive`, React `adaptive`): no desktop a seleção abre como menu ancorado ao botão; no compacto (abaixo de 640px), como folha ancorada na base da tela, com título e alvo de toque de 48px. Mesmo DOM, mesmo teclado, mesmo `aria-checked`. Escolha em formulário continua sendo Select nativo — a plataforma já abre a folha dela.
+ações — executar e fechar; escolha — menuitemradio com selecionado marcado; idioma — código, nome e marca no ativo. Adaptativo por contexto (`ds-menu--adaptive`, React `adaptive`): no desktop a seleção abre como menu ancorado ao botão; no compacto (abaixo de 640px), como folha ancorada na base da tela, com título e alvo de toque de 48px. Mesmo DOM, mesmo teclado, mesmo `aria-checked`. Escolha em formulário é o Select, com painel próprio do Cerne e folha na base no compacto.
 
 ## Estados
 

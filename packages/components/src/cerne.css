@@ -16,6 +16,16 @@
 [data-mode='contrast'] { color-scheme: dark; }
 [data-mode='light'] { color-scheme: light; }
 
+/* Seleção de texto e toque (01/01/2027): sem isto o navegador pinta a
+   seleção/tap com caixa própria (branca no iOS) DENTRO do fundo ghost do
+   hover — dupla caixa no Breadcrumb e afins. Seleção usa o fundo suave da
+   marca; o destaque de toque some porque hover/foco já comunicam. */
+::selection { background: var(--ds-color-action-secondary-background); color: var(--ds-color-text-primary); }
+.ds-breadcrumb__link, .ds-sidebar__item, .ds-header__link, .ds-header__brand,
+.ds-menu__item, .ds-list-row, .ds-tag, .ds-button, .ds-icon-button,
+.ds-pagination__link, .ds-select__button, .ds-select__option,
+.ds-date-picker__day, .ds-tree-view__row { -webkit-tap-highlight-color: transparent; }
+
 /* Ícones Lucide (ISC): decorativos levam aria-hidden; ação só-ícone exige
    aria-label no botão. Tamanho/traço vêm dos tokens de ícone. */
 .ds-icon {
@@ -39,12 +49,13 @@
    --loose = grupos da mesma tarefa; --section = seções independentes.
    Margens de documento (h2/p) são zeradas nos filhos diretos: quem
    manda no respiro é o gap, não a tipografia da página hospedeira. */
-.ds-stack { display: grid; gap: var(--ds-layout-stack-gap); align-content: start; }
+.ds-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ds-layout-stack-gap); align-content: start; }
 .ds-stack--tight { gap: var(--ds-layout-stack-gap-tight); }
 .ds-stack--loose { gap: var(--ds-layout-stack-gap-loose); }
 .ds-stack--section { gap: var(--ds-layout-stack-gap-section); }
-.ds-stack > * { margin-block: 0; }
-.ds-cluster { display: flex; flex-wrap: wrap; gap: var(--ds-layout-stack-gap-tight); align-items: center; }
+.ds-stack > * { margin-block: 0; min-width: 0; }
+.ds-cluster { display: flex; flex-wrap: wrap; gap: var(--ds-layout-stack-gap-tight); align-items: center; min-width: 0; }
+.ds-cluster > * { min-width: 0; max-width: 100%; }
 /* Ícone/controle ao lado de texto multilinha alinha pelo centro óptico
    da PRIMEIRA linha (altura = 1em × entrelinha do corpo), nunca pelo
    topo da caixa nem pelo centro do bloco inteiro. Vale p/ uma ou várias
@@ -246,6 +257,68 @@ html[data-ds-screen-corners='off'] {
   color: var(--ds-component-input-disabled-text);
   cursor: not-allowed;
 }
+
+/* Select próprio (01/01/2027, ordem do mantenedor): o painel de opções é
+   do Cerne, não o menu do sistema. A marcação continua sendo o <select>
+   nativo (valor, formulário e fallback sem JS); o cerne.js o esconde e
+   abre botão combobox + listbox, como Menu/Autocomplete. */
+.ds-select-wrap { position: relative; width: 100%; min-width: 0; }
+.ds-select-wrap > select.ds-select {
+  /* fora da tela, mas no formulário: valor e validação seguem nativos */
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: 0; pointer-events: none;
+}
+.ds-select__button {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; text-align: left; cursor: pointer;
+  /* o respiro do chevron nativo sai: quem desenha é o ícone próprio */
+  padding-inline-end: var(--ds-component-select-padding-inline, 14px);
+}
+.ds-select__button:disabled { background: var(--ds-component-select-disabled-background); color: var(--ds-component-select-disabled-text); cursor: not-allowed; }
+.ds-select__button[aria-invalid='true'] { border-color: var(--ds-component-select-border-error); }
+.ds-select__value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-select__value--placeholder { color: var(--ds-component-select-placeholder-text); }
+.ds-select__chevron { flex: none; display: inline-flex; transition: transform var(--ds-motion-duration-fast) var(--ds-motion-easing-standard); }
+.ds-select__button[aria-expanded='true'] .ds-select__chevron { transform: rotate(180deg); }
+.ds-select__listbox {
+  position: absolute; top: calc(100% + 6px); inset-inline: 0; z-index: 40;
+  margin: 0; padding: 6px; list-style: none;
+  max-height: min(16rem, 60dvh); overflow-y: auto;
+  background: var(--ds-component-select-list-background);
+  border: var(--ds-border-width-subtle) solid var(--ds-component-select-list-border);
+  border-radius: var(--ds-component-select-panel-radius);
+  --ds-nested-radius: max(0px, calc(var(--ds-component-select-panel-radius) - 6px));
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--ds-color-overlay-background) 18%, transparent);
+}
+.ds-select__listbox[hidden] { display: none; }
+.ds-select__title { display: none; }
+.ds-select__option {
+  display: flex; align-items: center; gap: 10px;
+  min-height: 44px; padding: 10px 12px;
+  border-radius: var(--ds-nested-radius, var(--ds-radius-control));
+  color: var(--ds-component-select-option-text); cursor: pointer;
+}
+.ds-select__option--active { background: var(--ds-component-select-option-active-background); }
+.ds-select__option[aria-selected='true'] { color: var(--ds-component-select-option-selected-text); font-weight: var(--ds-font-weight-bold); }
+.ds-select__option[aria-disabled='true'] { opacity: .55; cursor: not-allowed; }
+.ds-select__check { flex: none; display: inline-flex; visibility: hidden; }
+.ds-select__option[aria-selected='true'] .ds-select__check { visibility: visible; }
+/* Compacto: folha ancorada na base, como o Menu adaptativo — cantos de
+   baixo seguem a curva da tela, alvo de 48px, título é o rótulo do campo. */
+@media (max-width: 639px) {
+  .ds-select__listbox {
+    position: fixed; inset: auto 0 0 0; top: auto;
+    max-height: min(70dvh, 32rem);
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    border-inline: 0; border-bottom: 0;
+    border-radius: var(--ds-component-select-panel-radius) var(--ds-component-select-panel-radius) var(--ds-screen-radius-bottom-right, var(--ds-screen-radius-resolved)) var(--ds-screen-radius-bottom-left, var(--ds-screen-radius-resolved));
+    --ds-nested-radius: max(0px, calc(var(--ds-component-select-panel-radius) - 8px));
+    z-index: 60;
+  }
+  .ds-select__title { display: block; padding: 10px 12px 6px; font-weight: var(--ds-font-weight-bold); color: var(--ds-component-select-option-text); }
+  .ds-select__option { min-height: 48px; padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .ds-select__chevron { transition: none; } }
 
 /* Variantes de layout do Input (25/12/2026, fila diária). Mesmo DOM e
    mesmo contrato (rótulo visível, ajuda/erro associados); só muda onde o
@@ -502,11 +575,15 @@ html[data-ds-screen-corners='off'] {
    mesmos estados, mesmo teclado — a marca escolhe a apresentação
    padrão no arquivo dela (realizacoes.navegacaoSecundaria); a classe
    ds-tabs--segmented no conjunto força a apresentação segmentada. */
-.ds-tabs { display: block; }
+.ds-tabs { display: block; min-width: 0; max-width: 100%; }
 .ds-tabs__list {
   position: relative;
   display: flex;
   gap: 4px;
+  /* abas demais rolam dentro da lista, nunca vazam da página */
+  overflow-x: auto;
+  max-width: 100%;
+  scrollbar-width: none;
   border-bottom: var(--ds-border-width-subtle) solid var(--ds-component-tabs-border);
 }
 /* Indicador deslizante: o JS mede a aba ativa e publica posição/largura
@@ -1491,7 +1568,7 @@ pre.ds-code-block { margin: 0; padding: 16px; overflow-x: auto; }
 }
 
 /* ---------- SearchField ---------- */
-.ds-search-field { display: grid; gap: var(--ds-layout-stack-field-gap); max-width: var(--ds-layout-surface-control-wide); width: 100%; }
+.ds-search-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ds-layout-stack-field-gap); max-width: var(--ds-layout-surface-control-wide); width: 100%; min-width: 0; }
 .ds-search-field__label { font-weight: var(--ds-font-weight-bold); }
 .ds-search-field__control {
   display: flex;
@@ -1671,7 +1748,7 @@ pre.ds-code-block { margin: 0; padding: 16px; overflow-x: auto; }
 /* ---------- ListRow ---------- */
 .ds-list-row {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: start;
   gap: 20px;
   padding: var(--ds-component-list-row-padding-block, 20px) 12px;
@@ -1685,6 +1762,13 @@ a.ds-list-row:focus-visible { outline: var(--ds-border-width-emphasis) solid var
 .ds-list-row__title { margin: 0; color: var(--ds-component-list-row-title); font-family: var(--ds-font-family-display); font-size: 1.3rem; line-height: 1.25; }
 .ds-list-row__description { margin: 4px 0 0; color: var(--ds-component-list-row-description); }
 .ds-list-row__meta { color: var(--ds-component-list-row-meta); display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; height: calc(1.3rem * 1.25); }
+@media (max-width: 640px) {
+  /* Compacto: a meta (data · leitura) desce para sob o título em vez de
+     espremer o título palavra a palavra e vazar da tela (01/01/2027). */
+  .ds-list-row { grid-template-columns: auto minmax(0, 1fr); }
+  .ds-list-row__meta { grid-column: 2; white-space: normal; height: auto; }
+  .ds-list-row__arrow { grid-column: 2; }
+}
 .ds-list-row__arrow { color: var(--ds-component-list-row-arrow); display: inline-flex; }
 /* vazio se distingue por fundo tracejado, nunca por opacidade: opacidade
    derruba o contraste do texto abaixo de AA (medido no axe de navegador) */
@@ -2031,10 +2115,12 @@ a.ds-media-card:focus-visible { outline: var(--ds-border-width-emphasis) solid v
 .ds-date-picker__day:hover:not(:disabled) { background: var(--ds-component-date-picker-day-hover-background); }
 .ds-date-picker__day:focus-visible { outline: var(--ds-border-width-emphasis) solid var(--ds-color-focus-ring); outline-offset: 1px; }
 .ds-date-picker__day[aria-current='date'] { border-color: var(--ds-component-date-picker-day-today-border); }
-.ds-date-picker__day[aria-selected='true'] { background: var(--ds-component-date-picker-day-selected-background); color: var(--ds-component-date-picker-day-selected-text); font-weight: var(--ds-font-weight-bold); }
+/* aria-selected mora na CÉLULA (role=gridcell), não no botão — o seletor
+   antigo procurava no botão e o dia escolhido nunca pintava (01/01/2027). */
+.ds-date-picker__grid [aria-selected='true'] > .ds-date-picker__day { background: var(--ds-component-date-picker-day-selected-background); color: var(--ds-component-date-picker-day-selected-text); font-weight: var(--ds-font-weight-bold); }
 /* Hover do dia escolhido (01/01/2027): o hover claro tinha especificidade
    maior que o selecionado e apagava o número claro. */
-.ds-date-picker__day[aria-selected='true']:hover:not(:disabled) { background: var(--ds-component-date-picker-day-selected-hover-background); }
+.ds-date-picker__grid [aria-selected='true'] > .ds-date-picker__day:hover:not(:disabled) { background: var(--ds-component-date-picker-day-selected-hover-background); }
 .ds-date-picker__day--outside { color: var(--ds-component-date-picker-day-outside-text); }
 .ds-date-picker__day:disabled { cursor: not-allowed; opacity: .55; }
 

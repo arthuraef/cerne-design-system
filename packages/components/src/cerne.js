@@ -18,6 +18,8 @@
  *   [data-ds-toggle]          IconButton/Tag com aria-pressed alternável
  *   [data-ds-slider-readout-for=id] valor ao vivo do slider de id
  *   [data-ds-autocomplete]    combobox com filtro e aria-activedescendant
+ *   select.ds-select          painel de opções próprio (combobox/listbox);
+ *                             o nativo fica no formulário, fora da tela
  *   [data-ds-datagrid]        grade com seleção e paginação sobre a Table
  *   [data-ds-datepicker]      campo dd/mm/aaaa + calendário pt-BR
  *   [data-ds-rating]          avaliação por radios com valor em texto
@@ -407,6 +409,188 @@ function initSearchClear(scope) {
 
 function normalizeText(value) {
   return String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR').trim();
+}
+
+
+const DS_CHEVRON_DOWN = '<svg class="ds-icon ds-icon--sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+const DS_CHECK = '<svg class="ds-icon ds-icon--sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+let dsSelectSeq = 0;
+
+/* Select próprio (01/01/2027): o painel é do Cerne, não o menu do sistema.
+   Enhancement progressivo sobre o <select> nativo — ele continua no DOM
+   (valor, name, required e fallback sem JS), fora da tela e fora da ordem
+   de foco; quem a pessoa vê e opera é botão combobox + listbox, no mesmo
+   padrão do Autocomplete (foco no gatilho, aria-activedescendant).
+   Espécime decorativo (tabindex="-1") e data-ds-select-native não viram
+   painel: não há escolha real ali. */
+function initSelects(scope) {
+  scope.querySelectorAll('select.ds-select').forEach((select) => {
+    if (select.dataset.dsSelectInit || select.hasAttribute('data-ds-select-native')) return;
+    if (select.getAttribute('tabindex') === '-1' || select.multiple) return;
+    select.dataset.dsSelectInit = 'true';
+    dsSelectSeq += 1;
+    const uid = select.id || `ds-select-${dsSelectSeq}`;
+    const listId = `${uid}-listbox`;
+    const label = select.id ? scope.querySelector(`label[for="${select.id}"]`) : null;
+    if (label && !label.id) label.id = `${uid}-label`;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'ds-select-wrap';
+    select.before(wrap);
+    wrap.append(select);
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'ds-select ds-select__button';
+    button.setAttribute('role', 'combobox');
+    button.setAttribute('aria-haspopup', 'listbox');
+    button.setAttribute('aria-expanded', 'false');
+    button.setAttribute('aria-controls', listId);
+    if (label) button.setAttribute('aria-labelledby', label.id);
+    else if (select.getAttribute('aria-label')) button.setAttribute('aria-label', select.getAttribute('aria-label'));
+    const valueSpan = document.createElement('span');
+    valueSpan.className = 'ds-select__value';
+    const chevron = document.createElement('span');
+    chevron.className = 'ds-select__chevron';
+    chevron.innerHTML = DS_CHEVRON_DOWN;
+    button.append(valueSpan, chevron);
+
+    const list = document.createElement('ul');
+    list.className = 'ds-select__listbox';
+    list.id = listId;
+    list.setAttribute('role', 'listbox');
+    if (label) list.setAttribute('aria-labelledby', label.id);
+    list.hidden = true;
+    if (label) {
+      const title = document.createElement('li');
+      title.className = 'ds-select__title';
+      title.setAttribute('aria-hidden', 'true');
+      title.textContent = label.textContent.trim();
+      list.append(title);
+    }
+    const items = [...select.options].map((option, index) => {
+      const item = document.createElement('li');
+      item.className = 'ds-select__option';
+      item.id = `${uid}-option-${index}`;
+      item.setAttribute('role', 'option');
+      item.dataset.value = option.value;
+      if (option.disabled) item.setAttribute('aria-disabled', 'true');
+      const check = document.createElement('span');
+      check.className = 'ds-select__check';
+      check.innerHTML = DS_CHECK;
+      const text = document.createElement('span');
+      text.textContent = option.textContent.trim();
+      item.append(check, text);
+      list.append(item);
+      return item;
+    });
+    wrap.append(button, list);
+    select.setAttribute('aria-hidden', 'true');
+    select.tabIndex = -1;
+
+    const enabled = () => items.filter((i) => i.getAttribute('aria-disabled') !== 'true');
+    let active = null;
+    const syncFromNative = () => {
+      const current = select.options[select.selectedIndex];
+      valueSpan.textContent = current ? current.textContent.trim() : '';
+      valueSpan.classList.toggle('ds-select__value--placeholder', Boolean(current) && current.value === '');
+      items.forEach((item) => item.setAttribute('aria-selected', item.dataset.value === select.value ? 'true' : 'false'));
+      button.disabled = select.disabled;
+      for (const attr of ['aria-invalid', 'aria-describedby', 'aria-required']) {
+        const v = select.getAttribute(attr);
+        if (v) button.setAttribute(attr, v); else button.removeAttribute(attr);
+      }
+      if (select.required) button.setAttribute('aria-required', 'true');
+    };
+    const setActive = (item) => {
+      active = item ?? null;
+      items.forEach((i) => i.classList.toggle('ds-select__option--active', i === active));
+      if (active) {
+        button.setAttribute('aria-activedescendant', active.id);
+        active.scrollIntoView({ block: 'nearest' });
+      } else button.removeAttribute('aria-activedescendant');
+    };
+    const close = () => {
+      list.hidden = true;
+      button.setAttribute('aria-expanded', 'false');
+      setActive(null);
+    };
+    const open = (preferLast = false) => {
+      if (select.disabled) return;
+      list.hidden = false;
+      button.setAttribute('aria-expanded', 'true');
+      const pool = enabled();
+      const selected = pool.find((i) => i.getAttribute('aria-selected') === 'true');
+      setActive(selected ?? (preferLast ? pool[pool.length - 1] : pool[0]) ?? null);
+    };
+    const choose = (item) => {
+      if (!item || item.getAttribute('aria-disabled') === 'true') return;
+      if (select.value !== item.dataset.value) {
+        select.value = item.dataset.value;
+        select.dispatchEvent(new Event('input', { bubbles: true }));
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      syncFromNative();
+      close();
+      button.focus();
+    };
+    const move = (delta) => {
+      const pool = enabled();
+      if (!pool.length) return;
+      const index = pool.indexOf(active);
+      setActive(pool[(index + delta + pool.length) % pool.length]);
+    };
+    /* Busca por letra (typeahead): buffer curto, ignora acento/caixa;
+       fechado, troca o valor como o nativo; aberto, move o ativo. */
+    let buffer = '';
+    let bufferTimer = null;
+    const typeahead = (char) => {
+      buffer += char;
+      clearTimeout(bufferTimer);
+      bufferTimer = setTimeout(() => { buffer = ''; }, 600);
+      const term = normalizeText(buffer);
+      const pool = enabled();
+      const start = pool.indexOf(active);
+      const ordered = [...pool.slice(start + 1), ...pool.slice(0, start + 1)];
+      const match = ordered.find((i) => normalizeText(i.textContent).startsWith(term))
+        ?? pool.find((i) => normalizeText(i.textContent).startsWith(normalizeText(char)));
+      if (!match) return;
+      if (list.hidden) choose(match); else setActive(match);
+    };
+
+    button.addEventListener('click', () => (list.hidden ? open() : close()));
+    button.addEventListener('keydown', (event) => {
+      const isOpen = !list.hidden;
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (!isOpen) open(event.key === 'ArrowUp'); else move(event.key === 'ArrowDown' ? 1 : -1);
+      } else if (event.key === 'Home' && isOpen) { event.preventDefault(); setActive(enabled()[0] ?? null); }
+      else if (event.key === 'End' && isOpen) { event.preventDefault(); const pool = enabled(); setActive(pool[pool.length - 1] ?? null); }
+      else if (event.key === 'PageDown' && isOpen) { event.preventDefault(); move(10); }
+      else if (event.key === 'PageUp' && isOpen) { event.preventDefault(); move(-10); }
+      else if ((event.key === 'Enter' || event.key === ' ') && isOpen) { event.preventDefault(); choose(active); }
+      else if ((event.key === 'Enter' || event.key === ' ') && !isOpen) { event.preventDefault(); open(); }
+      else if (event.key === 'Escape' && isOpen) { event.preventDefault(); close(); }
+      else if (event.key === 'Tab' && isOpen) close();
+      else if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) typeahead(event.key);
+    });
+    items.forEach((item) => {
+      item.addEventListener('mousedown', (event) => { event.preventDefault(); choose(item); });
+      item.addEventListener('mouseenter', () => { if (item.getAttribute('aria-disabled') !== 'true') setActive(item); });
+    });
+    document.addEventListener('click', (event) => {
+      if (!list.hidden && !wrap.contains(event.target)) close();
+    });
+    /* Rótulo aponta para o nativo escondido: o clique foca o gatilho. */
+    label?.addEventListener('click', (event) => { event.preventDefault(); button.focus(); });
+    /* Valor/erro/disabled mudados por fora refletem no gatilho. */
+    select.addEventListener('change', syncFromNative);
+    new MutationObserver(syncFromNative).observe(select, { attributes: true, attributeFilter: ['disabled', 'aria-invalid', 'aria-describedby', 'required'] });
+    /* required vazio: a bolha nativa apontaria para o campo invisível;
+       em vez disso abre o painel e foca o gatilho. */
+    select.addEventListener('invalid', (event) => { event.preventDefault(); open(); button.focus(); });
+    syncFromNative();
+  });
 }
 
 function initAutocompletes(scope) {
@@ -982,6 +1166,7 @@ function initCerne(scope = document) {
   initCopy(scope);
   initSliders(scope);
   initSearchClear(scope);
+  initSelects(scope);
   initAutocompletes(scope);
   initDataGrids(scope);
   initDatePickers(scope);
