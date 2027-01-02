@@ -5,10 +5,11 @@
   "base": "arquivos explícitos",
   "arquivos": [
     "packages/components/src/cerne.css",
+    "packages/components/src/cerne.js",
+    "apps/docs/src/pages/revisao.astro",
+    "apps/docs/src/components/Preview.astro",
     "apps/docs/src/styles/global.css",
-    "apps/docs/src/pages/tokens/index.astro",
-    "apps/docs/src/pages/fundamentos.astro",
-    "apps/docs/src/content/componentes/table.md"
+    "apps/docs/src/pages/fundamentos.astro"
   ],
   "grupos": [
     {
@@ -18,17 +19,24 @@
       "superficies": [
         {
           "tipo": "componente",
-          "slug": "table",
-          "nome": "Table",
-          "href": "/componentes/table/",
-          "nota": ""
+          "slug": "button",
+          "nome": "Button",
+          "href": "/componentes/button/",
+          "nota": "Superfície representativa: o núcleo (CSS/JS ou tokens) mudou e ela mostra o efeito."
         },
         {
-          "tipo": "exemplo",
-          "slug": "tabela-de-pedidos-com-paginacao",
-          "nome": "Tabela de pedidos com status e paginação",
-          "href": "/exemplos/tabela-de-pedidos-com-paginacao/",
-          "nota": "Dependente: compõe com Table, que mudou nesta rodada."
+          "tipo": "componente",
+          "slug": "menu",
+          "nome": "Menu",
+          "href": "/componentes/menu/",
+          "nota": "Superfície representativa: o núcleo (CSS/JS ou tokens) mudou e ela mostra o efeito."
+        },
+        {
+          "tipo": "componente",
+          "slug": "tabs",
+          "nome": "Tabs",
+          "href": "/componentes/tabs/",
+          "nota": "Superfície representativa: o núcleo (CSS/JS ou tokens) mudou e ela mostra o efeito."
         }
       ]
     },
@@ -49,13 +57,6 @@
           "slug": "index",
           "nome": "Visão geral",
           "href": "/",
-          "nota": ""
-        },
-        {
-          "tipo": "pagina",
-          "slug": "tokens",
-          "nome": "Tokens",
-          "href": "/tokens/",
           "nota": ""
         }
       ]

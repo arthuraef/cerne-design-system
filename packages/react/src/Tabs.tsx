@@ -53,6 +53,8 @@ export function CerneTabs({
       const active = root.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
       if (!list || !active || active.offsetWidth === 0) return;
       list.style.setProperty('--ds-tabs-indicator-x', `${active.offsetLeft}px`);
+      list.style.setProperty('--ds-tabs-indicator-top', `${active.offsetTop}px`);
+      list.style.setProperty('--ds-tabs-indicator-height', `${active.offsetHeight}px`);
       list.style.setProperty('--ds-tabs-indicator-width', `${active.offsetWidth}px`);
       list.dataset.dsIndicator = 'slide';
     };

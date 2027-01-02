@@ -328,7 +328,8 @@ test('quatro defeitos 01/01/2027: seleção única, dia escolhido, Select própr
     '.ds-cluster > * { min-width: 0; max-width: 100%; }',
     'grid-template-columns: auto minmax(0, 1fr) auto;',
     '.ds-list-row__meta { grid-column: 2; white-space: normal;',
-    '.ds-tabs__list {', 'overflow-x: auto;']) {
+    // Sem rolagem dentro de seção (02/01/2027): abas quebram em fileiras.
+    '.ds-tabs__list {', 'flex-wrap: wrap;']) {
     assert.ok(css.includes(s), `contenção ausente: ${s}`);
   }
 });

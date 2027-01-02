@@ -4,21 +4,21 @@ resumo: "Código ou diagrama em bloco invertido, com copiar opcional."
 status: "experimental"
 anatomia:
   - "barra com linguagem ou nome do arquivo"
-  - "pre/code com rolagem horizontal própria"
+  - "pre/code com quebra de linha, sem rolagem interna"
   - "botão copiar opcional com feedback"
 variantes:
   - "com copiar — para comandos e trechos reutilizáveis"
   - "diagrama — ASCII centralizado, com descrição acessível"
   - "sem barra — trecho curto embutido na prosa"
 tamanhos:
-  - "único — largura de leitura, rolagem interna"
+  - "único — largura de leitura, quebra de linha"
 estados:
   - "default"
   - "copiado — feedback em texto, não só ícone"
 acessibilidade:
   - "Código em pre/code; diagrama ASCII ganha descrição em texto"
   - "Copiar anuncia Copiado em região viva"
-  - "Rolagem horizontal fica no bloco, não na página"
+  - "Linha longa quebra dentro do bloco; nunca rolagem dentro da seção"
 tokens:
   - "component.codeBlock.background"
   - "component.codeBlock.text"
@@ -61,7 +61,7 @@ default; copiado — feedback em texto, não só ícone.
 
 ## Acessibilidade
 
-Código em pre/code; diagrama ASCII ganha descrição em texto Copiar anuncia Copiado em região viva Rolagem horizontal fica no bloco, não na página. Meta WCAG 2.2 AA nos pares declarados; sem garantia
+Código em pre/code; diagrama ASCII ganha descrição em texto Copiar anuncia Copiado em região viva Linha longa quebra dentro do bloco; nunca rolagem dentro da seção. Meta WCAG 2.2 AA nos pares declarados; sem garantia
 global além dos cenários verificados.
 
 ## Tokens

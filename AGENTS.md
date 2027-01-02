@@ -64,10 +64,26 @@ largura legível, demais células como pares rótulo/valor com o rótulo do
 cabeçalho), nunca colunas espremidas quebrando palavra, hex ou
 referência no meio, e nunca scroll lateral na página. Desktop mantém a
 tabela quando ela cabe bem (pode passar da coluna de texto, sem scroll
-lateral). Exceção declarada: DataGrid é ferramenta de trabalho com
-seleção em grade, não apresentação — mantém rolagem contida no próprio
-contêiner. Tabela nova sem empilhamento no compacto não entra; o gate
-visual mede isso em 390px.
+lateral). Sem exceção: DataGrid também cabe na largura (layout fixo, células
+quebram) e flui na página. Tabela nova sem empilhamento no compacto não
+entra; o gate visual mede isso em 390px.
+
+## Nunca rolagem dentro de uma seção (Arthur, 02/01/2027)
+
+"O scroll dentro de uma seção não é uma boa prática de design e
+usabilidade. Ajuste e nunca use esse scroll dentro de seção." O conteúdo
+flui na rolagem da página: prévia, moldura, tabela, código, navegação e
+abas crescem com o conteúdo ou quebram em fileiras — nunca
+`overflow: auto/scroll` em contêiner de apresentação, nunca iframe de
+altura fixa rolável (página inteira não entra em moldura na revisão:
+confere-se na própria página), nunca palco
+de altura fixa cortando a prévia. Exceções só onde rolar é a função do
+componente em si, declaradas no contrato: lista de opções aberta de
+Select/Autocomplete/Menu/CommandPalette (superfície temporária sobre a
+página), Dialog em tela cheia e Drawer (a própria superfície é a tela)
+e o trilho de navegação do shell no desktop (chrome fixo, não seção de
+conteúdo). Na dúvida, elimine. O gate visual em 390px falha se encontrar
+contêiner de seção rolando por dentro.
 
 ## Loop de autocorreção (agente)
 

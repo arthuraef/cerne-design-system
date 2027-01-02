@@ -156,6 +156,8 @@
 @media (max-width: 900px) {
   .marca-layout { grid-template-columns: 1fr; gap: 32px; }
   /* No celular o preview acompanha o topo enquanto a marca escolhe. */
-  .marca-preview-col { order: -1; top: 76px; z-index: 5; }
-  .marca-preview { padding: 18px; max-height: 54vh; overflow-y: auto; }
+  /* Sem rolagem dentro de seção: a prévia cresce com o conteúdo e quem
+     rola é a página; por isso ela também não fica presa no topo. */
+  .marca-preview-col { order: -1; position: static; }
+  .marca-preview { padding: 18px; }
 }

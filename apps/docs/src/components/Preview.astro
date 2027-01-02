@@ -47,18 +47,18 @@ const { label } = Astro.props;
      pela borda do preview. Cantos arredondados vão na barra e no palco. */
   .preview { position: relative; border: 1px solid var(--line); border-radius: 16px; margin: 32px 0; background: var(--surface); }
   .preview:has(.ds-autocomplete__listbox:not([hidden]), .ds-menu__list:not([hidden]), .ds-date-picker__calendar:not([hidden])) { z-index: 50; }
-  .preview-bar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 14px 20px; border-bottom: 1px solid var(--line); border-radius: 16px 16px 0 0; }
+  .preview-bar { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; padding: 10px 16px; border-bottom: 1px solid var(--line); border-radius: 16px 16px 0 0; }
   .preview-label { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
-  .brand-switch { margin-left: auto; display: flex; gap: 6px; }
+  .brand-switch { margin-left: auto; display: flex; flex-wrap: wrap; gap: 6px; }
   .brand-switch + .brand-switch { margin-left: 0; }
   .brand-switch button {
-    font: inherit; font-size: .88rem; padding: 6px 14px; border-radius: 999px;
+    font: inherit; font-size: .85rem; padding: 6px 12px; min-height: 44px; border-radius: 999px;
     border: 1px solid var(--line); background: var(--surface); cursor: pointer; color: var(--muted);
     display: inline-flex; align-items: center; gap: 6px;
   }
   .brand-switch button[aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
   .preview-stage {
-    padding: 36px 28px 28px;
+    padding: 28px;
     border-radius: 0 0 16px 16px;
     background: var(--ds-color-surface-default);
     color: var(--ds-color-text-primary);
@@ -68,5 +68,12 @@ const { label } = Astro.props;
   }
   .preview-stage :global(.row) { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
   .preview-stage :global(.preview-hint) { margin: 0; font-size: .88rem; opacity: .72; }
+  @media (max-width: 640px) {
+    .preview { margin: 20px 0; }
+    .preview-bar { padding: 10px 12px; }
+    .preview-label { flex-basis: 100%; }
+    .brand-switch { margin-left: 0; }
+    .preview-stage { padding: 20px 16px; gap: 16px; }
+  }
   @media (prefers-reduced-motion: reduce) { .preview-stage { transition: none; } }
 </style>

@@ -43,9 +43,17 @@ import { lucideIcons } from '../lib/icons';
   coluna. Nunca colunas espremidas quebrando palavra, hex ou referência no
   meio, e nunca scroll lateral na página. No desktop a tabela volta a ser
   tabela quando cabe bem — pode passar da coluna de texto, sem scroll
-  lateral. A exceção declarada é o DataGrid: ferramenta de trabalho com
-  seleção em grade, não apresentação, ele mantém rolagem contida no
-  próprio contêiner.</p>
+  lateral. Sem exceção: o DataGrid também cabe na largura e flui na
+  página.</p>
+
+  <h2>Nunca rolagem dentro de uma seção</h2>
+  <p>Quem rola é a página. Prévia, moldura, tabela, bloco de código,
+  navegação e abas <strong>crescem com o conteúdo</strong> ou quebram em
+  fileiras — nunca uma barra de rolagem própria dentro da seção, nunca
+  conteúdo cortado na borda de uma moldura de altura fixa. Só rola por
+  dentro o que tem a rolagem como função: a lista de opções aberta de
+  Select, Autocomplete, Menu e CommandPalette, e superfícies que são a
+  própria tela, como Dialog em tela cheia e Drawer.</p>
 
   <h2>Ritmo vertical e primeira linha</h2>
   <p>Elemento empilhado nunca encosta no vizinho. A distância é regra do

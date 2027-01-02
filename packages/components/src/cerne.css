@@ -580,8 +580,9 @@ html[data-ds-screen-corners='off'] {
   position: relative;
   display: flex;
   gap: 4px;
-  /* abas demais rolam dentro da lista, nunca vazam da página */
-  overflow-x: auto;
+  /* Nunca rolagem dentro de seção (Arthur, 02/01/2027): abas demais
+     quebram em fileiras e fluem na rolagem da página. */
+  flex-wrap: wrap;
   max-width: 100%;
   scrollbar-width: none;
   border-bottom: var(--ds-border-width-subtle) solid var(--ds-component-tabs-border);
@@ -593,11 +594,11 @@ html[data-ds-screen-corners='off'] {
   content: '';
   position: absolute;
   left: 0;
-  bottom: calc(-1 * var(--ds-border-width-subtle));
+  top: calc(var(--ds-tabs-indicator-top, 0px) + var(--ds-tabs-indicator-height, 100%));
   width: var(--ds-tabs-indicator-width, 0px);
   height: var(--ds-border-width-emphasis);
   background: var(--ds-component-tabs-indicator);
-  transform: translateX(var(--ds-tabs-indicator-x, 0px));
+  transform: translate(var(--ds-tabs-indicator-x, 0px), calc(-1 * var(--ds-border-width-subtle)));
   transition: transform var(--ds-motion-duration-base) var(--ds-motion-easing-standard), width var(--ds-motion-duration-base) var(--ds-motion-easing-standard);
 }
 .ds-tabs__list[data-ds-indicator] .ds-tabs__tab[aria-selected='true'] { border-bottom-color: transparent; }
@@ -669,13 +670,13 @@ html[data-ds-screen-corners='off'] {
   content: '';
   position: absolute;
   left: 0;
-  top: 4px;
+  top: 0;
   width: var(--ds-tabs-indicator-width, 0px);
-  height: calc(100% - 8px);
+  height: var(--ds-tabs-indicator-height, calc(100% - 8px));
   border-radius: max(0px, calc(var(--ds-component-tabs-track-radius) - 4px));
   background: var(--ds-component-tabs-selected-background);
   box-shadow: inset 0 0 0 var(--ds-border-width-subtle) var(--ds-component-tabs-border);
-  transform: translateX(var(--ds-tabs-indicator-x, 0px));
+  transform: translate(var(--ds-tabs-indicator-x, 0px), var(--ds-tabs-indicator-top, 4px));
   transition: transform var(--ds-motion-duration-base) var(--ds-motion-easing-standard), width var(--ds-motion-duration-base) var(--ds-motion-easing-standard);
 }
 .ds-tabs--segmented .ds-tabs__tab { position: relative; z-index: 1; }
@@ -1097,14 +1098,16 @@ html[data-ds-screen-corners='off'] {
 
 /* ---------- Table ---------- */
 .ds-table-wrap {
-  overflow-x: auto;
+  /* Sem rolagem dentro de seção: a tabela cabe na largura ou empilha. */
+  overflow-x: visible;
   border: var(--ds-border-width-subtle) solid var(--ds-component-table-border);
   border-radius: var(--ds-component-table-radius);
   background: var(--ds-component-table-background);
   max-width: 100%;
 }
 .ds-table-wrap:focus-visible { outline: var(--ds-border-width-emphasis) solid var(--ds-color-focus-ring); outline-offset: 3px; }
-.ds-table { width: 100%; border-collapse: collapse; color: var(--ds-component-table-text); }
+.ds-table { width: 100%; border-collapse: collapse; table-layout: fixed; color: var(--ds-component-table-text); }
+.ds-table th, .ds-table td { overflow-wrap: break-word; }
 .ds-table caption {
   text-align: left;
   font-weight: var(--ds-font-weight-bold);
@@ -1154,10 +1157,12 @@ th.ds-table__numeric, td.ds-table__numeric { text-align: right; }
    partir do cabeçalho; sem JS, o valor empilha em largura total).
    O cabeçalho ordenável continua visível como controles de ordenação;
    sem ordenação, ele fica só para tecnologia assistiva.
-   Exceção declarada: DataGrid é ferramenta de trabalho (seleção em grade),
-   não apresentação — mantém rolagem contida no próprio contêiner. */
+   Sem exceção de rolagem: DataGrid também cabe na largura (layout fixo,
+   células quebram) e flui na rolagem da página. */
 @media (max-width: 640px) {
-  .ds-table-wrap:has(> .ds-table:not(.ds-data-grid__table)) { overflow-x: visible; }
+  .ds-table-wrap { overflow-x: visible; }
+  .ds-data-grid__table { table-layout: fixed; font-size: .85rem; }
+  .ds-data-grid__table th, .ds-data-grid__table td { padding: 8px; overflow-wrap: anywhere; }
   .ds-table:not(.ds-data-grid__table) { display: block; }
   .ds-table:not(.ds-data-grid__table) caption { display: block; }
   .ds-table:not(.ds-data-grid__table) thead:not(:has(.ds-table__sort)) {
@@ -1172,7 +1177,7 @@ th.ds-table__numeric, td.ds-table__numeric { text-align: right; }
   .ds-table:not(.ds-data-grid__table) thead th:not(:has(.ds-table__sort)) { display: none; }
   .ds-table:not(.ds-data-grid__table) tbody { display: block; }
   .ds-table:not(.ds-data-grid__table) tbody tr {
-    display: grid; gap: 6px; padding: 14px 16px;
+    display: grid; gap: 4px; padding: 12px 16px; line-height: 1.45;
     border-bottom: var(--ds-border-width-subtle) solid var(--ds-component-table-border);
   }
   .ds-table:not(.ds-data-grid__table) tbody tr:last-child { border-bottom: 0; }
@@ -1384,9 +1389,9 @@ button.ds-tag__remove:focus-visible { outline: var(--ds-border-width-emphasis) s
   font-family: var(--ds-font-family-mono);
   font-size: .82rem;
 }
-.ds-code-block pre { margin: 0; padding: 4px 16px 16px; overflow-x: auto; }
+.ds-code-block pre { margin: 0; padding: 4px 16px 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
 /* variante enxuta: o próprio pre é o bloco (playground, exemplos) */
-pre.ds-code-block { margin: 0; padding: 16px; overflow-x: auto; }
+pre.ds-code-block { margin: 0; padding: 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .ds-code-block code { font-family: var(--ds-font-family-mono); font-size: .9rem; line-height: 1.6; background: transparent; padding: 0; border-radius: 0; }
 .ds-code-block .ds-icon-button { color: inherit; }
 .ds-code-block .ds-icon-button:hover:not(:disabled):not([aria-disabled='true']):not([data-disabled]) { background: var(--ds-color-action-secondary-background); color: var(--ds-color-action-secondary-text); }

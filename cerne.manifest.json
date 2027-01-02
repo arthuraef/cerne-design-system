@@ -7,7 +7,7 @@
   "licenca": "MIT",
   "idioma": "pt-BR",
   "geradoDe": "fontes reais do repositório (tokens JSON, páginas de componente, registro, CSS) via tools/generate-manifest.mjs — não editar à mão",
-  "hashDasFontes": "ad7f12bf94a43ba642dee3e1e5771ac614c115f01d3bfb0155e797e5956ed9aa",
+  "hashDasFontes": "f1660130b7c4bd8dd122400b9249d3ce4fb7fcf128e316a21ad23f40e440077b",
   "contextoPublicado": {
     "documentacao": "https://arthuraef.github.io/cerne-design-system/",
     "paginaParaAgentes": "https://arthuraef.github.io/cerne-design-system/agentes/",
@@ -1953,7 +1953,7 @@
       "resumo": "Código ou diagrama em bloco invertido, com copiar opcional.",
       "anatomia": [
         "barra com linguagem ou nome do arquivo",
-        "pre/code com rolagem horizontal própria",
+        "pre/code com quebra de linha, sem rolagem interna",
         "botão copiar opcional com feedback"
       ],
       "variantes": [
@@ -1962,7 +1962,7 @@
         "sem barra — trecho curto embutido na prosa"
       ],
       "tamanhos": [
-        "único — largura de leitura, rolagem interna"
+        "único — largura de leitura, quebra de linha"
       ],
       "estados": [
         "default",
@@ -1971,7 +1971,7 @@
       "acessibilidade": [
         "Código em pre/code; diagrama ASCII ganha descrição em texto",
         "Copiar anuncia Copiado em região viva",
-        "Rolagem horizontal fica no bloco, não na página"
+        "Linha longa quebra dentro do bloco; nunca rolagem dentro da seção"
       ],
       "tokens": [
         "component.codeBlock.background",

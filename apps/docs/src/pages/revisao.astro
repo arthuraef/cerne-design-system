@@ -63,7 +63,11 @@ const rotuloTipo = { componente: 'Componente', exemplo: 'Exemplo', pagina: 'Pág
                 </Preview>
               )}
               {s.tipo === 'pagina' && (
-                <iframe class="superficie-frame" src={s.href} title={`Página ${s.nome}`} loading="lazy"></iframe>
+                <p class="superficie-pagina">
+                  Página inteira não entra em moldura: sem rolagem dentro de
+                  seção, ela é conferida na própria página, fluindo na
+                  rolagem dela. <a href={s.href}>Abrir {s.nome}</a>
+                </p>
               )}
               {!PreviewComponent && !html && s.tipo !== 'pagina' && (
                 <p>Sem preview vivo para esta superfície — abra a página para inspecionar.</p>
@@ -116,9 +120,9 @@ const rotuloTipo = { componente: 'Componente', exemplo: 'Exemplo', pagina: 'Pág
     position: sticky; top: 0; z-index: 60; display: flex; flex-wrap: wrap; gap: 10px;
     padding: 12px 0; background: var(--bg);
   }
-  .revisao-grupo { display: flex; gap: 6px; }
+  .revisao-grupo { display: flex; flex-wrap: wrap; gap: 6px; }
   .revisao-grupo button {
-    font: inherit; font-size: .88rem; padding: 6px 14px; border-radius: 999px;
+    font: inherit; font-size: .85rem; padding: 6px 12px; border-radius: 999px;
     border: 1px solid var(--line); background: var(--surface); cursor: pointer; color: var(--muted);
     min-height: 44px;
   }
@@ -135,9 +139,15 @@ const rotuloTipo = { componente: 'Componente', exemplo: 'Exemplo', pagina: 'Pág
   .superficie-nota { color: var(--muted); max-width: 42rem; }
   .superficie-corpo { transition: max-width var(--ds-motion-duration-base) var(--ds-motion-easing-standard); }
   .superficie-corpo--mobile { max-width: 390px; margin-inline: auto; }
-  .superficie-frame {
-    width: 100%; height: 640px; border: 1px solid var(--line);
-    border-radius: 16px; background: var(--surface);
+  .superficie-pagina {
+    margin: 0; padding: 16px; border: 1px solid var(--line);
+    border-radius: 16px; background: var(--surface); color: var(--muted);
+  }
+  .superficie-pagina a { color: var(--ink); font-weight: 700; }
+  @media (max-width: 640px) {
+    .revisao-controles { gap: 6px; padding: 8px 0; }
+    .revisao-secao { margin-top: 36px; }
+    .superficie { margin-top: 24px; }
   }
   .revisao-rodape { color: var(--muted); margin-top: 64px; font-size: .9rem; }
   @media (prefers-reduced-motion: reduce) { .superficie-corpo { transition: none; } }

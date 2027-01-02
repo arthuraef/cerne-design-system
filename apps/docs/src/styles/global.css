@@ -130,7 +130,8 @@ table.tokens-contrast th:nth-child(5) { width: 12%; }
   .wrap table:not(.tokens-used):not(.ds-data-grid__table) thead th:not(:has(.ds-table__sort)) { display: none; }
   .wrap table:not(.tokens-used):not(.ds-data-grid__table) tbody { display: block; }
   .wrap table:not(.tokens-used):not(.ds-data-grid__table) tbody tr {
-    display: grid; gap: 6px; padding: 14px 2px; border-bottom: 1px solid var(--line);
+    display: grid; gap: 4px; padding: 12px 2px; line-height: 1.45;
+    border-bottom: 1px solid var(--line);
   }
   .wrap table:not(.tokens-used):not(.ds-data-grid__table) tbody th,
   .wrap table:not(.tokens-used):not(.ds-data-grid__table) tbody td {
@@ -157,7 +158,7 @@ table.tokens-contrast th:nth-child(5) { width: 12%; }
   table.tokens-used { display: block; width: 100%; }
   table.tokens-used thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   table.tokens-used tbody { display: block; }
-  table.tokens-used tbody tr { display: grid; gap: 6px; padding: 14px 2px; border-bottom: 1px solid var(--line); }
+  table.tokens-used tbody tr { display: grid; gap: 4px; padding: 12px 2px; line-height: 1.45; border-bottom: 1px solid var(--line); }
   table.tokens-used tbody td { display: block; width: auto; border-bottom: 0; padding: 0; overflow-wrap: break-word; }
   table.tokens-used td:nth-child(1) { font-weight: 700; font-size: 1rem; }
   table.tokens-used td:nth-child(2) { color: var(--muted); margin-bottom: 4px; }
@@ -195,12 +196,11 @@ ul.clean li { margin: 6px 0; max-width: 44rem; }
   main { padding: 40px 0 72px; }
   .site-header__inner { flex-direction: column; align-items: stretch; gap: 4px; padding-block: 12px 8px; }
   .brand-mark { font-size: 1.05rem; }
+  /* Sem rolagem dentro de seção: a navegação quebra em fileiras. */
   .site-header .ds-header__nav {
-    margin-left: 0; flex-wrap: nowrap; gap: 4px; overflow-x: auto;
-    scrollbar-width: none; -webkit-overflow-scrolling: touch;
-    padding-bottom: 4px; mask-image: linear-gradient(to right, black 92%, transparent);
+    margin-left: 0; flex-wrap: wrap; gap: 4px;
+    padding-bottom: 4px;
   }
-  .site-header .ds-header__nav::-webkit-scrollbar { display: none; }
   .site-header .ds-header__link {
     white-space: nowrap; min-height: 44px; padding-inline: 10px;
     font-size: .95rem; color: var(--ink);
@@ -249,10 +249,11 @@ h1.display { font-size: clamp(2.6rem, 5.5vw, 4.4rem); }
   /* Sem trilho lateral, a área de conteúdo é a janela inteira. */
   .table-scroll { width: max(100%, min(1180px, calc(100vw - 40px))); }
   .shell { grid-template-columns: 1fr; }
-  .rail { position: sticky; height: auto; z-index: 10; gap: 12px; padding: 16px 20px 10px; border-right: 0; border-bottom: 1px solid var(--line); backdrop-filter: blur(8px); }
+  /* Trilho não fica preso no celular: a navegação em fileiras flui e sai da tela. */
+  .rail { position: static; height: auto; gap: 12px; padding: 16px 20px 10px; border-right: 0; border-bottom: 1px solid var(--line); backdrop-filter: blur(8px); }
   .brand-mark em { display: inline; margin-left: 8px; }
-  .rail-nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(to right, black 92%, transparent); }
-  .rail-nav::-webkit-scrollbar { display: none; }
+  /* Sem rolagem dentro de seção: os links quebram em fileiras limpas. */
+  .rail-nav { display: flex; flex-wrap: wrap; gap: 4px; }
   .rail-group { display: contents; }
   .rail-group__title { display: none; }
   .rail-link { white-space: nowrap; min-height: 44px; }

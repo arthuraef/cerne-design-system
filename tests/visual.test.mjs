@@ -301,3 +301,48 @@ test('tabela mobile first: empilha legível em 390px, sem coluna espremida (clar
     }
   } finally { await mobile.close(); }
 });
+
+test('nunca rolagem dentro de seção em 390px (claro e escuro)', async () => {
+  // Regra do Arthur (02/01/2027): quem rola é a página. Prévia, moldura,
+  // tabela, código, navegação e abas crescem com o conteúdo ou quebram
+  // em fileiras. Exceções declaradas (rolar é a função): lista de opções
+  // aberta, Dialog tela cheia, Drawer e o trilho do shell no desktop.
+  const rotas = ['/revisao/', '/tokens/', '/fundamentos/', '/governanca/',
+    '/componentes/table/', '/componentes/tabs/', '/componentes/button/',
+    '/componentes/', '/marca/', '/playground/'];
+  const exemplos = (await readdir(join(dist, 'exemplos')))
+    .filter((x) => existsSync(join(dist, 'exemplos', x, 'index.html')));
+  rotas.push(...exemplos.map((ex) => `/exemplos/${ex}/`));
+  const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  try {
+    for (const mode of ['light', 'dark']) {
+      for (const rota of rotas) {
+        await mobile.goto(base + rota, { waitUntil: 'networkidle' });
+        await mobile.evaluate((m) => { document.documentElement.dataset.mode = m; }, mode);
+        await mobile.waitForTimeout(150);
+        const achados = await mobile.evaluate(() => {
+          const excecoes = '.ds-select__listbox, .ds-autocomplete__listbox, .ds-menu__list, ' +
+            '.ds-command-palette__results, .ds-dialog, .ds-drawer, .rail';
+          const rolando = [...document.querySelectorAll('body *')]
+            .filter((el) => !el.closest(excecoes) && el.getClientRects().length)
+            .filter((el) => {
+              const s = getComputedStyle(el);
+              const rolaY = ['auto', 'scroll'].includes(s.overflowY) && el.scrollHeight > el.clientHeight + 1;
+              const rolaX = ['auto', 'scroll'].includes(s.overflowX) && el.scrollWidth > el.clientWidth + 1;
+              return rolaY || rolaX;
+            })
+            .map((el) => `${el.tagName.toLowerCase()}.${[...el.classList].join('.')}`);
+          // Moldura de página na revisão: altura do conteúdo, sem corte.
+          const moldurasCortadas = [...document.querySelectorAll('iframe')]
+            .filter((f) => f.contentDocument?.documentElement)
+            .filter((f) => f.clientHeight + 2 < f.contentDocument.documentElement.scrollHeight)
+            .map((f) => f.title);
+          return { rolando, moldurasCortadas, scrollWidth: document.documentElement.scrollWidth };
+        });
+        assert.deepEqual(achados.rolando, [], `${rota} (${mode}) seção rolando por dentro: ${achados.rolando.join(', ')}`);
+        assert.deepEqual(achados.moldurasCortadas, [], `${rota} (${mode}) moldura cortando conteúdo: ${achados.moldurasCortadas.join(', ')}`);
+        assert.ok(achados.scrollWidth <= 390, `${rota} (${mode}) vaza: scrollWidth ${achados.scrollWidth} > 390`);
+      }
+    }
+  } finally { await mobile.close(); }
+});
