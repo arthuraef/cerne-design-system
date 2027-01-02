@@ -18,7 +18,7 @@ estados:
   - "hover"
   - "pressionado — aria-pressed=true com fundo de ação"
   - "focus-visible"
-  - "disabled com motivo"
+  - "disabled com motivo — sem hover, cursor de indisponível"
 acessibilidade:
   - "aria-label nomeia a ação, não o desenho do ícone"
   - "Toggle anuncia pressionado ou não"
@@ -63,7 +63,7 @@ fantasma — sem borda, para barras de ferramentas; com borda — quando precisa
 
 ## Estados
 
-default; hover; pressionado — aria-pressed=true com fundo de ação; focus-visible; disabled com motivo.
+default; hover só no habilitado; pressionado — aria-pressed=true com fundo de ação; focus-visible; disabled com motivo, sem responder ao hover.
 
 ## Acessibilidade
 

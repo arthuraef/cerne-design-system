@@ -7,7 +7,7 @@
   "licenca": "MIT",
   "idioma": "pt-BR",
   "geradoDe": "fontes reais do repositório (tokens JSON, páginas de componente, registro, CSS) via tools/generate-manifest.mjs — não editar à mão",
-  "hashDasFontes": "b7d1d75c5bdba73518c4c8d77805f9d4a0ddbe8864dcd1bfada4f962fec5da72",
+  "hashDasFontes": "372010ef13182b3959c5bd8987e8bb3e7387d4774b7419e0518cc6e10c40778d",
   "contextoPublicado": {
     "documentacao": "https://arthuraef.github.io/cerne-design-system/",
     "paginaParaAgentes": "https://arthuraef.github.io/cerne-design-system/agentes/",
@@ -1635,7 +1635,7 @@
         "hover",
         "pressionado — aria-pressed=true com fundo de ação",
         "focus-visible",
-        "disabled com motivo"
+        "disabled com motivo — sem hover, cursor de indisponível"
       ],
       "acessibilidade": [
         "aria-label nomeia a ação, não o desenho do ícone",
@@ -2331,10 +2331,12 @@
         "fechado",
         "aberto — foco no item selecionado ou primeiro",
         "item sob teclado/cursor",
+        "item pressionado — um degrau além do hover",
+        "item desabilitado — texto apagado, sem hover, fora das setas",
         "compacto adaptativo — folha com título visível e itens de 48px"
       ],
       "acessibilidade": [
-        "Setas percorrem, Esc fecha e devolve o foco",
+        "Setas percorrem pulando itens desabilitados; Esc fecha e devolve o foco",
         "Clique fora fecha",
         "Selecionado anunciado com aria-checked"
       ],
@@ -2344,6 +2346,8 @@
         "component.menu.itemText",
         "component.menu.itemHoverBackground",
         "component.menu.itemSelectedText",
+        "component.menu.itemDisabledText",
+        "component.menu.itemPressedBackground",
         "component.menu.radius"
       ],
       "quandoUsar": [
@@ -2559,12 +2563,14 @@
       ],
       "estados": [
         "link atual com aria-current",
-        "hover e foco visíveis nos links"
+        "hover e foco visíveis nos links",
+        "marca e links com alvo mínimo de 44px"
       ],
       "acessibilidade": [
         "nav rotulada como principal",
         "Página atual com aria-current, não só cor",
-        "Ações só-ícone com nome acessível"
+        "Ações só-ícone com nome acessível",
+        "Marca e links de navegação com alvo mínimo de 44px"
       ],
       "tokens": [
         "component.header.background",
@@ -2704,12 +2710,14 @@
       "estados": [
         "item atual com aria-current",
         "hover",
+        "item com alvo mínimo de 44px",
         "seção vazia — Em curadoria, sem link falso"
       ],
       "acessibilidade": [
         "nav rotulada; item atual anunciado",
         "Some no mobile só com alternativa de navegação",
-        "Título de seção não é link disfarçado"
+        "Título de seção não é link disfarçado",
+        "Item de navegação com alvo mínimo de 44px"
       ],
       "tokens": [
         "component.sidebar.background",
@@ -3760,11 +3768,13 @@
       "estados": [
         "expandido — filhos visíveis e chevron girado",
         "recolhido — filhos ocultos",
-        "selecionado — aria-selected e destaque"
+        "selecionado — aria-selected e destaque",
+        "linha sob cursor/teclado — hover e foco visíveis, alvo de 44px"
       ],
       "acessibilidade": [
         "Setas sobem/descem entre visíveis; direita expande ou entra; esquerda recolhe ou volta ao pai; Home/End às pontas; letra salta por typeahead",
         "Um único ponto de Tab na árvore (roving tabindex)",
+        "Linha com alvo mínimo de 44px e raio concêntrico ao painel",
         "Expandido e selecionado anunciados por aria, não só pelo chevron"
       ],
       "tokens": [
@@ -14817,6 +14827,33 @@
         }
       },
       {
+        "caminho": "component.menu.itemDisabledText",
+        "variavelCss": "--ds-component-menu-item-disabled-text",
+        "alias": "{color.disabled.text}",
+        "tipo": "color",
+        "justificativa": "Item indisponível no vocabulário disabled; fora das setas e sem hover.",
+        "valoresPorMarca": {
+          "cerne": "#5C554A",
+          "demo-terracota": "#4B5563",
+          "demo-floresta": "#4B5563"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#5C554A",
+            "dark": "#A79C8C",
+            "contrast": "#111827"
+          },
+          "demo-terracota": {
+            "light": "#4B5563",
+            "dark": "#A79C8C"
+          },
+          "demo-floresta": {
+            "light": "#4B5563",
+            "dark": "#A79C8C"
+          }
+        }
+      },
+      {
         "caminho": "component.menu.itemHoverBackground",
         "variavelCss": "--ds-component-menu-item-hover-background",
         "alias": "{color.action.secondary.background}",
@@ -14840,6 +14877,33 @@
           "demo-floresta": {
             "light": "#D8F8E3",
             "dark": "#223E2C"
+          }
+        }
+      },
+      {
+        "caminho": "component.menu.itemPressedBackground",
+        "variavelCss": "--ds-component-menu-item-pressed-background",
+        "alias": "{color.action.secondary.backgroundPressed}",
+        "tipo": "color",
+        "justificativa": "Item pressionado: um degrau além do hover, como no Button secundário.",
+        "valoresPorMarca": {
+          "cerne": "#D8CEBD",
+          "demo-terracota": "#FDBA74",
+          "demo-floresta": "#86EFAC"
+        },
+        "valoresPorMarcaModo": {
+          "cerne": {
+            "light": "#D8CEBD",
+            "dark": "#2A251F",
+            "contrast": "#D1D5DB"
+          },
+          "demo-terracota": {
+            "light": "#FDBA74",
+            "dark": "#533420"
+          },
+          "demo-floresta": {
+            "light": "#86EFAC",
+            "dark": "#294738"
           }
         }
       },
@@ -20041,6 +20105,18 @@
       "fundo": "color.action.ghost.backgroundHover",
       "minimo": 4.5,
       "rotulo": "segmento não ativo de Tabs em hover"
+    },
+    {
+      "texto": "color.text.primary",
+      "fundo": "color.action.secondary.backgroundPressed",
+      "minimo": 4.5,
+      "rotulo": "item de Menu pressionado"
+    },
+    {
+      "texto": "color.disabled.text",
+      "fundo": "color.surface.raised",
+      "minimo": 3,
+      "rotulo": "item de Menu desabilitado sobre superfície elevada"
     }
   ],
   "comandos": {

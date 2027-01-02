@@ -23,7 +23,7 @@ const readJson = (p) => JSON.parse(read(p));
 // ---------- tokens de componente (MVP-104) ----------
 test('tokens de componente: justificativa e referência semântica obrigatórias', () => {
   const componentTokens = flattenTokens(readJson('packages/tokens/src/component.tokens.json'));
-  assert.equal(componentTokens.size, 415, `esperava 415 tokens de componente, há ${componentTokens.size}`);
+  assert.equal(componentTokens.size, 417, `esperava 417 tokens de componente, há ${componentTokens.size}`);
   assert.deepEqual(validateComponentTokens(componentTokens), []);
   // caminho de falha: sem justificativa e apontando para primitivo
   const broken = new Map(componentTokens);
@@ -261,6 +261,39 @@ test('Breadcrumb/Tag/DatePicker/Rating/Select 01/01/2027: hover que não apaga, 
   // Pares de contraste dos hovers novos já validados no build
   assert.ok(CONTRAST_PAIRS.some(([fg, bg]) => fg === 'color.action.ghost.text' && bg === 'color.action.ghost.backgroundHover'), 'par do hover do Breadcrumb ausente');
   assert.ok(CONTRAST_PAIRS.some(([fg, bg]) => fg === 'color.action.primary.text' && bg === 'color.action.primary.backgroundHover'), 'par do hover selecionado ausente');
+});
+
+test('Menu/TreeView/IconButton/Header/Sidebar 02/01/2027: disabled no núcleo, pressed, alvo 44', () => {
+  const css = read('packages/components/src/cerne.css');
+  const js = read('packages/components/src/cerne.js');
+  const reactCss = read('packages/react/src/react.css');
+  // Menu: disabled declarado no núcleo, pressed auditado, setas pulam
+  assert.ok(css.includes('.ds-menu__item:disabled, .ds-menu__item[aria-disabled=\'true\'], .ds-menu__item[data-disabled] { color: var(--ds-component-menu-item-disabled-text); cursor: not-allowed; }'), 'disabled do Menu ausente no núcleo');
+  assert.ok(css.includes(".ds-menu__item:hover:not(:disabled):not([aria-disabled='true']):not([data-disabled])"), 'hover do Menu ainda pinta disabled');
+  assert.ok(css.includes('.ds-menu__item:active:not(:disabled)'), 'pressed do Menu ausente');
+  assert.ok(css.includes('--ds-component-menu-item-pressed-background'), 'token pressed do Menu ausente');
+  assert.ok(js.includes('const enabledItems = () => items.filter((item) => !isDisabled(item));'), 'setas do Menu não pulam disabled');
+  assert.ok(js.includes('if (isDisabled(item)) return;'), 'clique em item desabilitado não é ignorado');
+  assert.ok(reactCss.includes('.ds-menu__item[data-pressed]:not([data-disabled])'), 'pressed do Menu React ausente');
+  assert.ok(read('apps/docs/src/components/previews/MenuPreview.astro').includes('disabled>'), 'preview do Menu sem item desabilitado');
+  // TreeView: linha 44px e raio concêntrico ao painel
+  const tv = css.indexOf('\n.ds-tree-view__row {');
+  assert.ok(css.slice(tv, tv + 600).includes('min-height: 44px'), 'linha da TreeView sem alvo de 44px');
+  assert.ok(css.includes('--ds-nested-radius: max(0px, calc(var(--ds-component-tree-view-panel-radius) - 8px));'), 'painel da TreeView não publica raio concêntrico');
+  assert.ok(css.includes('border-radius: var(--ds-nested-radius, var(--ds-component-tree-view-radius));'), 'linha da TreeView não consome o raio concêntrico');
+  // IconButton: hover não pinta disabled (núcleo, code-block e React)
+  assert.ok(css.includes(".ds-icon-button:hover:not(:disabled):not([aria-disabled='true']):not([data-disabled])"), 'hover do IconButton ainda pinta disabled');
+  assert.ok(css.includes(".ds-code-block .ds-icon-button:hover:not(:disabled)"), 'hover do IconButton no CodeBlock ainda pinta disabled');
+  assert.ok(reactCss.includes('.ds-icon-button[data-disabled] { cursor: not-allowed; opacity: .55; }'), 'disabled do IconButton React ausente');
+  assert.ok(read('apps/docs/src/components/previews/IconButtonPreview.astro').includes('disabled>'), 'preview do IconButton sem disabled');
+  // Header/Sidebar: alvo de 44px em marca, link e item
+  for (const sel of ['.ds-header__brand {', '.ds-header__link {', '.ds-sidebar__item {', '.ds-menu__item {']) {
+    const start = css.indexOf(sel);
+    assert.ok(start >= 0 && css.slice(start, start + 500).includes('min-height: 44px'), `${sel} sem alvo de 44px`);
+  }
+  // Pares de contraste dos estados novos
+  assert.ok(CONTRAST_PAIRS.some(([fg, bg]) => fg === 'color.text.primary' && bg === 'color.action.secondary.backgroundPressed'), 'par do Menu pressionado ausente');
+  assert.ok(CONTRAST_PAIRS.some(([fg, bg]) => fg === 'color.disabled.text' && bg === 'color.surface.raised'), 'par do Menu desabilitado ausente');
 });
 
 test('quatro defeitos 01/01/2027: seleção única, dia escolhido, Select próprio, contenção', () => {

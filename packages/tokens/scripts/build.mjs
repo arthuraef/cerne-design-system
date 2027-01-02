@@ -171,6 +171,9 @@ export const CONTRAST_PAIRS = [
   ['color.action.primary.backgroundHover', 'color.surface.raised', 3, 'contorno/ponto de Radio marcado em hover sobre superfície elevada'],
   ['color.text.primary', 'color.action.ghost.backgroundHover', 4.5, 'título de Accordion em hover'],
   ['color.text.secondary', 'color.action.ghost.backgroundHover', 4.5, 'segmento não ativo de Tabs em hover'],
+  // Rotina 02/01/2027: Menu disabled/pressed no núcleo.
+  ['color.text.primary', 'color.action.secondary.backgroundPressed', 4.5, 'item de Menu pressionado'],
+  ['color.disabled.text', 'color.surface.raised', 3, 'item de Menu desabilitado sobre superfície elevada'],
 ];
 
 /** No modo contrast o mínimo sobe: texto AAA (7:1), não-texto 4,5:1. */

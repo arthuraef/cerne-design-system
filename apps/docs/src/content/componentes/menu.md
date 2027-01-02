@@ -17,9 +17,11 @@ estados:
   - "fechado"
   - "aberto — foco no item selecionado ou primeiro"
   - "item sob teclado/cursor"
+  - "item pressionado — um degrau além do hover"
+  - "item desabilitado — texto apagado, sem hover, fora das setas"
   - "compacto adaptativo — folha com título visível e itens de 48px"
 acessibilidade:
-  - "Setas percorrem, Esc fecha e devolve o foco"
+  - "Setas percorrem pulando itens desabilitados; Esc fecha e devolve o foco"
   - "Clique fora fecha"
   - "Selecionado anunciado com aria-checked"
 tokens:
@@ -28,6 +30,8 @@ tokens:
   - "component.menu.itemText"
   - "component.menu.itemHoverBackground"
   - "component.menu.itemSelectedText"
+  - "component.menu.itemDisabledText"
+  - "component.menu.itemPressedBackground"
   - "component.menu.radius"
 quandoUsar:
   - "Agrupar ações secundárias atrás de um gatilho: editar, duplicar, arquivar, excluir"
@@ -62,11 +66,11 @@ ações — executar e fechar; escolha — menuitemradio com selecionado marcado
 
 ## Estados
 
-fechado; aberto — foco no item selecionado ou primeiro; item sob teclado/cursor.
+fechado; aberto — foco no item selecionado ou primeiro habilitado; item sob teclado/cursor; item pressionado; item desabilitado, que as setas pulam e o clique ignora. Item com alvo mínimo de 44px.
 
 ## Acessibilidade
 
-Setas percorrem, Esc fecha e devolve o foco Clique fora fecha Selecionado anunciado com aria-checked. Meta WCAG 2.2 AA nos pares declarados; sem garantia
+Setas percorrem pulando desabilitados, Esc fecha e devolve o foco Clique fora fecha Selecionado anunciado com aria-checked. Meta WCAG 2.2 AA nos pares declarados; sem garantia
 global além dos cenários verificados.
 
 ## Tokens

@@ -3,11 +3,12 @@
 Rotina pedida por Arthur em 23/12/2026: todos os dias às 8h30 (America/Recife), atualizar 2 a 5 componentes — variantes novas e correções. Cada item feito sai da fila com data; itens novos entram no fim. Publicar no main com CI verde e avisar Arthur no chat com resumo do dia. Ao fim da rodada, gerar a revisão visual agrupada (`npm run revisao-visual`, depois do `test:changed` verde) e incluir o link `/revisao/` no reporte para aprovação olhando.
 
 ## Correções (prioridade)
-- [ ] Menu: item disabled no núcleo sem estilo e preso na navegação por setas (o React já tem `data-disabled`); auditar também pressed
-- [ ] TreeView: linha com ~37px de alvo (padding 20/3) e raio sem `--ds-nested-radius` do painel
-- [ ] IconButton/Header/Sidebar: hover pinta disabled (IconButton) e alvos abaixo de 44px (link do Header ~36px, item da Sidebar ~40px)
+_(fila vazia em 02/01/2027 — próxima rodada audita componentes ainda não revisados nesta rotina)_
 
 ## Feitos
+- [x] 02/01/2027 Menu: item disabled no núcleo (token `itemDisabledText`, sem hover, setas/clique pulam; React alinhado no mesmo token) e pressed auditado/corrigido (`itemPressedBackground`, núcleo + `data-pressed`); item com alvo de 44px; 2 tokens novos (417 no total)
+- [x] 02/01/2027 TreeView: linha com alvo de 44px (era ~37px) e raio concêntrico via `--ds-nested-radius` publicado pelo painel
+- [x] 02/01/2027 IconButton/Header/Sidebar: hover não pinta mais disabled (núcleo, CodeBlock e React `data-disabled`); marca e link do Header e item da Sidebar com alvo de 44px
 - [x] 01/01/2027 Breadcrumb: hover ghost + alvo de 44px sem inflar a trilha (margem negativa, medido: link 44px, trilha 26px) — auditoria: sem hover, alvo só da linha de texto
 - [x] 01/01/2027 Tag: hover do filtro ativo legível (antes o hover claro apagava o texto claro), disabled sem hover, alvo de 44px na interativa e no remover sem inflar a cápsula; estática segue compacta
 - [x] 01/01/2027 DatePicker: dia com 44px exato (era 41,6px), hover do dia selecionado legível (núcleo + React), campo disabled, cabeçalho de semana sem quebrar e mês em pt-BR sem "De" maiúsculo

@@ -389,6 +389,8 @@
   --ds-component-menu-item-text: #211D16;
   --ds-component-menu-item-hover-background: #F0E8DA;
   --ds-component-menu-item-selected-text: #5B4632;
+  --ds-component-menu-item-disabled-text: #5C554A;
+  --ds-component-menu-item-pressed-background: #D8CEBD;
   --ds-component-menu-radius: 16px;
   --ds-component-search-field-background: #FFFFFF;
   --ds-component-search-field-text: #211D16;
@@ -945,6 +947,8 @@
   --ds-component-menu-item-text: #F3EEE6;
   --ds-component-menu-item-hover-background: #2E2820;
   --ds-component-menu-item-selected-text: #D8BE96;
+  --ds-component-menu-item-disabled-text: #A79C8C;
+  --ds-component-menu-item-pressed-background: #2A251F;
   --ds-component-menu-radius: 16px;
   --ds-component-search-field-background: #211D18;
   --ds-component-search-field-text: #F3EEE6;
@@ -1501,6 +1505,8 @@
   --ds-component-menu-item-text: #13100E;
   --ds-component-menu-item-hover-background: #FDEBD3;
   --ds-component-menu-item-selected-text: #9A3412;
+  --ds-component-menu-item-disabled-text: #4B5563;
+  --ds-component-menu-item-pressed-background: #FDBA74;
   --ds-component-menu-radius: 4px;
   --ds-component-search-field-background: #FFFFFF;
   --ds-component-search-field-text: #13100E;
@@ -2057,6 +2063,8 @@
   --ds-component-menu-item-text: #F3EEE6;
   --ds-component-menu-item-hover-background: #482C1B;
   --ds-component-menu-item-selected-text: #E8A37C;
+  --ds-component-menu-item-disabled-text: #A79C8C;
+  --ds-component-menu-item-pressed-background: #533420;
   --ds-component-menu-radius: 4px;
   --ds-component-search-field-background: #3A2417;
   --ds-component-search-field-text: #F3EEE6;
@@ -2613,6 +2621,8 @@
   --ds-component-menu-item-text: #14532D;
   --ds-component-menu-item-hover-background: #D8F8E3;
   --ds-component-menu-item-selected-text: #166534;
+  --ds-component-menu-item-disabled-text: #4B5563;
+  --ds-component-menu-item-pressed-background: #86EFAC;
   --ds-component-menu-radius: 16px;
   --ds-component-search-field-background: #FFFFFF;
   --ds-component-search-field-text: #14532D;
@@ -3169,6 +3179,8 @@
   --ds-component-menu-item-text: #F3EEE6;
   --ds-component-menu-item-hover-background: #223E2C;
   --ds-component-menu-item-selected-text: #9CCB9B;
+  --ds-component-menu-item-disabled-text: #A79C8C;
+  --ds-component-menu-item-pressed-background: #294738;
   --ds-component-menu-radius: 16px;
   --ds-component-search-field-background: #1B3324;
   --ds-component-search-field-text: #F3EEE6;

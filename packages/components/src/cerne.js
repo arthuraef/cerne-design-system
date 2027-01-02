@@ -231,6 +231,10 @@ function initMenus(scope) {
     const list = menu.querySelector('.ds-menu__list');
     if (!button || !list) return;
     const items = [...list.querySelectorAll('.ds-menu__item')];
+    // Item desabilitado (disabled nativo ou aria-disabled) fica fora das
+    // setas e do clique — antes prendia a navegação no núcleo.
+    const isDisabled = (item) => item.disabled || item.getAttribute('aria-disabled') === 'true';
+    const enabledItems = () => items.filter((item) => !isDisabled(item));
     const close = (focus = false) => {
       list.hidden = true;
       button.setAttribute('aria-expanded', 'false');
@@ -239,7 +243,7 @@ function initMenus(scope) {
     const open = () => {
       list.hidden = false;
       button.setAttribute('aria-expanded', 'true');
-      (items.find((i) => i.getAttribute('aria-checked') === 'true') ?? items[0])?.focus();
+      (enabledItems().find((i) => i.getAttribute('aria-checked') === 'true') ?? enabledItems()[0])?.focus();
     };
     button.addEventListener('click', () => (list.hidden ? open() : close(true)));
     button.addEventListener('keydown', (event) => {
@@ -248,18 +252,21 @@ function initMenus(scope) {
         open();
       }
     });
-    items.forEach((item, index) => {
+    items.forEach((item) => {
       item.addEventListener('click', () => {
+        if (isDisabled(item)) return;
         items.forEach((other) => other.setAttribute('aria-checked', other === item ? 'true' : 'false'));
         menu.dispatchEvent(new CustomEvent('ds-menu-select', { bubbles: true, detail: { value: item.dataset.value ?? item.textContent.trim() } }));
         close(true);
       });
       item.addEventListener('keydown', (event) => {
+        const enabled = enabledItems();
+        const at = enabled.indexOf(item);
         let next = null;
-        if (event.key === 'ArrowDown') next = items[(index + 1) % items.length];
-        else if (event.key === 'ArrowUp') next = items[(index - 1 + items.length) % items.length];
-        else if (event.key === 'Home') next = items[0];
-        else if (event.key === 'End') next = items[items.length - 1];
+        if (event.key === 'ArrowDown') next = enabled[(at + 1) % enabled.length];
+        else if (event.key === 'ArrowUp') next = enabled[(at - 1 + enabled.length) % enabled.length];
+        else if (event.key === 'Home') next = enabled[0];
+        else if (event.key === 'End') next = enabled[enabled.length - 1];
         else if (event.key === 'Escape') { event.preventDefault(); close(true); return; }
         if (next) { event.preventDefault(); next.focus(); }
       });

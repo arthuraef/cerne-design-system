@@ -14,6 +14,9 @@ import Icon from '../Icon.astro';
       <li><button class="ds-menu__item" type="button" role="menuitemradio" aria-checked="false" data-value="en">
         <span><strong>EN</strong> English</span><span class="ds-menu__check"><Icon name="check" size="sm" /></span>
       </button></li>
+      <li><button class="ds-menu__item" type="button" role="menuitemradio" aria-checked="false" data-value="es" disabled>
+        <span><strong>ES</strong> Español</span><span class="ds-menu__check"><Icon name="check" size="sm" /></span>
+      </button></li>
     </ul>
   </div>
   <div class="ds-menu ds-menu--adaptive" data-ds-menu>
@@ -30,5 +33,5 @@ import Icon from '../Icon.astro';
       </button></li>
     </ul>
   </div>
-  <p class="preview-hint">Setas percorrem, Esc fecha e devolve o foco, clique fora fecha. O adaptativo abre como folha na base abaixo de 640px.</p>
+  <p class="preview-hint">Setas percorrem pulando o item desabilitado, Esc fecha e devolve o foco, clique fora fecha. O adaptativo abre como folha na base abaixo de 640px.</p>
 </Preview>

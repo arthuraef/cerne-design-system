@@ -1390,6 +1390,16 @@
         "$type": "color",
         "$description": "Marca do item selecionado no papel de ação."
       },
+      "itemDisabledText": {
+        "$value": "{color.disabled.text}",
+        "$type": "color",
+        "$description": "Item indisponível no vocabulário disabled; fora das setas e sem hover."
+      },
+      "itemPressedBackground": {
+        "$value": "{color.action.secondary.backgroundPressed}",
+        "$type": "color",
+        "$description": "Item pressionado: um degrau além do hover, como no Button secundário."
+      },
       "radius": {
         "$value": "{radius.surface}",
         "$type": "dimension",

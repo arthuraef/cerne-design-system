@@ -38,8 +38,11 @@
 }
 
 .ds-menu__item[data-disabled] {
-  opacity: 0.55;
+  color: var(--ds-component-menu-item-disabled-text);
   cursor: not-allowed;
+}
+.ds-menu__item[data-pressed]:not([data-disabled]) {
+  background: var(--ds-component-menu-item-pressed-background);
 }
 
 /* Checkbox/Radio/Switch: o Aria esconde o input e marca o estado no
@@ -251,6 +254,7 @@ a.ds-icon-button {
   text-decoration: none;
   color: var(--ds-component-icon-button-text);
 }
+.ds-icon-button[data-disabled] { cursor: not-allowed; opacity: .55; }
 
 /* --- Componentes novos (Autocomplete, Progress, Rating, TreeView,
    DataGrid, DatePicker, Drawer): só adaptação do que o Aria renderiza

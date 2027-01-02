@@ -34,7 +34,7 @@ test('manifesto gerado das fontes, em dia e conforme o schema', () => {
     assert.ok(preset.regioes.length >= 1 && preset.faixas.compacto && preset.faixas.expandido);
   }
   assert.deepEqual(manifest.adaptativosPorContexto.map((a) => a.id), ['decisao-modal', 'selecao']);
-  assert.equal(manifest.tokens.componente.length, 415);
+  assert.equal(manifest.tokens.componente.length, 417);
   assert.equal(manifest.licenca, 'MIT');
   assert.equal(read('cerne.manifest.json'), manifestText(sources), 'manifesto desatualizado — rode npm run manifest');
   const schema = JSON.parse(read('schemas/manifest.schema.json'));

@@ -395,6 +395,8 @@
   --ds-component-menu-item-text: #211D16; /** Item legível com contraste principal. */
   --ds-component-menu-item-hover-background: #F0E8DA; /** Item sob cursor/teclado em fundo secundário. */
   --ds-component-menu-item-selected-text: #5B4632; /** Marca do item selecionado no papel de ação. */
+  --ds-component-menu-item-disabled-text: #5C554A; /** Item indisponível no vocabulário disabled; fora das setas e sem hover. */
+  --ds-component-menu-item-pressed-background: #D8CEBD; /** Item pressionado: um degrau além do hover, como no Button secundário. */
   --ds-component-menu-radius: 16px; /** Raio de superfície da marca. */
   --ds-component-search-field-background: #FFFFFF; /** Campo de busca elevado. */
   --ds-component-search-field-text: #211D16; /** Termo digitado com contraste principal. */
@@ -954,6 +956,8 @@
   --ds-component-menu-item-text: #F3EEE6; /** Item legível com contraste principal. */
   --ds-component-menu-item-hover-background: #2E2820; /** Item sob cursor/teclado em fundo secundário. */
   --ds-component-menu-item-selected-text: #D8BE96; /** Marca do item selecionado no papel de ação. */
+  --ds-component-menu-item-disabled-text: #A79C8C; /** Item indisponível no vocabulário disabled; fora das setas e sem hover. */
+  --ds-component-menu-item-pressed-background: #2A251F; /** Item pressionado: um degrau além do hover, como no Button secundário. */
   --ds-component-menu-radius: 16px; /** Raio de superfície da marca. */
   --ds-component-search-field-background: #211D18; /** Campo de busca elevado. */
   --ds-component-search-field-text: #F3EEE6; /** Termo digitado com contraste principal. */
@@ -1514,6 +1518,8 @@
   --ds-component-menu-item-text: #F3EEE6; /** Item legível com contraste principal. */
   --ds-component-menu-item-hover-background: #2E2820; /** Item sob cursor/teclado em fundo secundário. */
   --ds-component-menu-item-selected-text: #D8BE96; /** Marca do item selecionado no papel de ação. */
+  --ds-component-menu-item-disabled-text: #A79C8C; /** Item indisponível no vocabulário disabled; fora das setas e sem hover. */
+  --ds-component-menu-item-pressed-background: #2A251F; /** Item pressionado: um degrau além do hover, como no Button secundário. */
   --ds-component-menu-radius: 16px; /** Raio de superfície da marca. */
   --ds-component-search-field-background: #211D18; /** Campo de busca elevado. */
   --ds-component-search-field-text: #F3EEE6; /** Termo digitado com contraste principal. */
@@ -2074,6 +2080,8 @@
   --ds-component-menu-item-text: #000000; /** Item legível com contraste principal. */
   --ds-component-menu-item-hover-background: #FFFFFF; /** Item sob cursor/teclado em fundo secundário. */
   --ds-component-menu-item-selected-text: #000000; /** Marca do item selecionado no papel de ação. */
+  --ds-component-menu-item-disabled-text: #111827; /** Item indisponível no vocabulário disabled; fora das setas e sem hover. */
+  --ds-component-menu-item-pressed-background: #D1D5DB; /** Item pressionado: um degrau além do hover, como no Button secundário. */
   --ds-component-menu-radius: 16px; /** Raio de superfície da marca. */
   --ds-component-search-field-background: #FFFFFF; /** Campo de busca elevado. */
   --ds-component-search-field-text: #000000; /** Termo digitado com contraste principal. */
@@ -2633,6 +2641,8 @@
   --ds-component-menu-item-text: #13100E; /** Item legível com contraste principal. */
   --ds-component-menu-item-hover-background: #FDEBD3; /** Item sob cursor/teclado em fundo secundário. */
   --ds-component-menu-item-selected-text: #9A3412; /** Marca do item selecionado no papel de ação. */
+  --ds-component-menu-item-disabled-text: #4B5563; /** Item indisponível no vocabulário disabled; fora das setas e sem hover. */
+  --ds-component-menu-item-pressed-background: #FDBA74; /** Item pressionado: um degrau além do hover, como no Button secundário. */
   --ds-component-menu-radius: 4px; /** Raio de superfície da marca. */
   --ds-component-search-field-background: #FFFFFF; /** Campo de busca elevado. */
   --ds-component-search-field-text: #13100E; /** Termo digitado com contraste principal. */
@@ -3192,6 +3202,8 @@
   --ds-component-menu-item-text: #F3EEE6; /** Item legível com contraste principal. */
   --ds-component-menu-item-hover-background: #482C1B; /** Item sob cursor/teclado em fundo secundário. */
   --ds-component-menu-item-selected-text: #E8A37C; /** Marca do item selecionado no papel de ação. */
+  --ds-component-menu-item-disabled-text: #A79C8C; /** Item indisponível no vocabulário disabled; fora das setas e sem hover. */
+  --ds-component-menu-item-pressed-background: #533420; /** Item pressionado: um degrau além do hover, como no Button secundário. */
   --ds-component-menu-radius: 4px; /** Raio de superfície da marca. */
   --ds-component-search-field-background: #3A2417; /** Campo de busca elevado. */
   --ds-component-search-field-text: #F3EEE6; /** Termo digitado com contraste principal. */
@@ -3752,6 +3764,8 @@
   --ds-component-menu-item-text: #F3EEE6; /** Item legível com contraste principal. */
   --ds-component-menu-item-hover-background: #482C1B; /** Item sob cursor/teclado em fundo secundário. */
   --ds-component-menu-item-selected-text: #E8A37C; /** Marca do item selecionado no papel de ação. */
+  --ds-component-menu-item-disabled-text: #A79C8C; /** Item indisponível no vocabulário disabled; fora das setas e sem hover. */
+  --ds-component-menu-item-pressed-background: #533420; /** Item pressionado: um degrau além do hover, como no Button secundário. */
   --ds-component-menu-radius: 4px; /** Raio de superfície da marca. */
   --ds-component-search-field-background: #3A2417; /** Campo de busca elevado. */
   --ds-component-search-field-text: #F3EEE6; /** Termo digitado com contraste principal. */
@@ -4312,6 +4326,8 @@
   --ds-component-menu-item-text: #14532D; /** Item legível com contraste principal. */
   --ds-component-menu-item-hover-background: #D8F8E3; /** Item sob cursor/teclado em fundo secundário. */
   --ds-component-menu-item-selected-text: #166534; /** Marca do item selecionado no papel de ação. */
+  --ds-component-menu-item-disabled-text: #4B5563; /** Item indisponível no vocabulário disabled; fora das setas e sem hover. */
+  --ds-component-menu-item-pressed-background: #86EFAC; /** Item pressionado: um degrau além do hover, como no Button secundário. */
   --ds-component-menu-radius: 16px; /** Raio de superfície da marca. */
   --ds-component-search-field-background: #FFFFFF; /** Campo de busca elevado. */
   --ds-component-search-field-text: #14532D; /** Termo digitado com contraste principal. */
@@ -4871,6 +4887,8 @@
   --ds-component-menu-item-text: #F3EEE6; /** Item legível com contraste principal. */
   --ds-component-menu-item-hover-background: #223E2C; /** Item sob cursor/teclado em fundo secundário. */
   --ds-component-menu-item-selected-text: #9CCB9B; /** Marca do item selecionado no papel de ação. */
+  --ds-component-menu-item-disabled-text: #A79C8C; /** Item indisponível no vocabulário disabled; fora das setas e sem hover. */
+  --ds-component-menu-item-pressed-background: #294738; /** Item pressionado: um degrau além do hover, como no Button secundário. */
   --ds-component-menu-radius: 16px; /** Raio de superfície da marca. */
   --ds-component-search-field-background: #1B3324; /** Campo de busca elevado. */
   --ds-component-search-field-text: #F3EEE6; /** Termo digitado com contraste principal. */
@@ -5431,6 +5449,8 @@
   --ds-component-menu-item-text: #F3EEE6; /** Item legível com contraste principal. */
   --ds-component-menu-item-hover-background: #223E2C; /** Item sob cursor/teclado em fundo secundário. */
   --ds-component-menu-item-selected-text: #9CCB9B; /** Marca do item selecionado no papel de ação. */
+  --ds-component-menu-item-disabled-text: #A79C8C; /** Item indisponível no vocabulário disabled; fora das setas e sem hover. */
+  --ds-component-menu-item-pressed-background: #294738; /** Item pressionado: um degrau além do hover, como no Button secundário. */
   --ds-component-menu-radius: 16px; /** Raio de superfície da marca. */
   --ds-component-search-field-background: #1B3324; /** Campo de busca elevado. */
   --ds-component-search-field-text: #F3EEE6; /** Termo digitado com contraste principal. */

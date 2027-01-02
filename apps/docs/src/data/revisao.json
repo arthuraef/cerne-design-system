@@ -1,14 +1,18 @@
 {
   "titulo": "Revisão visual da rodada",
   "explicacao": "Superfícies afetadas pela mudança, agrupadas por tipo. Aprove olhando: alterne marca, claro/escuro e largura antes de publicar.",
-  "geradaEm": "2027-01-01",
+  "geradaEm": "2027-01-02",
   "base": "arquivos explícitos",
   "arquivos": [
     "packages/components/src/cerne.css",
     "packages/components/src/cerne.js",
-    "packages/react/src/Select.tsx",
-    "apps/docs/src/content/componentes/select.md",
-    "apps/docs/src/content/exemplos/lista-de-artigos-com-busca-e-filtros.md"
+    "packages/react/src/react.css",
+    "packages/tokens/src/component.tokens.json",
+    "apps/docs/src/content/componentes/menu.md",
+    "apps/docs/src/content/componentes/tree-view.md",
+    "apps/docs/src/content/componentes/icon-button.md",
+    "apps/docs/src/content/componentes/header.md",
+    "apps/docs/src/content/componentes/sidebar.md"
   ],
   "grupos": [
     {
@@ -18,23 +22,51 @@
       "superficies": [
         {
           "tipo": "componente",
-          "slug": "select",
-          "nome": "Select",
-          "href": "/componentes/select/",
-          "nota": ""
+          "slug": "header",
+          "nome": "Header",
+          "href": "/componentes/header/",
+          "nota": "Marca e links com alvo de 44px"
         },
         {
-          "tipo": "exemplo",
-          "slug": "configuracoes-de-notificacao-com-switches",
-          "nome": "Configurações de notificação com efeito imediato",
-          "href": "/exemplos/configuracoes-de-notificacao-com-switches/",
-          "nota": "Dependente: compõe com Select, que mudou nesta rodada."
+          "tipo": "componente",
+          "slug": "icon-button",
+          "nome": "IconButton",
+          "href": "/componentes/icon-button/",
+          "nota": "Hover não pinta mais o desabilitado"
         },
         {
-          "tipo": "exemplo",
-          "slug": "lista-de-artigos-com-busca-e-filtros",
-          "nome": "Lista de artigos com busca e filtros por tema",
-          "href": "/exemplos/lista-de-artigos-com-busca-e-filtros/",
+          "tipo": "componente",
+          "slug": "menu",
+          "nome": "Menu",
+          "href": "/componentes/menu/",
+          "nota": "Item desabilitado no núcleo (sem hover, setas pulam), pressed novo e alvo de 44px"
+        },
+        {
+          "tipo": "componente",
+          "slug": "sidebar",
+          "nome": "Sidebar",
+          "href": "/componentes/sidebar/",
+          "nota": "Item com alvo de 44px"
+        },
+        {
+          "tipo": "componente",
+          "slug": "tree-view",
+          "nome": "TreeView",
+          "href": "/componentes/tree-view/",
+          "nota": "Linha com alvo de 44px e raio concêntrico ao painel"
+        }
+      ]
+    },
+    {
+      "tipo": "documentacao",
+      "titulo": "Documentação",
+      "explicacao": "Texto ou página de docs mudou: confira se a explicação continua verdadeira diante do componente renderizado ao lado.",
+      "superficies": [
+        {
+          "tipo": "pagina",
+          "slug": "tokens",
+          "nome": "Tokens",
+          "href": "/tokens/",
           "nota": ""
         }
       ]

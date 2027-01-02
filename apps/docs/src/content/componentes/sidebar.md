@@ -15,11 +15,13 @@ tamanhos:
 estados:
   - "item atual com aria-current"
   - "hover"
+  - "item com alvo mínimo de 44px"
   - "seção vazia — Em curadoria, sem link falso"
 acessibilidade:
   - "nav rotulada; item atual anunciado"
   - "Some no mobile só com alternativa de navegação"
   - "Título de seção não é link disfarçado"
+  - "Item de navegação com alvo mínimo de 44px"
 tokens:
   - "component.sidebar.background"
   - "component.sidebar.border"
@@ -61,7 +63,7 @@ editorial — seções numeradas ou nomeadas; com busca — gatilho da CommandPa
 
 ## Estados
 
-item atual com aria-current; hover; seção vazia — Em curadoria, sem link falso.
+item atual com aria-current; hover; item com alvo mínimo de 44px; seção vazia — Em curadoria, sem link falso.
 
 ## Acessibilidade
 

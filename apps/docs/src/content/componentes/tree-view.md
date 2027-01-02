@@ -17,9 +17,11 @@ estados:
   - "expandido — filhos visíveis e chevron girado"
   - "recolhido — filhos ocultos"
   - "selecionado — aria-selected e destaque"
+  - "linha sob cursor/teclado — hover e foco visíveis, alvo de 44px"
 acessibilidade:
   - "Setas sobem/descem entre visíveis; direita expande ou entra; esquerda recolhe ou volta ao pai; Home/End às pontas; letra salta por typeahead"
   - "Um único ponto de Tab na árvore (roving tabindex)"
+  - "Linha com alvo mínimo de 44px e raio concêntrico ao painel"
   - "Expandido e selecionado anunciados por aria, não só pelo chevron"
 tokens:
   - "component.treeView.background"
@@ -64,7 +66,7 @@ Navegação e seleção única compartilham o mesmo contrato; múltipla seleçã
 
 ## Estados
 
-Expandido, recolhido e selecionado, sempre com estado aria correspondente.
+Expandido, recolhido e selecionado, sempre com estado aria correspondente. A linha tem alvo mínimo de 44px (o respiro de densidade sozinho dava ~37px) e raio concêntrico ao painel da árvore.
 
 ## Acessibilidade
 

@@ -14,10 +14,12 @@ tamanhos:
 estados:
   - "link atual com aria-current"
   - "hover e foco visíveis nos links"
+  - "marca e links com alvo mínimo de 44px"
 acessibilidade:
   - "nav rotulada como principal"
   - "Página atual com aria-current, não só cor"
   - "Ações só-ícone com nome acessível"
+  - "Marca e links de navegação com alvo mínimo de 44px"
 tokens:
   - "component.header.background"
   - "component.header.border"
@@ -58,7 +60,7 @@ padrão — marca, nav e ações; compacto mobile — marca e ícones numa linha
 
 ## Estados
 
-link atual com aria-current; hover e foco visíveis nos links.
+link atual com aria-current; hover e foco visíveis nos links; marca e links com alvo mínimo de 44px sem inflar a barra.
 
 ## Acessibilidade
 
