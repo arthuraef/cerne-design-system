@@ -86,6 +86,17 @@ const symbolInner = symbolSvg.replace(/<svg[^>]*>/, '').replace('</svg>', '');
       </div>
     </div>
     <script is:inline>
+      // Tabela mobile first: no celular a linha empilha como bloco
+      // rótulo/valor; o rótulo vem do cabeçalho da coluna.
+      document.querySelectorAll('table:not(.ds-data-grid__table)').forEach((table) => {
+        const headers = [...(table.tHead?.rows[0]?.cells ?? [])].map((th) => th.textContent.trim());
+        if (!headers.length) return;
+        [...(table.tBodies[0]?.rows ?? [])].forEach((row) => {
+          [...row.cells].forEach((cell, i) => {
+            if (i > 0 && headers[i] && !cell.hasAttribute('data-label')) cell.setAttribute('data-label', headers[i]);
+          });
+        });
+      });
       document.querySelector('[data-mode-toggle]')?.addEventListener('click', () => {
         const next = document.documentElement.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-mode', next);

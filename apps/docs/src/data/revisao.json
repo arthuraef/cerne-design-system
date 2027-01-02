@@ -5,14 +5,10 @@
   "base": "arquivos explícitos",
   "arquivos": [
     "packages/components/src/cerne.css",
-    "packages/components/src/cerne.js",
-    "packages/react/src/react.css",
-    "packages/tokens/src/component.tokens.json",
-    "apps/docs/src/content/componentes/menu.md",
-    "apps/docs/src/content/componentes/tree-view.md",
-    "apps/docs/src/content/componentes/icon-button.md",
-    "apps/docs/src/content/componentes/header.md",
-    "apps/docs/src/content/componentes/sidebar.md"
+    "apps/docs/src/styles/global.css",
+    "apps/docs/src/pages/tokens/index.astro",
+    "apps/docs/src/pages/fundamentos.astro",
+    "apps/docs/src/content/componentes/table.md"
   ],
   "grupos": [
     {
@@ -22,38 +18,17 @@
       "superficies": [
         {
           "tipo": "componente",
-          "slug": "header",
-          "nome": "Header",
-          "href": "/componentes/header/",
-          "nota": "Marca e links com alvo de 44px"
+          "slug": "table",
+          "nome": "Table",
+          "href": "/componentes/table/",
+          "nota": ""
         },
         {
-          "tipo": "componente",
-          "slug": "icon-button",
-          "nome": "IconButton",
-          "href": "/componentes/icon-button/",
-          "nota": "Hover não pinta mais o desabilitado"
-        },
-        {
-          "tipo": "componente",
-          "slug": "menu",
-          "nome": "Menu",
-          "href": "/componentes/menu/",
-          "nota": "Item desabilitado no núcleo (sem hover, setas pulam), pressed novo e alvo de 44px"
-        },
-        {
-          "tipo": "componente",
-          "slug": "sidebar",
-          "nome": "Sidebar",
-          "href": "/componentes/sidebar/",
-          "nota": "Item com alvo de 44px"
-        },
-        {
-          "tipo": "componente",
-          "slug": "tree-view",
-          "nome": "TreeView",
-          "href": "/componentes/tree-view/",
-          "nota": "Linha com alvo de 44px e raio concêntrico ao painel"
+          "tipo": "exemplo",
+          "slug": "tabela-de-pedidos-com-paginacao",
+          "nome": "Tabela de pedidos com status e paginação",
+          "href": "/exemplos/tabela-de-pedidos-com-paginacao/",
+          "nota": "Dependente: compõe com Table, que mudou nesta rodada."
         }
       ]
     },
@@ -62,6 +37,20 @@
       "titulo": "Documentação",
       "explicacao": "Texto ou página de docs mudou: confira se a explicação continua verdadeira diante do componente renderizado ao lado.",
       "superficies": [
+        {
+          "tipo": "pagina",
+          "slug": "fundamentos",
+          "nome": "Fundamentos",
+          "href": "/fundamentos/",
+          "nota": ""
+        },
+        {
+          "tipo": "pagina",
+          "slug": "index",
+          "nome": "Visão geral",
+          "href": "/",
+          "nota": ""
+        },
         {
           "tipo": "pagina",
           "slug": "tokens",

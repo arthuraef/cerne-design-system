@@ -265,3 +265,39 @@ test('contenção: nenhum exemplo vaza horizontalmente em 390px (claro e escuro)
     }
   } finally { await mobile.close(); }
 });
+
+test('tabela mobile first: empilha legível em 390px, sem coluna espremida (claro e escuro)', async () => {
+  // Regra do Arthur (02/01/2027): apresentação em tabela nunca quebra
+  // palavra a palavra no celular — linha vira bloco rótulo/valor.
+  const rotas = ['/tokens/', '/fundamentos/', '/governanca/', '/componentes/table/', '/componentes/tabs/', '/componentes/button/'];
+  const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  try {
+    for (const mode of ['light', 'dark']) {
+      for (const rota of rotas) {
+        await mobile.goto(base + rota, { waitUntil: 'networkidle' });
+        await mobile.evaluate((m) => { document.documentElement.dataset.mode = m; }, mode);
+        const medicao = await mobile.evaluate(() => {
+          const tabelas = [...document.querySelectorAll('table:not(.ds-data-grid__table):not(.ds-date-picker__grid)')];
+          const celulas = tabelas.flatMap((t) => [...t.querySelectorAll('tbody td, tbody th')]);
+          const visiveis = celulas.filter((c) => c.getClientRects().length && c.textContent.trim());
+          return {
+            scrollWidth: document.documentElement.scrollWidth,
+            tabelas: tabelas.length,
+            // Célula de valor legível: pelo menos 140px de largura útil.
+            estreitas: visiveis
+              .map((c) => ({ texto: c.textContent.trim().slice(0, 40), largura: Math.round(c.getBoundingClientRect().width) }))
+              .filter((c) => c.largura < 140 && c.texto.length > 14),
+            semRotulo: visiveis.filter((c, i, arr) => {
+              const linha = c.parentElement;
+              return [...linha.cells].indexOf(c) > 0 && c.closest('table').tHead && !c.hasAttribute('data-label') && !c.classList.contains('ds-table__empty');
+            }).length,
+          };
+        });
+        assert.ok(medicao.tabelas >= 1, `${rota} (${mode}) sem tabela para medir`);
+        assert.ok(medicao.scrollWidth <= 390, `${rota} (${mode}) vaza: scrollWidth ${medicao.scrollWidth} > 390`);
+        assert.deepEqual(medicao.estreitas, [], `${rota} (${mode}) célula espremida: ${JSON.stringify(medicao.estreitas.slice(0, 3))}`);
+        assert.equal(medicao.semRotulo, 0, `${rota} (${mode}) célula empilhada sem rótulo do cabeçalho`);
+      }
+    }
+  } finally { await mobile.close(); }
+});

@@ -1,9 +1,9 @@
 ---
 titulo: "Table"
-resumo: "Dados tabulares com caption, escopo, ordenação real e rolagem responsiva."
+resumo: "Dados tabulares mobile first: caption, escopo, ordenação real e, no compacto, linhas empilhadas como blocos rótulo/valor."
 status: "experimental"
 anatomia:
-  - "wrap — contêiner rolável focável em telas estreitas"
+  - "wrap — contêiner focável; no compacto a linha empilha, sem rolagem lateral"
   - "caption — título da tabela, sempre presente"
   - "header — th com scope=col e botão de ordenação opcional"
   - "rowHeader — th com scope=row quando a linha tem nome"
@@ -21,12 +21,12 @@ estados:
   - "ordenado crescente — aria-sort=ascending no cabeçalho"
   - "ordenado decrescente — aria-sort=descending"
   - "vazio — mensagem de estado vazio, sem tabela fantasma"
-  - "rolagem horizontal — contêiner focável com foco visível"
+  - "compacto — linha vira bloco empilhado rótulo/valor, cabeçalho ordenável vira controles"
 acessibilidade:
   - "caption nomeia a tabela; th com scope liga célula a coluna e linha"
   - "Ordenação é botão real no cabeçalho; aria-sort anuncia a direção"
   - "Números alinhados à direita com algarismos tabulares"
-  - "Contêiner rolável é focável e rotulado para teclado"
+  - "No compacto, rótulo de cada célula vem do cabeçalho (data-label); cabeçalho sem ordenação fica para tecnologia assistiva"
 tokens:
   - "component.table.background"
   - "component.table.header.background"
@@ -60,13 +60,16 @@ faca:
 naoFaca:
   - "Não use Table para layout de página"
   - "Não ordene só visualmente sem aria-sort"
-  - "Não esconda colunas essenciais no mobile sem alternativa"
+  - "Não esprema colunas no mobile nem esconda colunas essenciais sem alternativa — empilhe"
 ---
 
 ## Anatomia
 
-Contêiner rolável, `caption`, cabeçalhos com `scope`, células alinhadas por
-tipo e estado vazio dentro da própria tabela.
+Contêiner focável, `caption`, cabeçalhos com `scope`, células alinhadas por
+tipo e estado vazio dentro da própria tabela. Tabela é mobile first: no
+compacto cada linha vira um bloco empilhado — primeira célula como título,
+demais como pares rótulo/valor — e o cabeçalho ordenável continua visível
+como controles de ordenação.
 
 ## Variantes
 
@@ -75,8 +78,8 @@ ordenável com botão real que ordena as linhas do exemplo.
 
 ## Estados
 
-`aria-sort` marca coluna e direção; vazio explica e orienta; rolagem
-horizontal acontece no contêiner focável, não na página inteira.
+`aria-sort` marca coluna e direção; vazio explica e orienta; no compacto a linha empilha
+como bloco legível, sem rolagem lateral e sem coluna espremida.
 
 ## Acessibilidade
 

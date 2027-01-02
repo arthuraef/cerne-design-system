@@ -55,6 +55,20 @@ são gerados — nunca edite à mão. Evals não alegam desempenho de agente sem
 execução real registrada. As 15 decisões tomadas estão em
 `docs/decisoes-pendentes.md` e no ADR-0014.
 
+## Tabelas são mobile first (Arthur, 02/01/2027)
+
+Toda apresentação em estilo tabela — docs, revisão, exemplos e o
+componente Table — nasce mobile first: no compacto, cada linha vira um
+bloco empilhado legível (primeira célula como título, descrição em
+largura legível, demais células como pares rótulo/valor com o rótulo do
+cabeçalho), nunca colunas espremidas quebrando palavra, hex ou
+referência no meio, e nunca scroll lateral na página. Desktop mantém a
+tabela quando ela cabe bem (pode passar da coluna de texto, sem scroll
+lateral). Exceção declarada: DataGrid é ferramenta de trabalho com
+seleção em grade, não apresentação — mantém rolagem contida no próprio
+contêiner. Tabela nova sem empilhamento no compacto não entra; o gate
+visual mede isso em 390px.
+
 ## Loop de autocorreção (agente)
 
 Após qualquer mudança, rode `npm run test:changed` (detecta o que mudou

@@ -151,6 +151,19 @@ function sortValue(cell) {
 }
 
 function initTables(scope) {
+  // Tabela mobile first: no compacto a linha empilha como bloco rótulo/valor;
+  // o rótulo de cada célula vem do cabeçalho da coluna (data-label).
+  scope.querySelectorAll('table.ds-table:not(.ds-data-grid__table)').forEach((table) => {
+    const headers = [...(table.tHead?.rows[0]?.cells ?? [])].map((th) => th.textContent.trim());
+    if (!headers.length) return;
+    [...(table.tBodies[0]?.rows ?? [])].forEach((row) => {
+      [...row.cells].forEach((cell, i) => {
+        if (i > 0 && headers[i] && !cell.hasAttribute('data-label') && !cell.classList.contains('ds-table__empty')) {
+          cell.setAttribute('data-label', headers[i]);
+        }
+      });
+    });
+  });
   scope.querySelectorAll('table[data-ds-table]').forEach((table) => {
     const body = table.tBodies[0];
     if (!body) return;

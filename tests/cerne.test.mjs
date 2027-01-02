@@ -586,7 +586,7 @@ test('previews vivos presentes nas páginas de componente e padrões', () => {
     'tokens/index.html': ['component.button.primary.background', 'Justificativa'],
   };
   for (const [page, terms] of Object.entries(expect)) {
-    const html = readFileSync(path.join(distDir, page), 'utf8');
+    const html = readFileSync(path.join(distDir, page), 'utf8').replaceAll('<wbr>', '');
     for (const term of terms) assert.ok(html.includes(term), `${page} sem "${term}"`);
     if (page.startsWith('componentes/') || page === 'padroes/index.html') {
       assert.ok(html.includes('data-set-brand="cerne"'), `${page} sem seletor de marca`);

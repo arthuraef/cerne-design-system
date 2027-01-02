@@ -1147,6 +1147,57 @@ th.ds-table__numeric, td.ds-table__numeric { text-align: right; }
 .ds-table th[aria-sort='ascending'] .ds-table__sort-icon { transform: rotate(180deg); }
 .ds-table__empty { text-align: center; color: var(--ds-component-table-empty-text); padding: 32px 16px; }
 
+/* Tabela é mobile first (Arthur, 02/01/2027): no compacto, apresentação em
+   tabela nunca espreme colunas até quebrar palavra a palavra — cada linha
+   vira um bloco empilhado, primeira célula como título e as demais como
+   pares rótulo/valor (rótulo via data-label, que o cerne.js preenche a
+   partir do cabeçalho; sem JS, o valor empilha em largura total).
+   O cabeçalho ordenável continua visível como controles de ordenação;
+   sem ordenação, ele fica só para tecnologia assistiva.
+   Exceção declarada: DataGrid é ferramenta de trabalho (seleção em grade),
+   não apresentação — mantém rolagem contida no próprio contêiner. */
+@media (max-width: 640px) {
+  .ds-table-wrap:has(> .ds-table:not(.ds-data-grid__table)) { overflow-x: visible; }
+  .ds-table:not(.ds-data-grid__table) { display: block; }
+  .ds-table:not(.ds-data-grid__table) caption { display: block; }
+  .ds-table:not(.ds-data-grid__table) thead:not(:has(.ds-table__sort)) {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  .ds-table:not(.ds-data-grid__table) thead:has(.ds-table__sort) { display: block; }
+  .ds-table:not(.ds-data-grid__table) thead:has(.ds-table__sort) tr {
+    display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 10px 16px;
+    border-bottom: var(--ds-border-width-subtle) solid var(--ds-component-table-border);
+  }
+  .ds-table:not(.ds-data-grid__table) thead:has(.ds-table__sort) th { border-bottom: 0; padding: 0; background: transparent; }
+  .ds-table:not(.ds-data-grid__table) thead th:not(:has(.ds-table__sort)) { display: none; }
+  .ds-table:not(.ds-data-grid__table) tbody { display: block; }
+  .ds-table:not(.ds-data-grid__table) tbody tr {
+    display: grid; gap: 6px; padding: 14px 16px;
+    border-bottom: var(--ds-border-width-subtle) solid var(--ds-component-table-border);
+  }
+  .ds-table:not(.ds-data-grid__table) tbody tr:last-child { border-bottom: 0; }
+  .ds-table:not(.ds-data-grid__table) tbody th,
+  .ds-table:not(.ds-data-grid__table) tbody td {
+    display: block;
+    border-bottom: 0; padding: 0; text-align: left; overflow-wrap: break-word;
+  }
+  .ds-table:not(.ds-data-grid__table) tbody td[data-label]::before,
+  .ds-table:not(.ds-data-grid__table) tbody th[data-label]::before {
+    content: attr(data-label);
+    display: block; margin-bottom: 2px;
+    font-size: .72rem; font-weight: var(--ds-font-weight-bold);
+    letter-spacing: .08em; text-transform: uppercase;
+    color: var(--ds-component-table-secondary-text);
+  }
+  /* Primeira célula é o título do bloco: largura total, sem rótulo. */
+  .ds-table:not(.ds-data-grid__table) tbody tr > :first-child {
+    display: block; font-weight: var(--ds-font-weight-bold); font-size: 1.02em;
+  }
+  .ds-table:not(.ds-data-grid__table) tbody tr > :first-child::before { content: none; }
+  .ds-table:not(.ds-data-grid__table) .ds-table__empty { display: block; text-align: center; }
+  .ds-table:not(.ds-data-grid__table) .ds-table__empty::before { content: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ds-radio__circle::before, .ds-switch__track, .ds-switch__track::before,
   .ds-accordion__icon, .ds-table__sort-icon { transition: none; }

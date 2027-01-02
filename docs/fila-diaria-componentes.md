@@ -6,6 +6,7 @@ Rotina pedida por Arthur em 23/12/2026: todos os dias às 8h30 (America/Recife),
 _(fila vazia em 02/01/2027 — próxima rodada audita componentes ainda não revisados nesta rotina)_
 
 ## Feitos
+- [x] 02/01/2027 Tabelas mobile first (ordem do Arthur): apresentação em tabela empilha como bloco rótulo/valor no compacto — docs (tokens/fundamentos/governança/componentes/markdown), núcleo `ds-table` e React; regra permanente no AGENTS.md e em Fundamentos; gate visual em 390px claro/escuro; DataGrid exceção declarada (ferramenta, rolagem contida)
 - [x] 02/01/2027 Menu: item disabled no núcleo (token `itemDisabledText`, sem hover, setas/clique pulam; React alinhado no mesmo token) e pressed auditado/corrigido (`itemPressedBackground`, núcleo + `data-pressed`); item com alvo de 44px; 2 tokens novos (417 no total)
 - [x] 02/01/2027 TreeView: linha com alvo de 44px (era ~37px) e raio concêntrico via `--ds-nested-radius` publicado pelo painel
 - [x] 02/01/2027 IconButton/Header/Sidebar: hover não pinta mais disabled (núcleo, CodeBlock e React `data-disabled`); marca e link do Header e item da Sidebar com alvo de 44px

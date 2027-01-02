@@ -107,18 +107,61 @@ table.tokens-contrast th:nth-child(3) { width: 30%; }
 table.tokens-contrast th:nth-child(4) { width: 14%; }
 table.tokens-contrast th:nth-child(5) { width: 12%; }
 @media (max-width: 760px) {
-  .docs-table { font-size: .8rem; }
-  .docs-table th, .docs-table td { padding: 8px 7px; }
+  /* Tabela é mobile first (Arthur, 02/01/2027): no celular nenhuma
+     apresentação em tabela espreme colunas — cada linha vira um bloco
+     empilhado, primeira célula como título, descrição em largura legível
+     e as demais como pares rótulo/valor (rótulo do cabeçalho, via
+     data-label preenchido no Base.astro; sem JS, valor em largura total).
+     Vale para tokens, fundamentos, governança, componentes e tabelas de
+     markdown. Desktop mantém a tabela larga sem scroll lateral. */
+  .table-scroll { width: 100%; margin-left: 0; transform: none; }
+  .wrap table:not(.tokens-used):not(.ds-data-grid__table) { display: block; width: 100%; font-size: .92rem; }
+  .wrap table:not(.tokens-used):not(.ds-data-grid__table) thead:not(:has(.ds-table__sort)) {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  .wrap table:not(.tokens-used):not(.ds-data-grid__table) thead:has(.ds-table__sort) { display: block; }
+  .wrap table:not(.tokens-used):not(.ds-data-grid__table) thead:has(.ds-table__sort) tr {
+    display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 10px 2px;
+    border-bottom: 1px solid var(--line);
+  }
+  .wrap table:not(.tokens-used):not(.ds-data-grid__table) thead:has(.ds-table__sort) th {
+    border-bottom: 0; padding: 0; background: transparent; width: auto;
+  }
+  .wrap table:not(.tokens-used):not(.ds-data-grid__table) thead th:not(:has(.ds-table__sort)) { display: none; }
+  .wrap table:not(.tokens-used):not(.ds-data-grid__table) tbody { display: block; }
+  .wrap table:not(.tokens-used):not(.ds-data-grid__table) tbody tr {
+    display: grid; gap: 6px; padding: 14px 2px; border-bottom: 1px solid var(--line);
+  }
+  .wrap table:not(.tokens-used):not(.ds-data-grid__table) tbody th,
+  .wrap table:not(.tokens-used):not(.ds-data-grid__table) tbody td {
+    display: block; width: auto; border-bottom: 0; padding: 0;
+    text-align: left; overflow-wrap: break-word;
+  }
+  .wrap table:not(.tokens-used):not(.ds-data-grid__table) tbody td[data-label]::before,
+  .wrap table:not(.tokens-used):not(.ds-data-grid__table) tbody th[data-label]::before {
+    content: attr(data-label);
+    display: block; margin-bottom: 2px;
+    font-size: .68rem; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .wrap table:not(.tokens-used):not(.ds-data-grid__table) tbody tr > :first-child {
+    display: block; font-weight: 700; font-size: 1rem;
+  }
+  .wrap table:not(.tokens-used):not(.ds-data-grid__table) tbody tr > :first-child::before { content: none; }
+  .wrap table:not(.tokens-used):not(.ds-data-grid__table) td code { overflow-wrap: anywhere; }
   .docs-table td code { font-size: .92em; }
   .swatch { width: 14px; height: 14px; margin-right: 5px; }
-  /* Tokens usados no celular: cinco colunas não cabem sem scroll lateral,
-     então cada token empilha — nome, variável CSS e as três marcas lado a lado. */
+  /* Tokens usados no celular: cada token empilha — nome, variável CSS e
+     as três marcas como pares rótulo/valor (valor longo, como pilha de
+     fontes, não cabe em três colunas lado a lado). */
+  table.tokens-used { display: block; width: 100%; }
   table.tokens-used thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  table.tokens-used tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; padding: 12px 2px; border-bottom: 1px solid var(--line); }
-  table.tokens-used tbody td { border-bottom: 0; padding: 1px 0; }
-  table.tokens-used td:nth-child(1) { grid-column: 1 / -1; font-size: .95rem; }
-  table.tokens-used td:nth-child(2) { grid-column: 1 / -1; color: var(--muted); margin-bottom: 8px; }
-  table.tokens-used td:nth-child(n+3)::before { content: attr(data-brand); display: block; font-size: .58rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; color: var(--muted); margin-bottom: 3px; }
+  table.tokens-used tbody { display: block; }
+  table.tokens-used tbody tr { display: grid; gap: 6px; padding: 14px 2px; border-bottom: 1px solid var(--line); }
+  table.tokens-used tbody td { display: block; width: auto; border-bottom: 0; padding: 0; overflow-wrap: break-word; }
+  table.tokens-used td:nth-child(1) { font-weight: 700; font-size: 1rem; }
+  table.tokens-used td:nth-child(2) { color: var(--muted); margin-bottom: 4px; }
+  table.tokens-used td:nth-child(n+3)::before { content: attr(data-brand); display: block; margin-bottom: 2px; font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 }
 code { font-family: var(--mono); font-size: .86em; background: var(--accent-soft); padding: 1px 6px; border-radius: 5px; }
 .swatch { display: inline-block; width: 18px; height: 18px; border-radius: 5px; border: 1px solid var(--line); vertical-align: -4px; margin-right: 8px; }

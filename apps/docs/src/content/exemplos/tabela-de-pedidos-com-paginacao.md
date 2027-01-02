@@ -11,7 +11,7 @@ componentes:
 ```html
 <section class="ds-stack" aria-labelledby="pedidos-titulo">
   <h2 id="pedidos-titulo">Pedidos recentes</h2>
-  <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Pedidos recentes, tabela rolável" style="width:100%">
+  <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Pedidos recentes" style="width:100%">
     <table class="ds-table ds-table--zebra">
       <caption>Pedidos de 22 a 29 de dezembro de 2026, página 2 de 6</caption>
       <thead>

@@ -7,7 +7,7 @@
   "licenca": "MIT",
   "idioma": "pt-BR",
   "geradoDe": "fontes reais do repositório (tokens JSON, páginas de componente, registro, CSS) via tools/generate-manifest.mjs — não editar à mão",
-  "hashDasFontes": "372010ef13182b3959c5bd8987e8bb3e7387d4774b7419e0518cc6e10c40778d",
+  "hashDasFontes": "ad7f12bf94a43ba642dee3e1e5771ac614c115f01d3bfb0155e797e5956ed9aa",
   "contextoPublicado": {
     "documentacao": "https://arthuraef.github.io/cerne-design-system/",
     "paginaParaAgentes": "https://arthuraef.github.io/cerne-design-system/agentes/",
@@ -1458,9 +1458,9 @@
       "slug": "table",
       "nome": "Table",
       "status": "experimental",
-      "resumo": "Dados tabulares com caption, escopo, ordenação real e rolagem responsiva.",
+      "resumo": "Dados tabulares mobile first: caption, escopo, ordenação real e, no compacto, linhas empilhadas como blocos rótulo/valor.",
       "anatomia": [
-        "wrap — contêiner rolável focável em telas estreitas",
+        "wrap — contêiner focável; no compacto a linha empilha, sem rolagem lateral",
         "caption — título da tabela, sempre presente",
         "header — th com scope=col e botão de ordenação opcional",
         "rowHeader — th com scope=row quando a linha tem nome",
@@ -1481,13 +1481,13 @@
         "ordenado crescente — aria-sort=ascending no cabeçalho",
         "ordenado decrescente — aria-sort=descending",
         "vazio — mensagem de estado vazio, sem tabela fantasma",
-        "rolagem horizontal — contêiner focável com foco visível"
+        "compacto — linha vira bloco empilhado rótulo/valor, cabeçalho ordenável vira controles"
       ],
       "acessibilidade": [
         "caption nomeia a tabela; th com scope liga célula a coluna e linha",
         "Ordenação é botão real no cabeçalho; aria-sort anuncia a direção",
         "Números alinhados à direita com algarismos tabulares",
-        "Contêiner rolável é focável e rotulado para teclado"
+        "No compacto, rótulo de cada célula vem do cabeçalho (data-label); cabeçalho sem ordenação fica para tecnologia assistiva"
       ],
       "tokens": [
         "component.table.background",
@@ -1527,7 +1527,7 @@
       "naoFaca": [
         "Não use Table para layout de página",
         "Não ordene só visualmente sem aria-sort",
-        "Não esconda colunas essenciais no mobile sem alternativa"
+        "Não esprema colunas no mobile nem esconda colunas essenciais sem alternativa — empilhe"
       ],
       "classes": [
         "ds-table",
