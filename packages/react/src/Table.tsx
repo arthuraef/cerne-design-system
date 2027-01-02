@@ -1,6 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react';
 /** Table (table.md): caption, scope, ordenação real com aria-sort, mobile first: no compacto a linha empilha como bloco
- * rótulo/valor (data-label da coluna), nunca coluna espremida. Semântica de tabela nativa, sem role=grid. */
+ * linha de lista enxuta (data-label inline só quando ambíguo), nunca coluna espremida. Semântica de tabela nativa, sem role=grid. */
 export interface CerneTableColumn { id:string; label:ReactNode; numeric?:boolean; sortable?:boolean; sortValue?:(row:Record<string,ReactNode>)=>string|number }
 export interface CerneTableProps { caption:ReactNode; columns:CerneTableColumn[]; rows:Record<string,ReactNode>[]; rowHeaderId?:string; density?:'compact'|'default'|'comfortable'; zebra?:boolean; emptyText?:ReactNode }
 export function CerneTable({caption,columns,rows,rowHeaderId,density='default',zebra=false,emptyText='Nenhum registro.'}:CerneTableProps){

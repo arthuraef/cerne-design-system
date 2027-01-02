@@ -59,9 +59,12 @@ execução real registrada. As 15 decisões tomadas estão em
 
 Toda apresentação em estilo tabela — docs, revisão, exemplos e o
 componente Table — nasce mobile first: no compacto, cada linha vira um
-bloco empilhado legível (primeira célula como título, descrição em
-largura legível, demais células como pares rótulo/valor com o rótulo do
-cabeçalho), nunca colunas espremidas quebrando palavra, hex ou
+linha de lista enxuta (primeira célula como título à esquerda, metadado
+principal à direita na mesma linha, demais agrupados em duas colunas;
+rótulo de coluna nunca repetido em caixa alta por linha — inline e
+secundário só quando o valor é ambíguo, badge se explica sozinho; uma só
+superfície com borda, nada de caixa dentro de caixa, controles de prévia
+em segmentado compacto), nunca colunas espremidas quebrando palavra, hex ou
 referência no meio, e nunca scroll lateral na página. Desktop mantém a
 tabela quando ela cabe bem (pode passar da coluna de texto, sem scroll
 lateral). Sem exceção: DataGrid também cabe na largura (layout fixo, células

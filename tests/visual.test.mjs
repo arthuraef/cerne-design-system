@@ -346,3 +346,35 @@ test('nunca rolagem dentro de seção em 390px (claro e escuro)', async () => {
     }
   } finally { await mobile.close(); }
 });
+
+test('densidade mobile: linha de tabela simples é enxuta em 390px (claro e escuro)', async () => {
+  // Arthur, 02/01/2027: "isso ainda está amador" — linha com poucos campos
+  // é linha de lista (título + metadados), não formulário com rótulo em
+  // caixa alta repetido. Gate: linha de até 3 células ≤ 84px de altura e
+  // nenhum rótulo ::before em bloco/caixa alta.
+  const rotas = ['/componentes/table/', '/exemplos/tabela-de-pedidos-com-paginacao/', '/revisao/'];
+  const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  try {
+    for (const mode of ['light', 'dark']) {
+      for (const rota of rotas) {
+        await mobile.goto(base + rota, { waitUntil: 'networkidle' });
+        await mobile.evaluate((m) => { document.documentElement.dataset.mode = m; }, mode);
+        await mobile.waitForTimeout(150);
+        const medicao = await mobile.evaluate(() => {
+          const linhas = [...document.querySelectorAll('.ds-table:not(.ds-data-grid__table) tbody tr')]
+            .filter((tr) => tr.getClientRects().length && tr.cells.length <= 3 && !tr.querySelector('.ds-table__empty'));
+          const alturas = linhas.map((tr) => Math.round(tr.getBoundingClientRect().height));
+          const rotulosBloco = [...document.querySelectorAll('.ds-table tbody td[data-label], .ds-table tbody th[data-label]')]
+            .filter((c) => {
+              const s = getComputedStyle(c, '::before');
+              return s.content !== 'none' && (s.display === 'block' || s.textTransform === 'uppercase');
+            }).length;
+          return { alturas, rotulosBloco, scrollWidth: document.documentElement.scrollWidth };
+        });
+        assert.ok(medicao.scrollWidth <= 390, `${rota} (${mode}) vaza: ${medicao.scrollWidth}`);
+        assert.equal(medicao.rotulosBloco, 0, `${rota} (${mode}) rótulo em bloco/caixa alta repetido por linha`);
+        for (const h of medicao.alturas) assert.ok(h <= 84, `${rota} (${mode}) linha simples com ${h}px — esparsa demais`);
+      }
+    }
+  } finally { await mobile.close(); }
+});

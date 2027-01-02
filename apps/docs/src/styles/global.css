@@ -115,41 +115,47 @@ table.tokens-contrast th:nth-child(5) { width: 12%; }
      Vale para tokens, fundamentos, governança, componentes e tabelas de
      markdown. Desktop mantém a tabela larga sem scroll lateral. */
   .table-scroll { width: 100%; margin-left: 0; transform: none; }
-  .wrap table:not(.tokens-used):not(.ds-data-grid__table) { display: block; width: 100%; font-size: .92rem; }
-  .wrap table:not(.tokens-used):not(.ds-data-grid__table) thead:not(:has(.ds-table__sort)) {
+  .wrap table:not(.tokens-used):not(.ds-table) { display: block; width: 100%; font-size: .92rem; }
+  .wrap table:not(.tokens-used):not(.ds-table) thead:not(:has(.ds-table__sort)) {
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
   }
-  .wrap table:not(.tokens-used):not(.ds-data-grid__table) thead:has(.ds-table__sort) { display: block; }
-  .wrap table:not(.tokens-used):not(.ds-data-grid__table) thead:has(.ds-table__sort) tr {
+  .wrap table:not(.tokens-used):not(.ds-table) thead:has(.ds-table__sort) { display: block; }
+  .wrap table:not(.tokens-used):not(.ds-table) thead:has(.ds-table__sort) tr {
     display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 10px 2px;
     border-bottom: 1px solid var(--line);
   }
-  .wrap table:not(.tokens-used):not(.ds-data-grid__table) thead:has(.ds-table__sort) th {
+  .wrap table:not(.tokens-used):not(.ds-table) thead:has(.ds-table__sort) th {
     border-bottom: 0; padding: 0; background: transparent; width: auto;
   }
-  .wrap table:not(.tokens-used):not(.ds-data-grid__table) thead th:not(:has(.ds-table__sort)) { display: none; }
-  .wrap table:not(.tokens-used):not(.ds-data-grid__table) tbody { display: block; }
-  .wrap table:not(.tokens-used):not(.ds-data-grid__table) tbody tr {
-    display: grid; gap: 4px; padding: 12px 2px; line-height: 1.45;
+  .wrap table:not(.tokens-used):not(.ds-table) thead th:not(:has(.ds-table__sort)) { display: none; }
+  .wrap table:not(.tokens-used):not(.ds-table) tbody { display: block; }
+  .wrap table:not(.tokens-used):not(.ds-table) tbody tr {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 16px; row-gap: 3px; padding: 11px 2px; line-height: 1.4;
+    align-items: baseline;
     border-bottom: 1px solid var(--line);
   }
-  .wrap table:not(.tokens-used):not(.ds-data-grid__table) tbody th,
-  .wrap table:not(.tokens-used):not(.ds-data-grid__table) tbody td {
+  /* Título e descrição em largura total; metadados em duas colunas. */
+  .wrap table:not(.tokens-used):not(.ds-table) tbody tr > :first-child { grid-column: 1 / -1; }
+  .wrap table:not(.tokens-used):not(.ds-table) tbody tr > :nth-child(2):not(:has(.ds-badge)) { grid-column: 1 / -1; color: var(--muted); }
+  .wrap table:not(.tokens-used):not(.ds-table) tbody th,
+  .wrap table:not(.tokens-used):not(.ds-table) tbody td {
     display: block; width: auto; border-bottom: 0; padding: 0;
     text-align: left; overflow-wrap: break-word;
   }
-  .wrap table:not(.tokens-used):not(.ds-data-grid__table) tbody td[data-label]::before,
-  .wrap table:not(.tokens-used):not(.ds-data-grid__table) tbody th[data-label]::before {
-    content: attr(data-label);
-    display: block; margin-bottom: 2px;
-    font-size: .68rem; font-weight: 700; letter-spacing: .08em;
-    text-transform: uppercase; color: var(--muted);
+  /* Rótulo inline e secundário, nunca caixa alta repetida por linha. */
+  .wrap table:not(.tokens-used):not(.ds-table) tbody td[data-label]::before,
+  .wrap table:not(.tokens-used):not(.ds-table) tbody th[data-label]::before {
+    content: attr(data-label) " ";
+    font-size: .84em; color: var(--muted);
   }
-  .wrap table:not(.tokens-used):not(.ds-data-grid__table) tbody tr > :first-child {
-    display: block; font-weight: 700; font-size: 1rem;
+  .wrap table:not(.tokens-used):not(.ds-table) tbody td:has(.ds-badge)::before { content: none; }
+  .wrap table:not(.tokens-used):not(.ds-table) tbody tr > :nth-child(2)::before { content: none; }
+  .wrap table:not(.tokens-used):not(.ds-table) tbody tr > :first-child {
+    display: block; font-weight: 650; font-size: .98rem;
   }
-  .wrap table:not(.tokens-used):not(.ds-data-grid__table) tbody tr > :first-child::before { content: none; }
-  .wrap table:not(.tokens-used):not(.ds-data-grid__table) td code { overflow-wrap: anywhere; }
+  .wrap table:not(.tokens-used):not(.ds-table) tbody tr > :first-child::before { content: none; }
+  .wrap table:not(.tokens-used):not(.ds-table) td code { overflow-wrap: anywhere; }
   .docs-table td code { font-size: .92em; }
   .swatch { width: 14px; height: 14px; margin-right: 5px; }
   /* Tokens usados no celular: cada token empilha — nome, variável CSS e
@@ -158,11 +164,11 @@ table.tokens-contrast th:nth-child(5) { width: 12%; }
   table.tokens-used { display: block; width: 100%; }
   table.tokens-used thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   table.tokens-used tbody { display: block; }
-  table.tokens-used tbody tr { display: grid; gap: 4px; padding: 12px 2px; line-height: 1.45; border-bottom: 1px solid var(--line); }
+  table.tokens-used tbody tr { display: grid; gap: 2px; padding: 11px 2px; line-height: 1.4; border-bottom: 1px solid var(--line); }
   table.tokens-used tbody td { display: block; width: auto; border-bottom: 0; padding: 0; overflow-wrap: break-word; }
-  table.tokens-used td:nth-child(1) { font-weight: 700; font-size: 1rem; }
+  table.tokens-used td:nth-child(1) { font-weight: 650; font-size: .98rem; }
   table.tokens-used td:nth-child(2) { color: var(--muted); margin-bottom: 4px; }
-  table.tokens-used td:nth-child(n+3)::before { content: attr(data-brand); display: block; margin-bottom: 2px; font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  table.tokens-used td:nth-child(n+3)::before { content: attr(data-brand) " "; font-size: .84em; color: var(--muted); }
 }
 code { font-family: var(--mono); font-size: .86em; background: var(--accent-soft); padding: 1px 6px; border-radius: 5px; }
 .swatch { display: inline-block; width: 18px; height: 18px; border-radius: 5px; border: 1px solid var(--line); vertical-align: -4px; margin-right: 8px; }

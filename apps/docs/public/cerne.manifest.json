@@ -7,7 +7,7 @@
   "licenca": "MIT",
   "idioma": "pt-BR",
   "geradoDe": "fontes reais do repositório (tokens JSON, páginas de componente, registro, CSS) via tools/generate-manifest.mjs — não editar à mão",
-  "hashDasFontes": "f1660130b7c4bd8dd122400b9249d3ce4fb7fcf128e316a21ad23f40e440077b",
+  "hashDasFontes": "6f1fe8eb0d4b694f4af3a16e73a87b30512e54631ac8b67afb0f05887902d4a3",
   "contextoPublicado": {
     "documentacao": "https://arthuraef.github.io/cerne-design-system/",
     "paginaParaAgentes": "https://arthuraef.github.io/cerne-design-system/agentes/",
@@ -1458,7 +1458,7 @@
       "slug": "table",
       "nome": "Table",
       "status": "experimental",
-      "resumo": "Dados tabulares mobile first: caption, escopo, ordenação real e, no compacto, linhas empilhadas como blocos rótulo/valor.",
+      "resumo": "Dados tabulares mobile first: caption, escopo, ordenação real e, no compacto, linha de lista enxuta — título, metadado à direita e os demais agrupados.",
       "anatomia": [
         "wrap — contêiner focável; no compacto a linha empilha, sem rolagem lateral",
         "caption — título da tabela, sempre presente",
@@ -1481,7 +1481,7 @@
         "ordenado crescente — aria-sort=ascending no cabeçalho",
         "ordenado decrescente — aria-sort=descending",
         "vazio — mensagem de estado vazio, sem tabela fantasma",
-        "compacto — linha vira bloco empilhado rótulo/valor, cabeçalho ordenável vira controles"
+        "compacto — linha de lista enxuta, cabeçalho ordenável vira controles"
       ],
       "acessibilidade": [
         "caption nomeia a tabela; th com scope liga célula a coluna e linha",

@@ -1,6 +1,6 @@
 ---
 titulo: "Table"
-resumo: "Dados tabulares mobile first: caption, escopo, ordenação real e, no compacto, linhas empilhadas como blocos rótulo/valor."
+resumo: "Dados tabulares mobile first: caption, escopo, ordenação real e, no compacto, linha de lista enxuta — título, metadado à direita e os demais agrupados."
 status: "experimental"
 anatomia:
   - "wrap — contêiner focável; no compacto a linha empilha, sem rolagem lateral"
@@ -21,7 +21,7 @@ estados:
   - "ordenado crescente — aria-sort=ascending no cabeçalho"
   - "ordenado decrescente — aria-sort=descending"
   - "vazio — mensagem de estado vazio, sem tabela fantasma"
-  - "compacto — linha vira bloco empilhado rótulo/valor, cabeçalho ordenável vira controles"
+  - "compacto — linha de lista enxuta, cabeçalho ordenável vira controles"
 acessibilidade:
   - "caption nomeia a tabela; th com scope liga célula a coluna e linha"
   - "Ordenação é botão real no cabeçalho; aria-sort anuncia a direção"
@@ -67,9 +67,14 @@ naoFaca:
 
 Contêiner focável, `caption`, cabeçalhos com `scope`, células alinhadas por
 tipo e estado vazio dentro da própria tabela. Tabela é mobile first: no
-compacto cada linha vira um bloco empilhado — primeira célula como título,
-demais como pares rótulo/valor — e o cabeçalho ordenável continua visível
-como controles de ordenação.
+compacto cada linha vira uma linha de lista enxuta: primeira célula como
+título à esquerda, o metadado principal à direita na mesma linha e os
+demais agrupados em duas colunas logo abaixo. Rótulo de coluna não se
+repete em caixa alta por linha — quando o valor é ambíguo, o rótulo vai
+inline e secundário ("Tokens 13"); badge se explica sozinho. A associação
+cabeçalho/célula continua na semântica da tabela para tecnologia
+assistiva. O cabeçalho ordenável continua visível como controles de
+ordenação. Uma só superfície com borda: nada de caixa dentro de caixa.
 
 ## Variantes
 

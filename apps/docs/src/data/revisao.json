@@ -5,11 +5,10 @@
   "base": "arquivos explícitos",
   "arquivos": [
     "packages/components/src/cerne.css",
-    "packages/components/src/cerne.js",
-    "apps/docs/src/pages/revisao.astro",
+    "apps/docs/src/content/componentes/table.md",
+    "apps/docs/src/content/exemplos/tabela-de-pedidos-com-paginacao.md",
     "apps/docs/src/components/Preview.astro",
-    "apps/docs/src/styles/global.css",
-    "apps/docs/src/pages/fundamentos.astro"
+    "apps/docs/src/pages/revisao.astro"
   ],
   "grupos": [
     {
@@ -19,24 +18,17 @@
       "superficies": [
         {
           "tipo": "componente",
-          "slug": "button",
-          "nome": "Button",
-          "href": "/componentes/button/",
-          "nota": "Superfície representativa: o núcleo (CSS/JS ou tokens) mudou e ela mostra o efeito."
+          "slug": "table",
+          "nome": "Table",
+          "href": "/componentes/table/",
+          "nota": ""
         },
         {
-          "tipo": "componente",
-          "slug": "menu",
-          "nome": "Menu",
-          "href": "/componentes/menu/",
-          "nota": "Superfície representativa: o núcleo (CSS/JS ou tokens) mudou e ela mostra o efeito."
-        },
-        {
-          "tipo": "componente",
-          "slug": "tabs",
-          "nome": "Tabs",
-          "href": "/componentes/tabs/",
-          "nota": "Superfície representativa: o núcleo (CSS/JS ou tokens) mudou e ela mostra o efeito."
+          "tipo": "exemplo",
+          "slug": "tabela-de-pedidos-com-paginacao",
+          "nome": "Tabela de pedidos com status e paginação",
+          "href": "/exemplos/tabela-de-pedidos-com-paginacao/",
+          "nota": ""
         }
       ]
     },
@@ -45,13 +37,6 @@
       "titulo": "Documentação",
       "explicacao": "Texto ou página de docs mudou: confira se a explicação continua verdadeira diante do componente renderizado ao lado.",
       "superficies": [
-        {
-          "tipo": "pagina",
-          "slug": "fundamentos",
-          "nome": "Fundamentos",
-          "href": "/fundamentos/",
-          "nota": ""
-        },
         {
           "tipo": "pagina",
           "slug": "index",

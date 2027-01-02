@@ -9,7 +9,7 @@ const { label } = Astro.props;
     <span class="preview-label">Preview vivo — mesma marcação, três marcas, claro e escuro</span>
     <div class="brand-switch" role="group" aria-label="Selecionar marca">
       {brands.map((b, i) => (
-        <button type="button" data-set-brand={b.id} aria-pressed={i === 0 ? 'true' : 'false'}>{b.name}</button>
+        <button type="button" data-set-brand={b.id} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={b.name}>{b.name.replace('Demo ', '')}</button>
       ))}
     </div>
     <div class="brand-switch" role="group" aria-label="Selecionar modo">
@@ -49,12 +49,12 @@ const { label } = Astro.props;
   .preview:has(.ds-autocomplete__listbox:not([hidden]), .ds-menu__list:not([hidden]), .ds-date-picker__calendar:not([hidden])) { z-index: 50; }
   .preview-bar { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; padding: 10px 16px; border-bottom: 1px solid var(--line); border-radius: 16px 16px 0 0; }
   .preview-label { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
-  .brand-switch { margin-left: auto; display: flex; flex-wrap: wrap; gap: 6px; }
+  .brand-switch { margin-left: auto; display: flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 999px; background: var(--accent-soft); }
   .brand-switch + .brand-switch { margin-left: 0; }
   .brand-switch button {
-    font: inherit; font-size: .85rem; padding: 6px 12px; min-height: 44px; border-radius: 999px;
-    border: 1px solid var(--line); background: var(--surface); cursor: pointer; color: var(--muted);
-    display: inline-flex; align-items: center; gap: 6px;
+    font: inherit; font-size: .82rem; padding: 4px 11px; min-height: 38px; border-radius: 999px;
+    border: 0; background: transparent; cursor: pointer; color: var(--muted);
+    display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
   }
   .brand-switch button[aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
   .preview-stage {
@@ -69,11 +69,13 @@ const { label } = Astro.props;
   .preview-stage :global(.row) { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
   .preview-stage :global(.preview-hint) { margin: 0; font-size: .88rem; opacity: .72; }
   @media (max-width: 640px) {
-    .preview { margin: 20px 0; }
-    .preview-bar { padding: 10px 12px; }
-    .preview-label { flex-basis: 100%; }
+    /* Uma só superfície com borda: no mobile a prévia não é caixa —
+       quem tem borda é o componente dentro dela. */
+    .preview { margin: 20px 0; border: 0; border-radius: 0; background: transparent; }
+    .preview-bar { padding: 0 0 10px; border-bottom: 0; }
+    .preview-label { flex-basis: 100%; font-size: .72rem; }
     .brand-switch { margin-left: 0; }
-    .preview-stage { padding: 20px 16px; gap: 16px; }
+    .preview-stage { padding: 4px 0; gap: 16px; border-radius: 0; background: transparent; }
   }
   @media (prefers-reduced-motion: reduce) { .preview-stage { transition: none; } }
 </style>

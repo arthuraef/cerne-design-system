@@ -1111,7 +1111,7 @@ html[data-ds-screen-corners='off'] {
 .ds-table caption {
   text-align: left;
   font-weight: var(--ds-font-weight-bold);
-  padding: 16px;
+  padding: 14px 16px 6px;
   color: var(--ds-component-table-text);
 }
 .ds-table th, .ds-table td {
@@ -1163,43 +1163,60 @@ th.ds-table__numeric, td.ds-table__numeric { text-align: right; }
   .ds-table-wrap { overflow-x: visible; }
   .ds-data-grid__table { table-layout: fixed; font-size: .85rem; }
   .ds-data-grid__table th, .ds-data-grid__table td { padding: 8px; overflow-wrap: anywhere; }
-  .ds-table:not(.ds-data-grid__table) { display: block; }
-  .ds-table:not(.ds-data-grid__table) caption { display: block; }
+  .ds-table:not(.ds-data-grid__table) { display: block; font-size: .94rem; }
+  .ds-table:not(.ds-data-grid__table) caption {
+    display: block; padding: 14px 16px 2px; font-size: .98rem;
+    font-weight: var(--ds-font-weight-bold); line-height: 1.35;
+  }
   .ds-table:not(.ds-data-grid__table) thead:not(:has(.ds-table__sort)) {
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
   }
   .ds-table:not(.ds-data-grid__table) thead:has(.ds-table__sort) { display: block; }
   .ds-table:not(.ds-data-grid__table) thead:has(.ds-table__sort) tr {
-    display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 10px 16px;
+    display: flex; flex-wrap: wrap; gap: 0 20px; padding: 2px 16px;
     border-bottom: var(--ds-border-width-subtle) solid var(--ds-component-table-border);
   }
   .ds-table:not(.ds-data-grid__table) thead:has(.ds-table__sort) th { border-bottom: 0; padding: 0; background: transparent; }
   .ds-table:not(.ds-data-grid__table) thead th:not(:has(.ds-table__sort)) { display: none; }
+  .ds-table:not(.ds-data-grid__table) .ds-table__sort { min-height: 44px; font-size: .88rem; }
   .ds-table:not(.ds-data-grid__table) tbody { display: block; }
+  /* Linha de lista enxuta (Arthur, 02/01/2027 — "isso ainda está amador"):
+     título à esquerda, metadado principal à direita na mesma linha e os
+     demais agrupados em duas colunas logo abaixo. Rótulo de coluna não se
+     repete em caixa alta por linha: quando o valor é ambíguo, o rótulo vai
+     inline, pequeno e secundário ("Tokens 13"); badge se explica sozinho.
+     A associação cabeçalho/célula continua na semântica da tabela. */
   .ds-table:not(.ds-data-grid__table) tbody tr {
-    display: grid; gap: 4px; padding: 12px 16px; line-height: 1.45;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 16px; row-gap: 3px; padding: 11px 16px; line-height: 1.4;
+    align-items: baseline;
     border-bottom: var(--ds-border-width-subtle) solid var(--ds-component-table-border);
   }
   .ds-table:not(.ds-data-grid__table) tbody tr:last-child { border-bottom: 0; }
   .ds-table:not(.ds-data-grid__table) tbody th,
   .ds-table:not(.ds-data-grid__table) tbody td {
-    display: block;
+    display: block; min-width: 0;
     border-bottom: 0; padding: 0; text-align: left; overflow-wrap: break-word;
   }
   .ds-table:not(.ds-data-grid__table) tbody td[data-label]::before,
   .ds-table:not(.ds-data-grid__table) tbody th[data-label]::before {
-    content: attr(data-label);
-    display: block; margin-bottom: 2px;
-    font-size: .72rem; font-weight: var(--ds-font-weight-bold);
-    letter-spacing: .08em; text-transform: uppercase;
-    color: var(--ds-component-table-secondary-text);
+    content: attr(data-label) " ";
+    font-size: .84em; color: var(--ds-component-table-secondary-text);
   }
-  /* Primeira célula é o título do bloco: largura total, sem rótulo. */
+  .ds-table:not(.ds-data-grid__table) tbody td:has(.ds-badge)::before,
+  .ds-table:not(.ds-data-grid__table) tbody th:has(.ds-badge)::before { content: none; }
   .ds-table:not(.ds-data-grid__table) tbody tr > :first-child {
-    display: block; font-weight: var(--ds-font-weight-bold); font-size: 1.02em;
+    font-weight: var(--ds-font-weight-bold); font-size: 1rem;
   }
   .ds-table:not(.ds-data-grid__table) tbody tr > :first-child::before { content: none; }
-  .ds-table:not(.ds-data-grid__table) .ds-table__empty { display: block; text-align: center; }
+  .ds-table:not(.ds-data-grid__table) tbody tr:not(:has(> :nth-child(4))) > :nth-child(2) {
+    justify-self: end; text-align: right;
+  }
+  .ds-table:not(.ds-data-grid__table) tbody tr:has(> :nth-child(4)) > :first-child { grid-column: 1 / -1; }
+  .ds-table:not(.ds-data-grid__table) .ds-table__numeric { text-align: left; }
+  .ds-table:not(.ds-data-grid__table) tbody tr:not(:has(> :nth-child(4))) > .ds-table__numeric:nth-child(2) { text-align: right; }
+  .ds-table:not(.ds-data-grid__table) .ds-badge { max-width: 100%; white-space: normal; text-align: left; }
+  .ds-table:not(.ds-data-grid__table) .ds-table__empty { grid-column: 1 / -1; text-align: center; padding: 20px 0; }
   .ds-table:not(.ds-data-grid__table) .ds-table__empty::before { content: none; }
 }
 
